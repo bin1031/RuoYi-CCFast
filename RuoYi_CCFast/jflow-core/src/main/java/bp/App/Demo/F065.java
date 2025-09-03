@@ -27,16 +27,11 @@ public class F065 extends FlowEventBase
      * @return
      */
     @Override
-    public String SendWhen() {
-        try {
+    public String SendWhen() throws Exception{
             if (1 == 3)
-                return "err@不符合流程发起条件，阻止流程发送。";
+                throw new Exception( "err@不符合流程发起条件，阻止流程发送。");
             if (1 == 1)
                 return "后端外挂 /App/Demo/F065 SendWhen 已经执行成功,节点ID:" + this.getHisNode().getNodeID() + ",WorkID:" + this.getWorkID();
-
-        }catch (Exception e) {
-            e.printStackTrace();
-        }
         return super.SendWhen();
     }
     /// <summary>

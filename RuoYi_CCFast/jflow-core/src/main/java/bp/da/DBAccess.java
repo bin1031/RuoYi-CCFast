@@ -11,6 +11,7 @@ import java.sql.*;
 import java.util.*;
 import java.util.Date;
 
+import bp.sys.SFDBSrc;
 import bp.tools.MD5Utill;
 import bp.web.WebUser;
 import org.apache.commons.lang3.StringUtils;
@@ -96,6 +97,96 @@ public class DBAccess {
 		bp.da.DBAccess.RunSQL(sql);
 	}
 
+	public static void UpdateTableColumnType(String tableName, String colName, String dataType, SFDBSrc sfdbsrc) throws Exception {
+		//判断数据库中表单是否存在
+		if (sfdbsrc.IsExitsTableCol(tableName, colName) == false || sfdbsrc.IsView(tableName) == true)
+			return;
+		//数据库中的类型
+		String stringType = ",nvarchar,varchar,text,ntext";
+		String sql = "";
+		switch (sfdbsrc.getHisDBType())
+		{
+			case MSSQL:
+				sql = "SELECT data_type as FTYPE FROM information_schema.columns where table_name='" + tableName + "' AND column_name='"+colName+"'";
+				break;
+			case Oracle:
+			case DM:
+			case KingBaseR3:
+			case KingBaseR6:
+			case KingBaseR8:
+			case GBASE8CByOracle:
+				sql = "SELECT DATA_TYPE as FTYPE FROM all_tab_columns WHERE table_name = upper('" + tableName + "' AND UPPER(COLUMN_NAME)='" + colName.toUpperCase() + "')";
+				break;
+			case MySQL:
+				sql = "SELECT DATA_TYPE FTYPE FROM information_schema.columns WHERE table_name='" + tableName + "' AND column_name='"+colName+"' and TABLE_SCHEMA='" + sfdbsrc.GetTableSchema() + "'";
+				break;
+			default:
+				break;
+		}
+		if (DataType.IsNullOrEmpty(sql) == false)
+		{
+			String ftype = sfdbsrc.RunSQLReturnString(sql);
+			if (stringType.contains(ftype.toLowerCase()) && dataType.equals("String"))
+				return;
+			if (ftype.toLowerCase().equals("int") && dataType.equals("Int"))
+				return;
+			//修改类型
+			String toType = "";
+			switch (sfdbsrc.getHisDBType())
+			{
+				case MSSQL:
+					//先检查是否存在约束
+					String sqlYueShu = "SELECT b.name, a.name FName from sysobjects b join syscolumns a on b.id = a.cdefault where a.id = object_id('" + tableName + "') ";
+					DataTable dtYueShu = sfdbsrc.RunSQLReturnTable(sqlYueShu);
+					for(DataRow dr : dtYueShu.Rows)
+					{
+						if (dr.getValue("FName").toString().toLowerCase() == colName.toLowerCase())
+						{
+							sfdbsrc.RunSQL("ALTER TABLE " + tableName + " drop constraint " + dr.getValue(0).toString());
+							break;
+						}
+
+					}
+					toType = dataType.equals("String") ? " VARCHAR(20)" : " INT";
+					if (dataType.equals("String") || dataType.equals("Int"))
+						sfdbsrc.RunSQL("alter table  " + tableName + " ALTER column " + colName + toType);
+
+				break;
+				case Oracle:
+				case DM:
+				case KingBaseR3:
+				case KingBaseR6:
+				case GBASE8CByOracle:
+					toType = dataType.equals("String") ? " VARCHAR(20)" : " INT";
+					if (dataType.equals("String") || dataType.equals("Int"))
+					{
+						sfdbsrc.RunSQL("ALTER TABLE " + tableName + " RENAME COLUMN " + colName + " TO " + colName + "_tmp");
+						/*增加一个和原字段名同名的字段name*/
+						sfdbsrc.RunSQL("ALTER TABLE " + tableName + " ADD " + colName + toType);
+						/*将原字段name_tmp数据更新到增加的字段name*/
+						sfdbsrc.RunSQL("UPDATE " + tableName + " SET " + colName + "= trim(" + colName + "_tmp)");
+						/*更新完，删除原字段name_tmp*/
+						sfdbsrc.RunSQL("ALTER TABLE " + tableName + " DROP COLUMN " + colName + "_tmp");
+					}
+					break;
+				case MySQL:
+					toType = dataType.equals("String") ? " VARCHAR(20)" : " INT";
+					if (dataType.equals("String") || dataType.equals("Int"))
+						sfdbsrc.RunSQL("alter table  " + tableName + " modify " + colName + toType);
+					break;
+				case PostgreSQL:
+				case UX:
+				case HGDB:
+					toType = dataType.equals("String") ? " type character varying(20)" : " INT";
+					if (dataType.equals("String") || dataType.equals("Int"))
+						sfdbsrc.RunSQL("ALTER TABLE " + tableName + " ALTER column " + colName + toType);
+					break;
+				default:
+					break;
+			}
+		}
+		return;
+	}
 	/**
 	 获得数据表字段描述的SQL
 	*/

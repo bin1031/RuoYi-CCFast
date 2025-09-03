@@ -168,10 +168,11 @@ public class WF_CCForm extends bp.difference.handler.DirectoryPageBase {
                 String trackID = this.GetRequestVal("TrackID");
                 if (DataType.IsNullOrEmpty(trackID) == false) {
                     //根据TrackID从Sys_FrmDBVer表中获取历史数据
-                    FrmDBVer ver = new FrmDBVer();
-                    int i = ver.Retrieve(FrmDBVerAttr.TrackID, trackID);
-                    if (i == 1) {
-                        String athStr = DBAccess.GetBigTextFromDB("Sys_FrmDBVer", "MyPK", ver.getMyPK(), "FrmAthDB");
+                    FrmDBVers vers = new FrmDBVers();
+                    int i = vers.RetrieveByLike(FrmDBVerAttr.TrackIDs, "%," + trackID + ",%");
+                    if (i > 0)
+                    {
+                        String athStr = DBAccess.GetBigTextFromDB("Sys_FrmDBVer", "MyPK", ((FrmDBVer)vers.get(0)).getMyPK(), "FrmAthDB");
                         DataSet athDS = bp.tools.Json.ToDataSet(athStr);
                         athDt = athDS.GetTableByName(athDesc.getNoOfObj());
                         athDt.TableName = "DBAths";
@@ -905,9 +906,6 @@ public class WF_CCForm extends bp.difference.handler.DirectoryPageBase {
         }
         // 获取文件大小;
         long fileSize = uFile.length();
-        if (fileSize > 0) {
-            return "{\"SourceImage\":\"" + webPath + "\"}";
-        }
         //更新数据表
         FrmImgAthDB imgAthDB = new FrmImgAthDB();
         imgAthDB.setMyPK(myName);
@@ -923,10 +921,12 @@ public class WF_CCForm extends bp.difference.handler.DirectoryPageBase {
         imgAthDB.setRecName(WebUser.getName());
         imgAthDB.Save();
 
-        // 文件路径更新到表单字段，用于列表显示缩略图
-        GEEntity en = new GEEntity(this.getFrmID(), this.getRefPKVal());
-        en.SetValByKey(CtrlID, "/DataUser/ImgAth/Data/" + myName + ".png");
-        en.Save();
+        if(this.getRefPKVal() != null & !this.getRefPKVal().isEmpty() & !"0".equals(this.getRefPKVal())){
+            // 文件路径更新到表单字段，用于列表显示缩略图
+            GEEntity en = new GEEntity(this.getFrmID(), this.getRefPKVal());
+            en.SetValByKey(CtrlID, "/DataUser/ImgAth/Data/" + myName + ".png");
+            en.Save();
+        }
 
         return "{\"SourceImage\":\"" + webPath + "\"}";
     }
@@ -1056,10 +1056,11 @@ public class WF_CCForm extends bp.difference.handler.DirectoryPageBase {
                 en.SetValByKey(k, this.GetRequestVal(k));
             }
         }
-
-
+        MapAttrDT mapAttr = new MapAttrDT();
+        mapAttr.setMyPK(dtl.getNo()+"_RDT");
+        mapAttr.Retrieve();
+        en.SetValByKey("RDT", DataType.getCurrentDateByFormart(mapAttr.getFormatText()));
         //设置主键.
-        //en.setOID(DBAccess.GenerOID(this.getEnsName()));
         en.SetValByKey("OID",  DBAccess.GenerOID(this.getEnsName()));
         ///#region 处理权限方案。
         if (this.getNodeID() != 0 && this.getNodeID() != 999999) {
@@ -3008,10 +3009,16 @@ public class WF_CCForm extends bp.difference.handler.DirectoryPageBase {
         ///#region 从表保存前处理事件.
         if (!fes.isEmpty()) {
             mainEn = mdtl.GenerGEMainEntity(this.getRefPKVal());
+            for (String key : ContextHolderUtils.getRequest().getParameterMap().keySet()) {
+                if (DataType.IsNullOrEmpty(key)) {
+                    continue;
+                }
+                if (DataType.IsNullOrEmpty(key) || key.equals("T") == true || key.equals("t") == true || key.equals("HttpHandlerName") == true || key.equals("DoMethod") == true || key.equals("DoType") == true) {
+                    continue;
+                }
+                mainEn.SetValByKey(key, ContextHolderUtils.getRequest().getParameter(key.toString()));
+            }
             String msg = fes.DoEventNode(EventListFrm.DtlRowSaveBefore, mainEn);
-            //if (DataType.IsNullOrEmpty(msg) == false) {
-            //    throw new RuntimeException(msg);
-           // }
         }
 
         ///#region 处理权限方案。
@@ -3327,10 +3334,20 @@ public class WF_CCForm extends bp.difference.handler.DirectoryPageBase {
 
         ///#region 从表保存前处理事件.
         //获得主表事件.
-        FrmEvents fes = new FrmEvents(fk_mapDtl); //获得事件.
+        FrmEvents fes = new FrmEvents(fk_mapDtl);
+        //获得事件.
         GEEntity mainEn = null;
         if (!fes.isEmpty()) {
             mainEn = mdtl.GenerGEMainEntity(dtl.getRefPK());
+            for (String key : ContextHolderUtils.getRequest().getParameterMap().keySet()) {
+                if (DataType.IsNullOrEmpty(key)) {
+                    continue;
+                }
+                if (DataType.IsNullOrEmpty(key) || key.equals("T") == true || key.equals("t") == true || key.equals("HttpHandlerName") == true || key.equals("DoMethod") == true || key.equals("DoType") == true) {
+                    continue;
+                }
+                mainEn.SetValByKey(key, ContextHolderUtils.getRequest().getParameter(key.toString()));
+            }
             String msg = fes.DoEventNode(EventListFrm.DtlRowSaveBefore, mainEn);
             //if (DataType.IsNullOrEmpty(msg) == false) {
             //    return "err@" + msg;
@@ -4378,7 +4395,12 @@ public class WF_CCForm extends bp.difference.handler.DirectoryPageBase {
                         athDesc.setHisCtrlWay(myathDesc.getHisCtrlWay());
                     }
                 }
-                pkVal = Dev2Interface.GetAthRefPKVal(this.getWorkID(), this.getPWorkID(), this.getFID(), this.getNodeID(), this.getFrmID(), athDesc);
+
+                if (!(attachPk.contains("AthMDtl") == true || athDesc.GetParaBoolen("IsDtlAth") == true  ||attachPk.contains("CongBiao")))
+                {
+                    pkVal = Dev2Interface.GetAthRefPKVal(this.getWorkID(), this.getPWorkID(), this.getFID(), this.getNodeID(), this.getFrmID(), athDesc);
+                }
+
             }
         }
         bp.da.Log.DefaultLogWriteLine(LogType.Info, "开始上传");
@@ -6924,6 +6946,75 @@ public class WF_CCForm extends bp.difference.handler.DirectoryPageBase {
         return "";
     }
 
+    /**
+     * 表单列表下拉数据
+     * @return
+     */
+    public final String FrmDBVer_Init() throws Exception {
+        // 0. 检查是否可以查看流程?
+        boolean isCan = bp.wf.Dev2Interface.Flow_IsCanViewTruck(this.getFlowNo(), this.getWorkID());
+        if (isCan == false)
+            return "err@您没有查看流程的权限.";
+
+        // 1. 获得表单列表.
+        DataTable dtFrms = new DataTable();
+        dtFrms.Columns.Add("No");
+        dtFrms.Columns.Add("Name");
+
+        FrmDBVers dbVers = new FrmDBVers();
+        dbVers.Retrieve("RefPKVal", this.getWorkID(),FrmDBVerAttr.FrmVer);
+        if (dbVers.size() == 0)
+            return "err@错误没有生成版本.";
+
+        String frmIDs = "";
+        for(FrmDBVer ver : dbVers.ToJavaList())
+        {
+
+            if (frmIDs.contains("," + ver.getFrmID() + ",") == true)
+                continue;
+
+            DataRow dr = dtFrms.NewRow();
+            dr.setValue("No",ver.getFrmID());
+            dr.setValue("Name",ver.getFrmName());
+
+            frmIDs += "," + ver.getFrmID() + ",";
+            dtFrms.Rows.add(dr);
+        }
+
+        return bp.tools.Json.ToJson(dtFrms);
+    }
+
+    /**
+     * 获得版本下拉数据
+     * @return
+     */
+    public final String FrmDBVer_GenerVerByFrmID() throws Exception {
+        FrmDBVers dbVers = new FrmDBVers();
+        dbVers.Retrieve("RefPKVal", this.getWorkID(), "FrmID", this.getFrmID());
+        if (dbVers.size() == 0)
+            return "err@错误没有生成版本.";
+
+        return dbVers.ToJson();
+    }
+
+    /**
+     * 通过版本下拉选择获取对应版本数据
+     * @return
+     */
+    public final String FrmDBVer_GetData() throws Exception {
+        String frmDB = DBAccess.GetBigTextFromDB("Sys_FrmDBVer", "MyPK", this.getMyPK(), "FrmDB");
+        String frmDtlDB = DBAccess.GetBigTextFromDB("Sys_FrmDBVer", "MyPK", this.getMyPK(), "FrmDtlDB");
+        String frmAthDB = DBAccess.GetBigTextFromDB("Sys_FrmDBVer", "MyPK", this.getMyPK(), "FrmAthDB");
+
+        // 创建JSON对象并添加键值对
+        Hashtable ht = new Hashtable();
+        ht.put("FrmDB", frmDB);       // 添加主表数据
+        ht.put("FrmDtlDB", frmDtlDB); // 添加从表数据'
+        ht.put("FrmAthDB", frmAthDB); // 添加附件数据
+
+        // 将JSON对象转换为字符串并返回
+        return bp.tools.Json.ToJson(ht);
+    }
     ///#endregion 章节表单.
 
 

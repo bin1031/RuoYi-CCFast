@@ -78,6 +78,7 @@ public class EmailToOutLookCalendarUtils {
 //		System.out.println("itemid ==> " + itemId);
 
 		messageInfo.setEmailFrom(SystemConfig.getAppSettings().get("OutLookEmailFrom").toString());
+
 		//发送邮件
 		Map<String,String> mapmsg = sendOrdinaryMail(messageInfo);
 		// 取消会议  itemId用于取消日历时使用
@@ -196,7 +197,8 @@ public class EmailToOutLookCalendarUtils {
 
 			message.setRecipients(Message.RecipientType.TO, tos);
 			message.setSubject(messageInfo.getSubject());
-			message.setText(messageInfo.getBodyMessage());
+//			message.setText(messageInfo.getBodyMessage());
+			message.setContent(messageInfo.getBodyMessage(), "text/html; charset=utf-8"); // 展示html页面格式
 			Transport.send(message);
 
 		} catch (Exception e) {

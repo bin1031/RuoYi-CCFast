@@ -1,11 +1,13 @@
 package bp.wf;
-
 import bp.da.*;
+import bp.en.Entity;
 import bp.port.Emp;
 import bp.sys.*;
 import bp.tools.HttpClientUtil;
+import bp.web.WebUser;
 import bp.wf.template.*;
 import bp.difference.*;
+import com.alibaba.fastjson.JSON;
 import com.aliyun.dingtalktodo_1_0.models.*;
 import com.aliyun.tea.*;
 import com.aliyun.teautil.models.RuntimeOptions;
@@ -20,9 +22,13 @@ import com.dingtalk.api.response.OapiV2UserGetResponse;
 import net.sf.json.JSONArray;
 import net.sf.json.JSONObject;
 
+import javax.print.DocFlavor;
+import java.lang.reflect.Method;
 import java.net.URLEncoder;
 import java.text.SimpleDateFormat;
 import java.util.*;
+import java.util.function.BiPredicate;
+import java.util.stream.Collectors;
 
 /**
  * 事件重写.
@@ -508,14 +514,6 @@ public class OverrideEvent {
         }
     }
 
-
-    public static String MessageIsEnableSelf(SMS sms) {
-        if (SystemConfig.getCustomerNo().equals(CUSTOMER_NO) == true) {
-
-        }
-        return "";
-    }
-
     /**
      * 流程事件-总体拦截器.
      *
@@ -557,7 +555,7 @@ public class OverrideEvent {
                 }
 
             }
-            return SendSuccess(wn);
+            return SendSuccess(wn,eventMark);
         }
 
         //发送前事件.
@@ -571,7 +569,7 @@ public class OverrideEvent {
                 returnToNodeID = atPara.GetValIntByKey("ToNode");
             }
 
-            return ReturnAfter(wn, returnToNodeID, returnToEmps, returnMsg);
+            return ReturnAfter(wn, returnToNodeID, returnToEmps, returnMsg, eventMark);
         }
 
         // 流程结束事件.
@@ -584,6 +582,36 @@ public class OverrideEvent {
             return FlowRollBackBefore(wn);
         }
 
+        //移交事件
+        if (eventMark.equals(EventListNode.ShitAfter) == true){
+            bp.da.Log.DefaultLogWriteLine(LogType.Info,"调用流程移交");
+            //结束当前人员的待办
+            //移交人的待办
+            String SendToEmpIDs = paras.split("@WorkID")[0].replace("@SendToEmpIDs=","");
+            ShitAfter(wn,eventMark);
+        }
+
+        //加签
+        if(eventMark.equals(EventListNode.NodeHuiQian) == true){
+            bp.da.Log.DefaultLogWriteLine(LogType.Info,"调用流程加签");
+            NodeHuiQian(wn,eventMark);
+        }
+
+        //移除加签操作
+        if(eventMark.equals(EventListNode.NodeHuiQianDelte) == true){
+            bp.da.Log.DefaultLogWriteLine(LogType.Info,"调用移除加签");
+            NodeHuiQianDelte(wn,eventMark);
+        }
+
+        //撤销后的操作
+        if(eventMark.equals(EventListNode.UndoneAfter) == true){
+            bp.da.Log.DefaultLogWriteLine(LogType.Info,"调用流程撤销");
+            AtPara atpara = new AtPara(paras);
+            int toNode = atpara.GetValIntByKey("ToNode");
+            //获取待办为已办的人员 格式yzq-changhl,tyzq-fenghh
+            return UndoneAfter(wn,eventMark);
+        }
+
         return null;
     }
     public static String ShitAfter(WorkNode wn) throws Exception {
@@ -591,8 +619,18 @@ public class OverrideEvent {
 
         return null;
     }
-    public static String UndoneAfter(WorkNode wn)
-    {
+    public static String UndoneAfter(WorkNode wn, String eventMark) throws Exception {
+        if (SystemConfig.getCustomerNo().equals("QMS")) {
+            try {
+                Class<?> myClass = Class.forName("bp.App.Qms.event.QMS_CommT");
+                Object myClassInstance = myClass.getDeclaredConstructor().newInstance();
+                Method greetMethod = myClass.getMethod("UndoneAfter", WorkNode.class, String.class);
+                greetMethod.invoke(myClassInstance, wn,eventMark);
+            } catch (Exception e) {
+                e.printStackTrace();
+            }
+        }
+
         return null;
     }
     public static String FlowRollBackBefore(WorkNode wn)
@@ -606,99 +644,10 @@ public class OverrideEvent {
     }
 
     private static final String DBVARSTR = SystemConfig.getAppCenterDBVarStr();
-    private static final String CUSTOMER_NO = "JiaoTong"; //太原交通
-    private static final String BUSINESS_DEPT_NO = "1011115"; //商务招采部门编号
 
     public static String SendWhen(WorkNode wn) throws Exception {
         String returnstr = null;
-
-        if (SystemConfig.getCustomerNo().equals(CUSTOMER_NO) == true) {
-            //读取配置 @lyc-2024/06/26
-            String businessNodes1 = SystemConfig.GetValByKey("BusinessNodes1", ""); //处理部门负责人+商务招采部门负责人的节点
-            String businessNodes2 = SystemConfig.GetValByKey("BusinessNodes2", ""); //处理业务分管领导=商务招采分管领导的节点
-            if (!DataType.IsNullOrEmpty(businessNodes1) && !DataType.IsNullOrEmpty(businessNodes2)) {
-                //【节点 = 部门负责人审核&商务招采部门负责人审核】的业务逻辑
-                String[] nodes = businessNodes1.split("@");
-                for (String item : nodes) {
-                    if (DataType.IsNullOrEmpty(item)) {
-                        continue;
-                    }
-                    //处理找部门负责人的逻辑
-                    if (wn.getHisNode().getNodeID() == Integer.parseInt(item)) {
-                        // 商务招采部门负责人
-                        String businessDeptLeader = getDeptLeader(BUSINESS_DEPT_NO);
-
-                        // 申请人的部门编号
-                        String deptNo = wn.getHisWork().GetValStrByKey("FK_Dept");
-
-                        // 如果申请人是商务招采部门的
-                        if (BUSINESS_DEPT_NO.equals(deptNo)) {
-                            wn.JumpToEmp = businessDeptLeader;
-                        } else {
-                            // 返回部门负责人+商务招采部门负责人
-                            String deptLeader = getDeptLeader(deptNo);
-                            wn.JumpToEmp = deptLeader + "," + businessDeptLeader;
-                        }
-                        if (!DataType.IsNullOrEmpty(wn.JumpToEmp)) {
-                            returnstr = "@ToEmps=" + wn.JumpToEmp;
-                        }
-                    }
-                }
-                //【节点 = 业务分管领导审核&商务招采分管领导审核】的业务逻辑
-                nodes = businessNodes2.split("@");
-                for (String item : nodes) {
-                    if (DataType.IsNullOrEmpty(item)) {
-                        continue;
-                    }
-                    //处理找业务分管领导的逻辑
-                    if (wn.getHisNode().getNodeID() == Integer.parseInt(item)) {
-                        // 商务招采分管领导
-                        String businessDeptLeader = getDeptSpecer(BUSINESS_DEPT_NO);
-
-                        // 业务分管领导编号 SELECT FK_Dept  FROM wf_generworkerlist WHERE WorkID = 194766979 AND FK_Node LIKE '%01'
-                        String sql = "SELECT FK_Dept  FROM wf_generworkerlist WHERE WorkID=" + DBVARSTR + "WorkID AND FK_Node LIKE '%01'";
-                        Paras ps = new Paras();
-                        ps.SQL = sql;
-                        ps.Add("WorkID", wn.getHisWork().GetValStrByKey("OID"));
-
-                        String deptNo = DBAccess.RunSQLReturnString(ps);
-
-                        // 如果申请人是商务招采部门的
-                        if (BUSINESS_DEPT_NO.equals(deptNo)) {
-                            wn.JumpToEmp = businessDeptLeader;
-                        } else {
-                            // 返回业务分管领导+商务招采分管领导
-                            String deptLeader = getDeptSpecer(deptNo);
-                            wn.JumpToEmp = deptLeader + "," + businessDeptLeader;
-                        }
-                        if (!DataType.IsNullOrEmpty(wn.JumpToEmp)) {
-                            returnstr = "@ToEmps=" + wn.JumpToEmp;
-                        }
-                    }
-                }
-            }
-        }
         return returnstr;
-    }
-
-    // 封装获取部门负责人的方法
-    private static String getDeptLeader(String deptNo) {
-        // 使用PreparedStatement来避免SQL注入
-        Paras ps = new Paras();
-        ps.SQL = "SELECT Leader FROM port_dept WHERE No=" + SystemConfig.getAppCenterDBVarStr() + "No";
-        ps.Add("No", deptNo);
-        String leader = DBAccess.RunSQLReturnString(ps); // DBAccess支持带参数的查询
-        return leader;
-    }
-
-    // 封装获取部门分管领导的方法
-    private static String getDeptSpecer(String deptNo) {
-        // 使用PreparedStatement来避免SQL注入
-        Paras ps = new Paras();
-        ps.SQL = "SELECT Specer FROM port_dept WHERE No=" + SystemConfig.getAppCenterDBVarStr() + "No";
-        ps.Add("No", deptNo);
-        String specer = DBAccess.RunSQLReturnString(ps); // DBAccess支持带参数的查询
-        return specer;
     }
 
     private static FlowSort GetParentFlowSort(String flowSortNo) throws Exception {
@@ -721,7 +670,7 @@ public class OverrideEvent {
      * @param wn
      * @return
      */
-    public static String SendSuccess(WorkNode wn) throws Exception {
+    public static String SendSuccess(WorkNode wn,String eventMark) throws Exception {
         // #region 把消息推送到待办中心.
         if (SystemConfig.getTodoCenter().equals("ccbpm") == true)
         {
@@ -762,26 +711,88 @@ public class OverrideEvent {
                 }
             }
         }
-        if (SystemConfig.getCustomerNo().equals("TianYu") == true) {
-            if (wn.getHisNode().getItIsStartNode() == false)
-                return null; //如果不是开始节点发送,就不处理.
-
-            //模板目录.
-            String sortNo = wn.getHisFlow().getFlowSortNo();
-
-            //找到系统编号.
-            FlowSort fs = GetParentFlowSort(sortNo);
-
-            //子系统:当前目录的上一级目录必定是子系统,系统约定的.
-            SubSystem system = new SubSystem(fs.getNo());
-
-            //检查是否配置了?
-            if (DataType.IsNullOrEmpty(system.getTokenPiv()) == true)
-                return null;
-
-            //执行事件.
-            DoPost("SendSuccess", wn, system);
+        if (SystemConfig.getCustomerNo().equals("QMS")) {
+            try {
+                Class<?> myClass = Class.forName("bp.App.Qms.event.QMS_CommT");
+                Object myClassInstance = myClass.getDeclaredConstructor().newInstance();
+                Method greetMethod = myClass.getMethod("SendSuccess", WorkNode.class, String.class);
+                greetMethod.invoke(myClassInstance, wn,eventMark);
+            } catch (Exception e) {
+                e.printStackTrace();
+            }
         }
+
+
+        return null;
+    }
+
+
+
+
+
+    /***
+     * 加签操作
+     * @param wn
+     * @param eventMark
+     * @return
+     * @throws Exception
+     */
+    public static String NodeHuiQianDelte(WorkNode wn, String eventMark) throws Exception {
+        if (SystemConfig.getCustomerNo().equals("QMS")) {
+            try {
+                Class<?> myClass = Class.forName("bp.App.Qms.event.QMS_CommT");
+                Object myClassInstance = myClass.getDeclaredConstructor().newInstance();
+                Method greetMethod = myClass.getMethod("NodeHuiQianDelte", WorkNode.class, String.class);
+                greetMethod.invoke(myClassInstance, wn,eventMark);
+            } catch (Exception e) {
+                e.printStackTrace();
+            }
+        }
+
+        return null;
+    }
+
+    /***
+     * 移交操作
+     * @param wn
+     * @param eventMark
+     * @return
+     * @throws Exception
+     */
+    public static String ShitAfter(WorkNode wn, String eventMark) throws Exception {
+        if (SystemConfig.getCustomerNo().equals("QMS")) {
+            try {
+                Class<?> myClass = Class.forName("bp.App.Qms.event.QMS_CommT");
+                Object myClassInstance = myClass.getDeclaredConstructor().newInstance();
+                Method greetMethod = myClass.getMethod("ShitAfter", WorkNode.class, String.class);
+                greetMethod.invoke(myClassInstance, wn,eventMark);
+            } catch (Exception e) {
+                e.printStackTrace();
+            }
+        }
+
+        return null;
+    }
+
+    /***
+     * 移除加签操作
+     * @param wn
+     * @param eventMark
+     * @return
+     * @throws Exception
+     */
+    public static String NodeHuiQian(WorkNode wn, String eventMark) throws Exception {
+        if (SystemConfig.getCustomerNo().equals("QMS")) {
+            try {
+                Class<?> myClass = Class.forName("bp.App.Qms.event.QMS_CommT");
+                Object myClassInstance = myClass.getDeclaredConstructor().newInstance();
+                Method greetMethod = myClass.getMethod("NodeHuiQian", WorkNode.class, String.class);
+                greetMethod.invoke(myClassInstance, wn,eventMark);
+            } catch (Exception e) {
+                e.printStackTrace();
+            }
+        }
+
         return null;
     }
 
@@ -794,7 +805,7 @@ public class OverrideEvent {
      * @param info
      * @return
      */
-    public static String ReturnAfter(WorkNode wn, int toNodeID, String toEmp, String info) throws Exception {
+    public static String ReturnAfter(WorkNode wn, int toNodeID, String toEmp, String info, String eventMark) throws Exception {
         if (SystemConfig.getCustomerNo().equals("NingBoGang") == true) {
             // 新增待办待阅信息接口地址
             String newToDoUrl = SystemConfig.getAppSettings().get("NewToDoUrl").toString();
@@ -828,29 +839,17 @@ public class OverrideEvent {
                 }
             }
         }
-        if (SystemConfig.getCustomerNo().equals("TianYu") == true) {
-            if (String.valueOf(toNodeID).endsWith("01") == false) {
-                return null; //如果不是退回的开始节点.
+        if (SystemConfig.getCustomerNo().equals("QMS")) {
+            try {
+                Class<?> myClass = Class.forName("bp.App.Qms.event.QMS_CommT");
+                Object myClassInstance = myClass.getDeclaredConstructor().newInstance();
+                Method greetMethod = myClass.getMethod("ReturnAfter", WorkNode.class, int.class , String.class, String.class, String.class);
+                greetMethod.invoke(myClassInstance, wn,  toNodeID,  toEmp,  info,  eventMark);
+            } catch (Exception e) {
+                e.printStackTrace();
             }
-
-            //模板目录.
-            String sortNo = wn.getHisFlow().getFlowSortNo();
-
-            //找到系统编号.
-            //找到系统编号.
-            FlowSort fs = GetParentFlowSort(sortNo);
-
-            //子系统:当前目录的上一级目录必定是子系统,系统约定的.
-            SubSystem system = new SubSystem(fs.getNo());
-
-            //检查是否配置了?
-            if (DataType.IsNullOrEmpty(system.getTokenPiv()) == true) {
-                return null;
-            }
-
-            //执行事件.
-            DoPost("ReturnAfter", wn, system);
         }
+
         return null;
     }
 
@@ -878,25 +877,6 @@ public class OverrideEvent {
     }
 
     public static String FlowOverAfter(WorkNode wn) throws Exception {
-        if (SystemConfig.getCustomerNo().equals("TianYu") == true) {
-            //模板目录.
-            String sortNo = wn.getHisFlow().getFlowSortNo();
-
-            //找到系统编号.
-            //找到系统编号.
-            FlowSort fs = GetParentFlowSort(sortNo);
-
-            //子系统:当前目录的上一级目录必定是子系统,系统约定的.
-            SubSystem system = new SubSystem(fs.getNo());
-
-            //检查是否配置了?
-            if (DataType.IsNullOrEmpty(system.getTokenPiv()) == true) {
-                return null;
-            }
-
-            //执行事件.
-            DoPost("FlowOverAfter", wn, system);
-        }
         return null;
     }
 
@@ -1011,65 +991,7 @@ public class OverrideEvent {
         }
     }
 
-    /**
-     * 执行天宇的回调.
-     *
-     * @param eventMark 事件目录.
-     * @param wn
-     * @param system
-     * @return
-     */
-    public static String DoPost(String eventMark, WorkNode wn, SubSystem system) throws Exception {
-        String myEventMark = "0";
-        if (eventMark.equals("ReturnAfter")) {
-            myEventMark = "3";
-        }
-        if (eventMark.equals("SendSuccess")) {
-            myEventMark = "1";
-        }
-        if (eventMark.equals("FlowOverAfter")) {
-            myEventMark = "2";
-        }
 
-        String apiParas = system.getApiParas(); //配置的json字符串.
-        apiParas = apiParas.replace("~", "\"");
-
-        apiParas = apiParas.replace("@WorkID", String.valueOf(wn.getWorkID())); //工作ID.
-        apiParas = apiParas.replace("@FlowNo", wn.getHisFlow().getNo()); //流程编号.
-        apiParas = apiParas.replace("@NodeID", String.valueOf(wn.getHisNode().getNodeID())); //节点ID.
-        apiParas = apiParas.replace("@TimeSpan", String.valueOf(DBAccess.GenerOID("TS"))); //时间戳.
-        apiParas = apiParas.replace("@EventMark", myEventMark); //稳超定义的，事件标记.
-        apiParas = apiParas.replace("@EventID", eventMark); //EventID 定义的事件类型.
-        apiParas = apiParas.replace("@SPYJ", "xxx无xx"); //审批意见.
-
-        //如果表单的数据有,就执行一次替换.
-        apiParas = bp.wf.Glo.DealExp(apiParas, wn.rptGe);
-        if (apiParas.contains("@") == true) {
-            GenerWorkFlow gwf = new GenerWorkFlow(wn.getWorkID());
-            AtPara atpara = gwf.getatPara();
-            for (String key : atpara.getHisHT().keySet()) {
-                apiParas = apiParas.replace("@" + key, atpara.GetValStrByKey(key));
-                if (apiParas.contains("@") == false)
-                    break;
-            }
-        }
-
-        //需要补充算法. @WenChao.
-        String sign = "密钥:" + system.getTokenPiv() + ",公约" + system.getTokenPublie();
-        apiParas = apiParas.replace("@sign", sign); //签名，用于安全验证.
-
-        if (apiParas.contains("@") == true) {
-            throw new RuntimeException("err@配置的参数没有替换下来:" + apiParas);
-        }
-
-        //替换url参数.
-        String url = system.getCallBack(); //回调的全路径.
-        url = bp.wf.Glo.DealExp(url, wn.rptGe);
-
-        //执行post.
-        String data = bp.tools.PubGlo.HttpPostConnect(url, apiParas, system.getRequestMethod(), system.getItIsJson());
-        return data;
-    }
 
     public static void SendToRabbitMQ(SMS sms) {
         // 消息内容需要用户自定义，如不知如何获取数据请联系CCFLOW
@@ -1084,4 +1006,31 @@ public class OverrideEvent {
         map.put("current", current);
         ContextHolderUtils.getRabbitUtils().sendMessage("TestChanel", "123", map);
     }
+//        #region 单据实体 - 事件.
+    /// <summary>
+    /// 插入之前
+    /// </summary>
+    /// <param name="frmID"></param>
+    /// <param name="no"></param>
+    /// <param name="en"></param>
+    /// <returns></returns>
+    public static String FrmEntity_BeforeInsert(String frmID, String No, Entity en)
+    {
+        if (SystemConfig.getCustomerNo().equals("GZSZ")) {
+            try {
+                Class<?> myClass = Class.forName("bp.App.GZSZ.GZ_CommTS");
+                Object myClassInstance = myClass.getDeclaredConstructor().newInstance();
+                Method greetMethod = myClass.getMethod("FrmEntity_BeforeInsert", String.class,String.class,Entity.class);
+                greetMethod.invoke(myClassInstance, frmID,No,en);
+            } catch (Exception e) {
+                e.printStackTrace();
+            }
+        }
+        return null;
+    }
+    public static String FrmEntity_AfterInsert(String frmID, String No, Entity en)
+    {
+        return null;
+    }
+//        #endregion 单据实体 - 事件.
 }

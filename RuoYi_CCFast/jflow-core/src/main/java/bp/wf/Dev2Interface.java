@@ -4402,7 +4402,19 @@ public class Dev2Interface {
     }
     //处理登录时的相关事情
    private static void exeLogin() throws Exception {
-       saveLogin();
+       ThreadPoolTaskExecutor threadPoolTaskExecutor = JflowThreadPoolTaskExecutor.getInstance();
+       threadPoolTaskExecutor.submit(new Callable<Boolean>() {
+           @Override
+           public Boolean call() throws Exception {
+               try {
+                   saveLogin();
+               } catch (Exception e) {
+                   e.printStackTrace();
+                   Log.DebugWriteError("err@操作信息错误");
+               }
+               return true;
+           }
+       });
        excuteFirstLogin();
        excuteCycleChangePwd();
    }
@@ -14512,6 +14524,11 @@ public class Dev2Interface {
         //树形表单
         if (nd.getHisFormType() == NodeFormType.SheetTree) {
             athCtrlWay = AthCtrlWay.WorkID;
+        }
+
+        //异表单子线程
+        if(nd.getHisRunModel()==RunModel.SubThreadUnSameWorkID){
+            athCtrlWay=athCtrlWay.WorkID;
         }
         //单表单
         else if (nd.getHisFormType() == NodeFormType.RefOneFrmTree) {

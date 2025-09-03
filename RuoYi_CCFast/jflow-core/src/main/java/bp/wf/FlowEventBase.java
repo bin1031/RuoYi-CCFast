@@ -377,7 +377,7 @@ public abstract class FlowEventBase
 	/**
 	发送前  @Info=xxxx@ToNodeID=xxxx@ToEmps=xxxx
 	*/
-	public String SendWhen() {
+	public String SendWhen() throws Exception {
 		return null;
 	}
 	/**

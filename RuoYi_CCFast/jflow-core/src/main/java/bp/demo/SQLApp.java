@@ -44,16 +44,16 @@ public class SQLApp {
 		if (mark.startsWith("App_QmsAuditPlanId") == true) {
 			//过程审核
 			if (ht.get("leixing").equals("0")) {
-				sql = "SELECT MyPK AS No,JiHuaDanHao AS Name,ND as 年度,YF as 月份,SQL_KeHuT as 客户名称,ChanPinLeiXingT as 产品类型,ChanPinJiXing as 产品机型,ShenHeBiaoZhunT as 审核标准,SQL_ShenHeYuanT as 审核员  FROM qms_plan WHERE plansta='0'";
-			} else if(ht.get("leixing").equals("1")) {
+				sql = "SELECT MyPK AS No,JiHuaDanHao AS Name,ND as 年度,YF as 月份,SQL_KeHuT as 客户名称,ChanPinLeiXingT as 产品类型,ChanPinJiXing as 产品机型,ShenHeBiaoZhunT as 审核标准,SQL_ShenHeYuanT as 审核员  FROM qms_plan WHERE plansta='0' order by rdt desc";
+			} else if (ht.get("leixing").equals("1")) {
 				//体系审核且为内部
-				sql = "SELECT MyPK AS No,JiHuaDanHao AS Name,YF as 月份, case NeiWaiBuShenHe when 0 then '内部' else '外部' end  as 内外部审核,ShenHeTiXiT as 审核体系,SQL_TiXiShenHeYuanT as 审核员 FROM QMS_SystemPlan WHERE plansta='0' and NeiWaiBuShenHe = '0'";
-			}else if(ht.get("leixing").equals("2")) {
+				sql = "SELECT MyPK AS No,JiHuaDanHao AS Name,ND as 年度,YF as 月份, case NeiWaiBuShenHe when 0 then '内部' else '外部' end  as 内外部审核,ShenHeTiXiT as 审核体系,SQL_TiXiShenHeYuanT as 审核员 FROM QMS_SystemPlan WHERE plansta='0' and NeiWaiBuShenHe = '0'  order by rdt desc";
+			} else if (ht.get("leixing").equals("2")) {
 				//体系审核且为外部
-				sql = "SELECT MyPK AS No,JiHuaDanHao AS Name,YF as 月份, case NeiWaiBuShenHe when 0 then '内部' else '外部' end  as 内外部审核,ShenHeTiXiT as 审核体系,SQL_TiXiShenHeYuanT as 审核员 FROM QMS_SystemPlan WHERE plansta='0' and NeiWaiBuShenHe = '1'";
-			}else {
+				sql = "SELECT MyPK AS No,JiHuaDanHao AS Name,ND as 年度,YF as 月份, case NeiWaiBuShenHe when 0 then '内部' else '外部' end  as 内外部审核,ShenHeTiXiT as 审核体系,SQL_TiXiShenHeYuanT as 审核员 FROM QMS_SystemPlan WHERE plansta='0' and NeiWaiBuShenHe = '1' order by rdt desc";
+			} else {
 				//外部审核的类型
-				sql = "SELECT MyPK AS No,JiHuaDanHao AS Name,SQR as 创建人,NianDu as 年度,KeHu as 客户,WaiShenShenHeLeiXing as 审核类型,ChanPinLeiXing as 产品类型 FROM QMS_ExtAuditPlan WHERE plansta='0'";
+				sql = "SELECT MyPK AS No,JiHuaDanHao AS Name,SQR as 创建人,NianDu as 年度,KeHu as 客户,WaiShenShenHeLeiXing as 审核类型,ChanPinLeiXing as 产品类型 FROM QMS_ExtAuditPlan WHERE plansta='0' order by rdt desc";
 			}
 			return sql;
 		}
@@ -79,6 +79,21 @@ public class SQLApp {
 			else sql =   "select '' as Customer,'' as CustomerT,'' as ProType,'' as ProTypeT,'' as Product FROM qms_plan where mypk='"+key+"'";
 			return sql;
 		}
+		// 获取人员信息
+		if (mark.startsWith("App_RenYuan") == true) {
+			return  "select a.No,a.Name, c.Name as stationName from port_emp a ,port_deptempstation b ,port_station c  where a.no= b.FK_Emp and b.FK_Station = c.No";
+		}
+
+		//获取8D
+		if(mark.startsWith("App_QmsAudiKM8D") == true){
+			sql = "SELECT BillNo AS No,BillNo as Name,KeHuTouSuShiJian as 客户投诉时间,KeHu AS 客户,KeHuJiXing as 客户机型,GongSiXingHao as 公司型号 FROM frm_d1biaodan";
+			return sql;
+		}
+		//获取任务
+		if(mark.startsWith("App_QmsTaskId") == true){
+			sql = "select MyPK AS No,TaskID as Name, CASE ShenHeLeiXing WHEN '0' THEN '过程审核' WHEN '1' THEN '体系审核' WHEN '2' THEN '三方审核' WHEN '3' THEN '潜供方审核' WHEN '4' THEN '年度供方审核' ELSE '未知类型' END as 审核类型,CustomerT as 客户,ProTypeT AS 产品型号,AuditOfficerT as 审核负责人,DTFrom as 开始时间 from QMS_Task";
+			return sql;
+		}
 		throw new Exception("err@没有判断的SQL标记:" + mark);
 	}
 
@@ -97,15 +112,15 @@ public class SQLApp {
 
 		// 需求清单管理 级联赋值
 		case "App_ProductRequirementList":
-			return "SELECT No,KHBM as 客户编码,KHMC as 客户名称, LJH as 零件号,LJMC as 零件名称,KHLJH AS 客户物料编码 FROM QMS_Part";
+			return "SELECT distinct No,KHBM as 客户编码,KHMC as 客户名称, LJH as 零件号,LJMC as 零件名称,KHLJH AS 客户物料编码 FROM QMS_Part";
 		case "App_ProductRequirementListFull":
 			return "select KHBM, KHMC, LJH, LJMC, KHLJH from QMS_Part where No = '" + key + "'";
 
 		// 审核计划管理 级联赋值
 		case "App_ProductExaminePlan":
-			return "SELECT No,KHBM as 客户编码,KHMC as 客户名称,CPLX as 产品, LJH as 零件号,LJMC as 零件名称,ZDYLJMC AS 自定义零件名称 FROM QMS_ProductCustomerGroup";
+			return "SELECT No,KHBM as 客户编码,KHMC as 客户名称,CPLX as 产品, LJH as 零件号,LJMC as 零件名称, KHLJH AS 客户物料编码, ZDYLJMC AS 自定义零件名称 FROM QMS_ProductCustomerGroup";
 		case "App_ProductExaminePlanFull":
-			return "select KHBM, KHMC,CPLX, LJH, LJMC, ZDYLJMC from QMS_ProductCustomerGroup where No = '" + key + "'";
+			return "select KHBM, KHMC,CPLX, LJH, LJMC,KHLJH, ZDYLJMC from QMS_ProductCustomerGroup where No = '" + key + "'";
 
 		// 获取人员
 		case "App_User_Info":

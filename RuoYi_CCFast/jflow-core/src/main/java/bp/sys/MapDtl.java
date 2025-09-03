@@ -791,7 +791,7 @@ public class MapDtl extends EntityNoName
 		map.AddBoolean(MapDtlAttr.IsInsert, true, "是否可以插入行？", false, false);
 		map.AddBoolean(MapDtlAttr.IsDelete, true, "是否可以删除行", false, false);
 		map.AddBoolean(MapDtlAttr.IsUpdate, true, "是否可以更新？", false, false);
-		map.AddBoolean(MapDtlAttr.IsBatchUpdate, true, "是否可以批量更新？", false, false);
+		map.AddBoolean(MapDtlAttr.IsBatchUpdate, false, "是否可以批量更新？", false, false);
 		map.AddBoolean("IsCopyThisData", false, "是否可以复制行数据？", false, false);
 		map.AddBoolean(MapDtlAttr.IsEnablePass, false, "是否启用通过审核功能?", false, false);
 		map.AddBoolean(MapDtlAttr.IsEnableAthM, false, "是否启用多附件", false, false);

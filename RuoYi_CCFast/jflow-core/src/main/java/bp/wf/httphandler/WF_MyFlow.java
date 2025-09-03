@@ -2177,13 +2177,26 @@ public class WF_MyFlow extends bp.difference.handler.DirectoryPageBase {
         dt.Columns.Add("DeliveryWay", Integer.class);
         dt.Columns.Add("EmpNames");
         dt.Columns.Add("EmpNos");
-
+        dt.Columns.Add("IsSimpleSelector", Integer.class);
+        String nodeIDs = "";
+        for(Node node :nodes.ToJavaList()){
+            nodeIDs+=node.getNodeID()+",";
+        }
+        Selectors selectors = new Selectors();
+        if(nodeIDs.length()>1 && nodeIDs.endsWith(",")){
+            nodeIDs = nodeIDs.substring(0,nodeIDs.length()-1);
+            selectors.RetrieveIn("NodeID","("+nodeIDs+")");
+        }
+        Selector selector = null;
         for (Node node : nodes.ToJavaList()) {
+            Entity en = selectors.GetEntityByKey("NodeID",node.getNodeID());
+            if(en!=null) selector = (Selector)en;
             DataRow dr = dt.NewRow();
             int nodeID = node.getNodeID();
             dr.setValue("NodeID", nodeID);
             dr.setValue("Name", node.getName());
             dr.setValue("DeliveryWay", node.getHisDeliveryWay().getValue());
+            dr.setValue("IsSimpleSelector", selector!=null?(selector.getItIsSimpleSelector()?1:0):0);
 
             //计算处理人
             SelectAccpers sas = new SelectAccpers();
@@ -2617,6 +2630,23 @@ public class WF_MyFlow extends bp.difference.handler.DirectoryPageBase {
         } catch (Exception ex) {
             return "err@保存失败:" + ex.getMessage();
         }
+    }
+
+    public String SaveCurrentFrmDB() throws Exception {
+        Work wk = this.getCurrND().getHisWork();
+        wk.setOID(this.getWorkID());
+        wk.RetrieveFromDBSources();
+        Track track = new Track();
+        track.setMyPK("CurrVer_" + this.getWorkID());
+        track.setWorkID(this.getWorkID());
+        track.setNDFrom(this.getCurrND().getNodeID());
+        track.setNDFromT(this.getCurrND().getName());
+        //判断在Sys_FrmDBVer是否存在
+        FrmDBVers vers = new FrmDBVers();
+        int i = vers.Retrieve(FrmDBVerAttr.TrackID, track.getMyPK());
+        if(i!=0) return "保存成功";
+        WorkNodePlus.AddNodeFrmTrackDB(this.getCurrFlow(), this.getCurrND(), track, wk);
+        return "保存成功";
     }
 
     public final String MyFlowSelfForm_Init() throws Exception {

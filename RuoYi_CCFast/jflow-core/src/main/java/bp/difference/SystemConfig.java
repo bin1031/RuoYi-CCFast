@@ -207,6 +207,15 @@ public class SystemConfig {
         return SystemConfig.GetValByKeyInt("TokenModel", 1);
     }
 
+    /// <summary>
+    /// 是否记录用户操作日志
+    /// 0 否.
+    /// 1 是.
+    /// </summary>
+    public static String IsEnableUserLog() {
+        return SystemConfig.GetValByKey("IsEnableUserLog", "0");
+    }
+
     public static String getUserDefaultPass() {
         return SystemConfig.GetValByKey("UserDefaultPass", "123");
     }

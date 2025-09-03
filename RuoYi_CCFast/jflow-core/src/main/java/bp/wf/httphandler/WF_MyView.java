@@ -1,11 +1,14 @@
 package bp.wf.httphandler;
 
+import bp.ccfast.ccmenu.PowerCenter;
+import bp.ccfast.ccmenu.PowerCenters;
 import bp.da.*;
 import bp.sys.*;
 import bp.tools.Json;
 import bp.web.*;
 import bp.port.*;
 import bp.en.*; import bp.en.Map;
+import bp.wf.Glo;
 import bp.wf.template.*;
 import bp.difference.*;
 import bp.*;
@@ -14,6 +17,9 @@ import bp.wf.*;
 import java.net.URLEncoder;
 import java.util.*;
 import java.time.*;
+
+import static bp.web.WebUser.getIsAdmin;
+import static bp.web.WebUser.getUserID;
 
 /**
  抄送处理类
@@ -43,10 +49,10 @@ public class WF_MyView extends bp.difference.handler.DirectoryPageBase
 			return "";
 		}
 		//根据TrackID从Sys_FrmDBVer表中获取历史数据
-		FrmDBVer ver = new FrmDBVer();
-		int i = ver.Retrieve(FrmDBVerAttr.TrackID,trackID);
-		if(i==1){
-			String mainData = DBAccess.GetBigTextFromDB("Sys_FrmDBVer", "MyPK", ver.getMyPK(), "FrmDB");
+		FrmDBVers vers = new FrmDBVers();
+		int i = vers.RetrieveByLike(FrmDBVerAttr.TrackIDs, "%,"+trackID+",%");
+		if (i >0){
+			String mainData = DBAccess.GetBigTextFromDB("Sys_FrmDBVer", "MyPK", ((FrmDBVer)vers.get(0)).getMyPK(), "FrmDB");
 			return mainData;
 		}
 		return "";
@@ -182,26 +188,35 @@ public class WF_MyView extends bp.difference.handler.DirectoryPageBase
 		return _HisGenerWorkFlow;
 	}
 	private Node _currNode = null;
+
 	public final Node getCurrND() throws Exception {
-		if (_currNode == null)
-		{
-			if (this.getNodeID() == 0)
-			{
+		if (_currNode == null) {
+			if (this.getNodeID() == 0) {
 				_currNode = new Node(this.getHisGenerWorkFlow().getNodeID());
 				return _currNode;
 			}
 			_currNode = new Node(this.getNodeID());
 		}
+		if (this.getNodeID() != 0 && _currNode.getNodeID() != this.getNodeID())
+			_currNode = new Node(this.getNodeID());
 		return _currNode;
 	}
+
+	public final void setCurrND(Node value) {
+		_currNode = value;
+	}
+
 	private Flow _currFlow = null;
+
 	public final Flow getCurrFlow() throws Exception {
-		if (_currFlow == null)
-		{
+		if (_currFlow == null) {
 			_currFlow = new Flow(this.getFlowNo());
 		}
+		if (DataType.IsNullOrEmpty(this.getFlowNo()) == false && _currFlow.getNo().equals(this.getFlowNo()) == false)
+			_currFlow = new Flow(this.getFlowNo());
 		return _currFlow;
 	}
+
 	/**
 	 定义跟路径
 	*/
@@ -673,7 +688,7 @@ public class WF_MyView extends bp.difference.handler.DirectoryPageBase
 					currNode = "SELECT  FK_Node FROM WF_GenerWorkerlist WHERE FK_Emp='" + WebUser.getNo() + "' AND WorkID="+this.getWorkID()+" AND IsPass=1 Order by RDT DESC";
 					break;
 			}
-			unSendToNode = DBAccess.RunSQLReturnValInt(currNode);
+			unSendToNode = DBAccess.RunSQLReturnValInt(currNode,0);
 		}
 
 		if (unSendToNode == 0)
@@ -741,111 +756,49 @@ public class WF_MyView extends bp.difference.handler.DirectoryPageBase
 		{
 			return true;
 		}
+		//权限中心.
+		PowerCenters pcs = new PowerCenters();
+		pcs.Retrieve("CtrlObj", "MyView", "CtrlPKVal", gwf.getFlowNo());
 
-		//处理流程控制权限.
-		TruckViewPower viewEn = new TruckViewPower(gwf.getFlowNo());
-
-
-			///#region 基本权限控制.
-		//如果任何人可见.
-		if (viewEn.getPAnyOne() == true)
+		if(pcs.size() == 0)
+			return false;
+		//求出来当前登录人员的身份信息.
+		String mydepts = "" + WebUser.getDeptNo() + ","; //我的部门.
+		String mystas = ""; //我的角色.
+		DataTable mydeptsDT = DBAccess.RunSQLReturnTable("SELECT FK_Dept,FK_Station FROM Port_DeptEmpStation WHERE FK_Emp='" + getUserID() + "'");
+		for (DataRow dr : mydeptsDT.Rows)
 		{
-			return true;
+			mydepts += dr.getValue(0).toString() + ",";
+			mystas += dr.getValue(1).toString() + ",";
 		}
-
-		if (viewEn.getPSpecDept() == true && DataType.IsNullOrEmpty(viewEn.getPSpecDeptExt()) == false)
+		//控制遍历权限.
+		String ctrlModel = "";
+		for (PowerCenter pc : pcs.ToJavaList())
 		{
-			viewEn.setPSpecDeptExt(viewEn.getPSpecDeptExt() + ",");
-			if (viewEn.getPSpecDeptExt().equals(WebUser.getDeptNo() + ",") == true)
-			{
+			ctrlModel = pc.getCtrlModel();
+			if (ctrlModel.equals("Anyone"))
 				return true;
-			}
-		}
-
-
-			///#endregion 基本权限控制.
-
-
-			///#region 按照部门控制.
-		//本部门可见.
-		if (viewEn.getPMyDept() == true)
-		{
-			if (gwf.getDeptNo().equals(WebUser.getDeptNo()) == true)
-			{
+			if (ctrlModel.equals("Adminer") && WebUser.getNo().equals("admin"))
 				return true;
-			}
-		}
-
-		//直属上级部门可看(比如:我是).
-		if (viewEn.getPPMyDept() == true)
-		{
-			//上级部门可见.
-			Dept dept = new Dept(gwf.getDeptNo());
-			if (dept.getParentNo().equals(WebUser.getDeptNo()) == true)
-			{
+			if (ctrlModel.equals("AdminerAndAdmin2") && WebUser.getIsAdmin())
 				return true;
-			}
-		}
-
-		//上级部门可看
-		if (viewEn.getPPMyDept() == true)
-		{
-			//上级部门可见.
-			Dept dept = new Dept(gwf.getDeptNo());
-			if (dept.getParentNo().equals(WebUser.getDeptNo()) == true)
-			{
+			emps = "," + pc.getIDs() + ",";
+			if (ctrlModel.equals("Emps") && emps.contains("," + WebUser.getNo() + ","))
 				return true;
-			}
-		}
-
-		//同级部门可见.
-		if (viewEn.getPSameDept() == true)
-		{
-			//如果发起人的部门，与当前人员的部门是同一级部门.
-			Dept dept = new Dept(gwf.getDeptNo());
-			Dept mydept = new Dept(WebUser.getDeptNo());
-			if (mydept.getParentNo().equals(dept.getParentNo()) == true)
-			{
+			//是否包含部门？
+			if (ctrlModel.equals("Depts") && DataType.IsHaveIt(pc.getIDs(), mydepts))
 				return true;
-			}
-		}
-
-			///#endregion 按照部门控制.
-		if (viewEn.getPSpecSta() == true && DataType.IsNullOrEmpty(viewEn.getPSpecStaExt()) == false)
-		{
-			String sql = "Select FK_Station From Port_DeptEmpStation Where FK_Emp='" + WebUser.getUserID() + "'";
-			String stas = DBAccess.RunSQLReturnStringIsNull(sql, "");
-			if (DataType.IsNullOrEmpty(stas) == false)
-			{
-				viewEn.setPSpecStaExt(viewEn.getPSpecStaExt() + ",");
-				for (String sta : stas.split("[,]", -1))
-				{
-					if (viewEn.getPSpecStaExt().equals(sta + ",") == true)
-					{
-						return true;
-					}
-				}
-			}
-
-		}
-
-			///#region 指定角色可见
-
-			///#endregion 指定角色可见
-
-
-			///#region 指定人员可见
-		if (viewEn.getPSpecEmp() == true && DataType.IsNullOrEmpty(viewEn.getPSpecEmpExt()) == false)
-		{
-			viewEn.setPSpecEmpExt(viewEn.getPSpecEmpExt() + ",");
-			if (viewEn.getPSpecEmpExt().equals(WebUser.getNo() + ",") == true)
-			{
+			//是否包含角色？
+			if (ctrlModel.equals("Stations") && DataType.IsHaveIt(pc.getIDs(), mystas))
 				return true;
+			//SQL？
+			if (ctrlModel.equals("SQL"))
+			{
+				String sql = Glo.DealExp(pc.getIDs(), null, "");
+				if (DBAccess.RunSQLReturnValFloat(sql) > 0)
+					return true;
 			}
 		}
-
-			///#endregion 指定人员可见
-
 		return false;
 	}
 

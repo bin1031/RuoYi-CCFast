@@ -2152,6 +2152,23 @@ aaa	 @return
 	/// <returns></returns>
 	public String GetFrmVstoFile() throws Exception {
 
+		MapData md = new MapData(this.getFrmID());
+		String frmDBVer = this.GetRequestVal("FrmDBVer");
+		String fileName = "";
+		String frmVSTOTemplateFilePath = "";
+		if (DataType.IsNullOrEmpty(frmDBVer) == false)
+		{
+			fileName = DBAccess.GenerGUID() + ".xlsx";
+			if (md.getHisFrmType() == FrmType.VSTOForWord)
+			{
+				fileName = DBAccess.GenerGUID() + ".docx";
+			}
+			frmVSTOTemplateFilePath = SystemConfig.getPathOfTemp() + "" + fileName;
+			byte[] bytes = DBAccess.GetByteFromDB("Sys_FrmDBVer", "MyPK", frmDBVer, MapDataAttr.VSTOExcelFile);
+			DataType.getFileByBytes(bytes,frmVSTOTemplateFilePath);
+			return frmVSTOTemplateFilePath;
+		}
+
 		String frmID = this.GetRequestVal("frmID");
 		if(DataType.IsNullOrEmpty(frmID)){
 			return "err@参数不能为空";
@@ -2160,19 +2177,18 @@ aaa	 @return
 
 		int workId = this.GetValIntFromFrmByKey("workId");
 
-		MapData md = new MapData(frmID);
 
 		md.ExcelGenerFile(workId+"", bytes, MapDataAttr.VSTOExcelFile);
 
 		if (bytes.argvalue == null) {
 			return "请先填写表单";
 		}
-		String fileName = DBAccess.GenerGUID() + ".xlsx";
+		fileName = DBAccess.GenerGUID() + ".xlsx";
 		FrmType ft = md.getHisFrmType();
 		if(ft==FrmType.VSTOForWord){
 			fileName = DBAccess.GenerGUID() + ".docx";
 		}
-		String frmVSTOTemplateFilePath = SystemConfig.getPathOfTemp() + "" + fileName;
+		frmVSTOTemplateFilePath = SystemConfig.getPathOfTemp() + "" + fileName;
 		DataType.getFileByBytes(bytes.argvalue,frmVSTOTemplateFilePath);
 		return frmVSTOTemplateFilePath;
 
@@ -5446,6 +5462,7 @@ aaa	 @return
 		searchUr.setMyPK(WebUser.getNo() + "_" + this.getEnsName() + "_SearchAttrs");
 		searchUr.RetrieveFromDBSources();
 		QueryObject qo = null;
+		String dbSrcNo = "local";
 		if(this.getEnsName().contains(".") == false){
 			MapData md = new MapData(this.getEnsName());
 			Entities rpts = null;
@@ -5453,12 +5470,13 @@ aaa	 @return
 				rpts = new GEEntityNoNames(this.getEnsName());
 			else
 				rpts = new GEEntitys(this.getEnsName());
+			dbSrcNo = rpts.getNewEntity().getEnMap().getDBSrc();
 			WF_CCBill wfCCBill = new WF_CCBill();
 			qo = wfCCBill.Search_Data(md,rpts);
 		}else{
 			qo = Search_Data(ens, en, map, searchUr, "GroupSearch");
 		}
-
+		SFDBSrc sfdbSrc = new SFDBSrc(dbSrcNo);
 		String whereSQL = " " + qo.getSQL().substring(qo.getSQL().indexOf("FROM "));
 
 
@@ -5477,7 +5495,7 @@ aaa	 @return
 
 		sql = selectSQL + whereSQL + groupBySQL.substring(0, groupBySQL.length() - 1) + orderbySQL;
 
-		DataTable dt = DBAccess.RunSQLReturnTable(sql, qo.getMyParas());
+		DataTable dt = sfdbSrc.RunSQLReturnTable(sql, qo.getMyParas());
 		dt.TableName = "MainData";
 
 		ds.Tables.add(dt);

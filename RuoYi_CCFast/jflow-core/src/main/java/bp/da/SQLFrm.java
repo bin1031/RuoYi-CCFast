@@ -1,5 +1,6 @@
 package bp.da;
 
+import bp.difference.SystemConfig;
 import bp.sys.CCBPMRunModel;
 import bp.web.WebUser;
 import bp.wf.Node;
@@ -163,9 +164,12 @@ public class SQLFrm {
         //关键字查询GPE_SearchKey
         if (mark.equals("Frm_GpeSearchKey") == true)
         {
+            if(SystemConfig.getAppCenterDBType() == DBType.Oracle)
+                return "SELECT KeyOfEn as No,Name FROM Sys_MapAttr WHERE FK_MapData= '" + key + "' AND UIVisible=1 AND MyDataType=1 AND UIContralType=0" +
+                        "  AND KeyOfEn NoT IN(SELECT B.KeyOfEn FROM Sys_MapAttr A, Sys_MapAttr B WHERE A.FK_MapData= B.FK_MapData AND A.FK_MapData =  '" + key + "' AND A.KeyOfEn = B.KeyOfEn || 'T')";
+
             return "SELECT KeyOfEn as No,Name FROM Sys_MapAttr WHERE FK_MapData= '" + key + "' AND UIVisible=1 AND MyDataType=1 AND UIContralType=0" +
-                    "  AND KeyOfEn NoT IN(SELECT B.KeyOfEn FROM Sys_MapAttr A, Sys_MapAttr B WHERE A.FK_MapData= B.FK_MapData AND A.FK_MapData =  '" + key + "' AND A.KeyOfEn = CONCAT(B.KeyOfEn, 'T'))" +
-                    "  UNION SELECT A.KeyOfEn as No, B.Name AS Name FROM Sys_MapAttr A, Sys_MapAttr B WHERE A.FK_MapData = B.FK_MapData AND A.FK_MapData =  '" + key + "' AND A.KeyOfEn = CONCAT(B.KeyOfEn, 'T')";
+                    "  AND KeyOfEn NoT IN(SELECT B.KeyOfEn FROM Sys_MapAttr A, Sys_MapAttr B WHERE A.FK_MapData= B.FK_MapData AND A.FK_MapData =  '" + key + "' AND A.KeyOfEn = CONCAT(B.KeyOfEn, 'T'))";
         }
         //新建查询条件GPN_SearchFKEnum
         if (mark.equals("Frm_GpnSearchFKEnum") == true)

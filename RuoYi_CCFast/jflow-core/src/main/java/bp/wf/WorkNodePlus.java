@@ -64,9 +64,16 @@ public class WorkNodePlus
 		long workID = currWN.getWorkID();
 		GenerWorkerList wl = new GenerWorkerList();
 		String workids = ",";
+		String empNo="";
 		for (DataRow dr : dt.Rows)
 		{
+
 			String fk_emp = dr.getValue(0).toString();
+			if(empNo.contains(fk_emp+",")){
+				continue;
+			}else{
+				empNo+=fk_emp+",";
+			}
 			if (currWN.ItIsHaveSubThreadGroupMark == true)
 			{
 				/*如果有分组 Mark ,就不处理重复人员的问题.*/
@@ -309,28 +316,34 @@ public class WorkNodePlus
 			String dtlJson = AddNodeFrmDtlDB(nd.getNodeID(), track.getWorkID(), nd.getNodeFrmID());
 			String athJson = AddNodeFrmAthDB(nd.getNodeID(), track.getWorkID(), nd.getNodeFrmID());
 			//获取版本号
-			ps.SQL = "SELECT MAX(Ver) From Sys_FrmDBVer WHERE FrmID=" + dbstr + "FrmID AND RefPKVal=" + dbstr + "RefPKVal";
+			ps.SQL = "SELECT MAX(FrmVer) From Sys_FrmDBVer WHERE FrmID=" + dbstr + "FrmID AND RefPKVal=" + dbstr + "RefPKVal";
 			ps.Add("FrmID", frmID, false);
 			ps.Add("RefPKVal", String.valueOf(track.getWorkID()), false);
 			ver = DBAccess.RunSQLReturnValInt(ps, 0);
 			ver = ver == 0 ? 1 : ver + 1;
-			FrmDBVer.AddFrmDBTrack(ver, frmID, String.valueOf(track.getWorkID()), track.getMyPK(), wk.ToJson(true), dtlJson, athJson, false);
+			FrmDBVer.AddFrmDBTrack(ver, frmID, String.valueOf(track.getWorkID()), track.getMyPK(), wk.ToJson(true), dtlJson, athJson,track.getNDFrom(),track.getNDFromT(), false);
 			return;
 		}
 
 		if (nd.getHisFormType() == NodeFormType.RefOneFrmTree)
 		{
 			FrmNode fn = new FrmNode(nd.getNodeID(), nd.getNodeFrmID());
+			ps.SQL = "SELECT MAX(FrmVer) From Sys_FrmDBVer WHERE FrmID=" + dbstr + "FrmID AND RefPKVal=" + dbstr + "RefPKVal";
+			ps.Add("FrmID", nd.getNodeFrmID(), false);
+			ps.Add("RefPKVal", String.valueOf(track.getWorkID()), false);
+			ver = DBAccess.RunSQLReturnValInt(ps, 0);
 			if (fn.getFrmSln() == FrmSln.Readonly)
 			{
+				if(ver!=0){
+					FrmDBVer frmDBVer  = new FrmDBVer();
+					frmDBVer.Retrieve("FrmID",nd.getNodeFrmID(),"RefPKVal", String.valueOf(track.getWorkID()),"FrmVer",ver);
+					frmDBVer.setTrackIDs(frmDBVer.getTrackIDs()+track.getMyPK()+",");
+					frmDBVer.Update();
+				}
 				return;
 			}
 			MapData md = nd.getMapData();
 			//获取版本号
-			ps.SQL = "SELECT MAX(Ver) From Sys_FrmDBVer WHERE FrmID=" + dbstr + "FrmID AND RefPKVal=" + dbstr + "RefPKVal";
-			ps.Add("FrmID", md.getNo(), false);
-			ps.Add("RefPKVal", String.valueOf(track.getWorkID()), false);
-			ver = DBAccess.RunSQLReturnValInt(ps, 0);
 			ver = ver == 0 ? 1 : ver + 1;
 
 			if (md.getHisFrmType() == FrmType.ChapterFrm)
@@ -343,11 +356,11 @@ public class WorkNodePlus
 					{
 						continue;
 					}
-					FrmDBVer.AddKeyOfEnDBTrack(ver, nd.getNodeFrmID(), String.valueOf(track.getWorkID()), track.getMyPK(), wk.GetValStringByKey(attr.getKeyOfEn()), attr.getKeyOfEn());
+					FrmDBVer.AddKeyOfEnDBTrack(ver, nd.getNodeFrmID(), String.valueOf(track.getWorkID()), track.getMyPK(), wk.GetValStringByKey(attr.getKeyOfEn()), attr.getKeyOfEn(),track.getNDFrom(),track.getNDFromT());
 				}
 				String json = AddNodeFrmDtlDB(nd.getNodeID(), track.getWorkID(), nd.getNodeFrmID());
 				String aths = AddNodeFrmAthDB(nd.getNodeID(), track.getWorkID(), nd.getNodeFrmID());
-				FrmDBVer.AddFrmDBTrack(ver, nd.getNodeFrmID(), String.valueOf(track.getWorkID()), track.getMyPK(), null, json, aths, true);
+				FrmDBVer.AddFrmDBTrack(ver, nd.getNodeFrmID(), String.valueOf(track.getWorkID()), track.getMyPK(), null, json, aths,track.getNDFrom(),track.getNDFromT(), true);
 
 				//获取控件类型是ChapterFrmLinkFrm的分组
 				GroupFields groups = new GroupFields();
@@ -362,14 +375,14 @@ public class WorkNodePlus
 					{
 						en.SetValByKey("RDT", "");
 					}
-					FrmDBVer.AddFrmDBTrack(ver, group.getCtrlID(), String.valueOf(track.getWorkID()), track.getMyPK(), en.ToJson(true), json, aths, false);
+					FrmDBVer.AddFrmDBTrack(ver, group.getCtrlID(), String.valueOf(track.getWorkID()), track.getMyPK(), en.ToJson(true), json, aths,track.getNDFrom(),track.getNDFromT(), false);
 				}
 
 				return;
 			}
 			String dtlJson = AddNodeFrmDtlDB(nd.getNodeID(), track.getWorkID(), nd.getNodeFrmID());
 			String athJson = AddNodeFrmAthDB(nd.getNodeID(), track.getWorkID(), nd.getNodeFrmID());
-			FrmDBVer.AddFrmDBTrack(ver, nd.getNodeFrmID(), String.valueOf(track.getWorkID()), track.getMyPK(), wk.ToJson(true), dtlJson, athJson, false);
+			FrmDBVer.AddFrmDBTrack(ver, nd.getNodeFrmID(), String.valueOf(track.getWorkID()), track.getMyPK(), wk.ToJson(true), dtlJson, athJson,track.getNDFrom(),track.getNDFromT(), false);
 			return;
 		}
 
@@ -382,6 +395,17 @@ public class WorkNodePlus
 			{
 				if (fn.getFrmSln() == FrmSln.Readonly)
 				{
+					ps.clear();
+					ps.SQL = "SELECT MAX(FrmVer) From Sys_FrmDBVer WHERE FrmID=" + dbstr + "FrmID AND RefPKVal=" + dbstr + "RefPKVal";
+					ps.Add("FrmID",fn.getFrmID(), false);
+					ps.Add("RefPKVal", String.valueOf(track.getWorkID()), false);
+					ver = DBAccess.RunSQLReturnValInt(ps, 0);
+					if(ver!=0){
+						FrmDBVer frmDBVer  = new FrmDBVer();
+						frmDBVer.Retrieve("FrmID",fn.getFrmID(),"RefPKVal", String.valueOf(track.getWorkID()),"FrmVer",ver);
+						frmDBVer.setTrackIDs(frmDBVer.getTrackIDs()+track.getMyPK()+",");
+						frmDBVer.Update();
+					}
 					continue;
 				}
 
@@ -405,7 +429,7 @@ public class WorkNodePlus
 				}
 				//获取版本号
 				ps = new Paras();
-				ps.SQL = "SELECT MAX(Ver) From Sys_FrmDBVer WHERE FrmID=" + dbstr + "FrmID AND RefPKVal=" + dbstr + "RefPKVal";
+				ps.SQL = "SELECT MAX(FrmVer) From Sys_FrmDBVer WHERE FrmID=" + dbstr + "FrmID AND RefPKVal=" + dbstr + "RefPKVal";
 				ps.Add("FrmID", fn.getFrmID(), false);
 				ps.Add("RefPKVal", String.valueOf(track.getWorkID()), false);
 				ver = DBAccess.RunSQLReturnValInt(ps, 0);
@@ -422,11 +446,11 @@ public class WorkNodePlus
 						{
 							continue;
 						}
-						FrmDBVer.AddKeyOfEnDBTrack(ver, fn.getFrmID(), String.valueOf(track.getWorkID()), track.getMyPK(), ge.GetValStringByKey(attr.getKeyOfEn()), attr.getKeyOfEn());
+						FrmDBVer.AddKeyOfEnDBTrack(ver, fn.getFrmID(), String.valueOf(track.getWorkID()), track.getMyPK(), ge.GetValStringByKey(attr.getKeyOfEn()), attr.getKeyOfEn(),track.getNDFrom(),track.getNDFromT());
 					}
 					String json = AddNodeFrmDtlDB(nd.getNodeID(), track.getWorkID(), fn.getFrmID());
 					String aths = AddNodeFrmAthDB(nd.getNodeID(), track.getWorkID(), fn.getFrmID());
-					FrmDBVer.AddFrmDBTrack(ver, fn.getFrmID(), String.valueOf(track.getWorkID()), track.getMyPK(), null, json, aths, true);
+					FrmDBVer.AddFrmDBTrack(ver, fn.getFrmID(), String.valueOf(track.getWorkID()), track.getMyPK(), null, json, aths,track.getNDFrom(),track.getNDFromT(), true);
 
 					//获取控件类型是ChapterFrmLinkFrm的分组
 					GroupFields groups = new GroupFields();
@@ -441,7 +465,7 @@ public class WorkNodePlus
 						{
 							en.SetValByKey("RDT", "");
 						}
-						FrmDBVer.AddFrmDBTrack(ver, group.getCtrlID(), String.valueOf(track.getWorkID()), track.getMyPK(), en.ToJson(true), json, aths, false);
+						FrmDBVer.AddFrmDBTrack(ver, group.getCtrlID(), String.valueOf(track.getWorkID()), track.getMyPK(), en.ToJson(true), json, aths,track.getNDFrom(),track.getNDFromT(), false);
 					}
 
 					return;
@@ -449,7 +473,7 @@ public class WorkNodePlus
 
 				String dtlJson = AddNodeFrmDtlDB(nd.getNodeID(), track.getWorkID(), fn.getFrmID());
 				String athJson = AddNodeFrmAthDB(nd.getNodeID(), track.getWorkID(), fn.getFrmID());
-				FrmDBVer.AddFrmDBTrack(ver, fn.getFrmID(), String.valueOf(track.getWorkID()), track.getMyPK(), ge.ToJson(true), dtlJson, athJson, false);
+				FrmDBVer.AddFrmDBTrack(ver, fn.getFrmID(), String.valueOf(track.getWorkID()), track.getMyPK(), ge.ToJson(true), dtlJson, athJson,track.getNDFrom(),track.getNDFromT(), false);
 			}
 			return;
 		}

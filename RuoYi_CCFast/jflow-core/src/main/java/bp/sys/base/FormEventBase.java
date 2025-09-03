@@ -323,6 +323,10 @@ public abstract class FormEventBase {
                 return this.DtlRowSaveBefore();
             case EventListFrm.DtlRowSaveAfter: // 从表-保存后.。
                 return this.DtlRowSaveAfter();
+            case EventListFrm.DeleteBefore:
+                return this.BeforeFormDel();
+            case EventListFrm.DeleteAfter:
+                return this.AfterFormDel();
             default:
                 throw new RuntimeException("@没有判断的表单事件类型:" + EventSource);
         }

@@ -20,6 +20,8 @@ import bp.wf.template.*;
 import bp.*;
 import bp.wf.*;
 import net.sf.json.JSONObject;
+import org.springframework.scheduling.concurrent.ThreadPoolTaskExecutor;
+import org.springframework.web.context.request.RequestContextHolder;
 
 import javax.servlet.http.Cookie;
 import java.net.HttpURLConnection;
@@ -28,6 +30,7 @@ import java.net.URL;
 import java.util.*;
 import java.io.*;
 import java.time.*;
+import java.util.concurrent.Callable;
 
 import static bp.web.WebUser.*;
 
@@ -52,7 +55,10 @@ public class WF_Portal extends bp.difference.handler.DirectoryPageBase
 	 */
 	public final String GetCityByIp() {
 		String addr = this.GetRequestVal("ip");
-        return SystemUtil.GetCityByIp(addr);
+		if(!SystemConfig.getCustomerNo().equals("QMS")){
+			return SystemUtil.GetCityByIp(addr);
+		}
+		return "";
 	}
 	/// <summary>
 	/// 用于切换部门登陆,去掉了切换组织概念.
@@ -249,11 +255,25 @@ public class WF_Portal extends bp.difference.handler.DirectoryPageBase
 		{
 			return "url@/WF/Admin/DBInstall.htm";
 		}
+//		Log.DebugWriteError("获取访问登录页信息11111111111111111");
+		ThreadPoolTaskExecutor threadPoolTaskExecutor = JflowThreadPoolTaskExecutor.getInstance();
+		threadPoolTaskExecutor.submit(new Callable<Boolean>() {
+			@Override
+			public Boolean call() throws Exception {
+				try {
+					// 获取访问登录页信息.
+					UserLog en = new UserLog();
+					en.setLogFlag("访问");
+					en.Save();
 
-//          获取访问登录页信息.
-		  UserLog en = new UserLog();
-		  en.setLogFlag("访问");
-		  en.Save();
+				} catch (Exception e) {
+					e.printStackTrace();
+					Log.DebugWriteError("err@操作信息错误");
+				}
+				return true;
+			}
+		});
+//		Log.DebugWriteError("获取访问登录页信息22222222222222222222");
 //         获取访问登录页信息.
 
 			///#region 如果是saas模式.
@@ -1704,10 +1724,21 @@ public class WF_Portal extends bp.difference.handler.DirectoryPageBase
 		return false;
 	}
 	public final String Default_LogOut() throws Exception {
-		UserLog en = new UserLog();
-		en.setLogFlag("退出");
-		en.Save();
 
+		ThreadPoolTaskExecutor threadPoolTaskExecutor = JflowThreadPoolTaskExecutor.getInstance();
+		threadPoolTaskExecutor.submit(new Callable<Boolean>() {
+			@Override
+			public Boolean call() throws Exception {
+				try {
+					UserLog en = new UserLog();
+					en.setLogFlag("退出");
+					en.Save();
+				} catch (Exception e) {
+					Log.DebugWriteError("err@操作信息错误");
+				}
+				return true;
+			}
+		});
 		String orgNo = WebUser.getOrgNo();
 		setOrgName("");//退出登录时，清理组织名称
 		setOrgNo("");//退出登录时，清理组织名称

@@ -145,6 +145,11 @@ public class UserLog extends EntityMyPK
 
 	@Override
 	protected boolean beforeInsert() throws Exception {
+		String IsEnableUserLog =SystemConfig.IsEnableUserLog();
+		if (IsEnableUserLog.equals("0")) {
+			return false;
+		}
+
 		this.setMyPK(DBAccess.GenerGUID());
 		this.setRDT(DataType.getCurrentDateTime());
 		if (SystemConfig.isBSsystem()) {

@@ -7,13 +7,26 @@ package bp.sys;
 public class FrmDBVerAttr
 {
 	/** 
-	 名称
+	 表单编号
 	*/
 	public static final String FrmID = "FrmID";
+	/**
+	 * 表单名称
+	 */
+	public static final String FrmName = "FrmName";
+	/**
+	 * 节点编号
+	 */
+	public static final String NodeID="NodeID";
+	/**
+	 * 节点名称
+	 */
+	public static final String NodeName = "NodeName";
+
 	/** 
 	 用户名
 	*/
-	public static final String Ver = "Ver";
+	public static final String FrmVer = "FrmVer";
 	/** 
 	 主键值
 	*/
@@ -34,6 +47,10 @@ public class FrmDBVerAttr
 	 轨迹ID
 	*/
 	public static final String TrackID = "TrackID";
+	/**
+	 轨迹IDs
+	 */
+	public static final String TrackIDs = "TrackIDs";
 	/** 
 	 修改的字段
 	*/
@@ -46,4 +63,5 @@ public class FrmDBVerAttr
 	 字段（章节表单有效）
 	*/
 	public static final String KeyOfEn = "KeyOfEn";
+	public static final String IsChange = "IsChange";
 }

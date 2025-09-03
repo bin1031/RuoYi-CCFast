@@ -1131,7 +1131,7 @@ public class MapDtlExt extends EntityNoName
 		//处理属性问题.
 		MapAttrs attrs = new MapAttrs();
 		attrs.Delete(MapAttrAttr.FK_MapData, this.getNo());
-		attrs.Retrieve(MapAttrAttr.FK_MapData, refDtl, null);
+		attrs.Retrieve(MapAttrAttr.FK_MapData, refDtl, "Idx");
 		for (MapAttr attr : attrs.ToJavaList())
 		{
 			String oldMyPK = attr.getMyPK();
@@ -1160,7 +1160,7 @@ public class MapDtlExt extends EntityNoName
 			dtl.Insert();
 			attrs = new MapAttrs();
 			attrs.Delete(MapAttrAttr.FK_MapData, dtl.getNo()+"_"+this.getNodeID());
-			attrs.Retrieve(MapAttrAttr.FK_MapData, dtl.getNo(), null);
+			attrs.Retrieve(MapAttrAttr.FK_MapData, dtl.getNo(), "Idx");
 			for (MapAttr attr : attrs.ToJavaList())
 			{
 				String oldMyPK = attr.getMyPK();
@@ -1191,6 +1191,21 @@ public class MapDtlExt extends EntityNoName
 				mapExt.setFrmID(dtl.getNo()+"_"+this.getNodeID());
 				mapExt.Insert();
 			}
+
+			//处理frmRB
+			FrmRBs frmrbs = new FrmRBs();
+			frmrbs.Delete(MapAttrAttr.FK_MapData, dtl.getNo()+"_"+this.getNodeID()); //先删除，后查询.
+			frmrbs.Retrieve(MapAttrAttr.FK_MapData, dtl.getNo());
+			FrmRB frmrb = null;
+			for (FrmRB rb : frmrbs.ToJavaList())
+			{
+				frmrb = new FrmRB();
+				frmrb = rb;
+				frmrb.setMyPK(rb.getMyPK().replace(dtl.getNo(),dtl.getNo()+"_"+this.getNodeID()));
+				frmrb.setFrmID(dtl.getNo()+"_"+this.getNodeID());
+				frmrb.Insert();
+			}
+
 		}
 
 		//处理mapExt 的问题.
@@ -1205,6 +1220,20 @@ public class MapDtlExt extends EntityNoName
 			mapExt.setMyPK(ext.getExtType() + "_" + this.getNo() + "_" + ext.getAttrOfOper());
 			mapExt.setFrmID(this.getNo());
 			mapExt.Insert();
+		}
+
+		//处理frmRB
+		FrmRBs frmrbs = new FrmRBs();
+		frmrbs.Delete(MapAttrAttr.FK_MapData, this.getNo()); //先删除，后查询.
+		frmrbs.Retrieve(MapAttrAttr.FK_MapData, refDtl);
+		FrmRB frmrb = null;
+		for (FrmRB rb : frmrbs.ToJavaList())
+		{
+			frmrb = new FrmRB();
+			frmrb = rb;
+			frmrb.setMyPK(rb.getMyPK().replace(refDtl,this.getNo()));
+			frmrb.setFrmID(this.getNo());
+			frmrb.Insert();
 		}
 
 		//处理附件问题
@@ -1257,8 +1286,6 @@ public class MapDtlExt extends EntityNoName
 				attr.setUIIsEnable(false);
 				attr.DirectInsert();
 			}
-
-
 		}
 
 		return "执行成功";

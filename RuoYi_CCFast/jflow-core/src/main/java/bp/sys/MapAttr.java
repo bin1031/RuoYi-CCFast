@@ -1395,11 +1395,6 @@ public class MapAttr extends EntityMyPK
 	@Override
 	protected boolean beforeUpdateInsertAction() throws Exception
 	{
-		//if (this.getLGType() == FieldTypeS.Normal)
-		//    if (this.UIIsEnable == true &&this.DefVal !=null &&  this.DefVal.contains("@") == true)
-		//        throw new Exception("@不能在非只读(不可编辑)的字段设置具有@的默认值. 您设置的默认值为:" + this.DefVal);
-		//if (this.getUIContralType() == En.getUIContralType().DDL && this.getLGType() == FieldTypeS.Normal)
-
 		//added by liuxc,2016-12-2
 		//判断当前属性是否有分组，没有分组，则自动创建一个分组，并关联
 		if (Objects.equals(String.valueOf(this.getGroupID()), "1"))
@@ -1424,25 +1419,28 @@ public class MapAttr extends EntityMyPK
 
 		if (this.getLGType() == FieldTypeS.Enum)
 		{
-			//获取枚举
-			//SysEnumMain sysEnumMain = new SysEnumMain(this.getUIBindKey());
-			//int enumType = sysEnumMain.GetValIntByKey(SysEnumMainAttr.EnumType);
-
 			if (this.getUIContralType() == UIContralType.DDL || this.getUIContralType() == UIContralType.RadioBtn)
 			{
-				//if(enumType==1)
-				//	this.setMyDataType(DataType.AppString);
-				//else
+				//获取枚举
+				SysEnumMain sysEnumMain = new SysEnumMain(this.getUIBindKey());
+				int enumType = sysEnumMain.GetValIntByKey(SysEnumMainAttr.EnumType);
+				if (enumType == 1)
+					this.setMyDataType(DataType.AppString);
+				else
 					this.setMyDataType(DataType.AppInt);
 			}
 			else
 			{
 				this.setMyDataType(DataType.AppString);
 			}
-			if(this.getUIContralType() == UIContralType.RadioBtn){
+			if (this.getUIContralType() == UIContralType.RadioBtn)
+			{
 				String sql = "UPDATE Sys_FrmRB SET UIIsEnable=" + this.GetValIntByKey(MapAttrAttr.UIIsEnable) + " WHERE FK_MapData='" + this.getFrmID() + "' AND KeyOfEn='" + this.getKeyOfEn() + "'";
 				DBAccess.RunSQL(sql);
 			}
+			GEEntity en = new GEEntity(this.getFrmID());
+			DBAccess.UpdateTableColumnType(en.getEnMap().getPhysicsTable(), this.getKeyOfEn(), this.getMyDataType() == DataType.AppInt ? "Int" : "String", new SFDBSrc(en.getEnMap().getDBSrc()));
+			return super.beforeUpdateInsertAction();
 
 		}
 

@@ -3,6 +3,8 @@ package bp.sys;
 import bp.da.*;
 import bp.en.*;
 import bp.en.Map;
+import bp.sys.frmui.MapAttrDT;
+
 import java.util.*;
 import java.math.*;
 
@@ -171,6 +173,7 @@ public class GEDtl extends EntityOID
 		// 判断是否有变化的项目，决定是否执行储存。
 		MapAttrs mattrs = new MapAttrs(this.MapDtlNo);
 		boolean isChange = false;
+		MapAttrDT attrDT = null;
 		for (MapAttr mattr : mattrs.ToJavaList())
 		{
 			if (isChange)
@@ -179,9 +182,11 @@ public class GEDtl extends EntityOID
 			}
 			switch (mattr.getKeyOfEn())
 			{
-				case "Rec":
 				case "RDT":
-			   // case "RefPK":
+					attrDT = new MapAttrDT();
+					attrDT.Copy(mattr);
+					break;
+				case "Rec":
 				case "FID":
 					break;
 				default:
@@ -221,8 +226,12 @@ public class GEDtl extends EntityOID
 		}
 
 		this.setRec(bp.web.WebUser.getNo());
-		this.setRDT(DataType.getCurrentDateTime());
-
+		if(DataType.IsNullOrEmpty(this.getRDT())){
+			if(attrDT!=null)
+				this.setRDT(DataType.getCurrentDateByFormart(attrDT.getFormatText()));
+			else
+				this.setRDT(DataType.getCurrentDateTime());
+		}
 		return super.beforeInsert();
 	}
 

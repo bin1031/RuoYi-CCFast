@@ -416,7 +416,12 @@ public class Dev2Interface
 		rpt.ResetDefaultVal();
 		if(SystemConfig.getCCBPMRunModel()!=CCBPMRunModel.Single)
 			rpt.SetValByKey("OrgNo",WebUser.getOrgNo());
+
+		//调用重写事件.
+		bp.wf.OverrideEvent.FrmEntity_BeforeInsert(frmID, rpt.getNo(), rpt);
 		rpt.Insert();
+		bp.wf.OverrideEvent.FrmEntity_AfterInsert(frmID, rpt.getNo(), rpt);
+
 		if(dsDtls!=null || dsAths!=null){
 			MapData md = new MapData(frmID);
 			MyEntityNoName_SaveExt(rpt.GetValStrByKey("No"),md,dsDtls,dsAths);

@@ -241,48 +241,36 @@ public class MapAttrEnum extends EntityMyPK
 	@Override
 	protected boolean beforeUpdateInsertAction() throws Exception
 	{
-
-		MapAttr attr = new MapAttr();
-		attr.setMyPK(this.getMyPK());
-		attr.RetrieveFromDBSources();
-
-		//单选按钮的展现方式.
-		attr.setRBShowModel(this.GetValIntByKey("RBShowModel"));
-
 		//获取枚举
 		SysEnumMain sysEnumMain = new SysEnumMain(this.getUIBindKey());
 		int enumType = sysEnumMain.GetValIntByKey(SysEnumMainAttr.EnumType);
-
+		int myDataType = DataType.AppInt;
 		if (this.getUIContralType() == UIContralType.DDL || this.getUIContralType() == UIContralType.RadioBtn)
 		{
 			if(enumType==1)
-				attr.setMyDataType(DataType.AppString);
+				myDataType = DataType.AppString;
 			else
-				attr.setMyDataType(DataType.AppInt);
+				myDataType =DataType.AppInt;
 		}
 		else
 		{
-			attr.setMyDataType(DataType.AppString);
+			myDataType =DataType.AppString;
 		}
-
-		//执行保存.
-		attr.Update();
-
 
 			///#region 修改默认值.
 		//如果没默认值.
-		if (DataType.IsNullOrEmpty(this.getDefVal()) == true)
+		if (DataType.IsNullOrEmpty(this.getDefVal())==true && myDataType == DataType.AppInt)
 		{
-			this.setDefVal("0");
+			this.setDefVal("-1");
 		}
 		MapData md = new MapData();
 		md.setNo(this.getFrmID());
 		if (md.RetrieveFromDBSources() == 1)
 		{
 			//修改默认值.
-			if(enumType==0)
+			if(myDataType==DataType.AppInt)
 				DBAccess.UpdateTableColumnDefaultVal(md.getPTable(), this.getKeyOfEn(), Integer.parseInt(this.getDefVal()));
-			else
+			if(myDataType==DataType.AppString)
 				DBAccess.UpdateTableColumnDefaultVal(md.getPTable(), this.getKeyOfEn(), this.getDefVal());
 		}
 
@@ -297,75 +285,6 @@ public class MapAttrEnum extends EntityMyPK
 		MapAttr mapAttr = new MapAttr();
 		mapAttr.setMyPK(this.getMyPK());
 		mapAttr.RetrieveFromDBSources();
-
-		if (this.getUIContralType() == UIContralType.CheckBok)
-		{
-			mapAttr.setMyDataType(DataType.AppString);
-			MapData mapData = new MapData(this.getFrmID());
-			GEEntity en = new GEEntity(this.getFrmID());
-
-			if (DBAccess.IsExitsTableCol(en.getEnMap().getPhysicsTable(), this.getKeyOfEn()) == true)
-			{
-				switch (bp.difference.SystemConfig.getAppCenterDBType())
-				{
-					case MSSQL:
-						//先检查是否存在约束
-						String sqlYueShu = "SELECT b.name, a.name FName from sysobjects b join syscolumns a on b.id = a.cdefault where a.id = object_id('" + en.getEnMap().getPhysicsTable() + "') ";
-						DataTable dtYueShu = DBAccess.RunSQLReturnTable(sqlYueShu);
-						for (DataRow dr : dtYueShu.Rows)
-						{
-							if (Objects.equals(dr.getValue("FName").toString().toLowerCase(), this.getKeyOfEn().toLowerCase()))
-							{
-								DBAccess.RunSQL("ALTER TABLE " + en.getEnMap().getPhysicsTable() + " drop constraint " + dr.getValue(0).toString());
-								break;
-							}
-
-						}
-						this.RunSQL("alter table  " + en.getEnMap().getPhysicsTable() + " ALTER column " + this.getKeyOfEn() + " VARCHAR(20)");
-						break;
-					case Oracle:
-					case DM:
-					case KingBaseR3:
-					case KingBaseR6:
-					case GBASE8CByOracle:
-						//判断数据库当前字段的类型
-						String sql = "SELECT DATA_TYPE FROM ALL_TAB_COLUMNS WHERE upper(TABLE_NAME)='" + en.getEnMap().getPhysicsTable().toUpperCase() + "' AND UPPER(COLUMN_NAME)='" + this.getKeyOfEn().toUpperCase() + "' ";
-						String val = DBAccess.RunSQLReturnString(sql);
-						if (val == null)
-						{
-							Log.DebugWriteError("@没有检测到字段eunm" + this.getKeyOfEn());
-						}
-						if (val.indexOf("NUMBER") != -1)
-						{
-							this.RunSQL("ALTER TABLE " + en.getEnMap().getPhysicsTable() + " RENAME COLUMN " + this.getKeyOfEn() + " TO " + this.getKeyOfEn() + "_tmp");
-
-							/*增加一个和原字段名同名的字段name*/
-							this.RunSQL("ALTER TABLE " + en.getEnMap().getPhysicsTable() + " ADD " + this.getKeyOfEn() + " varchar2(20)");
-
-							/*将原字段name_tmp数据更新到增加的字段name*/
-							this.RunSQL("UPDATE " + en.getEnMap().getPhysicsTable() + " SET " + this.getKeyOfEn() + "= trim(" + this.getKeyOfEn() + "_tmp)");
-
-							/*更新完，删除原字段name_tmp*/
-							this.RunSQL("ALTER TABLE " + en.getEnMap().getPhysicsTable() + " DROP COLUMN " + this.getKeyOfEn() + "_tmp");
-
-							//this.RunSQL(sql);
-						}
-						break;
-					case MySQL:
-					case GBASE8A:
-					case GBASE8CByMySQL:
-						this.RunSQL("alter table  " + en.getEnMap().getPhysicsTable() + " modify " + this.getKeyOfEn() + " NVARCHAR(20)");
-						break;
-					case PostgreSQL:
-					case UX:
-					case HGDB:
-						this.RunSQL("ALTER TABLE " + en.getEnMap().getPhysicsTable() + " ALTER column " + this.getKeyOfEn() + " type character varying(20)");
-						break;
-					default:
-						throw new RuntimeException("err@没有判断的异常.");
-				}
-			}
-		}
 		mapAttr.Update();
 
 		//调用frmEditAction, 完成其他的操作.

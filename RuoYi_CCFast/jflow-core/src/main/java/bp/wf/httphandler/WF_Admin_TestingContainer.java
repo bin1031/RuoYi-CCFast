@@ -41,8 +41,9 @@ public class WF_Admin_TestingContainer extends bp.difference.handler.DirectoryPa
 				Dev2Interface.Port_Login(testerNo, WebUser.getOrgNo());
 			}
 		}
-
-		long workid = Dev2Interface.Node_CreateBlankWork(this.getFlowNo(), testerNo);
+		WF_MyFlow myFlow = new WF_MyFlow();
+		String result = myFlow.MyFlow_Init_NoWorkID();
+		long workid = myFlow.getWorkID(); //Dev2Interface.Node_CreateBlankWork(this.getFlowNo(), testerNo);
 		Flow flow = new Flow(this.getFlowNo());
 		String testSysPara = flow.GetValStringByKey("TestSysPara","");
 		String testFrmPara = flow.GetValStringByKey("TestFrmPara","");
@@ -55,7 +56,9 @@ public class WF_Admin_TestingContainer extends bp.difference.handler.DirectoryPa
 			AtPara atPara = new AtPara(testFrmPara);
 			Dev2Interface.Node_SaveWork(workid,atPara.getHisHT());
 		}
-		return String.valueOf(workid);
+		if(DataType.IsNullOrEmpty(result))
+			return String.valueOf(workid);
+		return result;
 	}
 	/**
 	 数据库信息

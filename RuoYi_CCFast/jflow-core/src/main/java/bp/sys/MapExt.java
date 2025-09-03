@@ -557,6 +557,8 @@ public class MapExt extends EntityMyPK
 		// add by zhoupeng 2013-12-21 计算的优先级,用于js的计算.
 		// 也可以用于 字段之间的计算 优先级.
 		map.AddTBInt(MapExtAttr.PRI, 0, "PRI/顺序号", false, false);
+		map.AddTBInt(MapExtAttr.Idx, 0, "顺序号", false, false);
+
 		map.AddTBString(MapExtAttr.AtPara, null, "参数", true, false, 0, 3999, 20);
 
 		map.AddTBString("RefPKVal", null, "RefPKVal", true, false, 0, 100, 20);

@@ -148,7 +148,7 @@ public class FindWorker
 				GenerWorkFlow gwf = this.currWn.getHisGenerWorkFlow();
 				AtPara ap = gwf.getatPara();
 				for (String key : ap.getHisHT().keySet())
-				sql = sql.replace("@" + key + "", ap.GetValStrByKey(key));
+					sql = sql.replace("@" + key, ap.GetValStrByKey(key));
 			}
 			if (sql.contains("@") == true)
 				throw new Exception("err@接受人的表达式设置错误,没有找到变量[" + sql + "].");
@@ -158,11 +158,8 @@ public class FindWorker
 			//    sql = sql.replace("@GuestUser.getName()", GuestUser.getName());
 
 			dt = DBAccess.RunSQLReturnTable(sql);
-			if (dt == null || dt.Rows.size() == 0)
+			if (dt == null || dt.Rows.isEmpty() || DataType.IsNullOrEmpty(dt.Rows.get(0).getValue(0).toString()))
 			{
-				throw new RuntimeException("@没有找到可接受的工作人员。@技术信息：执行的SQL没有发现人员:" + sql);
-			}
-			if(DataType.IsNullOrEmpty(dt.Rows.get(0).getValue(0).toString())){ //增加非空判断
 				throw new RuntimeException("@没有找到可接受的工作人员。@技术信息：执行的SQL没有发现人员:" + sql);
 			}
 			return dt;
@@ -815,27 +812,76 @@ public class FindWorker
 		//#region 字段是部门编号。
 		if (town.getHisNode().getHisDeliveryWay() == DeliveryWay.ByPreviousNodeFormDepts)
 		{
+			String deptNo = "";
 			// 检查接受人员规则,是否符合设计要求.
 			String specEmpFields = town.getHisNode().getDeliveryParas();
 			if (DataType.IsNullOrEmpty(specEmpFields))
 				specEmpFields = "SysSendEmps";
 
-			String emps = "";
-			DataTable dtVals = null;
+			dt = new DataTable();
+			dt.Columns.Add("No");
+			dt.Columns.Add("Name");
+			DataRow dr = dt.NewRow();
+
+			//判断当前节点是否是绑定单表单
+			if (town.getHisNode().getHisFormType() == NodeFormType.RefOneFrmTree)
+			{
+				//获取绑定的表单ID
+				MapAttrs rptAttrs = new MapAttrs();
+				rptAttrs.Retrieve(MapAttrAttr.FK_MapData, town.getHisNode().getNodeFrmID(), MapAttrAttr.KeyOfEn);
+
+				if (rptAttrs.contains(MapAttrAttr.KeyOfEn, specEmpFields) == false)
+				{
+					throw new Exception("@您设置的接受人规则是按照表单指定的字段作为部门的编号，决定下一步的接受人员，该字段{" + specEmpFields + "}已经删除或者丢失。");
+				}
+				//获得数据.先从表单表或者rpt表中获取，如果获取不到再从frmeledb中获取
+				GEEntity en = new GEEntity(this.town.getHisNode().getNodeFrmID(), this.currWn.getHisWork().getOID());
+				deptNo = en.GetValByKey(specEmpFields).toString();
+				if (!DataType.IsNullOrEmpty(deptNo))
+				{
+					dr.setValue(0, DBAccess.RunSQLReturnString("SELECT Leader FROM Port_Dept WHERE No='" + deptNo + "'"));
+					dt.Rows.add(dr);
+					return dt;
+				}
+			}
 
 			if (this.currWn.rptGe.getEnMap().getAttrs().contains(specEmpFields) == false)
 				throw new Exception("@您设置的接受人规则是按照表单指定的字段作为部门的编号，决定下一步的接受人员，该字段{" + specEmpFields + "}已经删除或者丢失。");
+			deptNo = this.currWn.rptGe.GetValByKey(specEmpFields).toString();
 
-			//获得数据.
-			dt = CCFormAPI.GenerPopData2022(String.valueOf(this.WorkID), specEmpFields);
+			if (!DataType.IsNullOrEmpty(deptNo))
+			{
+				// 判断deptNo是否包含多个部门编号（逗号分隔）
+				if (deptNo.contains(",")) {
+					// 处理多个部门编号的情况，使用IN关键字
+					String[] deptNos = deptNo.split(",");
+					StringBuilder whereIn = new StringBuilder();
+					for (int i = 0; i < deptNos.length; i++) {
+						if (i > 0) {
+							whereIn.append(",");
+						}
+						whereIn.append("'").append(deptNos[i].trim()).append("'");
+					}
+					DataTable leaderDt = DBAccess.RunSQLReturnTable("SELECT Leader FROM Port_Dept WHERE No IN (" + whereIn.toString() + ")");
+					return leaderDt; // 返回多个部门领导
+				} else {
+					// 处理单个部门编号的情况
+					dr.setValue(0, DBAccess.RunSQLReturnString("SELECT Leader FROM Port_Dept WHERE No='" + deptNo + "'"));
+					dt.Rows.add(dr);
+				}
+				return dt;
+			}
+
+			dt = bp.wf.CCFormAPI.GenerPopData2022(String.valueOf(this.WorkID), specEmpFields);
 			if (dt.Rows.size() == 0)
 				throw new Exception("@没有找到可接受的工作人员@没有在字段[ " + specEmpFields + " ]中指定接受人（部门字段），工作无法向下发送。");
 
-			for (DataRow dr : dt.Rows)
+			for (DataRow drr : dt.Rows)
 			{
-				String deptNo = dr.getValue(0).toString();
-				dr.setValue(0,DBAccess.RunSQLReturnString("SELECT Leader FROM Port_Dept WHERE No='" + deptNo + "'"));
+				deptNo = drr.getValue(0).toString();
+				drr.setValue(0, DBAccess.RunSQLReturnString("SELECT Leader FROM Port_Dept WHERE No='" + deptNo + "'"));
 			}
+
 			return dt;
 
 		}
@@ -1673,7 +1719,7 @@ public class FindWorker
 
 			Part part = new Part("AR" + this.town.getHisNode().getNodeID());
 			String strs = part.ARWebApi(paras);
-			if (strs.equals("err@") == true)
+			if (strs.contains("err@"))
 			{
 				throw new RuntimeException(strs);
 			}
@@ -3006,7 +3052,12 @@ public class FindWorker
 				String nos = "";
 				for(DataRow dr : re_dt.Rows)
 				{
-					nos += dr.getValue(0) + ",";
+					String empNo=dr.getValue(0) + ",";
+					if(!DataType.IsNullOrEmpty(empNo)&& !nos.contains(empNo))
+					{
+						nos += dr.getValue(0) + ",";
+					}
+
 				}
 				nos = "'" + nos.substring(0, nos.length() - 1).replace(",", "','") + "'";
 				String sql = "";

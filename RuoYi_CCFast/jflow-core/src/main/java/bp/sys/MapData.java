@@ -849,7 +849,16 @@ public class MapData extends EntityNoName
 		map.SetHelperUrl("ListDtlShowWay", "https://gitee.com/opencc/JFlow/wikis/pages/preview?sort_id=14221366&doc_id=31094");
 		map.AddTBInt("ListShowWay", 0, "列表展现", false, false);
 		map.AddTBString("ListShowKey", null, "字段", false, false, 0, 50, 20);
-		//增加参数字段.
+        map.AddDDLSysEnum(
+                "RowOpenModel",
+                2,
+                "行记录打开模式",
+                true,
+                true,
+                "RowOpenMode",
+                "@2=弹出窗口打开,关闭后不刷新列表@3=弹出窗口打开,关闭后刷新列表"
+                );
+        //增加参数字段.
 		map.AddTBAtParas(4000);
 		///#endregion
 		map.AddTBString(MapDataAttr.OrgNo, "", "OrgNo", true, false, 0, 34, 20);

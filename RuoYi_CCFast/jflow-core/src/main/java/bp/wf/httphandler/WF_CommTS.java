@@ -1976,6 +1976,8 @@ public class WF_CommTS extends bp.difference.handler.DirectoryPageBase
 		en  = dbRoles.GetEntityByKey(DBRoleAttr.MarkID,"Adminer") ;
 		if(en !=null && WebUser.getNo().equals("admin"))
 			return true;
+		if(WebUser.getNo().equals("admin"))
+			return true;
 		for (DBRole dbRole : dbRoles.ToJavaList())
 		{
 			String strs = ","+dbRole.getDocs()+",";

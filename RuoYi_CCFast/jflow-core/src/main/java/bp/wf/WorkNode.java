@@ -11003,7 +11003,7 @@ public class WorkNode
 					sql = "SELECT NDFrom FROM " + truckTable + " WHERE WorkID=" + this.getWorkID() + " AND NDTo=" + this.getHisNode().getNodeID() + " " + " AND ( ActionType=" + ActionType.SubThreadForward.getValue() + " OR  ActionType=" + ActionType.ForwardFL.getValue() + ")  ORDER BY RDT DESC";
 					if (DBAccess.RunSQLReturnCOUNT(sql) == 0)
 					{
-						sql = "SELECT NDFrom FROM " + truckTable + " WHERE WorkID=" + this.getHisWork().getFID() + " AND NDTo=" + this.getHisNode().getNodeID() + " " + " AND (ActionType=" + ActionType.SubThreadForward.getValue() + " OR  ActionType=" + ActionType.ForwardFL.getValue() + ") ORDER BY RDT DESC";
+						sql = "SELECT NDFrom FROM " + truckTable + " WHERE WorkID=" + (this.getHisWork().getFID() == 0?this.getHisWorkFlow().getFID():0) + " AND NDTo=" + this.getHisNode().getNodeID() + " " + " AND (ActionType=" + ActionType.SubThreadForward.getValue() + " OR  ActionType=" + ActionType.ForwardFL.getValue() + ") ORDER BY RDT DESC";
 					}
 
 					break;

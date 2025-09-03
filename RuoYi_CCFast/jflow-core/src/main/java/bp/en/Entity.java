@@ -4582,8 +4582,8 @@ public abstract class Entity extends EnObj implements Serializable
 				continue;
 			}
 
-			sql = "SELECT DATA_TYPE FROM information_schema.columns WHERE table_name='" + this.getEnMap().getPhysicsTable() + "' AND COLUMN_NAME='" + attr.getField() + "' and table_schema='" + SystemConfig.getAppCenterDBDatabase() + "'";
-			String val = DBAccess.RunSQLReturnString(sql);
+			sql = "SELECT DATA_TYPE FROM information_schema.columns WHERE table_name='" + this.getEnMap().getPhysicsTable() + "' AND COLUMN_NAME='" + attr.getField() + "' and table_schema='" + sfdbSrc.GetTableSchema() + "'";
+			String val = sfdbSrc.RunSQLReturnString(sql);
 			if (val == null)
 			{
 				Log.DefaultLogWriteLineError("@没有检测到字段eunm" + attr.getKey());
@@ -4592,7 +4592,7 @@ public abstract class Entity extends EnObj implements Serializable
 			if (val.indexOf("CHAR") != -1)
 			{
 				/*如果它是 varchar 字段*/
-				sql = "SELECT table_schema as OWNER FROM information_schema.columns WHERE  table_name='" + this.getEnMap().getPhysicsTableExt() + "' AND COLUMN_NAME='" + attr.getField() + "' and table_schema='" + SystemConfig.getAppCenterDBDatabase() + "'";
+				sql = "SELECT table_schema as OWNER FROM information_schema.columns WHERE  table_name='" + this.getEnMap().getPhysicsTableExt() + "' AND COLUMN_NAME='" + attr.getField() + "' and table_schema='" +  sfdbSrc.GetTableSchema() + "'";
 				String OWNER = DBAccess.RunSQLReturnString(sql);
 				try
 				{
@@ -4797,6 +4797,7 @@ public abstract class Entity extends EnObj implements Serializable
 			if (val == null)
 			{
 				Log.DefaultLogWriteLineError("@没有检测到字段eunm" + attr.getKey());
+				continue;
 			}
 			if (val.indexOf("CHAR") != -1)
 			{

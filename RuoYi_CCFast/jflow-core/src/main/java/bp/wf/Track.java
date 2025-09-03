@@ -1,6 +1,7 @@
 package bp.wf;
 
 import bp.da.*;
+import bp.difference.SystemConfig;
 import bp.en.*;
 import bp.tools.SnowflakeIdGenerator;
 
@@ -408,6 +409,10 @@ public class Track extends bp.en.Entity
 			DBAccess.DropTablePK("WF_Track");
 			// 修改主键为bigint
 			DBAccess.AlterColumnToBigInt("WF_Track", "MyPK");
+			// 创建主键.
+			DBAccess.CreatePK("WF_Track", "MyPK", SystemConfig.getAppCenterDBType());
+			// 创建索引.
+			DBAccess.CreatIndex("WF_Track", TrackAttr.WorkID);
 		}
 		catch (RuntimeException ex)
 		{
@@ -416,6 +421,10 @@ public class Track extends bp.en.Entity
 			DBAccess.DropTablePK("WF_Track");
 			// 修改主键为bigint
 			DBAccess.AlterColumnToBigInt("WF_Track", "MyPK");
+			// 创建主键.
+			DBAccess.CreatePK("WF_Track", "MyPK", SystemConfig.getAppCenterDBType());
+			// 创建索引.
+			DBAccess.CreatIndex("WF_Track", TrackAttr.WorkID);
 		}
 
 		String sqlRename = "";
