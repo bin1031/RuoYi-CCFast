@@ -1,1 +1,0 @@
-import{ag as r,ah as i}from"./entry/index-DvfQ_1dU-1755742809327.js";import"./vue-DIUZ-5Ar.js";import"./antd-DgRu8-Aq.js";class D extends r{constructor(t,s){super(t,s)}get PK(){return"OID"}get PKVal(){return this.OID}get OID(){return this.GetValIntByKey("OID")}set OID(t){this.SetValByKey("OID",t)}}class O extends i{}export{O as EntitiesOID,D as EntityOID};

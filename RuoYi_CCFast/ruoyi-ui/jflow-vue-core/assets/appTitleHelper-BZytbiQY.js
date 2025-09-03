@@ -1,1 +1,0 @@
-import{af as r,g as i}from"./entry/index-DvfQ_1dU-1755742809327.js";import"./vue-DIUZ-5Ar.js";import"./antd-DgRu8-Aq.js";function o(e,t=r("utils.helper.apptitlehelper._key1")){if(typeof e!="string")return"";const{VITE_GLOB_SX_TITLE:p}=i();return e.replace(new RegExp(t,"g"),p)}export{o as appTitleHelper};
