@@ -3,102 +3,327 @@ branches: {
   }
 fileChange:
   /RuoYi_CCFast:
-    newFile: !uuid '3db7479119b526f78c97801c311b33f1dbcd0a5e'
-    oldFile: !uuid 'c3fac586a3d6ff51e3f5966575aa4cd020afe1af'
-  /RuoYi_CCFast/ruoyi-admin:
-    newFile: !uuid '6381716b0d169df82de145a3c4f0d5a86701aecb'
-    oldFile: !uuid '293956e19e6b1c0f81400cfbfac657a514a80206'
-  /RuoYi_CCFast/ruoyi-admin/src:
-    newFile: !uuid '3d760337712ac4e1427a523a2e00a4eb1fb2f88d'
-    oldFile: !uuid '81acead09f23e932d238b05b57853ab02122d6d1'
-  /RuoYi_CCFast/ruoyi-admin/src/main:
-    newFile: !uuid '6f5bf90e0409c858650fe79634a824b042b5fd91'
-    oldFile: !uuid '6740ab6a07d88f6a642e854b5c265f2f54895ad8'
-  /RuoYi_CCFast/ruoyi-admin/src/main/webapp:
-    newFile: !uuid '1c96bf74b2b720095e4da56c428177e06783c2b3'
-    oldFile: !uuid 'b64ec171f213fdb4013ce752f144d39baec88d10'
-  /RuoYi_CCFast/ruoyi-admin/src/main/webapp/DataUser:
-    newFile: !uuid '7cc8da4cad55114b47a70dea188906a3b69207df'
-    oldFile: !uuid '37888a218109e1a2120809e019c3f88b8875986d'
-  /RuoYi_CCFast/ruoyi-admin/src/main/webapp/DataUser/JSLib:
+    newFile: !uuid '3d4b53653387a1e2863be123ee7e70efa360161b'
+    oldFile: !uuid '3db7479119b526f78c97801c311b33f1dbcd0a5e'
+  /RuoYi_CCFast/jflow-core:
+    newFile: !uuid '3be860dd81c0f536d41ce9602d2fa324af89e82a'
+    oldFile: !uuid '733276f80038b5f813bfdf5a83e45c878098264f'
+  /RuoYi_CCFast/jflow-core/src:
+    newFile: !uuid '4285957df46ac056c8986ab6a20220067174f135'
+    oldFile: !uuid '42e7f0cd3d26748ebd94f30fc6a1ba3d6cf79ea6'
+  /RuoYi_CCFast/jflow-core/src/main:
+    newFile: !uuid 'e84fb58ffb7d93a70688cf5060c915984680d114'
+    oldFile: !uuid 'a140d44f23cab029ee0d31b1661fb5dd93d34c3f'
+  /RuoYi_CCFast/jflow-core/src/main/java:
+    newFile: !uuid 'fb550df7b99932b2a87d3ef8bc4e2cb7b496c438'
+    oldFile: !uuid '8559916a6f7f5392c31c6f9609481435cadd60d3'
+  /RuoYi_CCFast/jflow-core/src/main/java/bp:
+    newFile: !uuid '73dbe6a216a1a20823425b84a7046a7b97eafd53'
+    oldFile: !uuid '4c5195b4536d749ded06fd8bbc0c4725ecb918f3'
+  /RuoYi_CCFast/jflow-core/src/main/java/bp/App:
+    newFile: !uuid 'afc0bcca8679ab4f5f8c377156bc68d6e745dab1'
+    oldFile: !uuid '6b5b73c4c34d8204804ddf0e254d65bfea0df1f5'
+  /RuoYi_CCFast/jflow-core/src/main/java/bp/App/Demo:
+    newFile: !uuid '25120cfd602eb41cb43d46dbd5512150c5feef50'
+    oldFile: !uuid 'a8c45075ffccf9216ee804abec68eaa6d3b48ed9'
+  /RuoYi_CCFast/jflow-core/src/main/java/bp/App/Demo/F065.java:
+    newFile: !uuid '76ac6732bd45df2716708b2e5b334a9bae464382'
+    oldFile: !uuid '8cf6236d6eddb8a10aa9dbea81789ad3cdac4ba6'
+  /RuoYi_CCFast/jflow-core/src/main/java/bp/ccbill:
+    newFile: !uuid '19a8b7dfd74bcc8abbc1fea4521896799b74f839'
+    oldFile: !uuid 'a6a69b08d11defcf20ae85a858e62b6b906a854d'
+  /RuoYi_CCFast/jflow-core/src/main/java/bp/ccbill/Dev2Interface.java:
+    newFile: !uuid '04aec1bccf989c5bb17a0164047a3342cdac21d8'
+    oldFile: !uuid 'b7cd3d72d82c63f9e0c44c7458d3c45944f617fb'
+  /RuoYi_CCFast/jflow-core/src/main/java/bp/ccbill/WF_CCBill.java:
+    newFile: !uuid 'be7d7423e45ac664d9bbd4ba19b79773348a5de3'
+    oldFile: !uuid '11e3c622158ec7fdd93b77208467fac767f960f4'
+  /RuoYi_CCFast/jflow-core/src/main/java/bp/da:
+    newFile: !uuid '1232ab0a660e20deae6c8c47f5621253fdff0ad8'
+    oldFile: !uuid 'd3fc1d80bb2d235b1535e044f9326241a7622209'
+  /RuoYi_CCFast/jflow-core/src/main/java/bp/da/DBAccess.java:
+    newFile: !uuid '066f1ebcf203bd1d403842547baef2dbd729463d'
+    oldFile: !uuid '77f984cbfefd4087914c845a0d56f3589ce0e5a5'
+  /RuoYi_CCFast/jflow-core/src/main/java/bp/da/SQLFrm.java:
+    newFile: !uuid 'fc3dc9747b79bb5b2c75dbe3c7010950019bc231'
+    oldFile: !uuid 'e916abc29e56f836913a96bd381475d4c4a55199'
+  /RuoYi_CCFast/jflow-core/src/main/java/bp/demo:
+    newFile: !uuid '66b27741abf8a473145128379c00253112924276'
+    oldFile: !uuid '4ffdfc98a260a3a0914c0691363df25042f99fa0'
+  /RuoYi_CCFast/jflow-core/src/main/java/bp/demo/SQLApp.java:
+    newFile: !uuid '4b1c9001ad017610f36042032326e4bc4a660468'
+    oldFile: !uuid 'df026077d4d212f546b08435f6ade65adc81ed2d'
+  /RuoYi_CCFast/jflow-core/src/main/java/bp/difference:
+    newFile: !uuid '44477537e0eb1a629c7e7be60b21c63bd51629b8'
+    oldFile: !uuid '5cbfa9869bcc646537c19a1f9b6af96b40c809de'
+  /RuoYi_CCFast/jflow-core/src/main/java/bp/difference/SystemConfig.java:
+    newFile: !uuid 'dd23f6df087f606a4544178018693fcd2e8921c4'
+    oldFile: !uuid '06b7aa4afdf22b841093a002f0fe40d460fa363c'
+  /RuoYi_CCFast/jflow-core/src/main/java/bp/en:
+    newFile: !uuid 'c8450191651f75447fc22480ab62c3ccaea52f6e'
+    oldFile: !uuid 'b1917be3a1e1ada2c3ba03a40c0d459036c80adb'
+  /RuoYi_CCFast/jflow-core/src/main/java/bp/en/Entity.java:
+    newFile: !uuid '0248432d6fc0b7fb07f1f9bb3e1942ddd715eff1'
+    oldFile: !uuid 'ad6a867c7a5739fb15f1a506ab5d82845dfce915'
+  /RuoYi_CCFast/jflow-core/src/main/java/bp/port:
+    newFile: !uuid 'a52b945d752fec930b6df0353bffc7b48390f961'
+    oldFile: !uuid '3a50d018888a103d23cdadf8be9ed2d9642b60a2'
+  /RuoYi_CCFast/jflow-core/src/main/java/bp/port/dingtalk:
     newFile: null
-    oldFile: !uuid 'b5c1a91bbee30caa5bad1e86458cd9ce035a1115'
-  /RuoYi_CCFast/ruoyi-admin/src/main/webapp/DataUser/JSLib/onblur:
+    oldFile: !uuid '7b78fb6fac74583081328417fcae9bca905d65c5'
+  /RuoYi_CCFast/jflow-core/src/main/java/bp/port/dingtalk/DingDing.java:
     newFile: null
-    oldFile: !uuid 'd8e61cd4fbe4b9562c276984b9ae7e6c5bed58c0'
-  /RuoYi_CCFast/ruoyi-admin/src/main/webapp/DataUser/JSLib/onblur/01.校验手机号码：必须以数字开头，除数字外，可含有“-” .js:
+    oldFile: !uuid '66dcfe1e74c9de6bdc25d3c90d1caacb3aa36526'
+  /RuoYi_CCFast/jflow-core/src/main/java/bp/port/dingtalk/DingFlowMessage.java:
     newFile: null
-    oldFile: !uuid 'a784347994920a5be97c3ace5cb26a1ca72cb0d1'
-  /RuoYi_CCFast/ruoyi-admin/src/main/webapp/DataUser/JSLib/onblur/02.校验用户姓名：只能输入1-30个以字母开头的字串.js:
+    oldFile: !uuid '52854745cf3eb3ccfa5c4f97a5389818ec9be23c'
+  /RuoYi_CCFast/jflow-core/src/main/java/bp/port/dingtalk/DingModel:
     newFile: null
-    oldFile: !uuid '418fa2fd1cfec3962a692658c22d3b28e2665da2'
-  /RuoYi_CCFast/ruoyi-admin/src/main/webapp/DataUser/JSLib/onblur/04.校验普通电话、传真号码：可以“+”开头，除数字外，可含有“-” .js:
+    oldFile: !uuid 'a41452a329aa5ee97eb675d70903e6bd599dce4b'
+  /RuoYi_CCFast/jflow-core/src/main/java/bp/port/dingtalk/DingModel/CreateDepartMent_PostVal.java:
     newFile: null
-    oldFile: !uuid 'ad1f065eb571ea3097b0a5ba295a7d1a67f289a1'
-  /RuoYi_CCFast/ruoyi-admin/src/main/webapp/DataUser/JSLib/onblur/05.校验密码：只能输入6-20个字母、数字、下划线.js:
+    oldFile: !uuid '25a15849d86a5ed5eb8c90b0b8a6ad8f284c62a1'
+  /RuoYi_CCFast/jflow-core/src/main/java/bp/port/dingtalk/DingModel/CreateUserPostVal.java:
     newFile: null
-    oldFile: !uuid '9117253ee82f7b25d3bd842764b5715958bde97d'
-  /RuoYi_CCFast/ruoyi-admin/src/main/webapp/DataUser/JSLib/onblur/06.校验登录名：只能输入5-20个以字母开头、可带数字、“_”、“.”的字串.js:
+    oldFile: !uuid 'a5896deb8626cafc122d6abef1d28c95889e5f49'
+  /RuoYi_CCFast/jflow-core/src/main/java/bp/port/dingtalk/DingModel/DepartMentDetailInfo.java:
     newFile: null
-    oldFile: !uuid 'fd07bceed5259ec42f07ea64de6a803c0a6e0cf5'
-  /RuoYi_CCFast/ruoyi-admin/src/main/webapp/DataUser/JSLib/onblur/07.校验邮政编码.js:
+    oldFile: !uuid '6ef1ac58b527c7813181cf6506f9b8380310e274'
+  /RuoYi_CCFast/jflow-core/src/main/java/bp/port/dingtalk/DingModel/DepartMentList.java:
     newFile: null
-    oldFile: !uuid '03edf0c3f0299509dd9ae5123f345bca15f01e55'
-  /RuoYi_CCFast/ruoyi-admin/src/main/webapp/DataUser/JSLib/onblur/08.动态改变下拉框.js:
+    oldFile: !uuid '0ec3c5cea069b205c382873719b703f670829a7a'
+  /RuoYi_CCFast/jflow-core/src/main/java/bp/port/dingtalk/DingModel/DepartMentUserInfo.java:
     newFile: null
-    oldFile: !uuid '29505fc3de27a925c468d353127e71a08d478833'
-  /RuoYi_CCFast/ruoyi-admin/src/main/webapp/DataUser/JSLib/onchange:
+    oldFile: !uuid 'cf0eee4b52aa99ad3101f152b17b4304480b9e83'
+  /RuoYi_CCFast/jflow-core/src/main/java/bp/port/dingtalk/DingModel/DepartMentUserList.java:
     newFile: null
-    oldFile: !uuid '7c0fa053467a76a12a3a1a5a718d275437af7b21'
-  /RuoYi_CCFast/ruoyi-admin/src/main/webapp/DataUser/JSLib/onchange/08.动态改变下拉框.js:
+    oldFile: !uuid '4b6689dae1ee126e8a0a9732963d35102e1aefc1'
+  /RuoYi_CCFast/jflow-core/src/main/java/bp/port/dingtalk/DingModel/DingAccessToken.java:
     newFile: null
-    oldFile: !uuid '29505fc3de27a925c468d353127e71a08d478833'
-  /RuoYi_CCFast/ruoyi-admin/src/main/webapp/DataUser/JSLib/onchange/10.计算两个时间的差值.js:
+    oldFile: !uuid '8d3dece720e81ff1bdabaa6cdeefe3df188bc9e3'
+  /RuoYi_CCFast/jflow-core/src/main/java/bp/port/dingtalk/DingModel/DingMsg.java:
     newFile: null
-    oldFile: !uuid 'd0074155ba0d284fc1888ebba335127c4e401156'
-  /RuoYi_CCFast/ruoyi-admin/src/main/webapp/DataUser/JSLib/onchange/11.校验明细表中时间段字段处于主表时间段字段内.js:
+    oldFile: !uuid '77752cbcd5a9a34a1f9e1675b72231a3ed1b765a'
+  /RuoYi_CCFast/jflow-core/src/main/java/bp/port/dingtalk/DingModel/DingMsgLink.java:
     newFile: null
-    oldFile: !uuid '01908f144f8952644fe20d69bd17e7ba2ffbbfe6'
-  /RuoYi_CCFast/ruoyi-admin/src/main/webapp/DataUser/JSLib/ondblclick:
+    oldFile: !uuid '32e2c73ed2d608e90dfcb62bf320b789b3e4bf2f'
+  /RuoYi_CCFast/jflow-core/src/main/java/bp/port/dingtalk/DingModel/DingMsgOA.java:
     newFile: null
-    oldFile: !uuid '7737016481fd9dbdf0ec0d9145d56358fd71feb2'
-  /RuoYi_CCFast/ruoyi-admin/src/main/webapp/DataUser/JSLib/ondblclick/readme.txt:
+    oldFile: !uuid '8bd4026b59ec27eaef535a4e2fa9c769ac276323'
+  /RuoYi_CCFast/jflow-core/src/main/java/bp/port/dingtalk/DingModel/DingMsgText.java:
     newFile: null
-    oldFile: !uuid 'e69de29bb2d1d6434b8b29ae775ad8c2e48c5391'
-  /RuoYi_CCFast/ruoyi-admin/src/main/webapp/DataUser/JSLib/onkeypress:
+    oldFile: !uuid '694dc978c506612cc20f0fc1e813fdc37de0cbe9'
+  /RuoYi_CCFast/jflow-core/src/main/java/bp/port/dingtalk/DingModel/DingMsgType.java:
     newFile: null
-    oldFile: !uuid '4e440cbe6ccbe49bea4ba47904d5df6f2ab42320'
-  /RuoYi_CCFast/ruoyi-admin/src/main/webapp/DataUser/JSLib/onkeypress/01.校验手机号码：必须以数字开头，除数字外，可含有“-” .js:
+    oldFile: !uuid '70c11293e3cf3613dcea34297ba246e555bd7a0d'
+  /RuoYi_CCFast/jflow-core/src/main/java/bp/port/dingtalk/DingModel/DingPostReturnVal.java:
     newFile: null
-    oldFile: !uuid 'a784347994920a5be97c3ace5cb26a1ca72cb0d1'
-  /RuoYi_CCFast/ruoyi-admin/src/main/webapp/DataUser/JSLib/onkeypress/02.校验用户姓名：只能输入1-30个以字母开头的字串.js:
+    oldFile: !uuid 'f3aa8d8622f204cf00e6c21c0443332d732871fe'
+  /RuoYi_CCFast/jflow-core/src/main/java/bp/port/dingtalk/DingModel/DingRoleGroupList.java:
     newFile: null
-    oldFile: !uuid '418fa2fd1cfec3962a692658c22d3b28e2665da2'
-  /RuoYi_CCFast/ruoyi-admin/src/main/webapp/DataUser/JSLib/onkeypress/04.校验普通电话、传真号码：可以“+”开头，除数字外，可含有“-” .js:
+    oldFile: !uuid '53dd4e7729707d568bae4caa8b96f3c31e6a7fb2'
+  /RuoYi_CCFast/jflow-core/src/main/java/bp/port/dingtalk/DingModel/DingRoleList.java:
     newFile: null
-    oldFile: !uuid 'ad1f065eb571ea3097b0a5ba295a7d1a67f289a1'
-  /RuoYi_CCFast/ruoyi-admin/src/main/webapp/DataUser/JSLib/onkeypress/05.校验密码：只能输入6-20个字母、数字、下划线.js:
+    oldFile: !uuid '471b2543a301fcc119eb93f77541e52b37ece5ca'
+  /RuoYi_CCFast/jflow-core/src/main/java/bp/port/dingtalk/DingModel/DingRolePageVo.java:
     newFile: null
-    oldFile: !uuid '9117253ee82f7b25d3bd842764b5715958bde97d'
-  /RuoYi_CCFast/ruoyi-admin/src/main/webapp/DataUser/JSLib/onkeypress/06.校验登录名：只能输入5-20个以字母开头、可带数字、“_”、“.”的字串.js:
+    oldFile: !uuid '15fc794ea6daa3048d57be3978029bf476122144'
+  /RuoYi_CCFast/jflow-core/src/main/java/bp/port/dingtalk/DingModel/DingRoleRequest.java:
     newFile: null
-    oldFile: !uuid 'fd07bceed5259ec42f07ea64de6a803c0a6e0cf5'
-  /RuoYi_CCFast/ruoyi-admin/src/main/webapp/DataUser/JSLib/onkeypress/07.校验邮政编码.js:
+    oldFile: !uuid '08bce6a5c0ba6f2e22dd823a66569c43ba711205'
+  /RuoYi_CCFast/jflow-core/src/main/java/bp/port/dingtalk/DingModel/DingRoleUserList.java:
     newFile: null
-    oldFile: !uuid '03edf0c3f0299509dd9ae5123f345bca15f01e55'
-  /RuoYi_CCFast/ruoyi-admin/src/main/webapp/DataUser/JSLib/onkeyup:
+    oldFile: !uuid 'a93174835970db3f88776cd4b636539de343aacd'
+  /RuoYi_CCFast/jflow-core/src/main/java/bp/port/dingtalk/DingModel/DingRoleUserPageVo.java:
     newFile: null
-    oldFile: !uuid '29145e1febb37c334e67f5b4815421137deb6aba'
-  /RuoYi_CCFast/ruoyi-admin/src/main/webapp/DataUser/JSLib/onkeyup/01.RMB转大写形式.js:
+    oldFile: !uuid 'cf3dc95e8bbe52a0df56168064a47710828b9bb3'
+  /RuoYi_CCFast/jflow-core/src/main/java/bp/port/dingtalk/DingModel/DingRoleUserRequest.java:
     newFile: null
-    oldFile: !uuid '7f6746e46bc41a86934f452a054b027e21d21366'
-  /RuoYi_CCFast/ruoyi-admin/src/main/webapp/DataUser/JSLib/onkeyup/03.主表单金额自动同步明细表金额列合计（特殊应用）.js:
+    oldFile: !uuid 'f9425b3f666080120f217de78ba77aa4d992f360'
+  /RuoYi_CCFast/jflow-core/src/main/java/bp/port/dingtalk/DingModel/DingRoleUserScopes.java:
     newFile: null
-    oldFile: !uuid '0f8bad3c7362edcc1f67241316ddea6361aba230'
-  /RuoYi_CCFast/ruoyi-admin/src/main/webapp/DataUser/JSLib/readme.txt:
+    oldFile: !uuid 'f135860013e07c3e1e84607f8747a4468883c1e4'
+  /RuoYi_CCFast/jflow-core/src/main/java/bp/port/dingtalk/DingModel/DingUserInfo.java:
     newFile: null
-    oldFile: !uuid 'f596da2efa8de1caf7582958f97602f3d0504c85'
-gitCommitId: !uuid '8f00faafebe0797338a1ee933f6b2bf01e6472bc'
+    oldFile: !uuid 'fe79753c43c16db480d3ee61a4ab8d9da521e5d3'
+  /RuoYi_CCFast/jflow-core/src/main/java/bp/port/dingtalk/DingModel/UserInfoResult.java:
+    newFile: null
+    oldFile: !uuid '413b1c98c6a912d29618c893dec2644bc7dcee61'
+  /RuoYi_CCFast/jflow-core/src/main/java/bp/port/dingtalk/DingTalk_Message.java:
+    newFile: null
+    oldFile: !uuid '4054644f72315d32b7107d4816ce98bfe3c82a40'
+  /RuoYi_CCFast/jflow-core/src/main/java/bp/port/dingtalk/ddsdk:
+    newFile: null
+    oldFile: !uuid '82e4559e418efbfce8493ce36c7adc0b50d90574'
+  /RuoYi_CCFast/jflow-core/src/main/java/bp/port/dingtalk/ddsdk/AccessToken_Ding.java:
+    newFile: null
+    oldFile: !uuid '37fc7997217dd527409064f85ac79c650805a0e3'
+  /RuoYi_CCFast/jflow-core/src/main/java/bp/port/dingtalk/ddsdk/Analyze.java:
+    newFile: null
+    oldFile: !uuid '7f1feacd5e6fe07167aa4da27411fee29db5b956'
+  /RuoYi_CCFast/jflow-core/src/main/java/bp/port/dingtalk/ddsdk/CacheItem.java:
+    newFile: null
+    oldFile: !uuid '238c62bb071b4db6ffe4e59a7cda6c56cd8d97e6'
+  /RuoYi_CCFast/jflow-core/src/main/java/bp/port/dingtalk/ddsdk/ConstVars.java:
+    newFile: null
+    oldFile: !uuid 'e2cfa96db1ce6345d4fd87e8ff15846a8d36753f'
+  /RuoYi_CCFast/jflow-core/src/main/java/bp/port/dingtalk/ddsdk/ErrCodeEnum.java:
+    newFile: null
+    oldFile: !uuid '245d97b8ab963ac7a863424b79b30819aa0fead3'
+  /RuoYi_CCFast/jflow-core/src/main/java/bp/port/dingtalk/ddsdk/ICacheProvider.java:
+    newFile: null
+    oldFile: !uuid '1f611da317ccc00c43d65c271537ab5cfc082c2e'
+  /RuoYi_CCFast/jflow-core/src/main/java/bp/port/dingtalk/ddsdk/JSTicket.java:
+    newFile: null
+    oldFile: !uuid '80c3fa00b49e6b1de6237aae887a7f046f020822'
+  /RuoYi_CCFast/jflow-core/src/main/java/bp/port/dingtalk/ddsdk/Keys.java:
+    newFile: null
+    oldFile: !uuid '6648fd3bba06f8ec4bbc5ac06fd3d1f638e97146'
+  /RuoYi_CCFast/jflow-core/src/main/java/bp/port/dingtalk/ddsdk/RequestHelper.java:
+    newFile: null
+    oldFile: !uuid 'b9a77f8a9641fd5099836d5eefb419b33b3dbdf7'
+  /RuoYi_CCFast/jflow-core/src/main/java/bp/port/dingtalk/ddsdk/ResultPackage.java:
+    newFile: null
+    oldFile: !uuid 'c07574b970d03ace962fbd7c1cfaac74e87095b2'
+  /RuoYi_CCFast/jflow-core/src/main/java/bp/port/dingtalk/ddsdk/SignPackage.java:
+    newFile: null
+    oldFile: !uuid '2b6ac6f55b7dd10b5539cc166cd8d306a17953a7'
+  /RuoYi_CCFast/jflow-core/src/main/java/bp/port/dingtalk/ddsdk/SignPackageHelper.java:
+    newFile: null
+    oldFile: !uuid 'f6397c07db8edf9f76abc2409558dc1778506898'
+  /RuoYi_CCFast/jflow-core/src/main/java/bp/port/dingtalk/ddsdk/SimpleCacheProvider.java:
+    newFile: null
+    oldFile: !uuid '75f43d3af3394508b7daaea95c2604d8debc02e6'
+  /RuoYi_CCFast/jflow-core/src/main/java/bp/port/dingtalk/ddsdk/TimeStamp.java:
+    newFile: null
+    oldFile: !uuid 'cb1b87828efc4c1b3b341b86182970f7be652f81'
+  /RuoYi_CCFast/jflow-core/src/main/java/bp/port/dingtalk/ddsdk/TokenResult.java:
+    newFile: null
+    oldFile: !uuid '605b30321e5202d88aefafde022dfea621bb5ba6'
+  /RuoYi_CCFast/jflow-core/src/main/java/bp/port/dingtalk/ddsdk/Urls.java:
+    newFile: null
+    oldFile: !uuid 'beb7355393c97585fd717f51eed747475082258b'
+  /RuoYi_CCFast/jflow-core/src/main/java/bp/port/dingtalk/dts:
+    newFile: null
+    oldFile: !uuid 'fc799fb484d2662278406579b95ea592ade1c644'
+  /RuoYi_CCFast/jflow-core/src/main/java/bp/port/dingtalk/dts/OrgInit_Ding.java:
+    newFile: null
+    oldFile: !uuid '6f3d00199882b7002cce021599001142c7eca75a'
+  /RuoYi_CCFast/jflow-core/src/main/java/bp/port/dingtalk/dts/OrgInit_DingIcreMent.java:
+    newFile: null
+    oldFile: !uuid 'ec51262dc20c5a7a9208ca10245ec2c8006543df'
+  /RuoYi_CCFast/jflow-core/src/main/java/bp/port/dingtalk/dts/OrgInit_DingUserIcon.java:
+    newFile: null
+    oldFile: !uuid '1eb2c5d692c3fe270c30b75984e1551887680736'
+  /RuoYi_CCFast/jflow-core/src/main/java/bp/sys:
+    newFile: !uuid 'e9b5265503e2c19d6e1b3590a81b6a5022d58de6'
+    oldFile: !uuid 'f54d551f3dca2cc4ad150e3814d6fa67148eb322'
+  /RuoYi_CCFast/jflow-core/src/main/java/bp/sys/FrmDBVer.java:
+    newFile: !uuid '1833c7a17fb9f8778700531d1e52938d3331d836'
+    oldFile: !uuid '17b838dd4877c10649f4e0ba4d2f7c16ea2ca2dc'
+  /RuoYi_CCFast/jflow-core/src/main/java/bp/sys/FrmDBVerAttr.java:
+    newFile: !uuid 'f508afacc894e313cab804bb3fb338231745e6a2'
+    oldFile: !uuid '01e1c6681704938f7cc4f439a87e6aa1e6f7b013'
+  /RuoYi_CCFast/jflow-core/src/main/java/bp/sys/GEDtl.java:
+    newFile: !uuid '0a022c90f1e69fec437625adfb5d521e1d9c9ad9'
+    oldFile: !uuid 'ff2615353c2f2beab2b7091959202963effd4656'
+  /RuoYi_CCFast/jflow-core/src/main/java/bp/sys/MapAttr.java:
+    newFile: !uuid 'c42ab7267e54edec4522e2ec526dc86899174b35'
+    oldFile: !uuid '0519092563ad3489f7ca37f988bdec8388c2b48b'
+  /RuoYi_CCFast/jflow-core/src/main/java/bp/sys/MapData.java:
+    newFile: !uuid '7e658f4154cb522165192e404739b0fc34df0d11'
+    oldFile: !uuid '86030f950fd6c55098fd5c0cc4c1e80dcdd9865f'
+  /RuoYi_CCFast/jflow-core/src/main/java/bp/sys/MapDtl.java:
+    newFile: !uuid 'bd2a1a6b4d295a5acd8cbb67b18d7c189ac74866'
+    oldFile: !uuid '451650a6ad42f95c3fbbfed41713bac4a787c886'
+  /RuoYi_CCFast/jflow-core/src/main/java/bp/sys/MapExt.java:
+    newFile: !uuid 'a8739000a3f5c33543c22ad6f1da5bc6b80d6622'
+    oldFile: !uuid '1782fe77b725cf5bc6a2f52e9c881a6f8969dbb9'
+  /RuoYi_CCFast/jflow-core/src/main/java/bp/sys/UserLog.java:
+    newFile: !uuid 'ab8a648fbe5143d5dc7496dde3f87eaed3ec099d'
+    oldFile: !uuid '04f3f3056e63740caed6b6b4cd89ba3c15d85c30'
+  /RuoYi_CCFast/jflow-core/src/main/java/bp/sys/base:
+    newFile: !uuid '1186732e52fc8b945a17c070ddf83b1b5b8f958d'
+    oldFile: !uuid 'ae0c780379fe9e0ca9736c61d8f18d1ad7c66a8f'
+  /RuoYi_CCFast/jflow-core/src/main/java/bp/sys/base/FormEventBase.java:
+    newFile: !uuid 'af2e24b54f4241b72f8b5b90c71ea24ad0bccbfe'
+    oldFile: !uuid '085a68e0c7423c7a56a12aaa2e42d7b244c51bb4'
+  /RuoYi_CCFast/jflow-core/src/main/java/bp/sys/frmui:
+    newFile: !uuid 'a53ffd35a559a15c559cdb154a2d393c14b54fb7'
+    oldFile: !uuid '70643c33151ac2fec9810116c211306947c525e7'
+  /RuoYi_CCFast/jflow-core/src/main/java/bp/sys/frmui/MapAttrEnum.java:
+    newFile: !uuid 'e06b3284f7102a08cb0970b567c99fd6e85db69f'
+    oldFile: !uuid '23e7dd04df0596804ee3db26ea931f435ee4ad3a'
+  /RuoYi_CCFast/jflow-core/src/main/java/bp/tools:
+    newFile: !uuid '69d445293a2425b48bc8a2941e920d83073eea72'
+    oldFile: !uuid 'f31bcc41a2cb4a19b81d6fd842f9f48ad26343d5'
+  /RuoYi_CCFast/jflow-core/src/main/java/bp/tools/EmailToOutLookCalendarUtils.java:
+    newFile: !uuid '0408ce3e7623bbe5abca55b4f9a55d6decb0d2eb'
+    oldFile: !uuid 'b0c438d0a7874ff39b27af498936df8ed18f5879'
+  /RuoYi_CCFast/jflow-core/src/main/java/bp/wf:
+    newFile: !uuid '3940cc2a1efe6fe4a45341ae1c8ca71d92f9254e'
+    oldFile: !uuid 'b9c775e8bd7f2277e7d04eafc33ada749f1b8481'
+  /RuoYi_CCFast/jflow-core/src/main/java/bp/wf/CCFormAPI.java:
+    newFile: !uuid '0988b3124c60dcfc6e113fc29108529f9c2b0fe1'
+    oldFile: !uuid 'a7b068161e17d294b71e37908e18a53ba056cea3'
+  /RuoYi_CCFast/jflow-core/src/main/java/bp/wf/Dev2Interface.java:
+    newFile: !uuid '3bc075258dcc785f9f1bdb16b58e6217bae46cfe'
+    oldFile: !uuid 'bea913c185d3e209749dcf4462cba3158aca2bee'
+  /RuoYi_CCFast/jflow-core/src/main/java/bp/wf/FlowEventBase.java:
+    newFile: !uuid '5729de190464bfe3f8bdb83598fb8ee5635b372b'
+    oldFile: !uuid '33333751d91a14f45747f353acabd64ede7de667'
+  /RuoYi_CCFast/jflow-core/src/main/java/bp/wf/OverrideEvent.java:
+    newFile: !uuid 'af8c08debe32b742dceac391355cd965cf142555'
+    oldFile: !uuid '61294765bc8819b59a4b1e23de9bc2c74b994724'
+  /RuoYi_CCFast/jflow-core/src/main/java/bp/wf/Track.java:
+    newFile: !uuid '28fcc86c758cc89d5fd19180ddf5df6af703eabb'
+    oldFile: !uuid '8f955c5aa659d14b21fc1d834abae673e35e0481'
+  /RuoYi_CCFast/jflow-core/src/main/java/bp/wf/WorkNode.java:
+    newFile: !uuid 'aa5105921776875204d3d9e459b1ccb870701ebe'
+    oldFile: !uuid '45eac3fe452d4df1163650f6ed3c86640b878801'
+  /RuoYi_CCFast/jflow-core/src/main/java/bp/wf/WorkNodePlus.java:
+    newFile: !uuid '800334bd667a2fd1268777a81e6f622cabcabb07'
+    oldFile: !uuid 'fc4a3cbbc901202f2be06470b69f5e0e18cbd766'
+  /RuoYi_CCFast/jflow-core/src/main/java/bp/wf/httphandler:
+    newFile: !uuid '64282bc8e03933b87097510166710a143c0187da'
+    oldFile: !uuid '4aa1a6e7faa261974d4469581a817b194924cafb'
+  /RuoYi_CCFast/jflow-core/src/main/java/bp/wf/httphandler/WF_Admin_TestingContainer.java:
+    newFile: !uuid '8129bb0b36fe90bb1e3694fa0c446ebcea592746'
+    oldFile: !uuid '64e588c3f4681153bed3cd48e7d9db77b1b193ab'
+  /RuoYi_CCFast/jflow-core/src/main/java/bp/wf/httphandler/WF_CCForm.java:
+    newFile: !uuid 'b19f2f9e633db4c49b61fa0f8675ed440379c678'
+    oldFile: !uuid '95070b28dcee3020ef2616c521d29ada1bc4c412'
+  /RuoYi_CCFast/jflow-core/src/main/java/bp/wf/httphandler/WF_Comm.java:
+    newFile: !uuid '5d43f452f7de8bb70f53a0767e0052264e073498'
+    oldFile: !uuid 'b43c6e85e5c1bd7fd2316f472128ab8c4838698d'
+  /RuoYi_CCFast/jflow-core/src/main/java/bp/wf/httphandler/WF_CommTS.java:
+    newFile: !uuid '21dac8c07a8ecc5589d7ea44cb3582877e8aa18f'
+    oldFile: !uuid '41e586ce08d2be6f8ab9f6553285d821c4a77ae5'
+  /RuoYi_CCFast/jflow-core/src/main/java/bp/wf/httphandler/WF_MyFlow.java:
+    newFile: !uuid '93e4d6bd572a7dab6b46947166547d4c37ccacc0'
+    oldFile: !uuid 'd4c2f9253b36c5e34b507f21eb4961876913bcee'
+  /RuoYi_CCFast/jflow-core/src/main/java/bp/wf/httphandler/WF_MyView.java:
+    newFile: !uuid '253b5c8646714d853dba5b5fd99306c6f7165c8d'
+    oldFile: !uuid '3eb1e341a69fec13d7ee3a164c341388821310c1'
+  /RuoYi_CCFast/jflow-core/src/main/java/bp/wf/httphandler/WF_Portal.java:
+    newFile: !uuid '5e1a431cc44eb3cadb2071b3d8a2bedebc1f9c02'
+    oldFile: !uuid '65c227821812b65c9c2ed516e9cb32e6f293cb59'
+  /RuoYi_CCFast/jflow-core/src/main/java/bp/wf/httphandler/WF_SSO.java:
+    newFile: !uuid 'f6b9b77a48e59b1e15565c0eef754342e10eab6e'
+    oldFile: !uuid '76b6caeae3152c413bdb97dd2733f32b18b0edc5'
+  /RuoYi_CCFast/jflow-core/src/main/java/bp/wf/template:
+    newFile: !uuid 'fa24b9b732a7fd48c7a9108b7f44cae6eb0a3a0d'
+    oldFile: !uuid '1db16cd54442e8651ef720c42bff3c7ef594cc22'
+  /RuoYi_CCFast/jflow-core/src/main/java/bp/wf/template/FindWorker.java:
+    newFile: !uuid 'c8a919348c39e692bb0162378f889225ee5bce5c'
+    oldFile: !uuid '95a894f4e0a4740a4b1d50c0e61b19b9e5c04233'
+  /RuoYi_CCFast/jflow-core/src/main/java/bp/wf/template/frm:
+    newFile: !uuid 'a124a1e74dc5591c18556f6b14595584bf43d8f0'
+    oldFile: !uuid '227a14f78d7689771747c45d857d69d8b8e51df2'
+  /RuoYi_CCFast/jflow-core/src/main/java/bp/wf/template/frm/MapDtlExt.java:
+    newFile: !uuid '3789862750fa66b1300772be6d91a9a514610ad3'
+    oldFile: !uuid '621f2bed1ffa3ae0d8322d1edb36aa3a977719b5'
+gitCommitId: !uuid '87104716440037df6f7255ef8e19cf25a44adc17'
 renames: {
   }
-revisionId: 538
+revisionId: 539
