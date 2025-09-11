@@ -199,13 +199,6 @@ public class FrmDBVer extends EntityMyPK
 					if (athJson.equals(frmAthDB) == false)
 						isChange = true;
 				}
-				if (isChange == false)
-				{
-					frmDBVer.setTrackIDs(frmDBVer.getTrackIDs() + trackID + ",");
-					frmDBVer.Update();
-					return;
-				}
-
 			}
 		}
 
@@ -215,8 +208,7 @@ public class FrmDBVer extends EntityMyPK
 		en.setFrmName(md.getName());
 		en.setRefPKVal(refPKVal);
 		en.setTrackID(trackID);
-		en.setTrackIDs( "," + trackID + ",");
-		en.SetValByKey(FrmDBVerAttr.IsChange, 1);
+		en.SetValByKey(FrmDBVerAttr.IsChange, isChange?1:0);
 		en.setVer(ver);
 		en.SetValByKey(FrmDBVerAttr.NodeID, nodeID);
 		en.SetValByKey(FrmDBVerAttr.NodeName, nodeName);
@@ -265,13 +257,6 @@ public class FrmDBVer extends EntityMyPK
 			String mainJson = DBAccess.GetBigTextFromDB("Sys_FrmDBVer", "MyPK", frmDBVer.getMyPK(), "FrmDB");
 			if (mainJson.equals(chartValue) == false)
 				isChange = true;
-			if (isChange == false)
-			{
-				frmDBVer.setTrackIDs(frmDBVer.getTrackIDs() + trackID + ",");
-				frmDBVer.Update();
-				return;
-			}
-
 		}
 		FrmDBVer en = new FrmDBVer();
 		en.setFrmID(frmID);
@@ -279,7 +264,7 @@ public class FrmDBVer extends EntityMyPK
 		en.setTrackID(trackID);
 		en.setKeyOfEn(keyOfEn);
 		en.setVer(ver);
-		en.setTrackIDs("," + trackID + ",");
+		en.SetValByKey(FrmDBVerAttr.IsChange, isChange?1:0);
 		en.SetValByKey(FrmDBVerAttr.NodeID, nodeID);
 		en.SetValByKey(FrmDBVerAttr.NodeName, nodeName);
 		en.Insert();

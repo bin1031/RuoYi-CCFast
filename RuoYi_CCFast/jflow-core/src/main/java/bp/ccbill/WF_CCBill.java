@@ -3318,6 +3318,9 @@ public class WF_CCBill extends bp.difference.handler.DirectoryPageBase {
             rptList = new GEEntitys(frmID);
         com.alibaba.fastjson2.JSONObject result = new com.alibaba.fastjson2.JSONObject();
         String searchResult = this.GetFrmData(md, ur, rptList);
+        if(searchResult.contains("err@")){
+            return searchResult;
+        }
         com.alibaba.fastjson2.JSONObject list = com.alibaba.fastjson2.JSONObject.parseObject(searchResult);
         String toolbarConfig = this.Search_ToolBar();
         com.alibaba.fastjson2.JSONObject toolbar = com.alibaba.fastjson2.JSONObject.parseObject(toolbarConfig);

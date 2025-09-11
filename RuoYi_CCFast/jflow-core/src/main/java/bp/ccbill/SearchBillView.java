@@ -197,6 +197,8 @@ public class SearchBillView extends EntityNoName {
             ///#endregion 创建字段.
             this.SetValByKey(MapDataAttr.ExpList,this.GetValByKey(MapDataAttr.ExpEn));
             this.Update();
+            MapData mapData = new MapData(this.getNo());
+            mapData.ClearCache();
             return "检查成功:" + msg;
         }
         catch (Exception ex)

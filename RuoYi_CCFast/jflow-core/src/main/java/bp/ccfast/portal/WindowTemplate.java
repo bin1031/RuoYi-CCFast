@@ -225,6 +225,8 @@ public class WindowTemplate extends EntityNoName
 
 		map.AddTBInt(WindowTemplateAttr.ColSpan, 1, "占的列数", true, false);
 		map.SetHelperAlert(WindowTemplateAttr.ColSpan, "画布按照4列划分布局，输入的输在在1=4之间.");
+		map.AddTBInt(WindowTemplateAttr.RowSpan, 1, "占的行数", true, false);
+		map.SetHelperAlert(WindowTemplateAttr.RowSpan, "换算高度为360px * rowspan");
 
 		map.AddTBString(WindowTemplateAttr.WinDocModel, null, "内容类型", true, false, 0, 300, 20, true);
 		map.AddTBString(WindowTemplateAttr.Icon, null, "Icon", true, false, 0, 100, 20, true);

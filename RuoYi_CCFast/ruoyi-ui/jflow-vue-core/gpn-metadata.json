@@ -692,7 +692,8 @@
   },
   {
     "classId": "GPN_FullDataDDL",
-    "pageTitle": "",
+    "pageTitle": "选择下拉框",
+    "relateEntity": "TS.MapExt.FullDataDDL",
     "className": "GPN_FullDataDDL",
     "filePath": "src/WF/Admin/FrmLogic/MapExt/FullData/GPN_FullDataDDL.ts"
   },

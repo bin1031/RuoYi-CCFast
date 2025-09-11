@@ -31,6 +31,8 @@ public class WindowTemplateAttr extends EntityNoNameAttr
 	 tag1
 	*/
 	public static final String ColSpan = "ColSpan";
+
+	public static final String RowSpan = "RowSpan";
 	/**
 	 Tag2
 	*/

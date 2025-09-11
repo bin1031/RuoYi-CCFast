@@ -19,6 +19,8 @@ import bp.web.WebUser;
 import com.google.gson.JsonArray;
 import net.sf.json.JSONArray;
 
+import java.util.Hashtable;
+
 /**
  页面功能实体
 
@@ -36,6 +38,10 @@ public class DataV_Lowcode extends DirectoryPageBase
         DataSet ds = new DataSet(); //定义容器.
 
         String pageID = this.GetRequestVal("PageID");
+        String paraStr = this.GetRequestVal("Para");
+        AtPara para = new AtPara(paraStr);
+
+        Hashtable ht = para.getHisHT();
 
         WindowTemplates windows = new WindowTemplates();
         windows.Retrieve(WindowTemplateAttr.PageID, pageID, "Idx");
@@ -69,7 +75,7 @@ public class DataV_Lowcode extends DirectoryPageBase
                     {
                         continue;
                     }
-                    String exp0 = Glo.DealExp(dtl.getExp0(),null);
+                    String exp0 = Glo.DealExp(dtl.getExp0(),ht);
                     try{
                         DataTable dt = SFDBSrcs.RunSQLReturnTable(exp0, dtl.getDBSrc());
                         if(dt == null || dt.Rows.size() == 0)
@@ -101,7 +107,9 @@ public class DataV_Lowcode extends DirectoryPageBase
                     continue;
                 }
                 try{
-                    window.setDocs(SFDBSrcs.RunSQLReturnTableJson(window.getDocs(), window.getDBSrc()));
+                    String sql = window.getDocs();
+                    sql = Glo.DealExp(sql, ht);
+                    window.setDocs(SFDBSrcs.RunSQLReturnTableJson(sql, window.getDBSrc()));
                 }catch(Exception e){
                     window.setDocs("err@"+e.getMessage());
                 }
@@ -122,6 +130,8 @@ public class DataV_Lowcode extends DirectoryPageBase
                 if(DataType.IsNullOrEmpty(SQLOfFZ) || DataType.IsNullOrEmpty(SQLOfFM) ){
                     continue;
                 }
+                SQLOfFZ = Glo.DealExp(SQLOfFZ, ht);//@hongyan.
+                SQLOfFM = Glo.DealExp(SQLOfFM, ht);
                 try{
                     int fzCount = DBAccess.RunSQLReturnValInt(SQLOfFZ.replace("~","'"));
                     int fmCount = DBAccess.RunSQLReturnValInt(SQLOfFM.replace("~","'"));

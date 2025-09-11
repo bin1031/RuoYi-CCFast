@@ -378,12 +378,6 @@
     "filePath": "src/WF/Admin/FlowDesigner/GL_FlowCheckInfo.ts"
   },
   {
-    "classId": "GL_ComponetTemplate",
-    "pageTitle": "字段模板",
-    "className": "GL_ComponetTemplate",
-    "filePath": "src/WF/Admin/FrmLogic/GL_ComponetTemplate.ts"
-  },
-  {
     "classId": "GL_NewEnum",
     "pageTitle": "枚举字段",
     "className": "GL_NewEnum",

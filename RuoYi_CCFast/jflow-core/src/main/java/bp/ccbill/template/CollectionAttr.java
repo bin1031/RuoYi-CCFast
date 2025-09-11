@@ -94,6 +94,12 @@ public class CollectionAttr extends EntityNoNameAttr
 	 是否启用
 	*/
 	public static final String IsEnable = "IsEnable";
+
+	/**
+	 是否折叠
+	 */
+	public static final String IsZD= "IsZD";
+
 	/** 
 	 流程编号
 	*/

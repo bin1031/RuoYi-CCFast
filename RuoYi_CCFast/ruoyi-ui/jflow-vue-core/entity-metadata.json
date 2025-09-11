@@ -3472,11 +3472,11 @@
     "baseClass": "EntityMyPK"
   },
   {
-    "classId": "TS.CCBill.DBRoleShowMethodsStation",
+    "classId": "TS.CCBill.DBRoleShowMethodsAdmin2",
     "tableName": "Frm_DBRole",
-    "desc": "岗位数据权限",
+    "desc": "2级管理员数据权限",
     "filePath": "src/CCFast/CCBill/DBRole/DBRoleShowMethodsStation.ts",
-    "className": "DBRoleShowMethodsStation",
+    "className": "DBRoleShowMethodsAdmin2",
     "baseClass": "EntityMyPK"
   },
   {

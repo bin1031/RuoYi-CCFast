@@ -48,7 +48,8 @@ public class DBUrl implements Serializable
 		return _HisDBSrc;
 	}
 	public final void setHisDBSrc(bp.sys.SFDBSrc value)
-	{_HisDBSrc = value;
+	{
+		_HisDBSrc = value;
 	}
 
 		/// 其他数据源.
