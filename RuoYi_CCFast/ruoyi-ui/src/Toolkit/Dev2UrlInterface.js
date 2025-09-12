@@ -240,6 +240,13 @@ export function DataVUrl_Search(EnName) {
   const url = `${host}/#/WF/Port?DoWhat=HomePage&EnName=${EnName}&token=${getJFlowToken()}`;
   return url;
 }
+//直接跳到首页（仪表盘）
+export function DataVHomeUrl_Search(EnName) {
+  debugger
+  const host = AppConfig.AppCenterHost
+  const url = `${host}/#/WF/Port?DoWhat=HomePage&Token=${getJFlowToken()}`;
+  return url;
+}
 //流程相关菜单
 export function LcUrl_Search(EnName) {
   debugger
