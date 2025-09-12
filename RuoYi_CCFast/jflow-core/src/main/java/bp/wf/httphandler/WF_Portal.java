@@ -1260,8 +1260,8 @@ public class WF_Portal extends bp.difference.handler.DirectoryPageBase
 		pcs.RetrieveIn("CtrlObj", "'System','Module','Menu'");
 
 		//求出来当前登录人员的身份信息.
-		String mydepts = "" + WebUser.getDeptNo() + ","; //我的部门.
-		String mystas = ""; //我的角色.
+		String mydepts = "," + WebUser.getDeptNo() + ","; //我的部门.
+		String mystas = ","; //我的角色.
 
 		DataTable mydeptsDT = DBAccess.RunSQLReturnTable("SELECT FK_Dept,FK_Station FROM Port_DeptEmpStation WHERE FK_Emp='" + getUserID() + "'");
 		for (DataRow dr : mydeptsDT.Rows)

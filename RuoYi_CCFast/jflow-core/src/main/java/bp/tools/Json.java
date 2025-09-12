@@ -13,16 +13,9 @@ import com.google.gson.stream.JsonWriter;
 import net.sf.json.JSONArray;
 import net.sf.json.JSONObject;
 
-import java.awt.geom.Arc2D;
-import java.awt.geom.Arc2D.Float;
 import java.io.IOException;
 import java.math.BigDecimal;
 import java.util.*;
-import java.util.concurrent.ExecutorService;
-import java.util.concurrent.Executors;
-import java.util.concurrent.Future;
-import java.util.concurrent.TimeUnit;
-import java.util.stream.Collectors;
 
 
 public class Json
@@ -250,37 +243,45 @@ public class Json
 	 * param ht
 	 * @return
 	 */
-	public static String ToJsonEntityModel(Hashtable ht)
-	{
-		String strs = "{";
-		Enumeration enm = ht.keys();
-		while(enm.hasMoreElements())
-		{
-			String key = (String)enm.nextElement();
-			Object val = (Object)ht.get(key);
-			if(val == null){
-				strs += "\"" + key + "\":\"\",";
-				continue;
-			}
-			if(val.getClass().equals(Integer.class)
-					|| val.getClass().equals(Long.class)
-					|| val.getClass().equals(Float.class)
-					|| val.getClass().equals(Double.class)
-					//@Todo 待验证 2023-02-15
-					|| val.getClass().equals(BigDecimal.class)){
-				strs += "\"" + key + "\":" + ht.get(key) + ",";
-			}else{
-				strs += "\"" + key + "\":\"" + ToJsonStr ( ht.get(key).toString() ) + "\",";
-			}
+    public static String ToJsonEntityModel(Hashtable ht)
+    {
+        StringBuilder sb = new StringBuilder(ht.size() * 16 + 32);
+        sb.append('{');
+        Enumeration enm = ht.keys();
+        while (enm.hasMoreElements()) {
+            String key = (String) enm.nextElement();
+            Object val = ht.get(key);
+            sb.append('"').append(escapeJsonString(key)).append('"').append(':');
 
-		}
+            if (val == null) {
+                sb.append("\"\"").append(',');
+                continue;
+            }
 
-		strs += "\"OutEnd\":\"无效参数请忽略\"";
-		strs += "}";
+            Class<?> cls = val.getClass();
+            if (cls == Integer.class || cls == Long.class || cls == BigDecimal.class) {
+                sb.append(val).append(',');
+                continue;
+            }
+            if (cls == Double.class || cls == Float.class) {
+                try {
+                    BigDecimal bd = new BigDecimal(val.toString());
+                    sb.append(bd.toPlainString()).append(',');
+                } catch (Exception e) {
+                    sb.append(val).append(',');
+                }
+                continue;
+            }
 
-		return strs;
+            // default as string
+            sb.append('"').append(ToJsonStr(val.toString())).append('"').append(',');
+        }
 
-	}
+        sb.append("\"OutEnd\":\"无效参数请忽略\"");
+        sb.append('}');
+        return sb.toString();
+
+    }
 	public static String ToJsonEntitiesNoNameModel(Hashtable ht) throws Exception {
 		DataTable dt = new DataTable();
 		dt.Columns.Add("No");
@@ -303,48 +304,167 @@ public class Json
 	 *
 	 * param table DataTable对象
 	 */
-	public static String ToJson(DataTable table)   {
-		StringBuilder jsonString = new StringBuilder("[");
-		//先给 oldName 给值.
-		for (DataColumn column : table.Columns)
-		{
-			if (column.oldColumnName==null  )
-				column.oldColumnName=column.ColumnName;
+	public static String ToJson(DataTable table) {
+		if (table == null || table.Rows.size() == 0) {
+			return "[]";
 		}
-		//定义线程大小,用多线程转换DataTable(row多时很耗时)
-		ExecutorService executorService = Executors.newFixedThreadPool(5);
+		
+		// 先给 oldName 赋值
+		for (DataColumn column : table.Columns) {
+			if (column.oldColumnName == null) {
+				column.oldColumnName = column.ColumnName;
+			}
+		}
+		
+		// 使用更高效的方式：预估容量，减少内存重分配
+		int estimatedSize = table.Rows.size() * table.Columns.size() * 20; // 粗略估算
+		StringBuilder json = new StringBuilder(estimatedSize);
+		json.append("[");
+		
+		boolean first = true;
+		for (DataRow row : table.Rows) {
+			if (!first) {
+				json.append(",");
+			}
+			json.append(convertRowToJson(table, row));
+			first = false;
+		}
+		
+		json.append("]");
+		return json.toString();
+	}
+	
+	// 重构的行转换方法：更清晰的逻辑
+	private static String convertRowToJson(DataTable table, DataRow row) {
+		StringBuilder json = new StringBuilder();
+		json.append("{");
+		
+		boolean first = true;
+		for (DataColumn column : table.Columns) {
+			if (!first) {
+				json.append(",");
+			}
+			
+			// 获取列名和值
+			String columnName = column.ColumnName;
+			Object value = row.getValue(column.oldColumnName);
+			if (DataType.IsNullOrEmpty(value)) {
+				value = row.getValue(column.ColumnName);
+			}
+			
+			// 添加键
+			json.append("\"").append(escapeJsonString(columnName)).append("\":");
+			
+			// 添加值
+			json.append(formatJsonValue(value, (Class<?>) column.DataType));
+			first = false;
+		}
+		
+		json.append("}");
+		return json.toString();
+	}
+	
+	// 统一的值格式化方法
+    private static String formatJsonValue(Object value, Class<?> dataType) {
+        if (value == null) {
+            return "\"\"";
+        }
+        // 统一空串处理：任何类型的空串都输出 ""
+        String stringValue = value.toString();
+        if (stringValue.isEmpty()) {
+            return "\"\"";
+        }
 
-		// 使用lambda表达式提交任务
-		List<Future<String>> futures = table.Rows.stream()
-				.map(item -> executorService.submit(() -> dxc(table,item)))
-				.collect(Collectors.toList());
-		// 获取结果
-		List<String> results = futures.parallelStream()
-				.map(future -> {
-					try {
-						return future.get(); // 阻塞获取每个任务的结果
-					} catch (Exception e) {
-						throw new RuntimeException(e);
-					}
-				})
-				.collect(Collectors.toList());
-		executorService.shutdown();
-		try{
-			executorService.awaitTermination(1, TimeUnit.DAYS);
-		}catch (Exception e){
-			e.printStackTrace();
+        if (dataType == String.class) {
+            return "\"" + escapeJsonString(stringValue) + "\"";
+        }
+        
+        if (dataType == Boolean.class || dataType == boolean.class) {
+            return stringValue.toLowerCase();
+        }
+        
+        if (dataType == Integer.class || dataType == int.class) {
+            return stringValue;
+        }
+        
+        if (dataType == Long.class || dataType == long.class) {
+            return "\"" + stringValue + "\""; // Long作为字符串
+        }
+        
+        if (dataType == Double.class || dataType == double.class ||
+            dataType == Float.class || dataType == float.class ||
+            dataType == float.class) {
+            // 处理浮点数，避免科学计数法
+            try {
+                BigDecimal bd = new BigDecimal(stringValue);
+                return bd.toPlainString();
+            } catch (NumberFormatException e) {
+                return "\"" + stringValue + "\"";
+            }
+        }
+        
+        if (dataType == java.util.Date.class) {
+            return "\"" + stringValue + "\"";
+        }
+        
+        // 默认处理
+        String str = stringValue;
+        if (str.equals("true") || str.equals("false")) {
+            return str;
+        }
+        
+        return "\"" + escapeJsonString(str) + "\"";
+    }
+	
+	// 统一的字符串转义方法
+	private static String escapeJsonString(String str) {
+		if (str == null || str.isEmpty()) {
+			return "";
 		}
-		results.forEach(jsonString::append);
-		return DeleteLast(jsonString.toString()) + "]";
+		
+		StringBuilder result = new StringBuilder(str.length() + 16);
+		for (int i = 0; i < str.length(); i++) {
+			char c = str.charAt(i);
+			switch (c) {
+				case '"':
+					result.append("\\\"");
+					break;
+				case '\\':
+					result.append("\\\\");
+					break;
+				case '/':
+					result.append("\\/");
+					break;
+				case '\b':
+					result.append("\\b");
+					break;
+				case '\f':
+					result.append("\\f");
+					break;
+				case '\n':
+					result.append("\\n");
+					break;
+				case '\r':
+					result.append("\\r");
+					break;
+				case '\t':
+					result.append("\\t");
+					break;
+				default:
+					result.append(c);
+					break;
+			}
+		}
+		return result.toString();
 	}
 	//处理DataRow 转json
 	private static String dxc(DataTable table,DataRow drc){
-		StringBuilder jsonString = new StringBuilder("");
-		jsonString.append("{");
+        StringBuilder jsonString = new StringBuilder();
+        jsonString.append('{');
 
 		for (DataColumn column : table.Columns)
 		{
-			jsonString.append("\"" +  column.ColumnName + "\":");
+            jsonString.append('"').append(escapeJsonString(column.ColumnName)).append('"').append(':');
 
 			Object obj = drc.getValue(column.oldColumnName);
 
@@ -353,14 +473,13 @@ public class Json
 				obj = drc.getValue(column.ColumnName);	//解决构造tabele的问题.
 				if (obj==null)
 				{
-					jsonString.append("\"\",");
+                    jsonString.append("\"\",");
 					continue;
 				}
 			}
 			if (column.DataType == Integer.class
 					|| column.DataType == Long.class
 					|| column.DataType == long.class
-					|| column.DataType == Arc2D.Float.class
 					|| column.DataType == java.lang.Float.class
 					|| column.DataType == float.class
 					|| column.DataType == Double.class
@@ -369,14 +488,24 @@ public class Json
 			{
 				if(obj.equals(""))
 					jsonString.append("\"\",");
-				else
-
+				else {
 					//Long型测试 问题待定
 					if( column.DataType == Long.class
 							|| column.DataType == long.class)
-						jsonString.append("\"" + obj.toString() + "\",");
-					else
-						jsonString.append("" + obj.toString() + ",");
+                        jsonString.append('"').append(obj.toString()).append('"').append(',');
+					else if (column.DataType == Double.class || column.DataType == double.class
+							|| column.DataType == java.lang.Float.class || column.DataType == float.class
+							|| column.DataType == float.class) {
+						// 处理浮点数，避免科学计数法
+						try {
+							BigDecimal bd = new BigDecimal(obj.toString());
+                        jsonString.append(bd.toPlainString()).append(',');
+						} catch (NumberFormatException e) {
+                        jsonString.append(obj.toString()).append(',');
+						}
+					} else
+                    jsonString.append(obj.toString()).append(',');
+				}
 				continue;
 			}
 
@@ -384,18 +513,18 @@ public class Json
 			String str=obj.toString();
 			if (str.equals("true") || str.equals("false"))
 			{
-				jsonString.append(str + ",");
+                jsonString.append(str).append(',');
 				continue;
 			}else{
 
-				jsonString.append("\"" + ToJsonStr(str) + "\",");
+                jsonString.append('"').append(ToJsonStr(str)).append('"').append(',');
 				continue;
 			}
 
 
 		}
-		jsonString = new StringBuilder(DeleteLast(jsonString.toString()) + "},");
-		return jsonString.toString();
+        jsonString = new StringBuilder(DeleteLast(jsonString.toString())).append("},");
+        return jsonString.toString();
 	}
 
 
@@ -637,7 +766,8 @@ public class Json
 	 @return isUpperColumn
 	 */
 	public static String DataTableToJson(DataTable dt, boolean isUpperColumn) throws Exception {
-		StringBuilder jsonString = new StringBuilder();
+        int estimatedSize = Math.max(32, dt.Rows.size() * Math.max(1, dt.Columns.size()) * 20);
+        StringBuilder jsonString = new StringBuilder(estimatedSize);
 		if (dt.Rows.size() == 0)
 		{
 			jsonString.append("[]");
@@ -690,7 +820,7 @@ public class Json
 
 				Object type = dt.Columns.get(j).getDataType();
 
-				jsonString.append("\"" + strKey + "\":");
+                jsonString.append('"').append(escapeJsonString(strKey)).append('"').append(':');
 				strValue = StringFormat(strValue, type);
 
 				if (j < dt.Columns.size() - 1)
@@ -747,6 +877,19 @@ public class Json
 		if (str.length() == 0)
 		{
 			return  "\"\"";
+		}
+		
+		// 处理可能的科学计数法问题
+		if (type == Double.class || type == double.class || type == Float.class || type == float.class) {
+			try {
+				// 检查是否包含科学计数法标记
+				if (str.contains("E") || str.contains("e")) {
+					BigDecimal bd = new BigDecimal(str);
+					return bd.toPlainString();
+				}
+			} catch (Exception e) {
+				// 如果转换失败，返回原值
+			}
 		}
 
 		return str;

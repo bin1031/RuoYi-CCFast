@@ -168,11 +168,10 @@ public class WF_CCForm extends bp.difference.handler.DirectoryPageBase {
                 String trackID = this.GetRequestVal("TrackID");
                 if (DataType.IsNullOrEmpty(trackID) == false) {
                     //根据TrackID从Sys_FrmDBVer表中获取历史数据
-                    FrmDBVers vers = new FrmDBVers();
-                    int i = vers.RetrieveByLike(FrmDBVerAttr.TrackIDs, "%," + trackID + ",%");
-                    if (i > 0)
-                    {
-                        String athStr = DBAccess.GetBigTextFromDB("Sys_FrmDBVer", "MyPK", ((FrmDBVer)vers.get(0)).getMyPK(), "FrmAthDB");
+                    FrmDBVer ver = new FrmDBVer();
+                    int i = ver.Retrieve(FrmDBVerAttr.TrackID, trackID);
+                    if (i == 1){
+                        String athStr = DBAccess.GetBigTextFromDB("Sys_FrmDBVer", "MyPK", ver.getMyPK(), "FrmAthDB");
                         DataSet athDS = bp.tools.Json.ToDataSet(athStr);
                         athDt = athDS.GetTableByName(athDesc.getNoOfObj());
                         athDt.TableName = "DBAths";
@@ -4396,7 +4395,7 @@ public class WF_CCForm extends bp.difference.handler.DirectoryPageBase {
                     }
                 }
 
-                if (!(attachPk.contains("AthMDtl") == true || athDesc.GetParaBoolen("IsDtlAth") == true  ||attachPk.contains("CongBiao")))
+                if (!(attachPk.contains("AthMDtl") == true || athDesc.GetParaBoolen("IsDtlAth") == true || attachPk.contains("CongBiao")) )
                 {
                     pkVal = Dev2Interface.GetAthRefPKVal(this.getWorkID(), this.getPWorkID(), this.getFID(), this.getNodeID(), this.getFrmID(), athDesc);
                 }
@@ -6990,7 +6989,7 @@ public class WF_CCForm extends bp.difference.handler.DirectoryPageBase {
      */
     public final String FrmDBVer_GenerVerByFrmID() throws Exception {
         FrmDBVers dbVers = new FrmDBVers();
-        dbVers.Retrieve("RefPKVal", this.getWorkID(), "FrmID", this.getFrmID());
+        dbVers.Retrieve("RefPKVal", this.getWorkID(), "FrmID", this.getFrmID(),"IsChange",1);
         if (dbVers.size() == 0)
             return "err@错误没有生成版本.";
 
@@ -7015,7 +7014,68 @@ public class WF_CCForm extends bp.difference.handler.DirectoryPageBase {
         // 将JSON对象转换为字符串并返回
         return bp.tools.Json.ToJson(ht);
     }
+
+    public String FrmDBVer_CompareAll() throws Exception {
+        DataSet ds = new DataSet();
+        FrmDBVers vers = new FrmDBVers();
+        vers.Retrieve("RefPKVal", this.getWorkID(),"FrmID",this.getFrmID(), "RDT");
+        DataTable dt = vers.ToDataTableField("Sys_FrmDBVer");
+        dt.Columns.Add("FrmDB");
+        dt.Columns.Add("FrmDtlDB");
+        dt.Columns.Add("FrmAthDB");
+        for(DataRow dr : dt.Rows){
+        dr.setValue("FrmDB",DBAccess.GetBigTextFromDB("Sys_FrmDBVer", "MyPK", dr.getValue("MyPK").toString(), "FrmDB"));
+        dr.setValue("FrmDtlDB",DBAccess.GetBigTextFromDB("Sys_FrmDBVer", "MyPK", dr.getValue("MyPK").toString(), "FrmDtlDB"));
+        dr.setValue("FrmAthDB",DBAccess.GetBigTextFromDB("Sys_FrmDBVer", "MyPK", dr.getValue("MyPK").toString(), "FrmAthDB"));
+    }
+        ds.Tables.add(dt);
+        MapAttrs attrs = new MapAttrs();
+        attrs.Retrieve(MapAttrAttr.FK_MapData, this.getFrmID(), MapAttrAttr.UIVisible, 1, MapAttrAttr.Idx);
+        ds.Tables.add(attrs.ToDataTableField("Sys_MapAttr"));
+
+        MapDtls mapDtls = new MapDtls();
+        mapDtls.Retrieve(MapDtlAttr.FK_MapData, this.getFrmID(), MapDtlAttr.FK_Node, 0);
+        ds.Tables.add(mapDtls.ToDataTableField("Sys_MapDtl"));
+
+        FrmAttachments aths = new FrmAttachments();
+        aths.Retrieve(FrmAttachmentAttr.FK_MapData, this.getFrmID(), FrmAttachmentAttr.FK_Node, 0);
+        ds.Tables.add(aths.ToDataTableField("Sys_FrmAttachment"));
+
+        return bp.tools.Json.ToJson(ds);
+    }
     ///#endregion 章节表单.
 
+    public String CheckDataConsistency() throws Exception {
+        GEEntityOID en = new GEEntityOID(this.getFrmID());
+        en.setOID(this.getWorkID());
+        en.RetrieveFromDBSources();
+        String jsonStr = this.GetRequestVal("JSON");
+        JSONObject json = JSONObject.fromObject(jsonStr);
+        int version = en.GetParaInt("Version", 0);
+        String atParaString = json.get("AtPara") != null ? json.get("AtPara").toString() : "";
+        if (DataType.IsNullOrEmpty(atParaString) == false)
+        {
+            AtPara atPara = new AtPara(atParaString);
+            int curVersion = atPara.GetValIntByKey("Version", 0);
+            String empNo = en.GetParaString("SaveEmpNo");
+            String saveDateTime = en.GetParaString("SaveDateTime");
+            //版本不一致并且不是当前人最后提交
+            if (version != curVersion && empNo.equals(WebUser.getNo()) == false)
+            {
+                //比对数据和当前的数据是否有发生变化
+                String flowFields = bp.wf.Glo.getFlowFields();
+                for(String key : en.getRow().keySet())
+                {
+                    if (flowFields.contains("," + key + ","))
+                        continue;
+                    if (en.GetValByKey(key).equals(json.get(key)))
+                        continue;
+                    return "数据一致性出现问题,处理人[" + atPara.GetValStrByKey("SaveEmpName") + "]在" + saveDateTime + "已经保存数据";
+
+                }
+            }
+        }
+        return "比对完成";
+    }
 
 }

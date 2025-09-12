@@ -1002,7 +1002,7 @@ public class MapExt extends EntityMyPK
 				AtPara ap = new AtPara(paras);
 				return sf.GenerDataOfJsonExt(ap.getHisHT());
 			}
-			throw new Exception("err@字典[" + sql + "]不存在.");
+			//throw new Exception("err@字典[" + sql + "]不存在.");
 		}
 
 		if (this.getDBType().equals("0") == false)
@@ -1602,6 +1602,7 @@ public class MapExt extends EntityMyPK
 		exp = exp.replace("@WebUser.DeptNo;", WebUser.getDeptNo());
 		exp = exp.replace("@WebUser.OrgNo;", WebUser.getOrgNo());
 		exp = exp.replace("@WebUser.OrgName;", WebUser.getOrgName());
+		exp = exp.replace("@WebUser.Token;", WebUser.getToken());
 
 
 		// 替换没有 ; 的 .
@@ -1613,6 +1614,7 @@ public class MapExt extends EntityMyPK
 		exp = exp.replace("@WebUser.DeptNo", WebUser.getDeptNo());
 		exp = exp.replace("@WebUser.OrgNo", WebUser.getOrgNo());
 		exp = exp.replace("@WebUser.OrgName", WebUser.getOrgName());
+		exp = exp.replace("@WebUser.Token", WebUser.getToken());
 
 		if (exp.contains("@") == false)
 		{

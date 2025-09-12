@@ -676,12 +676,13 @@ public class CCFormAPI extends Dev2Interface
 				qo.addAnd();
 				qo.AddWhere(strs[0], strs[1]);
 			}
-			qo.addOrderBy("Idx");
+
 			//排序.
 			if (DataType.IsNullOrEmpty(dtl.getOrderBySQLExp()) == false) {
 				qo.addOrderByExp(dtl.getOrderBySQLExp());
+			}else{
+				qo.addOrderBy("OID,Idx");
 			}
-
 
 			//从表
 			DataTable dtDtl = qo.DoQueryToTable();
@@ -1411,7 +1412,7 @@ public class CCFormAPI extends Dev2Interface
 
 		//查询使用的workId
 		String ctrlWayId = "";
-		if (FK_FrmAttachment.contains("AthMDtl") == true || athDesc.GetParaBoolen("IsDtlAth") == true || athDesc.getFrmID().startsWith("TS.") ||FK_FrmAttachment.contains("CongBiao") == true )
+		if (FK_FrmAttachment.contains("AthMDtl") == true || athDesc.GetParaBoolen("IsDtlAth") == true || athDesc.getFrmID().startsWith("TS.") || athDesc.getMyPK().contains("CongBiao"))
 		{
 			ctrlWayId = pkval;
 		}
@@ -1795,10 +1796,10 @@ public class CCFormAPI extends Dev2Interface
 			//获取历史数据
 			if(DataType.IsNullOrEmpty(trackID) == false){
 				//根据TrackID从Sys_FrmDBVer表中获取历史数据
-				FrmDBVers vers = new FrmDBVers();
-				int i = vers.RetrieveByLike(FrmDBVerAttr.TrackIDs, "%,"+trackID+",%");
-				if (i>0){
-					String dtlStr = DBAccess.GetBigTextFromDB("Sys_FrmDBVer", "MyPK", ((FrmDBVer)vers.get(0)).getMyPK(), "FrmDtlDB");
+				FrmDBVer ver = new FrmDBVer();
+				int i = ver.Retrieve(FrmDBVerAttr.TrackID, trackID);
+				if (i == 1){
+					String dtlStr = DBAccess.GetBigTextFromDB("Sys_FrmDBVer", "MyPK", ver.getMyPK(), "FrmDtlDB");
 					DataSet dtlDS = bp.tools.Json.ToDataSet(dtlStr);
 					dtDtl = dtlDS.GetTableByName(dtl.getNo());
 				}

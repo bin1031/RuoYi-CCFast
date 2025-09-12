@@ -332,17 +332,34 @@ public class WorkNodePlus
 			ps.Add("FrmID", nd.getNodeFrmID(), false);
 			ps.Add("RefPKVal", String.valueOf(track.getWorkID()), false);
 			ver = DBAccess.RunSQLReturnValInt(ps, 0);
+			MapData md = nd.getMapData();
 			if (fn.getFrmSln() == FrmSln.Readonly)
 			{
 				if(ver!=0){
-					FrmDBVer frmDBVer  = new FrmDBVer();
-					frmDBVer.Retrieve("FrmID",nd.getNodeFrmID(),"RefPKVal", String.valueOf(track.getWorkID()),"FrmVer",ver);
-					frmDBVer.setTrackIDs(frmDBVer.getTrackIDs()+track.getMyPK()+",");
-					frmDBVer.Update();
+					FrmDBVer frmDBVer = new FrmDBVer();
+					frmDBVer.Retrieve("FrmID", nd.getNodeFrmID(), "RefPKVal", track.getWorkID(), "FrmVer", ver);
+					String mypk = frmDBVer.getMyPK();
+					frmDBVer.SetValByKey("NodeID",nd.getNodeID());
+					frmDBVer.SetValByKey("NodeName", nd.getName());
+					frmDBVer.setRecNo(WebUser.getNo());
+					frmDBVer.setRecName(WebUser.getName());
+					frmDBVer.setTrackID(track.getMyPK());
+					frmDBVer.SetValByKey("IsChange",0);
+					frmDBVer.setMyPK("");
+					frmDBVer.Insert();
+					DBAccess.SaveBigTextToDB(DBAccess.GetBigTextFromDB("Sys_FrmDBVer", "MyPK", mypk, "FrmDB"), "Sys_FrmDBVer", "MyPK", frmDBVer.getMyPK(), "FrmDB");
+					DBAccess.SaveBigTextToDB(DBAccess.GetBigTextFromDB("Sys_FrmDBVer", "MyPK", mypk, "FrmDtlDB"), "Sys_FrmDBVer", "MyPK", frmDBVer.getMyPK(), "FrmDtlDB");
+					DBAccess.SaveBigTextToDB(DBAccess.GetBigTextFromDB("Sys_FrmDBVer", "MyPK", mypk, "FrmAthDB"), "Sys_FrmDBVer", "MyPK", frmDBVer.getMyPK(), "FrmAthDB");
+					if (md.getHisFrmType() == FrmType.VSTOForExcel || md.getHisFrmType() == FrmType.VSTOForWord)
+					{
+						//保存文件
+						byte[] bty = DBAccess.GetByteFromDB("Sys_FrmDBVer", "MyPK", mypk, MapDataAttr.VSTOExcelFile);
+						DBAccess.SaveBytesToDB(bty, "Sys_FrmDBVer", "MyPK", frmDBVer.getMyPK(), MapDataAttr.VSTOExcelFile);
+					}
 				}
 				return;
 			}
-			MapData md = nd.getMapData();
+
 			//获取版本号
 			ver = ver == 0 ? 1 : ver + 1;
 
@@ -401,10 +418,27 @@ public class WorkNodePlus
 					ps.Add("RefPKVal", String.valueOf(track.getWorkID()), false);
 					ver = DBAccess.RunSQLReturnValInt(ps, 0);
 					if(ver!=0){
-						FrmDBVer frmDBVer  = new FrmDBVer();
-						frmDBVer.Retrieve("FrmID",fn.getFrmID(),"RefPKVal", String.valueOf(track.getWorkID()),"FrmVer",ver);
-						frmDBVer.setTrackIDs(frmDBVer.getTrackIDs()+track.getMyPK()+",");
-						frmDBVer.Update();
+						FrmDBVer frmDBVer = new FrmDBVer();
+						frmDBVer.Retrieve("FrmID", fn.getFrmID(), "RefPKVal", track.getWorkID(), "FrmVer", ver);
+						MapData mapData = new MapData(fn.getFrmID());
+						String mypk = frmDBVer.getMyPK();
+						frmDBVer.SetValByKey("NodeID",nd.getNodeID());
+						frmDBVer.SetValByKey("NodeName", nd.getName());
+						frmDBVer.setRecNo(WebUser.getNo());
+						frmDBVer.setRecName(WebUser.getName());
+						frmDBVer.setTrackID(track.getMyPK());
+						frmDBVer.SetValByKey("IsChange",0);
+						frmDBVer.setMyPK("");
+						frmDBVer.Insert();
+						DBAccess.SaveBigTextToDB(DBAccess.GetBigTextFromDB("Sys_FrmDBVer", "MyPK", mypk, "FrmDB"), "Sys_FrmDBVer", "MyPK", frmDBVer.getMyPK(), "FrmDB");
+						DBAccess.SaveBigTextToDB(DBAccess.GetBigTextFromDB("Sys_FrmDBVer", "MyPK", mypk, "FrmDtlDB"), "Sys_FrmDBVer", "MyPK", frmDBVer.getMyPK(), "FrmDtlDB");
+						DBAccess.SaveBigTextToDB(DBAccess.GetBigTextFromDB("Sys_FrmDBVer", "MyPK", mypk, "FrmAthDB"), "Sys_FrmDBVer", "MyPK", frmDBVer.getMyPK(), "FrmAthDB");
+						if (mapData.getHisFrmType() == FrmType.VSTOForExcel || mapData.getHisFrmType() == FrmType.VSTOForWord)
+						{
+							//保存文件
+							byte[] bty = DBAccess.GetByteFromDB("Sys_FrmDBVer", "MyPK", mypk, MapDataAttr.VSTOExcelFile);
+							DBAccess.SaveBytesToDB(bty, "Sys_FrmDBVer", "MyPK", frmDBVer.getMyPK(), MapDataAttr.VSTOExcelFile);
+						}
 					}
 					continue;
 				}
@@ -501,7 +535,9 @@ public class WorkNodePlus
 		{
 			String dtlRefPKVal = bp.wf.Dev2Interface.GetDtlRefPKVal(gwf.getWorkID(), gwf.getPWorkID(), gwf.getFID(), nodeId, dtl.getFrmID(), dtl);
 			dt = CCFormAPI.GetDtlInfo(dtl, null, dtlRefPKVal);
-			dt.TableName = dtl.getPTable();
+			String tableName = dtl.getAlias();
+			if (DataType.IsNullOrEmpty(tableName)) tableName = dtl.getNo();
+			dt.TableName = tableName;
 			ds.Tables.add(dt);
 		}
 		return Json.ToJson(ds);
@@ -768,7 +804,7 @@ public class WorkNodePlus
 			{
 				continue;
 			}
-			mainTable += "\"" + keyOfEn + "\":\"" + rpt.GetValStrByKey(keyOfEn) + "\",";
+			mainTable += "\"" + keyOfEn + "\":\"" + bp.tools.Json.ToJsonStr(rpt.GetValStrByKey(keyOfEn)) + "\",";
 		}
 		mainTable += "\"oid\":\"" + workID + "\"";
 		mainTable += "}";
@@ -792,13 +828,14 @@ public class WorkNodePlus
 			String dtlKeys = "";
 			//从表附件
 			String dtlAths = "[";
-			String dtlAth = "";
+
 
 			MapAttrs dtlAttrs = new MapAttrs(dtlNo);
 			GEDtls geDtls = new GEDtls(dtlNo);
 			geDtls.Retrieve(GEDtlAttr.RefPK, workID, null);
 			for (GEDtl geDtl : geDtls.ToJavaList())
 			{
+				String dtlAth = "";
 				dtlKeys = "{";
 				for (MapAttr attr : dtlAttrs.ToJavaList())
 				{
@@ -815,7 +852,7 @@ public class WorkNodePlus
 					{
 						continue;
 					}
-					dtlKeys += "\"" + keyOfEn + "\":\"" + geDtl.GetValByKey(keyOfEn) + "\",";
+					dtlKeys += "\"" + keyOfEn + "\":\"" + bp.tools.Json.ToJsonStr(geDtl.GetValStrByKey(keyOfEn)) + "\",";
 				}
 				if (!DataType.IsNullOrEmpty(dtlKeys))
 				{

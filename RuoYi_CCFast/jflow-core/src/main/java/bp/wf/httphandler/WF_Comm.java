@@ -6,7 +6,6 @@ import bp.ccfast.ccmenu.Module;
 import bp.ccfast.ccmenu.MySystem;
 import bp.ccfast.ccmenu.MySystemAttr;
 import bp.da.*;
-import bp.da.DataTableConvertJson;
 import bp.difference.StringHelper;
 import bp.difference.handler.CommonFileUtils;
 import bp.difference.handler.CommonUtils;
@@ -36,7 +35,6 @@ import java.math.*;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.regex.Pattern;
 import java.util.stream.Collectors;
-import java.util.stream.Stream;
 
 import bp.en.Map;
 import bp.wf.Glo;
@@ -44,8 +42,6 @@ import bp.difference.*;
 import bp.wf.template.FlowSort;
 import bp.wf.template.FlowSortAttr;
 import bp.wf.template.SysFormTree;
-import bp.wf.template.frm.MapFrmExcel;
-import com.aspose.words.FieldNext;
 import net.sf.json.JSONObject;
 import org.springframework.web.multipart.MultipartFile;
 import org.springframework.web.multipart.MultipartHttpServletRequest;
@@ -2152,7 +2148,9 @@ aaa	 @return
 	/// <returns></returns>
 	public String GetFrmVstoFile() throws Exception {
 
-		MapData md = new MapData(this.getFrmID());
+		String frmID = this.getFrmID();
+		long workId = this.getWorkID();
+		MapData md = new MapData(frmID);
 		String frmDBVer = this.GetRequestVal("FrmDBVer");
 		String fileName = "";
 		String frmVSTOTemplateFilePath = "";
@@ -2169,14 +2167,10 @@ aaa	 @return
 			return frmVSTOTemplateFilePath;
 		}
 
-		String frmID = this.GetRequestVal("frmID");
 		if(DataType.IsNullOrEmpty(frmID)){
 			return "err@参数不能为空";
 		}
 		RefObject<byte[]> bytes = new RefObject<>(null);
-
-		int workId = this.GetValIntFromFrmByKey("workId");
-
 
 		md.ExcelGenerFile(workId+"", bytes, MapDataAttr.VSTOExcelFile);
 

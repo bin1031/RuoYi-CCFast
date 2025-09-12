@@ -128,6 +128,8 @@ public class Collection extends EntityNoName
 
 		//是否启用？
 		map.AddBoolean(CollectionAttr.IsEnable, true, "是否启用？", true, true, true);
+		map.AddBoolean(CollectionAttr.IsZD, false, "是否折叠?", true, true, true);
+
 		map.AddTBInt(CollectionAttr.Idx, 0, "Idx", true, false);
 
 		map.AddDDLSysEnum(MethodAttr.RefMethodType, 0, "页面打开方式", true, true, "RefMethodTypeLink", "@0=模态窗口打开@1=新窗口打开@2=右侧窗口打开@4=转到新页面");

@@ -11025,7 +11025,12 @@ public class Dev2Interface {
             }
 
             ///#endregion 赋值.
-
+            //#region 确保数据一致性
+            wk.SetPara("Version", wk.GetParaInt("Version", 0) + 1);
+            wk.SetPara("SaveEmpNo", WebUser.getNo());
+            wk.SetPara("SaveEmpName", WebUser.getName());
+            wk.SetPara("SaveDateTime", DataType.getCurrentDateTimess());
+            //#endregion 确保数据一致性
             wk.setRec(WebUser.getNo());
             wk.SetValByKey(GERptAttr.FK_Dept, WebUser.getDeptNo());
             ExecEvent.DoFrm(nd.getMapData(), EventListFrm.SaveBefore, wk);
@@ -11246,7 +11251,7 @@ public class Dev2Interface {
 
 
             ///#region 更新发送参数.
-            if (htWork != null) {
+            if (htWork != null && Glo.isEnableTrackRec() == true) {
                 String paras = "";
                 for (Object key : htWork.keySet()) {
                     Object val = htWork.get(key);
@@ -11255,7 +11260,7 @@ public class Dev2Interface {
                     paras += "@" + key + "=" + val.toString();
                 }
 
-                if (DataType.IsNullOrEmpty(paras) == false && Glo.isEnableTrackRec() == true) {
+                if (DataType.IsNullOrEmpty(paras) == false) {
                     String dbstr = SystemConfig.getAppCenterDBVarStr();
                     Paras ps = new Paras();
                     ps.SQL = "UPDATE WF_GenerWorkerlist SET AtPara=" + dbstr + "Paras WHERE WorkID=" + dbstr + "WorkID AND FK_Node=" + dbstr + "FK_Node";
@@ -11302,7 +11307,7 @@ public class Dev2Interface {
                 }
             } else {
                 if (htWork.get("AtPara") != null && DataType.IsNullOrEmpty(htWork.get("AtPara").toString()) == false)
-                    DBAccess.RunSQL("UPDATE " + nd.getHisFlow().getPTable() + " SET AtPara='" + htWork.get("AtPara") + "' WHERE OID=" + wk.getOID());
+                    DBAccess.RunSQL("UPDATE " + nd.getHisFlow().getPTable() + " SET AtPara='" + wk.GetValStringByKey("AtPara") + "' WHERE OID=" + wk.getOID());
             }
             //获取表单树的数据
             bp.wf.WorkNode workNode = new WorkNode(workID, gwf.getNodeID());
@@ -14526,10 +14531,6 @@ public class Dev2Interface {
             athCtrlWay = AthCtrlWay.WorkID;
         }
 
-        //异表单子线程
-        if(nd.getHisRunModel()==RunModel.SubThreadUnSameWorkID){
-            athCtrlWay=athCtrlWay.WorkID;
-        }
         //单表单
         else if (nd.getHisFormType() == NodeFormType.RefOneFrmTree) {
             switch (fn.getWhoIsPK()) {

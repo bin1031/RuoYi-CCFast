@@ -75,7 +75,7 @@ public class HttpConnectionManager {
             RequestConfig requestConfig = RequestConfig.custom()
                     .setCookieSpec(CookieSpecs.STANDARD)
                     .setConnectTimeout(5000)
-                    .setSocketTimeout(30000)
+                    .setSocketTimeout(500000)
                     .setConnectionRequestTimeout(5000)
                     .build();
             httpClient = HttpClients.custom()

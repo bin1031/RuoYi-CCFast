@@ -49,10 +49,10 @@ public class WF_MyView extends bp.difference.handler.DirectoryPageBase
 			return "";
 		}
 		//根据TrackID从Sys_FrmDBVer表中获取历史数据
-		FrmDBVers vers = new FrmDBVers();
-		int i = vers.RetrieveByLike(FrmDBVerAttr.TrackIDs, "%,"+trackID+",%");
-		if (i >0){
-			String mainData = DBAccess.GetBigTextFromDB("Sys_FrmDBVer", "MyPK", ((FrmDBVer)vers.get(0)).getMyPK(), "FrmDB");
+		FrmDBVer ver = new FrmDBVer();
+		int i = ver.Retrieve(FrmDBVerAttr.TrackID, trackID);
+		if (i == 1){
+			String mainData = DBAccess.GetBigTextFromDB("Sys_FrmDBVer", "MyPK", ver.getMyPK(), "FrmDB");
 			return mainData;
 		}
 		return "";
