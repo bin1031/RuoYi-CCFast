@@ -1622,6 +1622,8 @@ public class FlowCheckError
 
 		///#region 尾后处理.
 		GERpt gerpt = this.getHisGERpt();
+		gerpt.set_enMap(null);
+		Cache.SetMap(gerpt.getRptName(),null);
 		gerpt.CheckPhysicsTable(); //让报表重新生成.
 
 		if (bp.difference.SystemConfig.getAppCenterDBType() == DBType.HGDB || DBAccess.getAppCenterDBType() == DBType.UX)

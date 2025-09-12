@@ -1,0 +1,9 @@
+var G=Object.defineProperty;var l=(i,r,t)=>r in i?G(i,r,{enumerable:!0,configurable:!0,writable:!0,value:t}):i[r]=t;var m=(i,r,t)=>l(i,typeof r!="symbol"?r+"":r,t);var n=(i,r,t)=>new Promise((s,e)=>{var h=o=>{try{a(t.next(o))}catch(p){e(p)}},u=o=>{try{a(t.throw(o))}catch(p){e(p)}},a=o=>o.done?s(o.value):Promise.resolve(o.value).then(h,u);a((t=t.apply(i,r)).next())});import{b5 as c}from"./entry/index-Buhqu8bR-1757646854002.js";import{EnCfg as f}from"./EnCfg-DShtjubu.js";import{PageBaseGroupEdit as y}from"./PageBaseGroupEdit-BOIRpTjj.js";import"./vue-DIUZ-5Ar.js";import"./antd-CT8yTubd.js";import"./GL_UIContralSetting-BjC2l5fP.js";import"./PageBaseGenerList-SQ5aJytx.js";import"./FrmAttachment-DsaHlMeA.js";import"./AttrString-mOc925wz.js";import"./AttrNum-DOQf7O6t.js";import"./EnSearchCol-Czx4E6-2.js";import"./MapExt-BovfQ7TZ.js";import"./DBRole-iWinnC__.js";import"./Help-D0bDMZWg.js";class k extends y{constructor(){super("GPE_HideAttr");m(this,"Desc0",`
+  #### 帮助
+   - 显示所有的字段.
+   - 这些列是按照实体的Attr是否可见与顺序决定的.
+`);m(this,"Desc1",`
+  #### 帮助
+  - 隐藏指定的字段.
+  - 选择的字段将会被隐藏.
+  `);this.PageTitle="隐藏字段"}Init(){return n(this,null,function*(){this.KeyOfEn=this.GetRequestVal("KeyOfEn");const t=this.GetRequestVal("SaveToAttr");this.entity=new f,this.AddGroup("A","隐藏字段"),this.Blank("0","不隐藏",this.Desc0),this.SelectItemsByGroupList("1","隐藏指定的字段",this.Desc1,!0,yield this.GenerGroups(),yield this.GenerAttrs(),t)})}GenerGroups(){return n(this,null,function*(){const s=(yield c.GetEn(this.PKVal))._enMap.attrs.groups.map(e=>({Name:e.key,No:e.name}));return JSON.stringify(s)})}GenerAttrs(){return n(this,null,function*(){const s=(yield c.GetEn(this.PKVal))._enMap.attrs.filter(e=>!!e.UIVisible).map(e=>({Name:e.Desc,No:e.Key,GroupNo:e.GroupName}));return JSON.stringify(s)})}AfterSave(t,s){if(t==s)throw new Error("Method not implemented.")}BtnClick(t,s,e){if(t==s||t===e)throw new Error("Method not implemented.")}}export{k as GPE_HideAttr};

@@ -246,7 +246,7 @@ public class EmailToOutLookCalendarUtils {
 
 			message.setRecipients(Message.RecipientType.CC, tos);
 			message.setSubject(messageInfo.getSubject());
-			message.setText(messageInfo.getBodyMessage());
+			message.setContent(messageInfo.getBodyMessage(), "text/html; charset=utf-8"); // 展示html页面格式
 			Transport.send(message);
 
 		} catch (Exception e) {
