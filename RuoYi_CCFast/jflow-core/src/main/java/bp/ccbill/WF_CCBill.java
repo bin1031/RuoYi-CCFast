@@ -2763,7 +2763,7 @@ public class WF_CCBill extends bp.difference.handler.DirectoryPageBase {
             row.setValue("UIBindKey", attr.getUIBindKey());
             row.setValue("AtPara", attr.GetValStringByKey("AtPara"));
             row.setValue("IsRichText", attr.getTextModel() == 3 ? 1 : 0);
-            row.setValue("MyFieldType", attr.getLGType());
+            row.setValue("MyFieldType", attr.getLGType().getValue());
             row.setValue("Tag2", attr.GetValStringByKey("Tag2"));
             MapExt mapext = mapextList.stream().filter(m -> m.GetValByKey(MapExtAttr.AttrOfOper).equals(attr.getKeyOfEn()) && !m.getDoWay().equals("0") && m.GetValByKey(MapExtAttr.ExtType).equals("FieldPopShowDtl")).findFirst().orElse(null);
 
