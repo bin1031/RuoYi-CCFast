@@ -67,13 +67,7 @@ public class WorkNodePlus
 		String empNo="";
 		for (DataRow dr : dt.Rows)
 		{
-
 			String fk_emp = dr.getValue(0).toString();
-			if(empNo.contains(fk_emp+",")){
-				continue;
-			}else{
-				empNo+=fk_emp+",";
-			}
 			if (currWN.ItIsHaveSubThreadGroupMark == true)
 			{
 				/*如果有分组 Mark ,就不处理重复人员的问题.*/
@@ -82,72 +76,52 @@ public class WorkNodePlus
 			{
 				// 处理人员重复的，不然会导致generworkerlist的pk错误。
 				if (myemps.indexOf("@" + fk_emp + ",") != -1)
-				{
 					continue;
-				}
 				myemps += "@" + fk_emp + ",";
 			}
-
-
-				///#region 增加存储的优先级，防止数据库根据FK_Emp的人员编码自动排序，导致查询的结果和接收人的先后顺序不一致
+			///#region 增加存储的优先级，防止数据库根据FK_Emp的人员编码自动排序，导致查询的结果和接收人的先后顺序不一致
 			idx++;
+			wl = new GenerWorkerList();
 			wl.setIdx(idx);
-
-				///#endregion
-
-
-				///#region 根据记忆是否设置该操作员可用与否。
+			///#region 根据记忆是否设置该操作员可用与否。
 			if (rm != null)
 			{
+				/*如果是空的.*/
 				if (Objects.equals(rm.getObjs(), ""))
 				{
-					/*如果是空的.*/
 					wl.setItIsEnable(true);
 				}
 				else
 				{
 					if (rm.getObjs().contains("@" + fk_emp + "@") == true)
-					{
 						wl.setItIsEnable(true); // 如果包含，就说明他已经有了
-					}
 					else
-					{
 						wl.setItIsEnable(false);
-					}
 				}
 			}
 			else
 			{
 				wl.setItIsEnable(false);
 			}
-
-				///#endregion 根据记忆是否设置该操作员可用与否。
-
+			///#endregion 根据记忆是否设置该操作员可用与否。
 			wl.setNodeID(toNodeId);
 			wl.setEmpNo(fk_emp);
 			wl.setFlowNo(town.getHisNode().getFlowNo());
-			if (dt.Columns.size() == 3 && currWN.ItIsHaveSubThreadGroupMark)
+			if (currWN.ItIsHaveSubThreadGroupMark)
 			{
 				//设置分组信息.
 				Object val = dr.getValue(2);
 				if (val == null)
-				{
 					throw new RuntimeException(bp.wf.Glo.multilingual("@分组标志不能为空。", "WorkNode", "empty_group_tags", new String[0]));
-				}
 
 				if (DataType.IsNullOrEmpty(val.toString()))
-				{
 					throw new RuntimeException(bp.wf.Glo.multilingual("@分组标志不能为空。", "WorkNode", "empty_group_tags", new String[0]));
-				}
-
 				wl.setGroupMark(val.toString());
 				if (dt.Columns.size()== 4 && town.getHisNode().getHisFormType() == NodeFormType.SheetAutoTree)
 				{
 					wl.setFrmIDs(dr.getValue(3).toString());
 					if (DataType.IsNullOrEmpty(dr.getValue(3).toString()))
-					{
 						throw new RuntimeException(bp.wf.Glo.multilingual("@接收人数据源不正确,表单IDs不能为空。", "WorkNode", "invalid_receiver_data_source", new String[0]));
-					}
 				}
 			}
 

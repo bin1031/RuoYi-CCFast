@@ -1456,7 +1456,10 @@ public class CCFormAPI extends Dev2Interface
 			//流程处理
 			if(FK_FrmAttachment.startsWith("ND")){
 				qo.AddWhere(FrmAttachmentDBAttr.NoOfObj, FK_FrmAttachment.substring(FK_FrmAttachment.indexOf("_")+1));
-			}else{ //低代码处理
+			}else if(FK_FrmAttachment.startsWith("Frm_")){
+				qo.AddWhere(FrmAttachmentDBAttr.NoOfObj, athDesc.getNoOfObj());
+			}
+			else{ //低代码处理
 				qo.AddWhere(FrmAttachmentDBAttr.FK_FrmAttachment, FK_FrmAttachment);
 			}
 			if (isContantSelf == false)

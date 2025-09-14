@@ -1,11 +1,5 @@
 [
   {
-    "classId": "GPN_ADImp",
-    "pageTitle": "导入广告",
-    "className": "GPN_ADImp",
-    "filePath": "src/App/AD/GPN_ADImp.ts"
-  },
-  {
     "classId": "GPN_Topic",
     "pageTitle": "新建专题",
     "relateEntity": "TS.CCOA.CCInfo.Topic",
@@ -39,13 +33,6 @@
     "filePath": "src/App/CCOA/Notepad/GPN_Notepad.ts"
   },
   {
-    "classId": "GPN_SelectDtls",
-    "pageTitle": "选择子项",
-    "relateEntity": "TS.CG.CGDtl",
-    "className": "GPN_SelectDtls",
-    "filePath": "src/App/CaiGou/GPN_SelectDtls.ts"
-  },
-  {
     "classId": "GPN_Student",
     "pageTitle": "新建学生",
     "relateEntity": "TS.Demo.Student",
@@ -58,112 +45,6 @@
     "relateEntity": "TS.Demo.Stock",
     "className": "GPN_Judge",
     "filePath": "src/App/Demo/Stock/GPN_Judge.ts"
-  },
-  {
-    "classId": "GPN_HREmp",
-    "pageTitle": "新建人员",
-    "className": "GPN_HREmp",
-    "filePath": "src/App/HR/Employee/GPN_HREmp.ts"
-  },
-  {
-    "classId": "GPN_HROrg",
-    "pageTitle": "新建组织",
-    "className": "GPN_HROrg",
-    "filePath": "src/App/HR/Organization/GPN_HROrg.ts"
-  },
-  {
-    "classId": "GPN_WeiTuo",
-    "pageTitle": "委托",
-    "className": "GPN_WeiTuo",
-    "filePath": "src/App/LIMS/1.WT/GPN_WeiTuo.ts"
-  },
-  {
-    "classId": "GPN_TaoCan",
-    "pageTitle": "套餐",
-    "relateEntity": "TS.LI.TaoCanDtl",
-    "className": "GPN_TaoCan",
-    "filePath": "src/App/LIMS/1.WT/TaoCan/GPN_TaoCan.ts"
-  },
-  {
-    "classId": "GPN_SelectCYFrm",
-    "pageTitle": "采样",
-    "className": "GPN_SelectCYFrm",
-    "filePath": "src/App/LIMS/2.CY/GPN_SelectCYFrm.ts"
-  },
-  {
-    "classId": "GPN_DtlBZQX",
-    "pageTitle": "标准曲线",
-    "className": "GPN_DtlBZQX",
-    "filePath": "src/App/LIMS/HY/GPN_DtlBZQX.ts"
-  },
-  {
-    "classId": "GPN_DtlZKY",
-    "pageTitle": "新增质控样",
-    "className": "GPN_DtlZKY",
-    "filePath": "src/App/LIMS/HY/GPN_DtlZKY.ts"
-  },
-  {
-    "classId": "GPN_SelectYangBensInPool",
-    "pageTitle": "分析",
-    "className": "GPN_SelectYangBensInPool",
-    "filePath": "src/App/LIMS/HY/GPN_SelectYangBensInPool.ts"
-  },
-  {
-    "classId": "GPN_Daily",
-    "pageTitle": "新建项目",
-    "className": "GPN_Daily",
-    "filePath": "src/App/TA/TSClass/Template/GPN_Daily.ts"
-  },
-  {
-    "classId": "GPN_Section",
-    "pageTitle": "新建固定项目",
-    "className": "GPN_Section",
-    "filePath": "src/App/TA/TSClass/Template/GPN_Section.ts"
-  },
-  {
-    "classId": "GPN_TaskTemplate",
-    "pageTitle": "新建项目模板",
-    "className": "GPN_TaskTemplate",
-    "filePath": "src/App/TA/TSClass/Template/GPN_TaskTemplate.ts"
-  },
-  {
-    "classId": "GPN_TaskTree",
-    "pageTitle": "新建任务树",
-    "className": "GPN_TaskTree",
-    "filePath": "src/App/TA/TSClass/Template/GPN_TaskTree.ts"
-  },
-  {
-    "classId": "GPN_DtlImpContract",
-    "pageTitle": "导入合同",
-    "className": "GPN_DtlImpContract",
-    "filePath": "src/App/YNJT/GPN_DtlImpContract.ts"
-  },
-  {
-    "classId": "GPN_DeptFrms",
-    "pageTitle": "新建部门表单",
-    "relateEntity": "TS.YS.DeptFrm",
-    "className": "GPN_DeptFrms",
-    "filePath": "src/App/YNJT/YS/GPN_DeptFrms.ts"
-  },
-  {
-    "classId": "GPN_NewBatch",
-    "pageTitle": "新建批次号",
-    "relateEntity": "TS.YS.YSBatch",
-    "className": "GPN_NewBatch",
-    "filePath": "src/App/YNJT/YS/GPN_NewBatch.ts"
-  },
-  {
-    "classId": "GPN_NewBatchFrm",
-    "pageTitle": "依据批次创建任务",
-    "relateEntity": "TS.YS.YSBatchFrm",
-    "className": "GPN_NewBatchFrm",
-    "filePath": "src/App/YNJT/YS/GPN_NewBatchFrm.ts"
-  },
-  {
-    "classId": "GPN_NewBatchFrmOneOrg",
-    "pageTitle": "补增组织填报",
-    "className": "GPN_NewBatchFrmOneOrg",
-    "filePath": "src/App/YNJT/YS/GPN_NewBatchFrmOneOrg.ts"
   },
   {
     "classId": "GPN_SearchFKEnum",
@@ -289,6 +170,12 @@
     "filePath": "src/CCFast/GPM/CCMenu/GPN_Menu.ts"
   },
   {
+    "classId": "GPN_RptWhite",
+    "pageTitle": "新建白色大屏",
+    "className": "GPN_RptWhite",
+    "filePath": "src/CCFast/GPM/CCMenu/GPN_RptWhite.ts"
+  },
+  {
     "classId": "GPN_MenuToSystem",
     "pageTitle": "菜单迁移到其他系统",
     "className": "GPN_MenuToSystem",
@@ -342,6 +229,13 @@
     "pageTitle": "新建窗体常规向导",
     "className": "GPN_Windows",
     "filePath": "src/CCFast/Windows/Admin/GPN_Windows.ts"
+  },
+  {
+    "classId": "GPN_RptSearchFKEnum",
+    "pageTitle": "新建查询条件",
+    "relateEntity": "TS.RptPage.RptSearchFKEnum",
+    "className": "GPN_RptSearchFKEnum",
+    "filePath": "src/CCFast/Windows/RptPage/GPN_RptSearchFKEnum.ts"
   },
   {
     "classId": "FrmDtlBtnClick",

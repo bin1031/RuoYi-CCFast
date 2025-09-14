@@ -9,6 +9,8 @@ import bp.*;
 import bp.tools.Json;
 import bp.web.WebUser;
 import bp.wf.*;
+import bp.wf.CCFormAPI;
+
 import java.util.*;
 
 /**
@@ -1282,6 +1284,29 @@ public class Cond extends EntityMyPK
 			}*/
 
 			return CheckIsPass(myen);
+		}
+
+		if(this.getHisDataFrom() == ConnDataFrom.CondByFrmDtl)
+		{
+			MapAttr attr = new MapAttr(this.getAttrNo());
+			attr.setMyPK(this.getAttrNo());
+			if (attr.RetrieveFromDBSources() == 0)
+				throw new RuntimeException("err@到达【" + this.getToNodeID() + "】方向条件设置错误,原来做方向条件的字段:" + this.getAttrNo() + ",已经不存在了.");
+			long realWorkID = en.GetParaInt("ThreadOID");
+			if (realWorkID == 0) realWorkID = en.getOID();
+			GenerWorkFlow gwf = new GenerWorkFlow(realWorkID);
+			MapDtl mapDtl = new MapDtl(this.GetValStringByKey("FrmID"));
+			String refPKVal = Dev2Interface.GetDtlRefPKVal(gwf.getWorkID(), gwf.getPWorkID(), gwf.getFID(), gwf.getNodeID(), mapDtl.getFrmID(), mapDtl);
+			//获取从表集合
+			GEDtls dtls = new GEDtls(mapDtl.getNo());
+			QueryObject qo = CCFormAPI.GetDtls(dtls, mapDtl, en, refPKVal, 0, "", "", "");
+			qo.DoQuery();
+			for(GEDtl gedtl : dtls.ToJavaList())
+			{
+				if (CheckIsPass(gedtl))
+					return true;
+			}
+			return false;
 		}
 
 		//存储过程

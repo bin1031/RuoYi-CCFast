@@ -1029,5 +1029,29 @@ public class WF_Comm_Sys extends bp.difference.handler.DirectoryPageBase {
 
     }
 
+
+    /**
+     * 在线用户的获取
+     *
+     * @return
+     */
+    public final String onLineCustomer() throws Exception {
+        //严谨模式
+        if (SystemConfig.getTokenModel() == 1) {
+
+        }
+        DataTable dt = new DataTable();
+//        dt.Columns.Add("FileName");
+//        dt.Columns.Add("ChangeTime");
+//        for (File file : fileList) {
+//            DataRow dr = dt.NewRow();
+//            dr.setValue("FileName", file.getName());
+//            dr.setValue("ChangeTime", new SimpleDateFormat("yyyy-MM-dd hh:mm:ss").format(new Date(file.lastModified())));
+//
+//            dt.Rows.add(dr);
+//        }
+        return bp.tools.Json.ToJson(dt);
+
+    }
     ///#endregion
 }

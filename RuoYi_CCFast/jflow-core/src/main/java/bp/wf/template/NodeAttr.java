@@ -90,6 +90,8 @@ public class NodeAttr
 	 退回提示
 	*/
 	public static final String ReturnAlert = "ReturnAlert";
+	//退回是否上传附件
+	public static final String IsUploadAth = "IsUploadAth";
 	/**
 	 是否启用投递路径自动记忆功能?
 	*/

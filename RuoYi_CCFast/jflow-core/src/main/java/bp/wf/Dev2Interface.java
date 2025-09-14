@@ -14660,7 +14660,7 @@ public class Dev2Interface {
             else
                 pkval = workid;
         }
-        if (dtlOpenType == DtlOpenType.ForFID) {
+        if (dtlOpenType == DtlOpenType.ForFID || dtlOpenType == DtlOpenType.ForFIDAndSpecEmpNo) {
             if (nd.getItIsSubThread() == true) {
                 pkval = fid;
             } else {

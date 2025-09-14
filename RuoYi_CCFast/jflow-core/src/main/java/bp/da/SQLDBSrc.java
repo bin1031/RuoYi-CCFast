@@ -46,6 +46,19 @@ public class SQLDBSrc {
             else
                 return "SELECT No,Name FROM Sys_SFTable  WHERE OrgNo='" + WebUser.getOrgNo() + "'";
         }
+        //枚举、外键
+        if (mark.equals("DBSrc_EnumMainAndSFTable"))
+        {
+            if (bp.difference.SystemConfig.getCCBPMRunModel() == CCBPMRunModel.Single)
+                return "SELECT No,Name, 0 AS GroupNo FROM Sys_EnumMain WHERE Name IS NOT NULL UNION  SELECT No, Name, 1 as GroupNo FROM Sys_SFTable  WHERE IsPara=0";
+            return "SELECT No,Name, 0 AS GroupNo FROM Sys_EnumMain WHERE Name IS NOT NULL AND OrgNo='" + WebUser.getOrgNo() + "' UNION SELECT No,Name, 1 as GroupNo FROM Sys_SFTable WHERE OrgNo='" + WebUser.getOrgNo() + "'  AND IsPara=0";
+        }
+
+        if (mark.equals("DBSrc_EnumSFTableGroup"))
+        {
+            return "SELECT 0 AS No, '枚举' AS Name FROM WF_Emp WHERE No = 'admin' UNION SELECT 1 AS No, '外键' AS Name FROM WF_Emp WHERE No = 'admin'";
+        }
+
         //枚举
         if (mark.equals("DBSrc_Enums") == true)
         {

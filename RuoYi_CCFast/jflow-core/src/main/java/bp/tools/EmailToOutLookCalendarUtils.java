@@ -134,7 +134,8 @@ public class EmailToOutLookCalendarUtils {
 	/*
 	 * 发送邮件且同时发送日历
 	 */
-	public  static Map<String, String> sendMailCan(String subject,String bodyMessage,String location,String startTime,String endtime,List<String> sendToEmail) {
+	public  static Map<String, String> sendMailCan(String subject,String bodyMessage,String location,String startTime,
+												   String endtime,List<String> sendToEmail,List<String> optionalEmailTo,List<String> ccemailTolist) {
 
 		MessageInfo messageInfo = new MessageInfo();
 		messageInfo.setEmailAccount(SystemConfig.getAppSettings().get("OutLookAccount").toString());
@@ -145,6 +146,8 @@ public class EmailToOutLookCalendarUtils {
 		messageInfo.setStartTime(startTime);
 		messageInfo.setEndTime(endtime);
 		messageInfo.setEmailTo(sendToEmail);
+		messageInfo.setCcEmailTo(ccemailTolist);
+		messageInfo.setOptionalEmailTo(optionalEmailTo);
 		// 发送日历
 		Map<String, String> sgmap = sendEmailToOutLook(messageInfo);
 		System.out.println("itemid ==> " + sgmap.get("IS_OK_MESSAGE"));
@@ -187,6 +190,13 @@ public class EmailToOutLookCalendarUtils {
 			// 各一个人发送邮件
 			// message.setRecipients(Message.RecipientType.TO, InternetAddress.parse(messageInfo.getEmailTo()));
 
+			// 给 多个人 发送邮件
+			List<String> temp = null;
+			if (messageInfo.getEmailTo() == null) {
+				temp = new ArrayList<>();
+				messageInfo.setEmailTo(temp);
+			}
+
 			// 给一批人发送邮件
 			Address[] tos = new InternetAddress[messageInfo.getEmailTo().size()];
 			//
@@ -196,6 +206,19 @@ public class EmailToOutLookCalendarUtils {
 			}
 
 			message.setRecipients(Message.RecipientType.TO, tos);
+
+			// 给抄送人发送邮件
+			List<String> ccEmailTo = messageInfo.getCcEmailTo();
+			if (ccEmailTo != null && ccEmailTo.size() > 0) {
+				Address[] ccs = new InternetAddress[ccEmailTo.size()];
+
+				for (int yy = 0; yy < ccEmailTo.size(); yy++) {
+					ccs[yy] = new InternetAddress(ccEmailTo.get(yy));
+				}
+
+				message.setRecipients(Message.RecipientType.CC, ccs);
+			}
+
 			message.setSubject(messageInfo.getSubject());
 //			message.setText(messageInfo.getBodyMessage());
 			message.setContent(messageInfo.getBodyMessage(), "text/html; charset=utf-8"); // 展示html页面格式
@@ -331,16 +354,22 @@ public class EmailToOutLookCalendarUtils {
 
 			// RequiredAttendees ：必须参加的员工的邮箱, 可以添加多个
 			List<String> emailList = messageInfo.getEmailTo();
-			for (String email : emailList) {
-				appointment.getRequiredAttendees().add(email);
+			if (emailList != null && emailList.size() > 0) {
+				for (String email : emailList) {
+					appointment.getRequiredAttendees().add(email);
+				}
 			}
+
 			// appointment.getRequiredAttendees().add("user1@qq.com");
 			// appointment.getRequiredAttendees().add("user2@qq.com");
 
 			// OptionalAttendees： 可选参与者， 可选参加的员工的邮箱
-			// appointment.getOptionalAttendees().add("abc@123.com");
-			// appointment.getOptionalAttendees().add("abc@456.com");
-
+			List<String> optionalEmailTo = messageInfo.getOptionalEmailTo();
+			if (optionalEmailTo != null && optionalEmailTo.size() > 0) {
+				for (String email : optionalEmailTo) {
+					appointment.getOptionalAttendees().add(email);
+				}
+			}
 			// 添加文件附件
 			// appointment.getAttachments().addFileAttachment(fileName,getFile(fileUrl));
 			// appointment.update(ConflictResolutionMode.AlwaysOverwrite, SendInvitationsOrCancellationsMode.SendToAllAndSaveCopy);

@@ -17,6 +17,7 @@ import java.time.format.DateTimeFormatter;
 import java.util.Calendar;
 import java.util.Date;
 import java.util.Hashtable;
+import java.util.Random;
 import java.util.regex.Pattern;
 
 import bp.difference.SystemConfig;
@@ -2394,5 +2395,10 @@ public class DataType {
         // 使用正则表达式检查是否包含基本汉字
         return str.matches(".*[\\u4E00-\\u9FFF].*");
     }
-
+    //三位随机码
+    public static String randomThree() {
+        Random random = new Random();
+        String randomNum = String.format("%03d", random.nextInt(1000));
+        return randomNum;
+    }
 }

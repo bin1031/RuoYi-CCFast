@@ -62,7 +62,10 @@ public enum ConnDataFrom
 	 * 业务单元
 	 */
 	CondByBuessUnit(13),
-
+	/**
+	 * 按表单从表字段计算
+	 */
+	CondByFrmDtl(14),
 	/**
 	 操作符
 	*/

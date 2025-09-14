@@ -43,7 +43,14 @@ public class MessageInfo {
      * 发件人邮箱
      */
     private String emailFrom;
-
+    /**
+     * 抄送人邮箱
+     */
+    private List<String> ccEmailTo;
+    /**
+     * 收件人信息 【可选人员邮箱】
+     */
+    private List<String> optionalEmailTo;
     /**
      * 收件人邮箱
      */
@@ -79,6 +86,14 @@ public class MessageInfo {
 
     public void setEmailPassword(String emailPassword) {
         this.emailPassword = emailPassword;
+    }
+
+    public List<String> getCcEmailTo() {
+        return ccEmailTo;
+    }
+
+    public void setCcEmailTo(List<String> ccEmailTo) {
+        this.ccEmailTo = ccEmailTo;
     }
 
     public String getSubject() {
@@ -119,5 +134,13 @@ public class MessageInfo {
 
     public void setLocation(String location) {
         this.location = location;
+    }
+
+    public List<String> getOptionalEmailTo() {
+        return optionalEmailTo;
+    }
+
+    public void setOptionalEmailTo(List<String> optionalEmailTo) {
+        this.optionalEmailTo = optionalEmailTo;
     }
 }

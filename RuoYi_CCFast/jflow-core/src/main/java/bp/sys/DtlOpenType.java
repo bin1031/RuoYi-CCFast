@@ -25,14 +25,14 @@ public enum DtlOpenType
 	ForWorkIDAndSpecEmpNo(4),
 	ForWorkIDAndOpenPara(5),
 	ForPFID(6),
+	ForFIDAndSpecEmpNo(7),
+	ForP2WorkID(8),
 
-	ForP2WorkID(7),
-
-	ForP3WorkID(8),
+	ForP3WorkID(9),
 	/**
 	 根流程的WorkID
 	*/
-	RootFlowWorkID(9);
+	RootFlowWorkID(10);
 
 	public static final int SIZE = java.lang.Integer.SIZE;
 

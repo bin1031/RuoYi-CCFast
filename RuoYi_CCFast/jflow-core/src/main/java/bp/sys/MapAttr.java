@@ -1111,6 +1111,11 @@ public class MapAttr extends EntityMyPK
 				this.DirectUpdate();
 				return "更新成功";
 			}
+			String pk = "OID";
+			if (md.getEntityType() == EntityType.FrmEntityNoName)
+				pk = "No";
+			if (this.getKeyOfEn().equals("OID") || this.getKeyOfEn().equals("No"))
+				return "字段[" + this.getName() + "-" + this.getKeyOfEn() + "]是主键,不能变更类型";
 			//如果是字符型字段转换成int、float、double、boolean、money 需要获取存储表中改字段的数据，判断是否存在不是数值型的字段
 			if(oldMyDataType == DataType.AppString){
 				DataTable dt = DBAccess.RunSQLReturnTable("SELECT "+this.getKeyOfEn()+" From "+md.getPTable());
@@ -1168,7 +1173,7 @@ public class MapAttr extends EntityMyPK
 				//设置为0.
 				DBAccess.RunSQL("UPDATE " + md.getPTable() + " SET " + this.getField() + "=0 ");
 
-				String sql = "SELECT  OID," + fieldBak + " FROM " + md.getPTable() + " WHERE 1=1";
+				String sql = "SELECT  "+pk+"," + fieldBak + " FROM " + md.getPTable() + " WHERE 1=1";
 				String ptable = md.getPTable();
 				DataTable dt = DBAccess.RunSQLReturnTable(sql);
 
@@ -1182,7 +1187,7 @@ public class MapAttr extends EntityMyPK
 					{
 						try{
 							float result=Float.parseFloat(val);
-							sqls += "UPDATE " + ptable + " SET " + this.getField() + "=" + result + " WHERE OID=" + oid + ";";
+							sqls += "UPDATE " + ptable + " SET " + this.getField() + "=" + result + " WHERE "+pk+"=" + oid + ";";
 						}catch(Exception ex){
 
 						}

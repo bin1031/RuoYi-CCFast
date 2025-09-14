@@ -2573,7 +2573,7 @@ public class Node extends Entity
 		map.AddTBString(NodeAttr.ReturnReasonsItems, null, "退回原因", true, false, 0, 50, 10, true);
 		map.AddTBString(NodeAttr.ReturnAlert, null, "被退回后信息提示", true, false, 0, 50, 10, true);
 		map.AddBoolean(NodeAttr.ReturnCHEnable, false, "是否启用退回考核规则", true, true);
-
+		map.AddBoolean(NodeAttr.IsUploadAth, false, "退回时是否需要上传附件", true, true, false);
 		map.AddTBInt(NodeAttr.ReturnOneNodeRole, 0, "单节点退回规则", true, true);
 		map.AddTBString(BtnAttr.ReturnField, null, "退回信息填写字段", true, false, 0, 50, 10, true);
 		map.AddTBString("TeamReturner", null, "协作退回人", false, false, 0, 200, 10);

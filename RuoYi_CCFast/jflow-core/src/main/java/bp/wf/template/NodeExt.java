@@ -1504,7 +1504,20 @@ public class NodeExt extends Entity
 			selector.Update();
 
 		}
-
+		//如果退回启用附件，增加退回附件属性
+		if (this.GetValBooleanByKey(NodeAttr.IsUploadAth))
+		{
+			FrmAttachment athDesc = new FrmAttachment();
+			athDesc.setMyPK(this.getNodeID() + "_AthReturn");
+			if (athDesc.RetrieveFromDBSources() == 0)
+			{
+				athDesc.setFrmID(String.valueOf(this.getNodeID()));
+				athDesc.setNoOfObj("AthReturn");
+				athDesc.setName("退回附件");
+				athDesc.setItIsVisable(false);
+				athDesc.DirectInsert();
+			}
+		}
 		super.afterInsertUpdateAction();
 
 

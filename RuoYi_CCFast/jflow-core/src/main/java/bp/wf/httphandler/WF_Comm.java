@@ -5117,6 +5117,42 @@ aaa	 @return
 		}
 		ddlDt.Rows.add(ddlDr);
 		ds.Tables.add(ddlDt);
+
+		dtr = dt.NewRow();
+		dtr.setValue("Field", "Group_Percentage");
+		dtr.setValue("Name", "占比");
+		dtr.setValue("NameEN", "Percentage");
+		dtr.setValue("NameFT", "佔比");
+		dtr.setValue("NameJA", "よろこうそうりょく");
+		dtr.setValue("NameVI", "tỉ lệ phần trăm");
+		dtr.setValue("Checked", "true");
+		dt.Rows.add(dtr);
+
+		DataTable perDt = ddlDt.clone();
+		perDt.TableName = "Group_Percentage";
+		ddlDr = perDt.NewRow();
+		ddlDr.setValue("No", "Percent");
+		ddlDr.setValue("Name", "百分比");
+		ddlDr.setValue("NameEN", "Percentage");
+		ddlDr.setValue("NameFT", "百分比");
+		ddlDr.setValue("NameJA", "パーセント");
+		ddlDr.setValue("NameVI", "phần trăm");
+		ddlDr.setValue("Selected", "true");
+		perDt.Rows.add(ddlDr);
+		ddlDr = perDt.NewRow();
+		ddlDr.setValue("No", "Perm");
+		ddlDr.setValue("Name", "千分比");
+		ddlDr.setValue("NameEN", "Per thousand");
+		ddlDr.setValue("NameFT", "千分比");
+		ddlDr.setValue("NameJA", "マイクロメーターです");
+		ddlDr.setValue("NameVI", "nghìn phần trăm");
+		if (ur.getVals().indexOf("@Group_Percentage=Perm") != -1)
+		{
+			ddlDr.setValue("Selected", "true");
+		}
+		perDt.Rows.add(ddlDr);
+		ds.Tables.add(perDt);
+
 		Attrs attrs = map.getAttrs();
 		MapAttr mapAttr = null;
 		for (Attr attr : attrs)
@@ -5374,11 +5410,17 @@ aaa	 @return
 			if (strs[0].equals("Group_Number"))
 			{
 				selectSQL += " count(*) \"" + strs[0] + "\",";
-				mapAttrOfShows.Add(new Attr("Group_Number", "Group_Number", 1, DataType.AppInt, false, "数量(合计)"), false);
+				mapAttrOfShows.Add(new Attr("Group_Number", "Group_Number", 1, DataType.AppInt, false, strs[1].equals("SUM")?"数量(合计)": "数量(平均)"), false);
 				AttrsOfNum.Add(new Attr("Group_Number", "Group_Number", 1, DataType.AppInt, false, "数量"), false);
 				continue;
 			}
-
+			if (strs[0].equals("Group_Percentage"))
+			{
+				selectSQL += " count(*) \"" + strs[0] + "\",";
+				mapAttrOfShows.Add(new Attr("Group_Percentage", "Group_Percentage", 1, DataType.AppFloat, false, strs[1].equals("Percent")? "占比(%)": "占比(‰)"));
+				AttrsOfNum.Add(new Attr("Group_Percentage", "Group_Percentage", 1, DataType.AppFloat, false, "占比"));
+				continue;
+			}
 			//判断分析项的数据类型
 			Attr attr =attrs.GetAttrByKeyOfEn(strs[0]);
 			AttrsOfNum.Add(attr, false);
@@ -5386,6 +5428,8 @@ aaa	 @return
 			int dataType = attr.getMyDataType();
 			switch (strs[1])
 			{
+				case "Percent":
+				case "Perm":
 				case "SUM":
 					if (dataType == 2)
 					{
@@ -5402,9 +5446,6 @@ aaa	 @return
 							selectSQL += " round ( SUM(" + map.getPhysicsTable() + "." + strs[0] + "), 4) \"" + strs[0] + "\",";
 						}
 					}
-					if(attr.getDesc().contains("(合计)") == false)
-						attr.setDesc(attr.getDesc() + "(合计)");
-
 					break;
 				case "AVG":
 					if (SystemConfig.getAppCenterDBType() == DBType.PostgreSQL || SystemConfig.getAppCenterDBType() == DBType.HGDB || SystemConfig.getAppCenterDBType() == DBType.UX)

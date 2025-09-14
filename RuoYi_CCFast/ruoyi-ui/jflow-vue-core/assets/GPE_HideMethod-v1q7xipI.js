@@ -1,0 +1,9 @@
+var c=Object.defineProperty;var l=(o,r,t)=>r in o?c(o,r,{enumerable:!0,configurable:!0,writable:!0,value:t}):o[r]=t;var p=(o,r,t)=>l(o,typeof r!="symbol"?r+"":r,t);var n=(o,r,t)=>new Promise((i,e)=>{var u=s=>{try{a(t.next(s))}catch(m){e(m)}},G=s=>{try{a(t.throw(s))}catch(m){e(m)}},a=s=>s.done?i(s.value):Promise.resolve(s.value).then(u,G);a((t=t.apply(o,r)).next())});import{au as h}from"./entry/index-D6-ypoeZ-1757859415989.js";import{EnCfg as d}from"./EnCfg-BEW3SHfO.js";import{PageBaseGroupEdit as f}from"./PageBaseGroupEdit-Cvrb-_w3.js";import"./vue-Csu46N3s.js";import"./antd-Bb2oDYpU.js";import"./GL_UIContralSetting-DeIf0sgA.js";import"./PageBaseGenerList-C5UX6-ED.js";import"./FrmAttachment-CRxVriIK.js";import"./AttrString-DHjJnRjO.js";import"./AttrNum-DEKrolaU.js";import"./EnSearchCol-FBteZ0S7.js";import"./MapExt-DWBaimOb.js";import"./DBRole-BSJ24WzH.js";import"./Help-D0bDMZWg.js";class D extends f{constructor(){super("GPE_HideMethod");p(this,"Desc0",`
+  #### 帮助
+   - 显示所有的列.
+   - 这些列是按照实体的Attr是否可见与顺序决定的.
+`);p(this,"Desc1",`
+  #### 帮助
+  - 选择要显示的列.
+  - 系统列出的是所有可以显示的列.
+  `);this.PageTitle="隐藏方法"}Init(){return n(this,null,function*(){this.entity=new d,this.KeyOfEn=this.GetRequestVal("KeyOfEn"),this.AddGroup("A","隐藏方法"),this.Blank("0","不隐藏",this.Desc0),this.SelectItemsByGroupList("1","隐藏指定的方法",this.Desc1,!0,yield this.GenerGroups(),yield this.GenerAttrs(),this.GetRequestVal("SaveToAttr"))})}GenerGroups(){return n(this,null,function*(){const t=yield h.GetEn(this.PKVal),i=Array.from(new Set(t.EnMap.rms.map(e=>e.GroupName))).map(e=>({No:e,Name:e}));return JSON.stringify(i)})}GenerAttrs(){return n(this,null,function*(){const i=(yield h.GetEn(this.PKVal)).EnMap.rms.map(e=>({Name:e.Title,No:e.Title,GroupNo:e.GroupName}));return JSON.stringify(i)})}AfterSave(t,i){if(t==i)throw new Error("Method not implemented.")}BtnClick(t,i,e){if(t==i||t===e)throw new Error("Method not implemented.")}}export{D as GPE_HideMethod};

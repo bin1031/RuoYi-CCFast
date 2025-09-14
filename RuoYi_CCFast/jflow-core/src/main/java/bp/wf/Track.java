@@ -571,7 +571,9 @@ public class Track extends bp.en.Entity
 			//Track.CreateOrRepairTrackTable(this.FK_Flow);
 			throw ex;
 		}
-
+		if(this.getHisActionType() == ActionType.Return || this.getHisActionType() == ActionType.ReturnAndBackWay){
+			DBAccess.RunSQL("UPDATE Sys_FrmAttachmentDB SET MyNote='"+this.getMyPK()+"' WHERE RefPKVal='"+this.getWorkID()+"' AND FK_MapData='"+this.getNDFrom()+"' AND NoOfObj='AthReturn' AND (MyNote Is NuLL OR MyNote='')");
+		}
 
 			///#region 增加,日志.
 		//把frm日志写入到数据里.
@@ -591,7 +593,7 @@ public class Track extends bp.en.Entity
 				//t.FrmDB = this.HisWork.ToJson();
 			}
 
-			DBAccess.SaveBigTextToDB(this.FrmDB, ptable, "MyPK", String.valueOf(mypk), "FrmDB");
+			DBAccess.SaveBigTextToDB(this.FrmDB, ptable, "MyPK", String.valueOf(this.getMyPK()), "FrmDB");
 		}
 
 			///#endregion 增加.

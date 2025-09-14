@@ -4368,7 +4368,7 @@ public class WF_CCForm extends bp.difference.handler.DirectoryPageBase {
         MapData mapData = null;
         GEEntity en =null;
         String msg = "";
-        if(athDesc.getFrmID().startsWith("TS.")==true)
+        if(athDesc.getFrmID().startsWith("TS.")==true || athDesc.getNoOfObj().contains("AthReturn") == true)
             pkVal = this.getPKVal();
         else{
             mapData= new MapData(athDesc.getFrmID());
@@ -4384,7 +4384,7 @@ public class WF_CCForm extends bp.difference.handler.DirectoryPageBase {
             }
 
             //求主键. 如果该表单挂接到流程上.
-            if (this.getNodeID() != 0 && !(athDesc.getNoOfObj().contains("AthMDtl") == true || athDesc.GetParaBoolen("IsDtlAth") == true)) {
+            if (this.getNodeID() != 0 && !(athDesc.getNoOfObj().contains("AthReturn") == true || athDesc.getNoOfObj().contains("AthMDtl") == true || athDesc.GetParaBoolen("IsDtlAth") == true)) {
                 //判断表单方案。
                 FrmNode fn = new FrmNode(this.getNodeID(), this.getFrmID());
                 if (fn.getFrmSln() == FrmSln.Self) {
@@ -4395,7 +4395,7 @@ public class WF_CCForm extends bp.difference.handler.DirectoryPageBase {
                     }
                 }
 
-                if (!(attachPk.contains("AthMDtl") == true || athDesc.GetParaBoolen("IsDtlAth") == true || attachPk.contains("CongBiao")) )
+                if (!(attachPk.contains("AthReturn") == true || attachPk.contains("AthMDtl") == true || athDesc.GetParaBoolen("IsDtlAth") == true || attachPk.contains("CongBiao")) )
                 {
                     pkVal = Dev2Interface.GetAthRefPKVal(this.getWorkID(), this.getPWorkID(), this.getFID(), this.getNodeID(), this.getFrmID(), athDesc);
                 }

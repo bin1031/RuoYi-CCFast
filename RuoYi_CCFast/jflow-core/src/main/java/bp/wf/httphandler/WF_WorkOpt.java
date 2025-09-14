@@ -4916,6 +4916,44 @@ public class WF_WorkOpt extends bp.difference.handler.DirectoryPageBase
 
 		return bp.tools.Json.ToJson(athDt);
 	}
+
+	public String ReturnAth_Init() throws Exception {
+		FrmAttachmentDBs athDBs = new FrmAttachmentDBs();
+		QueryObject obj_Ath = new QueryObject(athDBs);
+		obj_Ath.AddWhere(FrmAttachmentDBAttr.FK_FrmAttachment, this.getNodeID() + "_AthReturn");
+		obj_Ath.addAnd();
+		obj_Ath.AddWhere(FrmAttachmentDBAttr.RefPKVal, this.getWorkIDStr());
+		obj_Ath.addAnd();
+		obj_Ath.AddWhereIsNull(FrmAttachmentDBAttr.MyNote);
+		obj_Ath.addOrderBy(FrmAttachmentDBAttr.RDT);
+		obj_Ath.DoQuery();
+		return bp.tools.Json.ToJson(athDBs.ToDataTableField());
+	}
+	public String Return_Info() throws Exception {
+		DataSet ds = new DataSet();
+		FrmAttachmentDBs athDBs = new FrmAttachmentDBs();
+		QueryObject obj_Ath = new QueryObject(athDBs);
+		obj_Ath.AddWhere(FrmAttachmentDBAttr.NoOfObj,  "AthReturn");
+		obj_Ath.addAnd();
+		obj_Ath.AddWhere(FrmAttachmentDBAttr.RefPKVal, this.getWorkIDStr());
+		obj_Ath.addOrderBy(FrmAttachmentDBAttr.RDT);
+		obj_Ath.DoQuery();
+		ds.Tables.add(athDBs.ToDataTableField("Ath"));
+
+		//增加退回信息
+		Node nd = new Node(this.getNodeID());
+		String trackTable = "ND" + Integer.parseInt(nd.getFlowNo()) + "Track";
+		String sql = "SELECT NDFrom,NDFromT,EmpFrom,EmpFromT,EmpTo,Msg,RDT,MyPK FROM " + trackTable + " WHERE ActionType IN(2,201) ";
+		if (nd.getHisRunModel() == RunModel.FL || nd.getHisRunModel() == RunModel.FHL) {
+			sql += " AND (WorkID=" + this.getWorkID() + " OR FID=" + this.getWorkID()  + ") AND NDTo=" + nd.getNodeID() + "  ORDER BY RDT ";
+		} else {
+			sql += " AND WorkID=" + this.getWorkID()  + "  AND NDTo=" + nd.getNodeID() + "  ORDER BY RDT ";
+		}
+		DataTable dtt = DBAccess.RunSQLReturnTable(sql);
+		dtt.TableName="Info";
+		ds.Tables.add(dtt);
+		return bp.tools.Json.ToJson(ds);
+	}
 	/**
 	 获取附件链接
 
