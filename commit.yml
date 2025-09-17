@@ -3,15 +3,54 @@ branches: {
   }
 fileChange:
   /RuoYi_CCFast:
-    newFile: !uuid 'a90e72202dd4480a4eb4eb0c8d544828333d7593'
-    oldFile: !uuid '2090fb737865c1ca7f3076663bc31acf351a3a44'
-  /RuoYi_CCFast/ruoyi-ui:
-    newFile: !uuid '912624b9f7f9d54ae53c4c14769d631211eb2d0c'
-    oldFile: !uuid '3807afab7eb7730662d8f0dd1f4a22e8d38b08a0'
-  /RuoYi_CCFast/ruoyi-ui/.env.production:
-    newFile: !uuid '6f68114aa1f446b6c52a1ea0c25caeb6087af0ce'
-    oldFile: !uuid 'cfafde7487f132e3dca61a13e849cb7c00b20f2e'
-gitCommitId: !uuid 'c6132ecf1360ccaee27b156a7150210c1f59ec12'
+    newFile: !uuid 'd23fe4281adf2d476580c0be61b93e9e943ab272'
+    oldFile: !uuid 'a90e72202dd4480a4eb4eb0c8d544828333d7593'
+  /RuoYi_CCFast/jflow-core:
+    newFile: !uuid '16d8a2736fa06f26c0396a9144dd0f5fec4812ed'
+    oldFile: !uuid '0cdec793df49e4c97addfaed73abc7713e7775b3'
+  /RuoYi_CCFast/jflow-core/src:
+    newFile: !uuid '570560cf42208b182441f8cbb33a838a307d8b1b'
+    oldFile: !uuid '6c56b1661fdaf4fa2254c669db3eeac71f8299f7'
+  /RuoYi_CCFast/jflow-core/src/main:
+    newFile: !uuid '47663828e7e9167eaef307bbad74e2487c01d408'
+    oldFile: !uuid '4c8214626a4bd960fa558e3eb65432f9b2be47a9'
+  /RuoYi_CCFast/jflow-core/src/main/java:
+    newFile: !uuid 'a9c09519600b315541efa1de9d388df021d09b24'
+    oldFile: !uuid 'c4f500776eafc1aceaf47ca291b66de742e3080a'
+  /RuoYi_CCFast/jflow-core/src/main/java/bp:
+    newFile: !uuid 'b9922af33a5feac78facb9e113f707ec9556919a'
+    oldFile: !uuid 'a23dc33e75626ff3b7a175f467f5f3575a26cace'
+  /RuoYi_CCFast/jflow-core/src/main/java/bp/nbport:
+    newFile: null
+    oldFile: !uuid 'b1255ad628d544b9fef7ff03d8fff1f893f83c94'
+  /RuoYi_CCFast/jflow-core/src/main/java/bp/nbport/CCMobileSSO.java:
+    newFile: null
+    oldFile: !uuid '45458da555a7c26fbd20ca51c9adbe0455160779'
+  /RuoYi_CCFast/jflow-core/src/main/java/bp/nbport/DeptForJC.java:
+    newFile: null
+    oldFile: !uuid '687429227b3ebaddb1e3b50bd66dbde7c885c703'
+  /RuoYi_CCFast/jflow-core/src/main/java/bp/nbport/EmpForJC.java:
+    newFile: null
+    oldFile: !uuid '38a95272a4b1e0afdab24d5dfa9c1d1346d0b9eb'
+  /RuoYi_CCFast/jflow-core/src/main/java/bp/nbport/OrgAdminerForJC.java:
+    newFile: null
+    oldFile: !uuid '4d0b7650bf8ab9a30b96bde2aefa78a44ee20b4c'
+  /RuoYi_CCFast/jflow-core/src/main/java/bp/nbport/OrgEmpCRUD.java:
+    newFile: null
+    oldFile: !uuid 'b9d4778270a2315ff6dfbb9692100b696514a3d7'
+  /RuoYi_CCFast/jflow-core/src/main/java/bp/nbport/activeMQ:
+    newFile: null
+    oldFile: !uuid '12178acd7985d0220d1c02e4899c1567acd43012'
+  /RuoYi_CCFast/jflow-core/src/main/java/bp/nbport/activeMQ/MsgConfig.java:
+    newFile: null
+    oldFile: !uuid '4482bc0afd8480db7cba114548972848c1f419d0'
+  /RuoYi_CCFast/jflow-core/src/main/java/bp/nbport/activeMQ/MsgController.java:
+    newFile: null
+    oldFile: !uuid 'd9539717836142ae81ac86861ecc378cb1373679'
+  /RuoYi_CCFast/jflow-core/src/main/java/bp/nbport/activeMQ/MsgListener.java:
+    newFile: null
+    oldFile: !uuid 'ce13b7275a864b4c74ef6ddc500e845dc96ccd7d'
+gitCommitId: !uuid '386c92481d3364ad16a6c2c1d3a31f3a673ca572'
 renames: {
   }
-revisionId: 551
+revisionId: 552
