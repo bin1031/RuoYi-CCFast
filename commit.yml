@@ -3,15 +3,15 @@ branches: {
   }
 fileChange:
   /RuoYi_CCFast:
-    newFile: !uuid 'b92224e55cdad90eff467b1307a22619de627610'
-    oldFile: !uuid 'd23fe4281adf2d476580c0be61b93e9e943ab272'
-  /RuoYi_CCFast/jflow-core:
-    newFile: !uuid '0580a560158f9007be83406fa4dc26d6b8de1933'
-    oldFile: !uuid '16d8a2736fa06f26c0396a9144dd0f5fec4812ed'
-  /RuoYi_CCFast/jflow-core/pom.xml:
-    newFile: !uuid '933cee6585d1093ee30b3e5e53ca5422fec3fa1e'
-    oldFile: !uuid '032486d29c66e50faf4ae419743814a9bb90e94d'
-gitCommitId: !uuid '827e999ec09291a69f52a2d586093df3015e8480'
+    newFile: !uuid '55e8abd614954f7cc416ce31f9371ae82a30144a'
+    oldFile: !uuid 'b92224e55cdad90eff467b1307a22619de627610'
+  /RuoYi_CCFast/ruoyi-admin:
+    newFile: !uuid 'd27e22970d8edff4b7933705bc2cd4df5f7777af'
+    oldFile: !uuid 'ecfaa73fd4a0197f097ad5e4e79d7fd2831ebc52'
+  /RuoYi_CCFast/ruoyi-admin/pom.xml:
+    newFile: !uuid '1eab094d3a651b90647f30157efc31f427806951'
+    oldFile: !uuid 'ea131aaa204bfa2cec152352818d244c53a580b6'
+gitCommitId: !uuid '842afa892c5f0a01aba837b447ed908e2393c1de'
 renames: {
   }
-revisionId: 553
+revisionId: 554
