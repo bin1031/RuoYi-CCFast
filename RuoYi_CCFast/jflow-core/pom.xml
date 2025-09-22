@@ -549,6 +549,8 @@
 			<groupId>e-iceblue</groupId>
 			<artifactId>spire.doc</artifactId>
 			<version>11.1.1</version>
+			<scope>system</scope>
+			<systemPath>${project.basedir}/src/main/WEB-INF/lib/spire.doc-11.1.1.jar</systemPath>
 		</dependency>
 	</dependencies>
 	
