@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.ruoyi.system.mapper.SysGlovarMapper">
+
+    <resultMap type="SysGlovar" id="SysUserResult">
+        <id     property="No"       column="No"      />
+        <result property="Name"       column="Name"      />
+        <result property="Val"     column="Val"    />
+        <result property="GroupKey"     column="GroupKey"    />
+    </resultMap>
+
+	<insert id="insertUser" parameterType="SysGlovar" useGeneratedKeys="true" keyProperty="No">
+ 		insert into sys_glovar(
+ 			<if test="No != null and No !='' ">No,</if>
+ 			<if test="Name != null and Name !='' ">Name,</if>
+ 			<if test="Val != null and Val != ''">Val,</if>
+ 			<if test="GroupKey != null and GroupKey != ''">GroupKey,</if>
+ 			Note
+ 		)values(
+ 			<if test="No != null and No != ''">#{No},</if>
+ 			<if test="Name != null and Name != ''">#{Name},</if>
+ 			<if test="Val != null and Val != ''">#{Val},</if>
+ 			<if test="GroupKey != null and GroupKey != ''">#{GroupKey},</if>
+ 			sysdate()
+ 		)
+	</insert>
+
+	<delete id="deleteUserById" parameterType="String">
+ 		delete from sys_glovar where No = #{No}
+ 	</delete>
+
+	
+</mapper> 

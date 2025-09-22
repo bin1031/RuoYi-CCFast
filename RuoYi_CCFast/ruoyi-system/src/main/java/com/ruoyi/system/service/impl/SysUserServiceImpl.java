@@ -4,6 +4,9 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.stream.Collectors;
 import javax.validation.Validator;
+
+import com.ruoyi.common.core.domain.entity.SysGlovar;
+import com.ruoyi.system.mapper.*;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -22,14 +25,11 @@ import com.ruoyi.common.utils.spring.SpringUtils;
 import com.ruoyi.system.domain.SysPost;
 import com.ruoyi.system.domain.SysUserPost;
 import com.ruoyi.system.domain.SysUserRole;
-import com.ruoyi.system.mapper.SysPostMapper;
-import com.ruoyi.system.mapper.SysRoleMapper;
-import com.ruoyi.system.mapper.SysUserMapper;
-import com.ruoyi.system.mapper.SysUserPostMapper;
-import com.ruoyi.system.mapper.SysUserRoleMapper;
 import com.ruoyi.system.service.ISysConfigService;
 import com.ruoyi.system.service.ISysDeptService;
 import com.ruoyi.system.service.ISysUserService;
+
+import static net.sf.jsqlparser.util.validation.metadata.NamedObject.role;
 
 /**
  * 用户 业务层处理
@@ -43,6 +43,10 @@ public class SysUserServiceImpl implements ISysUserService
 
     @Autowired
     private SysUserMapper userMapper;
+
+    @Autowired
+    private SysGlovarMapper glovarMapper;
+
 
     @Autowired
     private SysRoleMapper roleMapper;
@@ -262,6 +266,15 @@ public class SysUserServiceImpl implements ISysUserService
     {
         // 新增用户信息
         int rows = userMapper.insertUser(user);
+        if (user.getIsAdmin().equals("1")) {
+            SysGlovar glovar = new SysGlovar();
+            glovar.setNo(user.getUserName() + "_Adminer");
+            glovar.setName(user.getNickName());
+            glovar.setVal(user.getUserName());
+            glovar.setGroupKey("Adminer");
+            glovarMapper.insertUser(glovar);
+        }
+
         // 新增用户岗位关联
         insertUserPost(user);
         // 新增用户与角色管理
@@ -300,6 +313,15 @@ public class SysUserServiceImpl implements ISysUserService
         userPostMapper.deleteUserPostByUserId(userId);
         // 新增用户与岗位管理
         insertUserPost(user);
+        glovarMapper.deleteUserById(user.getUserId()+"");
+        if (user.getIsAdmin().equals("1")) {
+            SysGlovar glovar = new SysGlovar();
+            glovar.setNo(user.getUserName() + "_Adminer");
+            glovar.setName(user.getNickName());
+            glovar.setVal(user.getUserName());
+            glovar.setGroupKey("Adminer");
+            glovarMapper.insertUser(glovar);
+        }
         return userMapper.updateUser(user);
     }
 
@@ -447,6 +469,7 @@ public class SysUserServiceImpl implements ISysUserService
     {
         // 删除用户与角色关联
         userRoleMapper.deleteUserRoleByUserId(userId);
+        glovarMapper.deleteUserById(userId+"_Adminer");
         // 删除用户与岗位表
         userPostMapper.deleteUserPostByUserId(userId);
         return userMapper.deleteUserById(userId);
