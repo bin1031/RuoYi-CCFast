@@ -14,6 +14,10 @@ public class SQLApp {
 		if (mark.startsWith("App_Product_Plan") == true) {
 			return productPlan(mark, ht);
 		}
+//		// 需求清单管理
+//		if (mark.startsWith("App_ProductRequirementList") == true) {
+//			return productPlan(mark, ht);
+//		}
 		// 需求清单管理
 		if (mark.startsWith("App_ProductRequirementList") == true) {
 			return productPlan(mark, ht);
@@ -23,7 +27,22 @@ public class SQLApp {
 		if (mark.startsWith("App_ProductExaminePlan") == true) {
 			return productPlan(mark, ht);
 		}
-
+//		// 问题报表
+//		if (mark.startsWith("App_DataV_QMSSH_Dept") == true) {
+//			return App_DataV_QMSSH(mark, ht);
+//		}
+//		//各个部门的总数量
+//		if (mark.startsWith("App_DataV_QMSSH_Dept_Count") == true) {
+//			return App_DataV_QMSSH(mark, ht);
+//		}
+//		//各个部门的重复数量
+//		if (mark.startsWith("App_DataV_QMSSH_Dept_Repeat_Count") == true) {
+//			return App_DataV_QMSSH(mark, ht);
+//		}
+//		//各个部门的平均值
+//		if (mark.startsWith("App_DataV_QMSSH_Dept_Avg") == true) {
+//			return App_DataV_QMSSH(mark, ht);
+//		}
 		// 获取人员信息
 		if (mark.startsWith("App_User_Info") == true) {
 			return productPlan(mark, ht);
@@ -91,7 +110,7 @@ public class SQLApp {
 		}
 		//获取任务
 		if(mark.startsWith("App_QmsTaskId") == true){
-			sql = "select MyPK AS No,TaskID as Name, CASE ShenHeLeiXing WHEN '0' THEN '过程审核' WHEN '1' THEN '体系审核' WHEN '2' THEN '三方审核' WHEN '3' THEN '潜供方审核' WHEN '4' THEN '年度供方审核' ELSE '未知类型' END as 审核类型,CustomerT as 客户,ProTypeT AS 产品型号,AuditOfficerT as 审核负责人,DTFrom as 开始时间 from QMS_Task";
+			sql = "select MyPK AS No,TaskID as Name, CASE ShenHeLeiXing WHEN '0' THEN '过程内审' WHEN '1' THEN '体系内审' WHEN '2' THEN '三方审核' WHEN '3' THEN '潜供方审核' WHEN '4' THEN '年度供方审核' WHEN '5' THEN '飞行检查' WHEN '6' THEN '体系审核' ELSE '未知类型' END as 审核类型,CustomerT as 客户,ProTypeT AS 产品型号,AuditOfficerT as 审核负责人,DTFrom as 开始时间 from QMS_Task";
 			return sql;
 		}
 		throw new Exception("err@没有判断的SQL标记:" + mark);
@@ -133,5 +152,29 @@ public class SQLApp {
 
 		throw new Exception("err@没有判断的SQL标记:" + mark);
 	}
+
+//	public static String App_DataV_QMSSH(String mark, Hashtable ht) throws Exception {
+//		String key = null;
+//		if (ht != null && ht.containsKey("Key") == true)
+//			key =  ht.get("Key").toString();
+//
+//		switch (mark)
+//		{
+//			case "App_DataV_QMSSH_Dept": //问题都有那些部门.
+//				return "SELECT DISTINCT StrZeRenBuMenT FROM qms_problemtz WHERE StrZeRenBuMenT IS NOT NULL ORDER BY StrZeRenBuMenT";
+//				//每个部门的各个总数量
+//			case "App_DataV_QMSSH_Dept_Count":
+//				return "SELECT COUNT(1) AS Count,StrZeRenBuMenT FROM qms_problemtz WHERE StrZeRenBuMenT IS NOT NULL GROUP BY StrZeRenBuMenT";
+//				//各个部门重复的数据RepeateSta为1的都是重复的
+//			case "App_DataV_QMSSH_Dept_Repeat_Count":
+//				return "SELECT COUNT(1) AS Count,StrZeRenBuMenT FROM qms_problemtz WHERE StrZeRenBuMenT IS NOT NULL AND RepeateSta = 1 GROUP BY StrZeRenBuMenT";
+//				//求平均值，问题总数/任务的个数=平均值
+//			case "App_DataV_QMSSH_Dept_Avg":
+//				return "SELECT StrZeRenBuMenT,CASE WHEN COUNT(DISTINCT GuanLianRenWuT) > 0 THEN ROUND(COUNT(*) / COUNT(DISTINCT GuanLianRenWuT), 2) ELSE 0 END AS sumavg FROM qms_problemtz WHERE StrZeRenBuMenT IS NOT NULL AND StrZeRenBuMenT != '' AND TRIM(StrZeRenBuMenT) != '' GROUP BY StrZeRenBuMenT ORDER BY sumavg DESC;";
+//			default:
+//				break;
+//		}
+//		throw new Exception("err@没有判断的SQL标记:" + mark);
+//	}
 
 }

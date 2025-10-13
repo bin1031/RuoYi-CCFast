@@ -246,8 +246,11 @@ public class PubClass
 				ens = bp.en.ClassFactory.GetEns(uiBindKey);
 			if (ens == null)
 				throw new Exception("类名错误:" + uiBindKey + ",不能转化成ens.");
-
-			ens.RetrieveAllFromDBSource();
+			Entity en = ens.getNewEntity();
+			if(en.getEnMap().getAttrs().contains("Idx"))
+				ens.RetrieveAllFromDBSource("Idx");
+			else
+				ens.RetrieveAllFromDBSource();
 			dt = ens.ToDataTableField(uiBindKey);
 			return dt;
 		}

@@ -32,7 +32,10 @@ public class WF_MyView extends bp.difference.handler.DirectoryPageBase
 	*/
 	public WF_MyView()
 	{
-
+		this.setNodeID(0);
+		this.setWorkID(0);
+		this.setCurrND(null);
+		this.setCurrFlow(null);
 	}
 
 
@@ -217,6 +220,10 @@ public class WF_MyView extends bp.difference.handler.DirectoryPageBase
 		return _currFlow;
 	}
 
+	public final void setCurrFlow(Flow value) {
+		_currFlow = value;
+	}
+
 	/**
 	 定义跟路径
 	*/
@@ -308,7 +315,7 @@ public class WF_MyView extends bp.difference.handler.DirectoryPageBase
 					if (btnLab.getCancelRole() != 1 && (dtt.Rows.size() > 0 || powers.contains("FlowDataUnSend") == true)) {
 						dr = dt.NewRow();
 						dr.setValue("No", "UnSend");
-						dr.setValue("Name", "撤销");
+						dr.setValue("Name", "撤销发送");
 						if (dtt.Rows.size() > 0 && dtt.Rows.get(0).getValue(3).toString().equals("1")) {
 							dr.setValue("Oper", "UnSend(1)");
 						} else {
@@ -1631,8 +1638,17 @@ public class WF_MyView extends bp.difference.handler.DirectoryPageBase
 	public final String GenerWorkNode() throws Exception {
 		try
 		{
-			DataSet ds = new DataSet();
+			// 先置空防止从缓存中获取
+			this.setNodeID(0);
+			this.setWorkID(0);
 
+			DataSet ds = new DataSet();
+			if(this.getNodeID() == 0){
+				GenerWorkFlow gwf = new GenerWorkFlow(this.getWorkID());
+				this.setNodeID(gwf.getNodeID());
+				this.setCurrND(new Node(gwf.getNodeID()));
+
+			}
 			long workID = this.getWorkID();
 			long fid = this.getFID();
 			//在途，判断当前节点是否为子线程
@@ -1678,7 +1694,7 @@ public class WF_MyView extends bp.difference.handler.DirectoryPageBase
 
 			}
 
-			ds = CCFlowAPI.GenerWorkNode(this.getFlowNo(), this.getCurrND(), workID, fid, WebUser.getNo(), this.getWorkID(), "1", true,"H5");
+			ds = CCFlowAPI.GenerWorkNode(this.getCurrND().getFlowNo(), this.getCurrND(), workID, fid, WebUser.getNo(), this.getWorkID(), "1", true,"H5");
 
 
 				///#region 如果是移动应用就考虑多表单的问题.

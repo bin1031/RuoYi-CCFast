@@ -2,6 +2,7 @@ package bp.wf.template;
 
 import bp.da.*;
 import bp.difference.SystemConfig;
+import bp.en.QueryObject;
 import bp.port.*;
 import bp.sys.*;
 import bp.web.WebUser;
@@ -863,10 +864,26 @@ public class FindWorker
 						whereIn.append("'").append(deptNos[i].trim()).append("'");
 					}
 					DataTable leaderDt = DBAccess.RunSQLReturnTable("SELECT Leader FROM Port_Dept WHERE No IN (" + whereIn.toString() + ")");
+					if (DataType.IsNullOrEmpty(leaderDt)){
+						Depts depts = new Depts();
+						QueryObject qo = new QueryObject(depts);
+						qo.AddWhere(DeptAttr.No, " IN (", whereIn + ")");
+						qo.DoQuery();
+						String deptNames = "";
+						for (Dept dept : depts.ToJavaList()) {
+							deptNames += dept.getName() + ",";
+						}
+						throw new Exception("@没有找到可接受的工作人员，部门【 " + deptNames + " 】中未指定部门领导（请您联系管理员在组织中找到此部门配置部门领导），工作无法向下发送。");
+					}
 					return leaderDt; // 返回多个部门领导
 				} else {
 					// 处理单个部门编号的情况
-					dr.setValue(0, DBAccess.RunSQLReturnString("SELECT Leader FROM Port_Dept WHERE No='" + deptNo + "'"));
+					String leaderNo = DBAccess.RunSQLReturnString("SELECT Leader FROM Port_Dept WHERE No='" + deptNo + "'");
+					if (DataType.IsNullOrEmpty(leaderNo)){
+						Dept dept = new Dept(deptNo);
+						throw new Exception("@没有找到可接受的工作人员，部门【 " + dept.getName() + " 】中未指定部门领导（请您联系管理员在组织中找到此部门配置部门领导），工作无法向下发送。");
+					}
+					dr.setValue(0, leaderNo);
 					dt.Rows.add(dr);
 				}
 				return dt;
@@ -1933,6 +1950,14 @@ public class FindWorker
 			return ByMLeader0();
 		}
 
+        // #region 连续多级主管 - 广州创讯增加
+        if (town.getHisNode().getHisDeliveryWay()== DeliveryWay.ByMLeader2)
+        {
+            return this.ByMLeader2();
+
+        }
+        // #endregion
+
 		/* 如果执行节点 与 接受节点角色集合一致 */
 		String currGroupStaNDs = this.currWn.getHisNode().getGroupStaNDs();
 		String toNodeTeamStaNDs = town.getHisNode().getGroupStaNDs();
@@ -2162,14 +2187,62 @@ public class FindWorker
 
 		///#endregion  按照角色来执行。
 	}
+    private DataTable ByMLeader2() throws Exception {
+        // 找人规则：系统会从当前部门开始，逐级向上查找部门领导，直到找到指定的顶级部门为止。若某级部门未设置领导，则继续向上级部门查找，直至找到为止。
+        DataTable dt = new DataTable();
+        dt.Columns.Add(new DataColumn("No", String.class));
+        dt.Columns.Add(new DataColumn("Name", String.class));
+
+        Node toNode = this.town.getHisNode();
+
+        //如果是多人处理规则，必须配置队列模式，这里强制修改。
+        if (toNode.getTodolistModel() != TodolistModel.Order)
+        {
+            toNode.setTodolistModel(TodolistModel.Order);
+            toNode.Update();
+        }
+
+        // 当前人员所在部门
+        String currentDeptNo = WebUser.getDeptNo();
+
+        // 顶级部门编号（暂时以NodeStations存储）
+        NodeStations nds = toNode.getNodeStations();
+        if (nds.size() == 0)
+        {
+            throw new Exception("err@节点[" + toNode.getNodeID() + "," + toNode.getName() + "]接收人规则[连续多级主管-按顶级部门计算]没有配置顶级部门，请您联系管理员进行配置后重试。");
+        }
+        String rootDeptNo = nds.get(0).GetValStrByKey("FK_Station");
+
+        while (true)
+        {
+            Dept dept = new Dept(currentDeptNo);
+            String deptLeader = dept.getLeader(); // 部门领导账号
+            if (!DataType.IsNullOrEmpty(deptLeader))
+            {
+                Emp empLeader = new Emp(deptLeader);
+
+                //增加到里面.
+                DataRow dr = dt.NewRow();
+                dr.setValue(0, empLeader.getNo());
+                dr.setValue(1, empLeader.getName());
+                dt.Rows.add(dr);
+            }
+
+            currentDeptNo = dept.getParentNo();  // 设置上级部门编号.
+
+            if (rootDeptNo.equals(dept.getNo()))
+            {
+                break;
+            }
+        }
+        return dt;
+    }
 	/// <summary>
 	/// 连续多级主管.
 	/// </summary>
 	/// <returns></returns>
 	/// <exception cref="Exception"></exception>
 	private DataTable ByMLeader0() throws Exception {
-
-
 
 		//当前人员身份 sf
 		Hashtable sf = GetEmpDeptBySFModel();
@@ -3060,6 +3133,9 @@ public class FindWorker
 
 				}
 				nos = "'" + nos.substring(0, nos.length() - 1).replace(",", "','") + "'";
+				if("''".equals(nos)){
+					throw new Exception("err@未能找到有效的接收人列表。请检查流程节点的接收人配置规则，确保至少配置了一名有效的接收人。");
+				}
 				String sql = "";
 				if (SystemConfig.getCCBPMRunModel() == CCBPMRunModel.SAAS)
 					sql = "SELECT UserID AS No From Port_Emp WHERE EmpSta=0 AND UserID IN(" + nos + ") AND OrgNo='"+WebUser.getOrgNo()+"'";

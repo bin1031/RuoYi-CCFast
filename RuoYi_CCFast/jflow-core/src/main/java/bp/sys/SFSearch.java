@@ -287,7 +287,7 @@ public class SFSearch extends EntityNoName
 			AtPara para = new AtPara(testParas);
 			GenerHisDataTable(para.getHisHT());
 			ResultObj objDB = OverrideFile.Data_WebApi(para.getHisHT(), this.getRequestMethod(), this.getFKSFDBSrc(),
-					this.getSelectStatement(), this.getParamAlia(), this.getPostDoc(), this.getHeaderDoc());
+					this.getSelectStatement(), this.getParamAlia(), this.getPostDoc(), this.getHeaderDoc(),null);
 
 			if (objDB.code != 200)
 				return objDB.message;
@@ -301,6 +301,92 @@ public class SFSearch extends EntityNoName
 		DataTable dt = src.RunSQLReturnTable(sql);
 		return bp.tools.Json.ToJson(dt);
 	}
+
+	/**
+	 获得原始的数据
+
+	 @return
+	 */
+	public final String TS_YuanShi_Data_WebApi() throws Exception {
+		try {
+			String paras = this.GetValStrByKey("TestParas");
+			AtPara para = new AtPara(paras);
+			ResultObj obj = bp.en.OverrideFile.Data_WebApi(para.getHisHT(), this.getRequestMethod(),
+					this.getFKSFDBSrc(), this.getSelectStatement(), this.getParamAlia(), this.getPostDoc(),
+					this.getHeaderDoc(),false);
+
+			return obj.ToSpecString();
+		}catch (Exception ex){
+			return ex.getMessage();
+		}
+	}
+
+	/// <summary>
+	/// 结构化的数据
+	/// </summary>
+	/// <returns></returns>
+	public String TS_Stuct_Data_WebApi() throws Exception {
+		try
+		{
+			String paras = this.GetValStrByKey("TestParas");
+			return this.GenerJsonByPara(paras);
+		}
+		catch (Exception ex)
+		{
+			return ex.getMessage();
+		}
+	}
+
+	/// <summary>
+	/// 用于有参测试:TS.frmUI.SFTableSQL
+	/// </summary>
+	/// <param name="para"></param>
+	/// <returns></returns>
+	public String GenerJsonByPara(String para) throws Exception {
+		Hashtable ht = TurnToParaHT(para);
+		return GenerDataOfJsonExt(ht);
+	}
+
+	public Hashtable TurnToParaHT(String paraString)
+	{
+		Hashtable ht = new Hashtable();
+		if (DataType.IsNullOrEmpty(paraString) == true)
+			return ht;
+
+		paraString = paraString.replace(" ", "");
+		paraString = paraString.replace(" ", "");
+		paraString = paraString.replace(",", "@");
+		paraString = paraString.replace(";", "@");
+		if (paraString.contains("@") == false && paraString.contains("=")==false)
+			paraString = "@Key=" + paraString;
+
+		if (paraString.contains("@") == false)
+			paraString = "@" + paraString;
+
+		AtPara atPara = new AtPara(paraString);
+
+		return atPara.getHisHT();
+	}
+
+	/**
+	 返回json.
+
+	 @return
+	 */
+	public final String GenerDataOfJsonExt(Hashtable htParas) throws Exception {
+		try
+		{
+			DataTable dt = this.GenerHisDataTable(htParas);
+			return bp.tools.Json.ToJson(dt);
+		}
+		catch (Exception ex)
+		{
+			return ex.getMessage();
+		}
+	}
+
+
+
 	/**
 	 通过webapi获得json数据.
 

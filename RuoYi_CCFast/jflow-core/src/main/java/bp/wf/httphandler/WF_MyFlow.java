@@ -1765,69 +1765,70 @@ public class WF_MyFlow extends bp.difference.handler.DirectoryPageBase {
             }
 
             /* 公文标签 */
-            if (btnLab.getOfficeBtnEnable() == true && btnLab.getOfficeBtnLocal() == 0) {
+//            if (btnLab.getOfficeBtnEnable() == true && btnLab.getOfficeBtnLocal() == 0) {
+//
+//                if (btnLab.GetValStrByKey(BtnAttr.OfficeFileType).equals("2")) {
+//                    dr = dt.NewRow();
+//                    dr.setValue("No", "DocWord");
+//                    dr.setValue("Name", btnLab.getOfficeBtnLab() + "OFFICE");
+//                    dr.setValue("Oper", "");
+//                    dr.setValue("AtPara", "@OfficeFileType=" + btnLab.GetValStrByKey(BtnAttr.OfficeFileType) + "@OfficeBtnEnable=" + btnLab.GetValStrByKey(BtnAttr.OfficeBtnEnable));
+//                    //OfficeFileType 0-word 1-wps  OfficeBtnEnable 0-不可用 1-可编辑 2-不可编辑
+//                    dt.Rows.add(dr);
+//
+//                    dr = dt.NewRow();
+//                    dr.setValue("No", "DocWord");
+//                    dr.setValue("Name", btnLab.getOfficeBtnLab() + "WPS");
+//                    dr.setValue("Oper", "");
+//                    dr.setValue("AtPara", "@OfficeFileType=" + btnLab.GetValStrByKey(BtnAttr.OfficeFileType) + "@OfficeBtnEnable=" + btnLab.GetValStrByKey(BtnAttr.OfficeBtnEnable));
+//                    //OfficeFileType 0-word 1-wps  OfficeBtnEnable 0-不可用 1-可编辑 2-不可编辑
+//                    dt.Rows.add(dr);
+//                } else {
+//                    dr = dt.NewRow();
+//                    dr.setValue("No", "DocWord");
+//                    dr.setValue("Name", btnLab.getOfficeBtnLab());
+//                    dr.setValue("Oper", "");
+//                    dr.setValue("AtPara", "@OfficeFileType=" + btnLab.GetValStrByKey(BtnAttr.OfficeFileType) + "@OfficeBtnEnable=" + btnLab.GetValStrByKey(BtnAttr.OfficeBtnEnable));
+//                    //OfficeFileType 0-word 1-wps  OfficeBtnEnable 0-不可用 1-可编辑 2-不可编辑
+//                    dt.Rows.add(dr);
+//                }
+//
+//            }
 
-                if (btnLab.GetValStrByKey(BtnAttr.OfficeFileType).equals("2")) {
-                    dr = dt.NewRow();
-                    dr.setValue("No", "DocWord");
-                    dr.setValue("Name", btnLab.getOfficeBtnLab() + "OFFICE");
-                    dr.setValue("Oper", "");
-                    dr.setValue("AtPara", "@OfficeFileType=" + btnLab.GetValStrByKey(BtnAttr.OfficeFileType) + "@OfficeBtnEnable=" + btnLab.GetValStrByKey(BtnAttr.OfficeBtnEnable));
-                    //OfficeFileType 0-word 1-wps  OfficeBtnEnable 0-不可用 1-可编辑 2-不可编辑
-                    dt.Rows.add(dr);
-
-                    dr = dt.NewRow();
-                    dr.setValue("No", "DocWord");
-                    dr.setValue("Name", btnLab.getOfficeBtnLab() + "WPS");
-                    dr.setValue("Oper", "");
-                    dr.setValue("AtPara", "@OfficeFileType=" + btnLab.GetValStrByKey(BtnAttr.OfficeFileType) + "@OfficeBtnEnable=" + btnLab.GetValStrByKey(BtnAttr.OfficeBtnEnable));
-                    //OfficeFileType 0-word 1-wps  OfficeBtnEnable 0-不可用 1-可编辑 2-不可编辑
-                    dt.Rows.add(dr);
-                } else {
-                    dr = dt.NewRow();
-                    dr.setValue("No", "DocWord");
-                    dr.setValue("Name", btnLab.getOfficeBtnLab());
-                    dr.setValue("Oper", "");
-                    dr.setValue("AtPara", "@OfficeFileType=" + btnLab.GetValStrByKey(BtnAttr.OfficeFileType) + "@OfficeBtnEnable=" + btnLab.GetValStrByKey(BtnAttr.OfficeBtnEnable));
-                    //OfficeFileType 0-word 1-wps  OfficeBtnEnable 0-不可用 1-可编辑 2-不可编辑
-                    dt.Rows.add(dr);
-                }
-
-            }
-
-            //公文版本
-            if (btnLab.getOfficeTrackEnalbe()) {
-                dr = dt.NewRow();
-                dr.setValue("No", "OfficeTrackEnalbe");
-                dr.setValue("Name", btnLab.getOfficeTrackLab());
-                dr.setValue("Oper", "");
-                dt.Rows.add(dr);
-            }
-
-            //下载公文正文
-            if (btnLab.getDownGovEnable()) {
-                dr = dt.NewRow();
-                dr.setValue("No", "DownGovEnable");
-                dr.setValue("Name", btnLab.getDownGovLab());
-                dr.setValue("Oper", "");
-                dt.Rows.add(dr);
-            }
-            //公文正文在线预览
-            if (btnLab.getKKViewEnable()) {
-                dr = dt.NewRow();
-                dr.setValue("No", "KKViewEnable");
-                dr.setValue("Name", btnLab.getKKViewLab());
-                dr.setValue("Oper", "");
-                dt.Rows.add(dr);
-            }
-            //下载VSTO插件
-            if (btnLab.getDownVSTOEnable()) {
-                dr = dt.NewRow();
-                dr.setValue("No", "DownVSTOEnable");
-                dr.setValue("Name", btnLab.getDownVSTOLab());
-                dr.setValue("Oper", "");
-                dt.Rows.add(dr);
-            }
+//            //公文版本
+//            if (btnLab.getOfficeTrackEnalbe()) {
+//                dr = dt.NewRow();
+//                dr.setValue("No", "OfficeTrackEnalbe");
+//                dr.setValue("Name", btnLab.getOfficeTrackLab());
+//                dr.setValue("Oper", "");
+//                dt.Rows.add(dr);
+//            }
+//
+//            //下载公文正文
+//            if (btnLab.getDownGovEnable()) {
+//                dr = dt.NewRow();
+//                dr.setValue("No", "DownGovEnable");
+//                dr.setValue("Name", btnLab.getDownGovLab());
+//                dr.setValue("Oper", "");
+//                dr.setValue("AtPara", "@OfficeFileType=" + btnLab.GetValStrByKey(BtnAttr.OfficeFileType) + "@OfficeBtnEnable=" + btnLab.GetValStrByKey(BtnAttr.OfficeBtnEnable));
+//                dt.Rows.add(dr);
+//            }
+//            //公文正文在线预览
+//            if (btnLab.getKKViewEnable()) {
+//                dr = dt.NewRow();
+//                dr.setValue("No", "KKViewEnable");
+//                dr.setValue("Name", btnLab.getKKViewLab());
+//                dr.setValue("Oper", "");
+//                dt.Rows.add(dr);
+//            }
+//            //下载VSTO插件
+//            if (btnLab.getDownVSTOEnable()) {
+//                dr = dt.NewRow();
+//                dr.setValue("No", "DownVSTOEnable");
+//                dr.setValue("Name", btnLab.getDownVSTOLab());
+//                dr.setValue("Oper", "");
+//                dt.Rows.add(dr);
+//            }
 
             boolean isMobile = this.GetRequestValBoolen("IsMobile");
             if (isMobile == false && btnLab.getQRCodeRole() != 0) {
@@ -3442,6 +3443,9 @@ public class WF_MyFlow extends bp.difference.handler.DirectoryPageBase {
      * @return
      */
     public final String GenerWorkNode() throws Exception {
+        // 先置空防止从缓存中获取
+        this.setNodeID(0);
+        this.setWorkID(0);
         String json = "";
         DataSet ds = new DataSet();
         long workID = this.getWorkID(); // 表单的主表.

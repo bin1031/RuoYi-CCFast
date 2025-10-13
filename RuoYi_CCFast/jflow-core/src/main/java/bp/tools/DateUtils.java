@@ -361,6 +361,7 @@ public class DateUtils
 		c.add(Calendar.MONTH, ammount);
 		return c.getTime();
 	}
+
 	
 	/**
 	 * 将某个日期增加指定天数，并返回结果。如果传入负数，则为减。
@@ -395,7 +396,6 @@ public class DateUtils
 		c.add(Calendar.MINUTE, ammount);
 		return c.getTime();
 	}
-	
 	/**
 	 * 将某个日期增加指定小时，并返回结果。如果传入负数，则为减。
 	 * 

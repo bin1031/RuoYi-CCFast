@@ -1,9 +1,15 @@
 package bp.difference.redis;
 
+import bp.da.Log;
 import bp.tools.StringUtils;
 import org.redisson.Redisson;
 import org.redisson.api.RedissonClient;
+import org.redisson.config.ClusterServersConfig;
 import org.redisson.config.ReadMode;
+import org.redisson.config.SentinelServersConfig;
+import org.redisson.config.SingleServerConfig;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;
 import org.springframework.context.annotation.Bean;
@@ -12,116 +18,98 @@ import org.redisson.config.Config;
 import org.springframework.core.env.Environment;
 
 @Configuration
-@ConditionalOnProperty(name="spring.data.redis.repositories.enabled", havingValue="true", matchIfMissing=false)
+@ConditionalOnProperty(name="spring.data.redis.repositories.enabled", havingValue="true", matchIfMissing=true)
 public class RedisConfig
 {
+    // logger
+    private static final Logger logger = LoggerFactory.getLogger(RedisConfig.class);
+
     @Autowired
     Environment env;
-
-
     private int timeout = 2000;
     private int scanInterval = 60000;
-    private static String ADDRESS_PREFIX = "redis://";
+    private static final String ADDRESS_PREFIX = "redis://";
 
-    /**
-     * 单机模式
-     */
-    @Bean
+    @Bean(destroyMethod = "shutdown")
     public RedissonClient initBean() {
         String host =  env.getProperty("spring.redis.host");
         String port =  env.getProperty("spring.redis.port");
         String password =  env.getProperty("spring.redis.password");
-        int database = Integer.parseInt(env.getProperty("spring.redis.database"));
-        String sentinel = env.getProperty("spring.redis.sentinel.nodes");
-        String cluster = env.getProperty("spring.redis.cluster");
-        String master = env.getProperty("spring.redis.master");
-        // 哨兵模式
-        if (StringUtils.isNotBlank(sentinel)) {
-            bp.da.Log.DebugWriteInfo("redis is sentinel mode");
-            return redissonSentinel(sentinel,master,password);
+        String databaseStr = env.getProperty("spring.redis.database", "0");
+        int database = Integer.parseInt(databaseStr);
+
+        String sentinelNodes = env.getProperty("spring.redis.sentinel.nodes");
+        String masterName = env.getProperty("spring.redis.sentinel.master");
+
+        String clusterNodes = env.getProperty("spring.redis.cluster.nodes");
+
+        if (StringUtils.isNotBlank(sentinelNodes)) {
+            logger.info("Redis is sentinel mode");
+            return redissonSentinel(sentinelNodes, masterName, password, database);
         }
-        // 集群模式
-        if (StringUtils.isNotBlank(cluster)) {
-            bp.da.Log.DebugWriteInfo("redis is cluster mode");
-            return redissonCluster(cluster,password);
+        if (StringUtils.isNotBlank(clusterNodes)) {
+            logger.info("Redis is cluster mode");
+            return redissonCluster(clusterNodes, password);
         }
-        // 单机模式
         if (StringUtils.isNotBlank(host)) {
-            bp.da.Log.DebugWriteInfo("redis is single mode");
-            return redissonSingle(host,port,password,database);
+            logger.info("Redis is single mode");
+            return redissonSingle(host, port, password, database);
         }
 
-        bp.da.Log.DebugWriteInfo("redisson config can not support this redis mode");
+        logger.info("Redisson config can not find any valid redis mode");
         return null;
     }
 
-    /**
-     * 单机模式
-     */
-    private RedissonClient redissonSingle(String host,String port,String password,int database) {
+    private RedissonClient redissonSingle(String host, String port, String password, int database) {
         Config config = new Config();
-        String address = ADDRESS_PREFIX+host+":"+port;
-        //设置
-        config
-                //这是用的集群server
-                .useSingleServer()
+        String address = ADDRESS_PREFIX + host + ":" + port;
+        SingleServerConfig singleServerConfig = config.useSingleServer()
                 .setAddress(address)
                 .setTimeout(timeout)
                 .setDatabase(database);
 
-        // 只有当密码不为空时才设置密码
         if (StringUtils.isNotBlank(password)) {
-            config.useClusterServers().setPassword(password);
+            singleServerConfig.setPassword(password);
         }
         return Redisson.create(config);
     }
 
-
-    /**
-     * 哨兵模式
-     */
-   private RedissonClient redissonSentinel(String sentinel,String masterName,String password ) {
-
-        String[] nodes = sentinel.split(",");
-        //redisson版本是3.5，集群的ip前面要加上“redis://”，不然会报错，3.2版本可不加
-        for(int i=0;i<nodes.length;i++){
-            nodes[i] = ADDRESS_PREFIX+nodes[i];
-        }
+    private RedissonClient redissonSentinel(String sentinelNodes, String masterName, String password, int database) {
         Config config = new Config();
-        //设置
-        config.useSentinelServers()
+        String[] nodes = sentinelNodes.split(",");
+        for (int i = 0; i < nodes.length; i++) {
+            nodes[i] = ADDRESS_PREFIX + nodes[i].trim();
+        }
+
+        // 使用具体的类型 SentinelServersConfig 替换 var
+        SentinelServersConfig sentinelServersConfig = config.useSentinelServers()
                 .setMasterName(masterName)
-                .setTimeout(timeout)
                 .addSentinelAddress(nodes)
-                // 在Redisson启动期间启用sentinels列表检查,默认为true,这里我们设置为false,不检查
+                .setTimeout(timeout)
+                .setDatabase(database)
                 .setCheckSentinelsList(false);
 
-       // 只有当密码不为空时才设置密码
-       if (StringUtils.isNotBlank(password)) {
-           config.useClusterServers().setPassword(password);
-       }
+        if (StringUtils.isNotBlank(password)) {
+            sentinelServersConfig.setPassword(password);
+        }
         return Redisson.create(config);
     }
 
-    /**
-     * 集群模式
-     */
-    private RedissonClient redissonCluster(String cluster,String password) {
-        String[] nodes = cluster.split(",");
-        //redisson版本是3.5，集群的ip前面要加上“redis://”，不然会报错，3.2版本可不加
-        for(int i=0;i<nodes.length;i++){
-            nodes[i] = ADDRESS_PREFIX+nodes[i];
-        }
+    private RedissonClient redissonCluster(String clusterNodes, String password) {
         Config config = new Config();
-        //设置
-        config.useClusterServers()
-                //设置集群状态扫描时间
+        String[] nodes = clusterNodes.split(",");
+        for (int i = 0; i < nodes.length; i++) {
+            nodes[i] = ADDRESS_PREFIX + nodes[i].trim();
+        }
+
+        // 使用具体的类型 ClusterServersConfig 替换 var
+        ClusterServersConfig clusterServersConfig = config.useClusterServers()
                 .setScanInterval(scanInterval)
                 .addNodeAddress(nodes)
                 .setReadMode(ReadMode.MASTER);
-        // 只有当密码不为空时才设置密码
+
         if (StringUtils.isNotBlank(password)) {
-            config.useClusterServers().setPassword(password);
+            clusterServersConfig.setPassword(password);
         }
         return Redisson.create(config);
     }

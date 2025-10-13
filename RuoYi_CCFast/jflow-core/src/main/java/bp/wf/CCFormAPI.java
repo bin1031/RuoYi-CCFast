@@ -1805,6 +1805,7 @@ public class CCFormAPI extends Dev2Interface
 					String dtlStr = DBAccess.GetBigTextFromDB("Sys_FrmDBVer", "MyPK", ver.getMyPK(), "FrmDtlDB");
 					DataSet dtlDS = bp.tools.Json.ToDataSet(dtlStr);
 					dtDtl = dtlDS.GetTableByName(dtl.getNo());
+					if(dtDtl == null) dtDtl = dtlDS.GetTableByName(dtl.getAlias());
 				}
 			}else{
 				dtDtl = GetDtlInfo(dtl, en, dtlRefPKVal);

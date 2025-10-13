@@ -219,6 +219,7 @@ public enum DeliveryWay
 	 * 连续多级主管 - 指定指定通讯录等级 模式
 	 */
 	ByMLeader1(702),
+    ByMLeader2(703),
 	/**
 	 按照ccflow的BPM模式处理
 	*/
@@ -232,10 +233,8 @@ public enum DeliveryWay
 	 */
 	PreplaceWokerFix(711);
 
-	public static final int SIZE = java.lang.Integer.SIZE;
-
 	private int intValue;
-	private static java.util.HashMap<Integer, DeliveryWay> mappings;
+	private static volatile java.util.HashMap<Integer, DeliveryWay> mappings;
 	private static java.util.HashMap<Integer, DeliveryWay> getMappings()
 	{
 		if (mappings == null)

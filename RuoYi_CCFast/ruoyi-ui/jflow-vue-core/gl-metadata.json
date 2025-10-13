@@ -24,6 +24,12 @@
     "filePath": "src/App/Demo/GL_StudentHome.ts"
   },
   {
+    "classId": "GL_TSClassDemo",
+    "pageTitle": "实体GUIDDemo",
+    "className": "GL_TSClassDemo",
+    "filePath": "src/App/Demo/GL_TSClassDemo.ts"
+  },
+  {
     "classId": "GL_AskBill",
     "pageTitle": "信息采集",
     "className": "GL_AskBill",
@@ -252,10 +258,22 @@
     "filePath": "src/WF/Admin/FlowDesigner/GL_FlowCheckInfo.ts"
   },
   {
+    "classId": "GL_Online",
+    "pageTitle": "在线人员",
+    "className": "GL_Online",
+    "filePath": "src/WF/Admin/FlowLogic/InfoOnline/GL_Online.ts"
+  },
+  {
     "classId": "GL_NewEnum",
     "pageTitle": "枚举字段",
     "className": "GL_NewEnum",
     "filePath": "src/WF/Admin/FrmLogic/GL_NewEnum.ts"
+  },
+  {
+    "classId": "GL_Event",
+    "pageTitle": "事件",
+    "className": "GL_Event",
+    "filePath": "src/WF/Admin/FrmLogic/MapData/FrmEvent/GL_Event.ts"
   },
   {
     "classId": "GL_FieldPopShowDtl",
@@ -280,12 +298,6 @@
     "pageTitle": "系统工具",
     "className": "GL_Methods",
     "filePath": "src/WF/Admin/System/GL_Methods.ts"
-  },
-  {
-    "classId": "GL_Online",
-    "pageTitle": "在线人员",
-    "className": "GL_Online",
-    "filePath": "src/WF/Admin/System/GL_Online.ts"
   },
   {
     "classId": "GL_SearchLinkField",

@@ -1,1 +1,0 @@
-import{aN as r}from"./entry/index-D6-ypoeZ-1757859415989.js";import{_ as o,$ as t,a1 as n}from"./vue-Csu46N3s.js";import"./antd-Bb2oDYpU.js";const a={};function s(c,e){return t(),o("div",null,e[0]||(e[0]=[n("h2",null,"BBS.vue",-1)]))}const B=r(a,[["render",s]]);export{B as default};

@@ -387,7 +387,7 @@ public class WF_WorkOpt extends bp.difference.handler.DirectoryPageBase
 			CTTblPr tblPr = table.getCTTbl().getTblPr();
 			CTTblWidth tblWidth = tblPr.addNewTblW();
 			tblWidth.setType(STTblWidth.PCT); // 使用百分比单位
-			tblWidth.setW(BigInteger.valueOf(5000));
+			tblWidth.setW(new BigInteger("5000"));
 
 			XWPFTableRow row = table.getRow(0);
 			row.setHeight(0);  // 设置行高为0实现视觉隐藏

@@ -1,5 +1,6 @@
 package bp.wf.template;
 
+import bp.da.DataType;
 import bp.en.*; import bp.en.Map;
 import bp.wf.*;
 
@@ -44,6 +45,8 @@ public class CCRole extends EntityMyPK
 	*/
 	public final String getEnIDs() throws Exception {
 		String str = this.GetValStringByKey(CCRoleAttr.EnIDs);
+		if(DataType.IsNullOrEmpty(str))
+			return "''";
 		str = str.replace(",","','");
 		str = "'" + str + "'";
 		str = str.replace("''","'");
@@ -53,6 +56,8 @@ public class CCRole extends EntityMyPK
 
 	public final String getEnDeptIDs() throws Exception {
 		String str = this.GetValStringByKey(CCRoleAttr.Tag2);
+		if(DataType.IsNullOrEmpty(str))
+			return "''";
 		str = str.replace(",","','");
 		str = "'" + str + "'";
 		str = str.replace("''","'");

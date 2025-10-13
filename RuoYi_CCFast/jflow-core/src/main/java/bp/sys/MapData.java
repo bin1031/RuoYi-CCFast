@@ -194,8 +194,11 @@ public class MapData extends EntityNoName
 
         if (SystemConfig.getCCBPMRunModel() != CCBPMRunModel.Single)
         {
+			String orgNo = this.getOrgNo();
+			if(DataType.IsNullOrEmpty(orgNo))
+				orgNo = WebUser.getOrgNo();
             String enumKeySQL = "SELECT UIBindKey FROM Sys_MapAttr WHERE FK_MapData = '" + this.getNo() + "' AND LGType = 1 ";
-            String sqlWhere = " EnumKey IN (" + enumKeySQL + ") AND OrgNo='" + WebUser.getOrgNo() + "'";
+            String sqlWhere = " EnumKey IN (" + enumKeySQL + ") AND OrgNo='" + orgNo + "'";
             String sqlEnum = "SELECT * FROM " + bp.sys.base.Glo.SysEnum() + " WHERE " + sqlWhere;
             sqlEnum += " UNION ";
             sqlEnum += "SELECT * FROM " + bp.sys.base.Glo.SysEnum() + " WHERE EnumKey IN (" + enumKeySQL + ") AND EnumKey NOT IN (SELECT EnumKey FROM Sys_Enum WHERE " + sqlWhere + ") AND (OrgNo Is Null Or OrgNo='')";
@@ -814,6 +817,7 @@ public class MapData extends EntityNoName
 		map.AddDDLSysEnum(MapDataAttr.FrmType, bp.sys.FrmType.FoolForm.getValue(), "表单类型", true, false, MapDataAttr.FrmType);
 
 		map.AddTBInt(MapDataAttr.FrmShowType, 0, "表单展示方式", true, true);
+		map.AddTBInt(MapDataAttr.MobileFrmShowType, 0, "移动端表单展示方式", true, true);
 
 		map.AddDDLSysEnum(MapDataAttr.EntityType, 0, "业务类型", true, false, MapDataAttr.EntityType, "@0=独立表单@1=单据@2=Dict实体@3=Tree实体@5=EntityNoName实体@100=数据源实体");
 		map.SetHelperAlert(MapDataAttr.EntityType, "该实体的类型,@0=单据@1=编号名称实体@2=树结构实体.");
@@ -2069,7 +2073,14 @@ public class MapData extends EntityNoName
 
 		for (DataRow dr : Sys_MapDtl.Rows)
 		{
-			// ids += ",'" + dr["No"] + "'";
+			//获取孙表
+			DataTable dt = DBAccess.RunSQLReturnTable("SELECT * FROM Sys_MapDtl WHERE FK_MapData ='" + dr.getValue("No") + "'");
+			for(DataRow drr : dt.Rows)
+			{
+				whereFK_MapData += " OR FK_MapData='" + drr.getValue("No") + "' ";
+				whereEnsName += " OR FrmID='" + drr.getValue("No")+ "' ";
+			}
+
 			whereFK_MapData += " OR FK_MapData='" + dr.getValue("No") + "' ";
 			whereEnsName += " OR FrmID='" + dr.getValue("No") + "' ";
 			whereNo += " OR No='" + dr.getValue("No") + "' ";
@@ -2087,7 +2098,7 @@ public class MapData extends EntityNoName
 		{
 			DBAccess.RunSQL("DELETE FROM Sys_FrmEvent WHERE " + whereFK_MapData);
 		}
-		DBAccess.RunSQL("DELETE FROM Sys_MapDtl WHERE FK_MapData='" + this.getNo() + "'");
+		DBAccess.RunSQL("DELETE FROM Sys_MapDtl WHERE " +whereFK_MapData);
 		DBAccess.RunSQL("DELETE FROM Sys_FrmBtn WHERE " + whereFK_MapData);
 		// sql += "@DELETE FROM Sys_FrmLab WHERE " + whereFK_MapData;
 		//sql += "@DELETE FROM Sys_FrmLink WHERE " + whereFK_MapData;
@@ -2128,9 +2139,11 @@ public class MapData extends EntityNoName
 			else
 			{
 				// edit by zhoupeng 误删已经有数据的表.
-				if (DBAccess.RunSQLReturnValInt("SELECT COUNT(*) FROM " + this.getPTable() + " WHERE 1=1 ") == 0)
-				{
-					DBAccess.RunSQL("DROP TABLE " + this.getPTable());
+				if (DBAccess.IsExitsObject(this.getPTable())){
+					if (DBAccess.RunSQLReturnValInt("SELECT COUNT(*) FROM " + this.getPTable() + " WHERE 1=1 ") == 0)
+					{
+						DBAccess.RunSQL("DROP TABLE " + this.getPTable());
+					}
 				}
 			}
 		}

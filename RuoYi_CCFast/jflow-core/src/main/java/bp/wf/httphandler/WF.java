@@ -3480,6 +3480,10 @@ public class WF extends bp.difference.handler.DirectoryPageBase
 		//实体组件
 		if (this.getDoWhat().equals(DoWhatList.En) == true)
 			return "url@./Comm/RefFunc/En.htm?EnName="+ enName +"&FrmID=" + this.getFrmID() +"&PKVal=" + pkval+"&No=" + WebUser.getNo() + "&Token=" + token;
+		//查询组件
+		if (this.getDoWhat().equals(DoWhatList.Search) == true)
+			return "url@./Comm/RefFunc/Search.htm?EnName="+ enName +"&FrmID=" + this.getFrmID() +"&No=" + WebUser.getNo() + "&Token=" + token;
+
 
 		//新建组件 GPN
 		if (this.getDoWhat().equals(DoWhatList.GPN) == true)

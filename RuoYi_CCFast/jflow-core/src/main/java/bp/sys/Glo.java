@@ -7,10 +7,13 @@ import bp.da.*;
 import bp.difference.ContextHolderUtils;
 import bp.difference.SystemConfig;
 import bp.en.*;
+import bp.web.WebUser;
 
 import java.util.*;
 import javax.servlet.http.HttpServletRequest;
 import java.math.*;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
 
 /**
  * 公用的静态方法.
@@ -63,7 +66,12 @@ public class Glo {
                 {
                     continue;
                 }
-
+                //如何含有@Key+T的替换字段需要先替换
+                if (exp.contains("@" + key+"T"))
+                {
+                    String val = ht.get(key+"T")==null?"":ht.get(key+"T").toString();
+                    exp = exp.replace("@" + key+"T", val);
+                }
                 if (exp.contains("@" + key))
                 {
                     exp = exp.replace("@" + key, ht.get(key).toString());
@@ -93,6 +101,105 @@ public class Glo {
         //if (exp.Contains("@") == true)
         //    throw new Exception("@外键类型SQL错误," + exp + "部分查询条件没有被替换.");
 
+        return exp;
+    }
+    public static String DealSQLExpHT(String exp, Hashtable ht)
+    {
+        //替换字符
+        exp = exp.replace("~~", "\"");
+        exp = exp.replace("~", "'");
+
+        //替换字符
+        exp = exp.replace("^", "\"");
+        exp = exp.replace("~~", "\"");
+        exp = exp.replace("~", "'");
+
+        //替换我们只处理WHERE 后面的内容
+        //需要判断SQL 中含有几个WHERE字符
+        String regex = "\\bWHERE\\b";
+        Pattern pattern = Pattern.compile(regex);
+        Matcher matcher = pattern.matcher(exp.toUpperCase());
+        int count = 0;
+        while (matcher.find()) {
+            count++;
+        }
+        //int num = Regex.Matches(exp.toUpperCase(), "WHERE").Count;
+        if (count == 0)
+        {
+            return exp;
+        }
+        //我们暂时处理含有一个WHERE的情况
+        String expFrom = "";
+        if (count == 1)
+        {
+            expFrom = exp.substring(0, exp.toUpperCase().indexOf("WHERE"));
+            exp = exp.substring(expFrom.length());
+        }
+
+        String expWhere = "";
+        if (exp.contains("@") == false)
+        {
+            return expFrom + exp;
+        }
+
+        //首先替换加的.
+        exp = exp.replace("@WebUser.No;", WebUser.getNo());
+        exp = exp.replace("@WebUser.Name;", WebUser.getName());
+        exp = exp.replace("@WebUser.FK_DeptName;", WebUser.getDeptName());
+        exp = exp.replace("@WebUser.FK_Dept;", WebUser.getDeptNo());
+        exp = exp.replace("@WebUser.DeptNo;", WebUser.getDeptNo()); //@dsm 同步到java
+        exp = exp.replace("@WebUser.DeptName;", WebUser.getDeptName()); //@dsm 同步到java
+
+        // 替换没有.
+        exp = exp.replace("@WebUser.No", WebUser.getNo());
+        exp = exp.replace("@WebUser.Name", WebUser.getName());
+        exp = exp.replace("@WebUser.FK_DeptName", WebUser.getDeptName());
+        exp = exp.replace("@WebUser.FK_Dept", WebUser.getDeptNo());
+
+        exp = exp.replace("@WebUser.DeptName", WebUser.getDeptName()); //@dsm 同步到java
+        exp = exp.replace("@WebUser.DeptNo", WebUser.getDeptNo()); //@dsm 同步到java
+
+        //   if (Glo.CCBPMRunModel != CCBPMRunModel.Single)
+        exp = exp.replace("@WebUser.OrgNo", WebUser.getOrgNo());
+
+        if (exp.contains("@") == false)
+        {
+            return expFrom + exp;
+        }
+
+        //增加对新规则的支持. @MyField; 格式.
+        if (ht != null)
+        {
+            for (Object key : ht.keySet())
+            {
+                //值为空或者null不替换
+                if (ht.get(key) == null || ht.get(key).equals("") == true)
+                {
+                    continue;
+                }
+                //如何含有@Key+T的替换字段需要先替换
+                if (exp.contains("@" + key + "T"))
+                {
+                    String val = ht.get(key + "T") == null ? "" : ht.get(key + "T").toString();
+                    exp = exp.replace("@" + key + "T", val);
+                }
+                if (exp.contains("@" + key))
+                {
+                    exp = exp.replace("@" + key, ht.get(key).toString());
+                }
+
+                //不包含@则返回SQL语句
+                if (exp.contains("@") == false)
+                {
+                    return expFrom + exp;
+                }
+            }
+
+            if (exp.contains("@") == false)
+            {
+                return expFrom + exp;
+            }
+        }
         return exp;
     }
 

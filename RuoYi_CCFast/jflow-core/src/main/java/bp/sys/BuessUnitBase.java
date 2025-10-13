@@ -46,6 +46,7 @@ public abstract class BuessUnitBase
 	public String HeardDoc = null;
 	public Hashtable DBSrcHT = null; //参数.
 	public ResultObj resultObj = null;
+	public  Boolean isStruct=true;
 	/**
 	 接口返回来的原始数据
 	 */

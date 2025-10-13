@@ -100,6 +100,11 @@ public class FrmEventAttr
 	 DLL中所选类所选方法的参数表达式
 	*/
 	public static final String MonthedParas = "MonthedParas";
+	/**
+	 事件类型
+	 */
+	public static final String EventID = "EventID";
+	public static final String EventName = "EventName";
 
 		///#endregion 消息设置.
 }

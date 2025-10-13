@@ -2138,7 +2138,7 @@ aaa	 @return
 		Node nd = new Node(Integer.parseInt(fkNodeId));
 		Work wk = nd.getHisWork();
 		wk.setOID(Integer.parseInt(workId));
-		wk.SaveFileToDB("DBFile",bytes);
+		wk.SaveFileToDB("GWDBFile",bytes);
 		return "已成功保存到服务器";
 	}
 
@@ -4617,6 +4617,8 @@ aaa	 @return
 		httpHandlerName = httpHandlerName.replace("BP.CCBill", "bp.ccbill");
 		httpHandlerName = httpHandlerName.replace("BP.CCFast", "bp.ccfast");
 		httpHandlerName = httpHandlerName.replace("BP.Cloud.HttpHandler", "bp.cloud.httphandler");
+		httpHandlerName = httpHandlerName.replace("BP.", "bp.");
+
 		//httpHandlerName = httpHandlerName.replace("BP.IC","bp.ic");
 		String methodName = this.GetRequestVal("DoMethod");
 		Object tempVar = ClsCache.get(httpHandlerName);
@@ -4668,12 +4670,14 @@ aaa	 @return
 
 	 @return
 	*/
+	/*
+	Legacy implementation of WebUser_Init (kept for reference):
 	public final String WebUser_Init() throws Exception {
-		Hashtable ht = new Hashtable();
+		Hashtable<String, Object> ht = new Hashtable<>();
 		String token = this.GetRequestVal("Token");
-		if (DataType.IsNullOrEmpty(token) == false)
+		if (!DataType.IsNullOrEmpty(token))
 		{
-			if (DataType.IsNullOrEmpty(WebUser.getToken()) == false && token.equals(WebUser.getToken()) == true)
+			if (!DataType.IsNullOrEmpty(WebUser.getToken()) && token.equals(WebUser.getToken()))
 			{
 
 			}
@@ -4682,17 +4686,16 @@ aaa	 @return
 				Dev2Interface.Port_LoginByToken(token);
 			}
 		}
-		if (DataType.IsNullOrEmpty(token) == true)
+		if (DataType.IsNullOrEmpty(token))
 		{
 			String userNo = WebUser.getNo();
-			if (DataType.IsNullOrEmpty(userNo) == true)
+			if (DataType.IsNullOrEmpty(userNo))
 			{
 				token = WebUser.getToken();
-				if (DataType.IsNullOrEmpty(token) == true)
+				if (DataType.IsNullOrEmpty(token))
 				{
 					throw new RuntimeException("err@ 登录已过期，请重新登录!");
 				}
-
 				Dev2Interface.Port_LoginByToken(token);
 			}
 		}
@@ -4704,7 +4707,7 @@ aaa	 @return
 		ht.put("FK_DeptNameOfFull", WebUser.getDeptNameOfFull());
 		ht.put("CustomerNo", SystemConfig.getCustomerNo());
 		ht.put("CustomerName", SystemConfig.getCustomerName());
-		ht.put("IsAdmin", WebUser.getIsAdmin() == true ? 1 : 0);
+		ht.put("IsAdmin", WebUser.getIsAdmin() ? 1 : 0);
 		ht.put("Token", WebUser.getToken()); //token.
 
 		ht.put("Tel", WebUser.getTel());
@@ -4715,7 +4718,7 @@ aaa	 @return
 		ht.put("Roles", WebUser.getRoles());
 		ht.put("RootNo", WebUser.getRootNo());
 		//检查是否是授权状态.
-		if (WebUser.getIsAuthorize() == true)
+		if (WebUser.getIsAuthorize())
 		{
 			ht.put("IsAuthorize", "1");
 			ht.put("Auth", WebUser.getAuth());
@@ -4732,6 +4735,60 @@ aaa	 @return
 
 
 		//增加运行模式. add by zhoupeng 2020.03.10 适应saas模式.
+		ht.put("CCBPMRunModel", SystemConfig.GetValByKey("CCBPMRunModel", "0"));
+
+		return bp.tools.Json.ToJson(ht);
+	}
+	*/
+
+	public final String WebUser_Init() throws Exception {
+		Hashtable<String, Object> ht = new Hashtable<>();
+		String reqToken = this.GetRequestVal("Token");
+
+		// 1) If a token is provided and not equal to current, re-login by token.
+		if (!DataType.IsNullOrEmpty(reqToken)) {
+			String curToken = WebUser.getToken();
+			if (DataType.IsNullOrEmpty(curToken) || !reqToken.equals(curToken)) {
+				Dev2Interface.Port_LoginByToken(reqToken);
+			}
+		} else {
+			// 2) No token provided: ensure user is logged-in; otherwise try with existing token.
+			if (DataType.IsNullOrEmpty(WebUser.getNo())) {
+				String curToken = WebUser.getToken();
+				if (DataType.IsNullOrEmpty(curToken))
+					throw new RuntimeException("err@ 登录已过期，请重新登录!");
+				Dev2Interface.Port_LoginByToken(curToken);
+			}
+		}
+
+		// 3) Build response payload.
+		ht.put("No", WebUser.getNo());
+		ht.put("Name", WebUser.getName());
+		ht.put("FK_Dept", WebUser.getDeptNo());
+		ht.put("FK_DeptName", WebUser.getDeptName());
+		ht.put("FK_DeptNameOfFull", WebUser.getDeptNameOfFull());
+		ht.put("CustomerNo", SystemConfig.getCustomerNo());
+		ht.put("CustomerName", SystemConfig.getCustomerName());
+		ht.put("IsAdmin", WebUser.getIsAdmin() ? 1 : 0);
+		ht.put("Token", WebUser.getToken());
+		ht.put("Tel", WebUser.getTel());
+		ht.put("OrgNo", WebUser.getOrgNo());
+		ht.put("OrgName", WebUser.getOrgName());
+		ht.put("IsFirstLogin", WebUser.getIsFirstLogin());
+		ht.put("IsPassWordChange", WebUser.getIsPassWordChange());
+		ht.put("Roles", WebUser.getRoles());
+		ht.put("RootNo", WebUser.getRootNo());
+		ht.put("FWCPostion", WebUser.getFWCPostion());
+
+		if (WebUser.getIsAuthorize()) {
+			ht.put("IsAuthorize", "1");
+			ht.put("Auth", WebUser.getAuth());
+			ht.put("AuthName", WebUser.getAuthName());
+		} else {
+			ht.put("IsAuthorize", "0");
+		}
+
+		// Runtime mode for client rendering (saas, single, etc.)
 		ht.put("CCBPMRunModel", SystemConfig.GetValByKey("CCBPMRunModel", "0"));
 
 		return bp.tools.Json.ToJson(ht);
@@ -5029,11 +5086,13 @@ aaa	 @return
 				{
 					enumKeyNos += "'" + enumMain.getNo() + "',";
 				}
-				enumKeyNos = enumKeyNos.substring(0, enumKeyNos.length() - 1);
 				QueryObject qo = new QueryObject(enums);
 				qo.AddWhereIn("EnumKey", enumKeys);
-				qo.addOr();
-				qo.AddWhereIn("RefPK", enumKeyNos);
+				if (enumKeyNos.length() > 0) {
+					enumKeyNos = enumKeyNos.substring(0, enumKeyNos.length() - 1);
+					qo.addOr();
+					qo.AddWhereIn("RefPK", enumKeyNos);
+				}
 				qo.DoQuery();
 			}
 			ds.Tables.add(enums.ToDataTableField("Enums"));

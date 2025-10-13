@@ -77,6 +77,7 @@ public class DoWhatList
 	public static final String MyJoinFlows = "MyJoinFlows";
 	public static final String GenerWorkFlowViews = "GenerWorkFlowViews";
 	public static final String En = "En";
+	public static final String Search = "Search";
 	public static final String GPN = "GPN";
 
 	/**

@@ -1,6 +1,7 @@
 package bp.difference;
 
 import java.io.*;
+import java.net.URL;
 import java.nio.charset.StandardCharsets;
 import java.util.Date;
 import java.util.Hashtable;
@@ -396,16 +397,28 @@ public class SystemConfig {
             } else {
                 if (isJarRun() == true)
                     return "resources/";
-                String path = bp.sys.base.Glo.getRequest().getSession().getServletContext().getRealPath("");
-                if (path.contains(System.getProperty("java.io.tmpdir"))) {
-                    //处理springcloud获取路径情况
-                    path = Helper.getResourcePath();
+
+                // 获取 META-INF/resources 目录的 URL，DataUser及其他文件夹都在这个目录下
+                URL resourceUrl = SystemConfig.class.getClassLoader()
+                        .getResource("META-INF/resources");
+                String path="";
+                if (resourceUrl != null) {
+                    path= resourceUrl.getPath();
+                    if(path.startsWith("/")) path = path.substring(1);
+                } else {
+                    throw new RuntimeException("未找到 META-INF/resources 目录");
                 }
-                if (path.contains(System.getProperty("java.io.tmpdir"))) {
-                    String err = "当前正在使用系统临时文件夹[" + System.getProperty("java.io.tmpdir") + "],请检查配置文件jflow.properties的IsStartJarPackage";
-                    throw new RuntimeException(err);
-                }
-                return path;
+
+//                String path = bp.sys.base.Glo.getRequest().getSession().getServletContext().getRealPath("");
+//                if (path.contains(System.getProperty("java.io.tmpdir"))) {
+//                    //处理springcloud获取路径情况
+//                    path = Helper.getResourcePath();
+//                }
+//                if (path.contains(System.getProperty("java.io.tmpdir"))) {
+//                    String err = "当前正在使用系统临时文件夹[" + System.getProperty("java.io.tmpdir") + "],请检查配置文件jflow.properties的IsStartJarPackage";
+//                    throw new RuntimeException(err);
+//                }
+                return path + "/";
             }
         } else {
             return "";

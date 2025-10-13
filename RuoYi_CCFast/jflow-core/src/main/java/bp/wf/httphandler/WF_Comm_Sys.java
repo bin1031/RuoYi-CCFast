@@ -6,10 +6,14 @@ import bp.sys.*;
 import bp.en.*;
 import bp.en.Map;
 import bp.difference.*;
+import bp.tools.DateUtils;
+import bp.tools.Json;
 import bp.tools.StringUtils;
+import bp.web.WebUser;
 
 import javax.servlet.http.HttpServletRequest;
 import java.text.SimpleDateFormat;
+import java.time.format.DateTimeFormatter;
 import java.util.*;
 import java.io.*;
 import java.time.*;
@@ -1035,23 +1039,131 @@ public class WF_Comm_Sys extends bp.difference.handler.DirectoryPageBase {
      *
      * @return
      */
-    public final String onLineCustomer() throws Exception {
-        //严谨模式
-        if (SystemConfig.getTokenModel() == 1) {
+    public final String OnLineCustomer() throws Exception {
+        DataTable rdt=new DataTable();
+        rdt.Columns.Add("No");
+        rdt.Columns.Add("EmpName");
+        rdt.Columns.Add("IP");
+        rdt.Columns.Add("Locatinon");
+        rdt.Columns.Add("Brower");
+        rdt.Columns.Add("OS");
+        rdt.Columns.Add("RDT");
+        rdt.Columns.Add("LastRDT");
+        rdt.Columns.Add("TokenModel");
+        String TokenModel="宽泛模式";
+        //严谨模式,saas模式只有宽泛模式
+        if (SystemConfig.getTokenModel() == 1 && SystemConfig.getCCBPMRunModel() != CCBPMRunModel.SAAS) {
+            TokenModel="严谨模式";
+            Paras paras = new Paras();
+            paras.SQL = "SELECT No,Name,Atpara FROM WF_Emp where Atpara like '%@Online=1%'";
 
+            DataTable dt = DBAccess.RunSQLReturnTable(paras);
+            if (dt.Rows.size() ==0) {
+                return "";
+            }
+            for (DataRow dr : dt.Rows) {
+               String atpara = dr.getValue("Atpara").toString();
+               String No = dr.getValue("No").toString();
+               String Name = dr.getValue("Name").toString();
+               String [] arr1= atpara.split("@");
+               String tokenRDT="";
+               for(String str: arr1) {
+                   String[] arr2 = str.split("=");
+                   if (arr2[0].equals("Token_PC_DT")) {
+                       tokenRDT = arr2[1];
+                       break;
+                   }
+               }
+              boolean isNoOverDate=isNoOverDate(tokenRDT);
+               //在线
+               if(isNoOverDate){
+                   tokenRDT= getLastDate(tokenRDT);
+                   String ydate= DateUtils.addDayFromCurrentDate(-1)+" 00:00:00";
+                   String sql="select  EmpNo,EmpName,RDT,IP,Locatinon,Brower,OS from sys_userlogt where LogFlag='登录' and EmpNo='"+No+"' and RDT>'"+ydate+"' order by rdt desc";
+                   DataTable infodt = DBAccess.RunSQLReturnTable(sql);
+
+                   rdt.Rows.add(rdt.NewRow());
+                   rdt.Rows.get(rdt.Rows.size()-1).setValue("No",No);
+                   rdt.Rows.get(rdt.Rows.size()-1).setValue("EmpName",Name);
+                   rdt.Rows.get(rdt.Rows.size()-1).setValue("LastRDT",tokenRDT);
+                   if(infodt.Rows.size()>0){
+                       DataRow infoDr=infodt.Rows.get(0);
+                       rdt.Rows.get(rdt.Rows.size()-1).setValue("IP",infoDr.getValue("IP"));
+                       rdt.Rows.get(rdt.Rows.size()-1).setValue("Locatinon",infoDr.getValue("Locatinon"));
+                       rdt.Rows.get(rdt.Rows.size()-1).setValue("Brower",infoDr.getValue("Brower"));
+                       rdt.Rows.get(rdt.Rows.size()-1).setValue("OS",infoDr.getValue("OS"));
+                       rdt.Rows.get(rdt.Rows.size()-1).setValue("RDT",infoDr.getValue("RDT"));
+                       rdt.Rows.get(rdt.Rows.size()-1).setValue("TokenModel",TokenModel);
+                   }
+
+               }
+
+            }
+
+        }else{ //宽泛模式
+            // 格式化为字符串
+            String formattedDateTime = LocalDateTime.now().format(DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm:ss"));
+            String sql="select MyPK,EmpNo,EmpName,RDT from Port_Token where  RDT >'"+formattedDateTime+"' order by rdt desc";
+            DataTable dt = DBAccess.RunSQLReturnTable(sql);
+            if (dt.Rows.size() ==0) {
+                return "";
+            }
+            for (DataRow dr : dt.Rows) {
+                String No = dr.getValue("EmpNo").toString();
+                String Name = dr.getValue("EmpName").toString();
+                String tokenRDT = dr.getValue("RDT").toString();
+                tokenRDT= getLastDate(tokenRDT);
+                String MyPK = dr.getValue("MyPK").toString();
+                sql="select  EmpNo,EmpName,RDT,IP,Locatinon,Brower,OS from sys_userlogt where LogFlag='登录' and docs='"+MyPK+"'";
+                DataTable infodt = DBAccess.RunSQLReturnTable(sql);
+
+                rdt.Rows.add(rdt.NewRow());
+                rdt.Rows.get(rdt.Rows.size()-1).setValue("No",No);
+                rdt.Rows.get(rdt.Rows.size()-1).setValue("EmpName",Name);
+                rdt.Rows.get(rdt.Rows.size()-1).setValue("LastRDT",tokenRDT);
+
+                if(infodt.Rows.size()>0){
+                    DataRow infoDr=infodt.Rows.get(0);
+                    rdt.Rows.get(rdt.Rows.size()-1).setValue("IP",infoDr.getValue("IP"));
+                    rdt.Rows.get(rdt.Rows.size()-1).setValue("Locatinon",infoDr.getValue("Locatinon"));
+                    rdt.Rows.get(rdt.Rows.size()-1).setValue("Brower",infoDr.getValue("Brower"));
+                    rdt.Rows.get(rdt.Rows.size()-1).setValue("OS",infoDr.getValue("OS"));
+                    rdt.Rows.get(rdt.Rows.size()-1).setValue("RDT",infoDr.getValue("RDT"));
+                    rdt.Rows.get(rdt.Rows.size()-1).setValue("TokenModel",TokenModel);
+                }
+            }
         }
-        DataTable dt = new DataTable();
-//        dt.Columns.Add("FileName");
-//        dt.Columns.Add("ChangeTime");
-//        for (File file : fileList) {
-//            DataRow dr = dt.NewRow();
-//            dr.setValue("FileName", file.getName());
-//            dr.setValue("ChangeTime", new SimpleDateFormat("yyyy-MM-dd hh:mm:ss").format(new Date(file.lastModified())));
-//
-//            dt.Rows.add(dr);
-//        }
-        return bp.tools.Json.ToJson(dt);
-
+        return bp.tools.Json.ToJson(rdt);
     }
+    //判断是否在线
+    private boolean isNoOverDate(String oldDate){
+        if(DataType.IsNullOrEmpty(oldDate))
+            return false;
+        //获取当前时间
+        Date dtNow = new Date();
+        //获取超时时间(分钟
+        long activeMinutes=300;
+        //判断是否超时.
+        Date dtTo = DataType.ParseSysDateTime2DateTime(oldDate);
+        LocalDateTime dtUpdate = LocalDateTime.now();
+//        dtUpdate = dtUpdate.minusMinutes(activeMinutes);
+        // 转换为Date
+        Date date = Date.from(dtUpdate.atZone(ZoneId.systemDefault()).toInstant());
+        //未超时
+        if (dtTo.compareTo(date) > 0) {
+          return true;
+        }else{
+            return false;
+        }
+    }
+    //设置的要超时时间减去300分钟 得到最后活跃时间
+    private String getLastDate(String oldDate){
+        Date dtTo = DataType.ParseSysDateTime2DateTime(oldDate);
+        Date dtUpdate = DateUtils.addMinutes(dtTo,-300);
+        SimpleDateFormat sdf = new SimpleDateFormat("yyyy-MM-dd HH:mm:ss");
+        String formattedDateTime = sdf.format(dtUpdate);
+        return formattedDateTime;
+    }
+
     ///#endregion
 }

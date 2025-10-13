@@ -58,6 +58,10 @@ public class Dev2Interface
 		WriteTrack(frmID,frmName, frmWorkID, at, msg, null, null, null, 0, 0, null);
 	}
 
+	public static void WriteTrack(String frmID,String frmName, String frmWorkID, String at, String msg,Entity rpt) throws Exception {
+		WriteTrack(frmID,frmName, frmWorkID, at, msg, null, null, null, 0, 0, rpt);
+	}
+
 	public static void WriteTrack(String frmID,String frmName, String frmWorkID, String at, String msg, String paras) throws Exception {
 		WriteTrack(frmID,frmName, frmWorkID, at, msg, paras, null, null, 0, 0, null);
 	}
@@ -452,6 +456,7 @@ public class Dev2Interface
 		rpt.SetValByKey("EntityState", 2); //设置编辑中.
 		rpt.Update();
 		MyEntityNoName_SaveExt(no,md,dsDtls,dsAths);
+		Dev2Interface.WriteTrack(frmID,md.getName(), no, FrmActionType.Save, "信息保存",rpt);
 		//执行保存后事件
 		String result = ExecEvent.DoFrm(md, EventListFrm.SaveAfter, rpt, null);
 		if(DataType.IsNullOrEmpty(result) == false)
@@ -1281,7 +1286,7 @@ public class Dev2Interface
 			gb.Insert();
 		else
 			gb.Update();
-		bp.ccbill.Dev2Interface.WriteTrack(frmID,"", String.valueOf(workid), FrmActionType.Save, "执行保存");
+		bp.ccbill.Dev2Interface.WriteTrack(frmID,"", String.valueOf(workid), FrmActionType.Save, "执行保存",rpt);
 
 	}
 	/**
@@ -2306,12 +2311,14 @@ public class Dev2Interface
 			}
 			//删除附件数据
 			DBAccess.RunSQL("DELETE FROM Sys_FrmAttachmentDB WHERE RefPKVal='" + billEn.getOID()+"' AND FK_MapData='"+fb.getNo()+"'");
+			Dev2Interface.WriteTrack(fb.getNo(),fb.getName(), String.valueOf(billEn.getOID()), FrmActionType.Delete, "物理删除.", billEn);
 		}
 		else
 		{
 			String sqls = "UPDATE Frm_GenerBill SET BillState=-1  WHERE WorkID=" + billEn.getOID();
 			sqls += "@UPDATE " + fb.getPTable() + " SET BillState=-1  WHERE OID=" + billEn.getOID();
 			DBAccess.RunSQLs(sqls);
+			Dev2Interface.WriteTrack(fb.getNo(),fb.getName(), String.valueOf(billEn.getOID()), FrmActionType.Delete, "逻辑删除.", billEn);
 		}
 		try{
 			String result = ExecEvent.DoFrm(md, EventListFrm.DeleteAfter, billEn, null);
@@ -2530,10 +2537,14 @@ public class Dev2Interface
 			}
 			//删除附件数据
 			DBAccess.RunSQL("DELETE FROM Sys_FrmAttachmentDB WHERE RefPKVal='" + billEn.getNo()+"' AND FK_MapData='"+fe.getNo()+"'");
+			Dev2Interface.WriteTrack(mapData.getNo(),mapData.getName(), billEn.getNo(), FrmActionType.Delete, "物理删除.", billEn);
 		}
 
-		else
+		else{
 			DBAccess.RunSQL("UPDATE " + fe.getPTable() + " SET EntityState=-1  WHERE No='" + billEn.getNo()+"'");
+			Dev2Interface.WriteTrack(mapData.getNo(),mapData.getName(), billEn.getNo(), FrmActionType.Delete, "逻辑删除.", billEn);
+		}
+
 
 		try{
 			String result = ExecEvent.DoFrm(mapData, EventListFrm.DeleteAfter, billEn, null);

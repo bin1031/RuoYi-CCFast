@@ -71,6 +71,7 @@ public class MapDataAttr extends EntityNoNameAttr
 	 表单展示方式
 	*/
 	public static final String FrmShowType = "FrmShowType";
+	public static final String MobileFrmShowType = "MobileFrmShowType";
 	/** 
 	 单据模板
 	*/

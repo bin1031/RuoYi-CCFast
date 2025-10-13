@@ -2520,6 +2520,7 @@ public class Node extends Entity
 		map.AddTBInt(NodeWorkCheckAttr.FWCOrderModel, 0, "协作模式下操作员显示顺序", false, false);
 		map.AddTBInt(NodeWorkCheckAttr.FWCVer, 0, "审核组件版本", false, false);
 		map.AddTBInt("FWCAth", 0, "审核附件是否启用", false, false);
+		map.AddTBInt("FWCShowModel", 0, "工作模式", false, false);
 		map.AddTBString(NodeWorkCheckAttr.CheckField, null, "签批字段", true, false, 0, 50, 10, false);
 		map.AddTBString(NodeWorkCheckAttr.FWCDefInfo, null, "默认意见", true, false, 0, 50, 10);
 

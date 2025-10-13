@@ -352,6 +352,14 @@
     "baseClass": "EntityNoName"
   },
   {
+    "classId": "TS.Demo.StudentPrinter",
+    "tableName": "Demo_Student",
+    "desc": "学生-打印",
+    "filePath": "src/App/Demo/SingleRecord/StudentPrinter.ts",
+    "className": "StudentPrinter",
+    "baseClass": "EntityNoName"
+  },
+  {
     "classId": "TS.Demo.StudentWG",
     "tableName": "Demo_Student",
     "desc": "学生-外挂",
@@ -384,11 +392,11 @@
     "baseClass": "EntityMyPK"
   },
   {
-    "classId": "TS.Demo.Stock",
+    "classId": "TS.Demo.Stock1",
     "tableName": "Demo_Stock",
     "desc": "股票",
-    "filePath": "src/App/Demo/Stock/Stock.ts",
-    "className": "Stock",
+    "filePath": "src/App/Demo/Stock/Stock1.ts",
+    "className": "Stock1",
     "baseClass": "EntityNoName"
   },
   {
@@ -398,6 +406,54 @@
     "filePath": "src/App/Demo/Stock/Trade.ts",
     "className": "Trade",
     "baseClass": "EntityNoName"
+  },
+  {
+    "classId": "TS.Quest.Stock",
+    "tableName": "Quest_Stock",
+    "desc": "股票",
+    "filePath": "src/App/Demo/Stock2/Stock.ts",
+    "className": "Stock",
+    "baseClass": "EntityNoName"
+  },
+  {
+    "classId": "TS.Quest.StockDay",
+    "tableName": "Quest_StockDay",
+    "desc": "每日价格",
+    "filePath": "src/App/Demo/Stock2/StockDay.ts",
+    "className": "StockDay",
+    "baseClass": "EntityMyPK"
+  },
+  {
+    "classId": "TS.Quest.StockDtl",
+    "tableName": "Quest_StockDtl",
+    "desc": "股票价格",
+    "filePath": "src/App/Demo/Stock2/StockDtl.ts",
+    "className": "StockDtl",
+    "baseClass": "EntityMyPK"
+  },
+  {
+    "classId": "TS.Quest.TuiYan",
+    "tableName": "Quest_TuiYan",
+    "desc": "推演",
+    "filePath": "src/App/Demo/Stock2/TuiYan.ts",
+    "className": "TuiYan",
+    "baseClass": "EntityNoName"
+  },
+  {
+    "classId": "TS.Quest.TuiYanDayTrack",
+    "tableName": "Quest_TuiYanDayTrack",
+    "desc": "推演天",
+    "filePath": "src/App/Demo/Stock2/TuiYanDayTrack.ts",
+    "className": "TuiYanDayTrack",
+    "baseClass": "EntityMyPK"
+  },
+  {
+    "classId": "TS.Quest.TuiYanStock",
+    "tableName": "Quest_TuiYanStock",
+    "desc": "股票价格",
+    "filePath": "src/App/Demo/Stock2/TuiYanStock.ts",
+    "className": "TuiYanStock",
+    "baseClass": "EntityMyPK"
   },
   {
     "classId": "TS.Demo.Student",
@@ -712,19 +768,11 @@
     "baseClass": "EntityNoName"
   },
   {
-    "classId": "TS.CCBill.GLDBViewSQL",
+    "classId": "TS.CCBill.GLDBView",
     "tableName": "Sys_MapData",
-    "desc": "不分页视图SQL模式",
-    "filePath": "src/CCFast/CCBill/DBList/GLDBViewSQL.ts",
-    "className": "GLDBViewSQL",
-    "baseClass": "EntityNoName"
-  },
-  {
-    "classId": "TS.CCBill.GLDBViewSearch",
-    "tableName": "Sys_MapData",
-    "desc": "不分页视图Search模式",
-    "filePath": "src/CCFast/CCBill/DBList/GLDBViewSearch.ts",
-    "className": "GLDBViewSearch",
+    "desc": "不分页视图",
+    "filePath": "src/CCFast/CCBill/DBList/GLDBView.ts",
+    "className": "GLDBView",
     "baseClass": "EntityNoName"
   },
   {
@@ -1456,6 +1504,14 @@
     "baseClass": "EntityNoName"
   },
   {
+    "classId": "TS.CCFast.GenerDBSrc",
+    "tableName": "Sys_GenerDBSrc",
+    "desc": "数据源存储",
+    "filePath": "src/CCFast/GenerDBSrc/GenerDBSrc.ts",
+    "className": "GenerDBSrc",
+    "baseClass": "EntityMyPK"
+  },
+  {
     "classId": "TS.CCFast.Windows.WindowTemplate",
     "tableName": "GPM_WindowTemplate",
     "desc": "信息块",
@@ -1941,6 +1997,14 @@
     "desc": "连续多级主管",
     "filePath": "src/WF/Admin/AttrNode/AccepterRole/AccepterRoleMLeader.ts",
     "className": "AccepterRoleMLeader",
+    "baseClass": "EntityNodeID"
+  },
+  {
+    "classId": "TS.WF.AccepterRoleMLeader2",
+    "tableName": "WF_Node",
+    "desc": "连续多级主管",
+    "filePath": "src/WF/Admin/AttrNode/AccepterRole/AccepterRoleMLeader2.ts",
+    "className": "AccepterRoleMLeader2",
     "baseClass": "EntityNodeID"
   },
   {
@@ -2520,6 +2584,14 @@
     "baseClass": "EntityMyPK"
   },
   {
+    "classId": "TS.WF.CondGenerDBSrc",
+    "tableName": "WF_Cond",
+    "desc": "通用数据源条件",
+    "filePath": "src/WF/Admin/Cond2020/CondGenerDBSrc.ts",
+    "className": "CondGenerDBSrc",
+    "baseClass": "EntityMyPK"
+  },
+  {
     "classId": "TS.WF.CondParas",
     "tableName": "WF_Cond",
     "desc": "条件-参数",
@@ -2622,6 +2694,22 @@
     "filePath": "src/WF/Admin/FlowDesigner/NodeFD.ts",
     "className": "NodeFD",
     "baseClass": "EntityNodeID"
+  },
+  {
+    "classId": "TS.Sys.Search_LogInfo",
+    "tableName": "sys_userlogt",
+    "desc": "登录日志",
+    "filePath": "src/WF/Admin/FlowLogic/InfoOnline/Search_LogInfo.ts",
+    "className": "Search_LogInfo",
+    "baseClass": "EntityMyPK"
+  },
+  {
+    "classId": "TS.Sys.Search_OperaInfo",
+    "tableName": "sys_userlogt",
+    "desc": "操作日志",
+    "filePath": "src/WF/Admin/FlowLogic/InfoOnline/Search_OperaInfo.ts",
+    "className": "Search_OperaInfo",
+    "baseClass": "EntityMyPK"
   },
   {
     "classId": "TS.WF.FlowOrg",
@@ -3072,54 +3160,6 @@
     "baseClass": "EntityMyPK"
   },
   {
-    "classId": "TS.Sys.SysEventBuessUnit",
-    "tableName": "Sys_FrmEvent",
-    "desc": "业务单元",
-    "filePath": "src/WF/Admin/FrmLogic/MapData/FrmEvent/SysEventBuessUnit.ts",
-    "className": "SysEventBuessUnit",
-    "baseClass": "EntityMyPK"
-  },
-  {
-    "classId": "TS.Sys.SysEventDBSrc",
-    "tableName": "Sys_FrmEvent",
-    "desc": "数据源事件",
-    "filePath": "src/WF/Admin/FrmLogic/MapData/FrmEvent/SysEventDBSrc.ts",
-    "className": "SysEventDBSrc",
-    "baseClass": "EntityMyPK"
-  },
-  {
-    "classId": "TS.Sys.SysEventEventBase",
-    "tableName": "Sys_FrmEvent",
-    "desc": "事件基类",
-    "filePath": "src/WF/Admin/FrmLogic/MapData/FrmEvent/SysEventEventBase.ts",
-    "className": "SysEventEventBase",
-    "baseClass": "EntityMyPK"
-  },
-  {
-    "classId": "TS.Sys.SysEventSFProc",
-    "tableName": "Sys_FrmEvent",
-    "desc": "服务事件",
-    "filePath": "src/WF/Admin/FrmLogic/MapData/FrmEvent/SysEventSFProc.ts",
-    "className": "SysEventSFProc",
-    "baseClass": "EntityMyPK"
-  },
-  {
-    "classId": "TS.Sys.SysEventSFWebApi",
-    "tableName": "Sys_FrmEvent",
-    "desc": "服务事件",
-    "filePath": "src/WF/Admin/FrmLogic/MapData/FrmEvent/SysEventSFWebApi.ts",
-    "className": "SysEventSFWebApi",
-    "baseClass": "EntityMyPK"
-  },
-  {
-    "classId": "TS.Sys.SysEventURL",
-    "tableName": "Sys_FrmEvent",
-    "desc": "服务事件",
-    "filePath": "src/WF/Admin/FrmLogic/MapData/FrmEvent/SysEventURL.ts",
-    "className": "SysEventURL",
-    "baseClass": "EntityMyPK"
-  },
-  {
     "classId": "TS.FrmUI.MapDataVer",
     "tableName": "Sys_MapDataVer",
     "desc": "表单模板版本管理",
@@ -3221,6 +3261,14 @@
     "desc": "级联下拉框",
     "filePath": "src/WF/Admin/FrmLogic/MapExt/ActiveDDL/GPEActiveDDLSelfSetting.ts",
     "className": "GPEActiveDDLSelfSetting",
+    "baseClass": "EntityMyPK"
+  },
+  {
+    "classId": "TS.MapExt.GPEActiveDDLSelfSetting2025",
+    "tableName": "Sys_MapExt",
+    "desc": "级联下拉框",
+    "filePath": "src/WF/Admin/FrmLogic/MapExt/ActiveDDL/GPEActiveDDLSelfSetting2025.ts",
+    "className": "GPEActiveDDLSelfSetting2025",
     "baseClass": "EntityMyPK"
   },
   {
@@ -3336,6 +3384,14 @@
     "baseClass": "EntityMyPK"
   },
   {
+    "classId": "TS.MapExt.FullAth2025",
+    "tableName": "Sys_MapExt",
+    "desc": "填充从表",
+    "filePath": "src/WF/Admin/FrmLogic/MapExt/FullData/FullAth2025.ts",
+    "className": "FullAth2025",
+    "baseClass": "EntityMyPK"
+  },
+  {
     "classId": "TS.MapExt.FullAthSFTable",
     "tableName": "Sys_MapExt",
     "desc": "填充从表",
@@ -3365,6 +3421,14 @@
     "desc": "落值填充-主表",
     "filePath": "src/WF/Admin/FrmLogic/MapExt/FullData/FullBodySelf.ts",
     "className": "FullBodySelf",
+    "baseClass": "EntityMyPK"
+  },
+  {
+    "classId": "TS.MapExt.FullDDL2025",
+    "tableName": "Sys_MapExt",
+    "desc": "填充从表",
+    "filePath": "src/WF/Admin/FrmLogic/MapExt/FullData/FullDDL2025.ts",
+    "className": "FullDDL2025",
     "baseClass": "EntityMyPK"
   },
   {
@@ -3408,6 +3472,14 @@
     "baseClass": "EntityMyPK"
   },
   {
+    "classId": "TS.MapExt.FullDtl2025",
+    "tableName": "Sys_MapExt",
+    "desc": "填充从表",
+    "filePath": "src/WF/Admin/FrmLogic/MapExt/FullData/FullDtl2025.ts",
+    "className": "FullDtl2025",
+    "baseClass": "EntityMyPK"
+  },
+  {
     "classId": "TS.MapExt.FullDtlSFTable",
     "tableName": "Sys_MapExt",
     "desc": "填充从表",
@@ -3432,11 +3504,27 @@
     "baseClass": "EntityMyPK"
   },
   {
+    "classId": "TS.MapExt.MultipleChoiceSearchEn12025",
+    "tableName": "Sys_MapExt",
+    "desc": "搜索多选",
+    "filePath": "src/WF/Admin/FrmLogic/MapExt/MultipleChoiceSearch/MultipleChoiceSearchEn12025.ts",
+    "className": "MultipleChoiceSearchEn12025",
+    "baseClass": "EntityMyPK"
+  },
+  {
     "classId": "TS.MapExt.MultipleChoiceSearchEn2",
     "tableName": "Sys_MapExt",
     "desc": "搜索+输入多选",
     "filePath": "src/WF/Admin/FrmLogic/MapExt/MultipleChoiceSearch/MultipleChoiceSearchEn2.ts",
     "className": "MultipleChoiceSearchEn2",
+    "baseClass": "EntityMyPK"
+  },
+  {
+    "classId": "TS.MapExt.MultipleChoiceSearchEn22025",
+    "tableName": "Sys_MapExt",
+    "desc": "搜索+输入多选",
+    "filePath": "src/WF/Admin/FrmLogic/MapExt/MultipleChoiceSearch/MultipleChoiceSearchEn22025.ts",
+    "className": "MultipleChoiceSearchEn22025",
     "baseClass": "EntityMyPK"
   },
   {
@@ -4120,7 +4208,7 @@
     "baseClass": "EntityMyPK"
   },
   {
-    "classId": "TS.Port.Auth",
+    "classId": "TS.User.Auth",
     "tableName": "WF_Auth",
     "desc": "授权",
     "filePath": "src/WF/Comm/Setting/Auth.ts",

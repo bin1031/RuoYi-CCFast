@@ -642,6 +642,9 @@ public class DataType {
         }
     }
 
+    public static String ReadURLContext(String url) {
+        return ReadURLContext(url, 9999);
+    }
     /**
      * 读取URL内容
      * <p>
@@ -2400,5 +2403,10 @@ public class DataType {
         Random random = new Random();
         String randomNum = String.format("%03d", random.nextInt(1000));
         return randomNum;
+    }
+    public static String getCurrentYMD() {
+        DateTimeFormatter formatter = DateTimeFormatter.ofPattern("yyyyMMdd");
+        String formattedDateTime = LocalDateTime.now().format(formatter);
+        return formattedDateTime;
     }
 }

@@ -205,6 +205,22 @@ public class FrmEvent extends EntityMyPK
 	public final void setHisDoTypeInt(int value){
 		this.SetValByKey(FrmEventAttr.EventDoType, value);
 	}
+	public final String getEventDoType()
+	{
+		return this.GetValStringByKey(FrmEventAttr.EventDoType);
+	}
+	public final void setEventDoType(String value)
+	{
+		this.SetValByKey(FrmEventAttr.EventDoType, value);
+	}
+	public final String getEventID()
+	{
+		return this.GetValStringByKey(FrmEventAttr.EventID);
+	}
+	public final void setEventID(String value)
+	{
+		this.SetValByKey(FrmEventAttr.EventID, value);
+	}
 
 		///#endregion
 

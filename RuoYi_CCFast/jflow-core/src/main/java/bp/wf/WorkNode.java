@@ -1391,12 +1391,12 @@ public class WorkNode
 									skipWork.SetValByKey(attr.getKey(), this.getHisGenerWorkFlow().getStarterName());
 									isUpdate = true;
 								}
-								if (Objects.equals(attr.getDefaultValOfReal(), "@WebUser.getDeptNo()"))
+								if (Objects.equals(attr.getDefaultValOfReal(), "@WebUser.DeptNo"))
 								{
 									skipWork.SetValByKey(attr.getKey(), this.getHisGenerWorkFlow().getDeptNo());
 									isUpdate = true;
 								}
-								if (Objects.equals(attr.getDefaultValOfReal(), "@WebUser.getDeptName()"))
+								if (Objects.equals(attr.getDefaultValOfReal(), "@WebUser.DeptName"))
 								{
 									skipWork.SetValByKey(attr.getKey(), this.getHisGenerWorkFlow().getDeptName());
 									isUpdate = true;
@@ -7561,6 +7561,7 @@ public class WorkNode
 				String todoEmps = this.getHisGenerWorkFlow().getTodoEmps();
 				todoEmps = todoEmps.replace(getWebUser().getNo() + "," + getWebUser().getName() +";", "");
 				todoEmps = todoEmps.replace(getWebUser().getNo() + "," + getWebUser().Name, "");
+				this.getHisGenerWorkFlow().SetPara("IsBackTracking", 0);
 				this.getHisGenerWorkFlow().setTodoEmps(todoEmps);
 
 				//执行时效考核.
@@ -7695,6 +7696,7 @@ public class WorkNode
 				emps = emps + getWebUser().getNo() + "@";
 			}
 			emps+=skipEmps;
+			this.getHisGenerWorkFlow().SetPara("IsBackTracking", 0);
 			this.getHisGenerWorkFlow().setEmps(emps);
 			this.getHisGenerWorkFlow().setTodoEmps(todoEmps);
 			this.getHisGenerWorkFlow().Update(GenerWorkFlowAttr.TodoEmps, todoEmps, GenerWorkFlowAttr.Emps, emps);
@@ -8217,6 +8219,7 @@ public class WorkNode
 			{
 				//设置缓存中的流程状态
 				this.getHisGenerWorkFlow().setWFState(WFState.CompleteEnd);
+				this.rptGe.Retrieve(); // 重新获取Rpt数据，避免客户通过事件修改了Rpt数据。
 				this.rptGe.setWFState(WFState.CompleteEnd);
 				// 执行 自动 启动子流程.
 				CallAutoSubFlow(this.getHisNode(), 0); //启动本节点上的.

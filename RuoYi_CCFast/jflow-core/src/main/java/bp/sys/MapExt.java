@@ -478,6 +478,33 @@ public class MapExt extends EntityMyPK
 	public final void setTag4(String value){
 		this.SetValByKey("Tag4", value);
 	}
+	public final String getTag5()
+	{
+		String str = this.GetValStrByKey("Tag5");
+		str = str.replace("~~", "\"");
+		str = str.replace("~", "'");
+		str = str.replace("‘", "'");
+		str = str.replace("’", "'");
+		return str;
+	}
+	public final void setTag5(String value)
+	{
+		this.SetValByKey("Tag5", value);
+	}
+
+	public final String getTag6()
+	{
+		String str = this.GetValStrByKey("Tag6");
+		str = str.replace("~~", "\"");
+		str = str.replace("~", "'");
+		str = str.replace("‘", "'");
+		str = str.replace("’", "'");
+		return str;
+	}
+	public final void setTag6(String value)
+	{
+		this.SetValByKey("Tag6", value);
+	}
 
 	public final int getH()  {
 		return this.GetValIntByKey(MapExtAttr.H);

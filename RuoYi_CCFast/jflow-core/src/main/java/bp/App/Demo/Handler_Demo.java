@@ -4,8 +4,7 @@ import bp.da.DataTable;
 import bp.difference.handler.DirectoryPageBase;
 public class Handler_Demo extends DirectoryPageBase {
 
-    public Handler_Demo() {
-    }
+
     /// <summary>
     /// 生成版本号.
     /// </summary>

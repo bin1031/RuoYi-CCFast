@@ -1,6 +1,5 @@
 package bp.en;
 
-
 import bp.da.AtPara;
 import bp.da.DBAccess;
 import bp.da.DataSet;
@@ -8,14 +7,11 @@ import bp.da.DataType;
 import bp.difference.SystemConfig;
 import bp.pub.RTFEngine;
 import bp.sys.*;
-import bp.tools.Json;
 import bp.tools.QrCodeUtil;
 import bp.tools.StringUtils;
 import bp.web.WebUser;
 import bp.wf.Glo;
 import bp.wf.template.Part;
-import com.google.gson.JsonObject;
-import net.sf.json.JSON;
 import net.sf.json.JSONObject;
 
 import javax.imageio.ImageIO;
@@ -211,7 +207,7 @@ public class OverrideFile
 		return Data_WebApi( ht,  requestMethod,  dbSrcNo,  apiUrl, paramAlia, "");
 	}
 	public static ResultObj Data_WebApi(Hashtable ht, String requestMethod, String dbSrcNo, String apiUrl,  String paramAlia, String bodyData) throws Exception {
-		return Data_WebApi( ht,  requestMethod,  dbSrcNo,  apiUrl,paramAlia, bodyData, "");
+		return Data_WebApi( ht,  requestMethod,  dbSrcNo,  apiUrl,paramAlia, bodyData, "",null);
 	}
 	/// <summary>
 	/// 获得webApi数据: 这个方法需要重写,返回的是结果数据
@@ -220,9 +216,12 @@ public class OverrideFile
 	/// <param name="requestMethod">POST/GET</param>
 	/// <param name="dbSrcNo">数据源编号</param>
 	/// <param name="apiUrl">执行部分</param>
+	/// <param name="isStruct">是否是结构化数据</param>
 	/// <returns>返回的数据</returns>
-	public static ResultObj Data_WebApi(Hashtable ht, String requestMethod, String dbSrcNo, String apiUrl, String paramAlia, String bodyData, String headerData) throws Exception {
-
+	public static ResultObj Data_WebApi(Hashtable ht, String requestMethod, String dbSrcNo, String apiUrl, String paramAlia, String bodyData, String headerData,Boolean isStruct) throws Exception {
+		if(DataType.IsNullOrEmpty(isStruct)){
+			isStruct=true;
+		}
 		ht = DealHT_ParamAlia(ht, paramAlia);
 		//先设置为空.
 		WebUser.SetSessionByKey("commsToken", "");
@@ -405,6 +404,7 @@ public class OverrideFile
 			enBuesss.BodyDoc = bodyData; //body 参数。
 			enBuesss.HeardDoc = headerData;// 参数
 			enBuesss.resultData = data;//远程返回的结果
+			enBuesss.isStruct = isStruct;  //是否结构化
 			enBuesss.DoIt(); //执行.
 			if (enBuesss.resultObj == null)
 			{
@@ -444,6 +444,7 @@ public class OverrideFile
 		apiUrl = apiUrl.replace("@WebUser.DeptName", WebUser.getDeptName());
 		apiUrl = apiUrl.replace("@WebUser.OrgNo", WebUser.getOrgNo());
 		apiUrl = apiUrl.replace("@WebUser.Token", WebUser.getToken());
+		apiUrl = apiUrl.replace("@Token", WebUser.getToken());
 
 		if (apiUrl.contains("{") == true)
 		{
@@ -470,7 +471,7 @@ public class OverrideFile
 		return Data_WebApi_Gener( requestMethod,  apiUrl, bodyData, "");
 	}
 
-	private static String Data_WebApi_Gener(String requestMethod, String apiUrl, String bodyData, String headerData)
+	public static String Data_WebApi_Gener(String requestMethod, String apiUrl, String bodyData, String headerData)
 	{
 		try
 		{

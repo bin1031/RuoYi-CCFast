@@ -1444,7 +1444,8 @@ public class MapAttr extends EntityMyPK
 				DBAccess.RunSQL(sql);
 			}
 			GEEntity en = new GEEntity(this.getFrmID());
-			DBAccess.UpdateTableColumnType(en.getEnMap().getPhysicsTable(), this.getKeyOfEn(), this.getMyDataType() == DataType.AppInt ? "Int" : "String", new SFDBSrc(en.getEnMap().getDBSrc()));
+			if(en.getEnMap()!=null)
+				DBAccess.UpdateTableColumnType(en.getEnMap().getPhysicsTable(), this.getKeyOfEn(), this.getMyDataType() == DataType.AppInt ? "Int" : "String", new SFDBSrc(en.getEnMap().getDBSrc()));
 			return super.beforeUpdateInsertAction();
 
 		}
@@ -1493,7 +1494,7 @@ public class MapAttr extends EntityMyPK
 								case GBASE8CByMySQL:
 								case GBASE8A:
 									if(this.getMaxLen()>= 4000)
-										sql = "ALTER table " + md.getPTable() + " modify " + this.getField() + " text";
+										sql = "ALTER table " + md.getPTable() + " modify " + this.getField() + " text  COMMENT '" + attr.getName() + "'";
 									else{
 										sql = "ALTER table " + md.getPTable() + " modify " + this.getField() + " NVARCHAR(" + this.getMaxLen() + ") COMMENT '" + attr.getName() + "'";
 									}

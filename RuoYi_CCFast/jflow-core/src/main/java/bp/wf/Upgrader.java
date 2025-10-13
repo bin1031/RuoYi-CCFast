@@ -3,6 +3,9 @@ package bp.wf;
 import bp.ccbill.FrmBill;
 import bp.ccbill.GenerBill;
 import bp.ccbill.GenerWorker;
+import bp.ccfast.portal.WindowTemplate;
+import bp.ccfast.portal.WindowTemplates;
+import bp.ccfast.rpt.Rpt3D;
 import bp.da.*;
 import bp.difference.SystemConfig;
 import bp.en.*;
@@ -32,7 +35,7 @@ public class Upgrader {
     /// <summary>
     /// 当前版本号-为了升级使用.
     /// </summary>
-    public static int Ver = 2;
+    public static int Ver = 20250930;
     /// <summary>
     /// 升级文件入口
     /// </summary>
@@ -77,6 +80,22 @@ public class Upgrader {
         InitDBSrc_Loacl();
         InitDBSrc_LocalWebApi();
         InitDBSrc_Weather();
+
+       //  #region 升级数据源. 2025-09-22
+        // 升级数据源前检查Sys_Rpt表，后续更新程序会用到
+        if (!DBAccess.IsExitsObject("Sys_Rpt"))
+        {
+            Rpt3D rd = new Rpt3D();
+            rd.CheckPhysicsTable();
+        }
+
+        UpdataGenerDBSrc_ForRpt();
+        UpdataGenerDBSrc_FrmEvent();
+        UpdataGenerDBSrc_MapExtPop();
+
+        //#endregion 升级数据源. 2025-09-22
+        //删除无效的消息.
+        DBAccess.RunSQL("DELETE FROM Sys_SMS WHERE WorkID >100 and WorkID not in (select WorkID from wf_generworkflow)");
 
         FlowOrg floworg = new FlowOrg();
         floworg.CheckPhysicsTable();
@@ -2516,4 +2535,258 @@ public class Upgrader {
         }
         //#endregion 有参数.
     }
+   //   #region 升级数据源.
+    public static String UpdataGenerDBSrc_FrmEvent() throws Exception {
+        if (DBAccess.IsExitsTableCol("Sys_FrmEvent", "FK_MapData") == true)
+            DBAccess.RunSQL("UPDATE Sys_FrmEvent SET FrmID=FK_MapData WHERE FrmID is null ");
+
+        FrmEvents ens = new FrmEvents();
+        ens.RetrieveAll();
+
+        //遍历.
+        for(FrmEvent en : ens.ToJavaList())
+        {
+            String pkval = en.getMyPK();
+            //if (en.NodeID != 0)
+            //{
+            //    pkval = en.NodeID.ToString();
+            //}
+            //else
+            //{
+            //    if (DataType.IsNullOrEmpty(en.FlowNo) == false)
+            //        pkval = en.FlowNo;
+            //}
+
+            if (en.GetParaBoolen("IsUp", false) == true)
+                continue;
+
+            //数据源模式.
+            if (en.getEventDoType() == "2")
+            {
+                GloGenerDBSrc.InitGenerDBSrc(pkval, "DBProc", "SelfSQL",  en.getEventID(),  en.getDBSrcNo(),  en.getDoDoc(), null, null);
+            }
+
+            //数据源模式. 过程自定义
+            if (en.getEventDoType() == "9")
+            {
+                GloGenerDBSrc.InitGenerDBSrc(pkval, "SFProc", "SFProc",  en.getEventID(),  en.getDBSrcNo(),  en.getDoDoc());
+            }
+
+            //数据源模式. WebApi
+            if (en.getEventDoType() == "8")
+            {
+                GloGenerDBSrc.InitGenerDBSrc(pkval, "SFProc", "SelfWebApiGet",  en.getEventID(),  en.getDBSrcNo(),  en.getDoDoc(),  en.getDoDoc(), "");
+            }
+
+            //数据源模式. 事件类
+            if (en.getEventDoType() == "6")
+            {
+                GloGenerDBSrc.InitGenerDBSrc(pkval, "SFProc", "EventBase",  en.getEventID(),  en.getDBSrcNo(),  en.getDoDoc(),  en.getDoDoc());
+            }
+            //数据源模式. 业务过程
+            if (en.getEventDoType() == "7")
+            {
+                GloGenerDBSrc.InitGenerDBSrc(pkval, "SFProc", "BuessUnit", en.getHisDoType().toString(),  en.getDoDoc(),  en.getDoDoc(),  en.getDoDoc());
+            }
+            en.SetPara("IsUp", true);
+            String enName = en.GetParaString("EnName");
+            en.SetPara("EnName11", enName);
+            en.SetPara("EnName", "");
+            en.Update();
+        }
+        return "升级成功.";
+    }
+    public static String UpdataGenerDBSrc_MapExtPop() throws Exception {
+        try{
+
+        MapExts ens = new MapExts();
+        ens.RetrieveAll();
+        for (MapExt en : ens.ToJavaList())
+        {
+            if (en.GetParaBoolen("IsUp", false) == true)
+                continue;
+
+            if (en.getExtModel().equals("PageLoadFullMainTable") == true && en.getDoWay().equals("Self") && en.GetParaBoolen("IsUp") == false)
+            {
+                GloGenerDBSrc.InitGenerDBSrc_SelfSQL(en.getFrmID(), "PageLoadFullMainTable", "Search", en.getDoc());
+                en.Delete();
+                continue;
+            }
+
+            if (en.getExtModel().equals("Pop") == true || en.getExtModel().equals("Cascader") == true)
+            {
+                String pk = en.getFrmID() + "_" + en.getAttrOfOper();
+                MapAttr attr = new MapAttr();
+                attr.setMyPK(pk);
+                if (attr.RetrieveFromDBSources() == 0)
+                {
+                    attr.Delete();
+                    continue;
+                }
+
+            }
+
+            if (en.getDoWay().equals("PopGroupList") == true && en.GetParaBoolen("IsUp",false) == false)
+            {
+                GloGenerDBSrc.InitGenerDBSrc_SelfSQL(en.getMyPK(), "Pop.Group", "Search", en.getTag1());
+                GloGenerDBSrc.InitGenerDBSrc_SelfSQL(en.getMyPK(), "Pop.Dtl", "Search", en.getTag2());
+
+                if (DataType.IsNullOrEmpty(en.getTag6()) == false)
+                {
+                    GloGenerDBSrc.InitGenerDBSrc_SelfSQL(en.getMyPK(), "FullDataBody", "Search", en.getTag6());
+                }
+
+                en.SetPara("IsUp", 1);
+                en.Update();
+
+
+
+            }
+
+            if (en.getDoWay().equals("PopTableList") == true && en.GetParaBoolen("IsUp") == false)
+            {
+                GloGenerDBSrc.InitGenerDBSrc_SFTable(en.getMyPK(), "Pop.Dtl", "Search", en.getDoc());
+
+                if (DataType.IsNullOrEmpty(en.getTag6()) == false)
+                {
+                    GloGenerDBSrc.InitGenerDBSrc_SelfSQL(en.getMyPK(), "FullDataBody", "Search", en.getTag6());
+                }
+
+                en.SetPara("IsUp", 1);
+                en.Update();
+            }
+
+            if (en.getDoWay().equals("PopTableSimple") == true && en.GetParaBoolen("IsUp") == false)
+            {
+                GloGenerDBSrc.InitGenerDBSrc_SelfSQL(en.getMyPK(), "Pop.TableInit", "Search", en.getTag1());
+                GloGenerDBSrc.InitGenerDBSrc_SelfSQL(en.getMyPK(), "Pop.TableSearch", "Search", en.getTag2());
+                en.SetPara("IsUp", 1);
+                en.Update();
+                if (DataType.IsNullOrEmpty(en.getTag6()) == false)
+                {
+                    GloGenerDBSrc.InitGenerDBSrc_SelfSQL(en.getMyPK(), "FullDataBody", "Search", en.getTag6());
+                }
+            }
+
+
+            if (en.getDoWay().equals("PopTable") == true && en.GetParaBoolen("IsUp") == false)
+            {
+                GloGenerDBSrc.InitGenerDBSrc_SelfSQL(en.getMyPK(), "Pop.TableInit", "Search", en.getTag1());
+                GloGenerDBSrc.InitGenerDBSrc_SelfSQL(en.getMyPK(), "Pop.TableSearch", "Search", en.getTag2());
+                en.SetPara("IsUp", 1);
+                en.Update();
+                if (DataType.IsNullOrEmpty(en.getTag6()) == false)
+                {
+                    GloGenerDBSrc.InitGenerDBSrc_SelfSQL(en.getMyPK(), "FullDataBody", "Search", en.getTag6());
+                }
+            }
+
+            // 树结构.
+            if (en.getDoWay().equals("PopBranches") == true && en.GetParaBoolen("IsUp") == false)
+            {
+                GloGenerDBSrc.InitGenerDBSrc_SelfSQL(en.getMyPK(), "Pop.TreeSearch", "Search", en.getTag1());
+                GloGenerDBSrc.InitGenerDBSrc_SelfSQL(en.getMyPK(), "Pop.TreeDB", "Search", en.getTag2());
+                en.SetPara("IsUp", 1);
+                en.Update();
+                if (DataType.IsNullOrEmpty(en.getTag6()) == false)
+                {
+                    GloGenerDBSrc.InitGenerDBSrc_SelfSQL(en.getMyPK(), "FullDataBody", "Search", en.getTag6());
+                }
+            }
+
+            // 左树右表结构.
+            if (en.getDoWay().equals("PopBranchesAndLeaf") == true && en.GetParaBoolen("IsUp") == false)
+            {
+                GloGenerDBSrc.InitGenerDBSrc_SelfSQL(en.getMyPK(), "Pop.TreeSearch", "Search", en.getTag1());
+                GloGenerDBSrc.InitGenerDBSrc_SelfSQL(en.getMyPK(), "Pop.Tree", "Search", en.getTag2());
+                GloGenerDBSrc.InitGenerDBSrc_SelfSQL(en.getMyPK(), "Pop.Dtl", "Search", en.getTag2());
+                en.SetPara("IsUp", 1);
+                en.Update();
+                if (DataType.IsNullOrEmpty(en.getTag6()) == false)
+                {
+                    GloGenerDBSrc.InitGenerDBSrc_SelfSQL(en.getMyPK(), "FullDataBody", "Search", en.getTag6());
+                }
+            }
+            if (en.getDoWay().equals("Cascader") == true && en.GetParaBoolen("IsUp") == false)
+            {
+                GloGenerDBSrc.InitGenerDBSrc_SelfSQL(en.getMyPK(), "TBCascader.L1", "Search", en.getTag1());
+                GloGenerDBSrc.InitGenerDBSrc_SelfSQL(en.getMyPK(), "TBCascader.L2", "Search", en.getTag2());
+                GloGenerDBSrc.InitGenerDBSrc_SelfSQL(en.getMyPK(), "TBCascader.L3", "Search", en.getTag3());
+                en.SetPara("IsUp", 1);
+                en.Update();
+            }
+            if (en.getExtModel().equals("TBFullCtrl") == true && en.GetParaBoolen("IsUp") == false)
+            {
+                GloGenerDBSrc.InitGenerDBSrc_SelfSQL(en.getMyPK(), "TBFullCtr.Main", "Search", en.getTag4());
+                en.SetPara("IsUp", 1);
+                en.Update();
+                if (DataType.IsNullOrEmpty(en.getTag6()) == false)
+                {
+                    GloGenerDBSrc.InitGenerDBSrc_SelfSQL(en.getMyPK(), "FullDataBody", "Search", en.getTag6());
+                }
+            }
+
+            //下拉框.
+            if (en.getExtModel().equals("AutoFullDLL") == true && en.GetParaBoolen("IsUp") == false)
+            {
+                GloGenerDBSrc.InitGenerDBSrc_SelfSQL(en.getMyPK(), "AutoFullDLL", "SFTable", en.getDoc());
+                en.SetPara("IsUp", 1);
+                en.Update();
+            }
+            if (en.getExtModel().equals("ActiveDDL") == true && en.GetParaBoolen("IsUp") == false)
+            {
+                GloGenerDBSrc.InitGenerDBSrc_SelfSQL(en.getMyPK(), "ActiveDDL", "SFTable", en.getDoc());
+                en.SetPara("IsUp", 1);
+                en.Update();
+            }
+        }
+        }catch(Exception e){
+            Log.DebugWriteError(e.getMessage());
+        }
+        return "";
+    }
+    /// <summary>
+    /// 升级windows.
+    /// </summary>
+    /// <returns></returns>
+    public static String UpdataGenerDBSrc_ForRpt() throws Exception {
+        try
+        {
+            WindowTemplates ens = new WindowTemplates();
+            ens.RetrieveAll();
+
+            for (WindowTemplate en : ens.ToJavaList())
+            {
+                if (en.getDocs().toLowerCase().contains("select") == false)
+                    continue;
+
+                switch (en.getWinDocModel())
+                {
+                    case "ChartZZT":
+                    case "ChartPie":
+                    case "ChartLine":
+                    case "Table":
+                    case "ChartRose":
+                    case "ChartLineAdv":
+                    case "ChartRing":
+                    case "ChartRadar":
+                        break;
+                    default:
+                        continue;
+                }
+
+                GloGenerDBSrc.InitGenerDBSrc_SelfSQL(en.getNo(), "Main", "Search", en.getDocs());
+                en.setDocs("");
+                en.setDBSrc("");
+                en.Update();
+            }
+        }
+        catch (Exception e)
+        {
+            Log.DebugWriteError(e);
+            throw new Exception(e);
+        }
+        return "";
+    }
+//  #endregion 升级数据源.
 }

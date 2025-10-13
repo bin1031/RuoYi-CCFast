@@ -2455,6 +2455,14 @@ public class WF_CCForm extends bp.difference.handler.DirectoryPageBase {
                 for (Object item : ht.keySet()) {
                     if (item == null)
                         continue;
+                    if(item.toString().startsWith("AP_") && ht.get(item)!=null){
+                        en.SetPara(item.toString(), ht.get(item).toString());
+                        continue;
+                    }
+                    if(item.toString().startsWith("KH_") && ht.get(item)!=null){
+                        en.SetPara(item.toString(), ht.get(item).toString());
+                        continue;
+                    }
                     en.SetValByKey(item.toString(), ht.get(item));
                 }
             } catch (RuntimeException ex) {
@@ -3468,6 +3476,38 @@ public class WF_CCForm extends bp.difference.handler.DirectoryPageBase {
         return "执行成功";
     }
 
+    public final String Dtl_FullDtl() throws Exception {
+        String dtlNo = this.GetRequestVal("DtlNo");
+        //删除从表数据
+        GEDtls dtls = new GEDtls(dtlNo);
+        dtls.Delete(GEDtlAttr.RefPK, this.getWorkID());
+        String rowJson = this.GetRequestVal("RowJson");
+        ObjectMapper mapper = new ObjectMapper();
+        mapper.enable(DeserializationFeature.USE_BIG_DECIMAL_FOR_FLOATS); // 反序列化用BigDecimal
+        mapper.configure(JsonGenerator.Feature.WRITE_BIGDECIMAL_AS_PLAIN, true); //
+        JsonNode rootNode = mapper.readTree(rowJson);
+        for (JsonNode node : rootNode) {
+            GEDtl mydtl = new GEDtl(dtlNo);
+            mydtl.ResetDefaultVal(null, null, 0);
+            Iterator<java.util.Map.Entry<String, JsonNode>> fields = node.fields();
+            while (fields.hasNext()) {
+                java.util.Map.Entry<String, JsonNode> entry = fields.next();
+                String key = entry.getKey();
+                JsonNode value = entry.getValue();
+                mydtl.SetValByKey(key, value.asText());
+            }
+            mydtl.setRefPK(this.getWorkIDStr());
+            if (mydtl.getOID() > 100) {
+                mydtl.InsertAsOID(mydtl.getOID());
+            } else {
+                mydtl.setOID(0);
+                mydtl.InsertAsOID(DBAccess.GenerOID(mydtl.getEnMap().getPhysicsTable()));
+            }
+
+        }
+        return "";
+    }
+
     /**
      * 删除
      *
@@ -3923,8 +3963,12 @@ public class WF_CCForm extends bp.difference.handler.DirectoryPageBase {
 
         int listModel = mapDtl.GetValIntByKey(MapDtlAttr.ListShowModel);
         //实体.
-        GEEntityOID en = new GEEntityOID(mapDtl.getFrmID());
-        en.setOID(this.getWorkID());
+        MapData mapData = new MapData(mapDtl.getFrmID());
+        GEEntity en = new GEEntity(mapDtl.getFrmID());
+        if (mapData.getEntityType() == EntityType.FrmEntityNoName)
+            en.SetValByKey("No", this.getRefPKVal());
+        else
+            en.SetValByKey("OID", this.getRefPKVal());
         if (en.RetrieveFromDBSources() == 0)
             en.Insert();
         //关联的RefPKVal
@@ -5598,7 +5642,7 @@ public class WF_CCForm extends bp.difference.handler.DirectoryPageBase {
                 String guid = bp.da.DBAccess.GenerGUID();
                 // 把文件临时保存到一个位置.
                 filepath = SystemConfig.getPathOfTemp() + "" + guid + ".tmp";
-                DBAccess.GetFileFromDB(filepath, "Sys_FrmAttachmentDB", "MyPK", downDB.getMyPK(), "FileDB");
+                DBAccess.GetFileFromDB(filepath, "Sys_FrmAttachmentDB", "MyPK", downDB.getMyPK(), "FDB");
 
             }
 
@@ -5686,7 +5730,7 @@ public class WF_CCForm extends bp.difference.handler.DirectoryPageBase {
         }
         ///#region 为累加表单做的特殊判断.
         if (formType == 10) {
-            if (this.getFKFrmAttachment().contains("ND"+this.getNodeID()) == false) {
+            if (this.getFKFrmAttachment().contains("ND" + this.getNodeID()) == false) {
                 return GenerAthDescOfFoolTruck(); //如果当前表单的ID。
             }
         }
@@ -5761,7 +5805,7 @@ public class WF_CCForm extends bp.difference.handler.DirectoryPageBase {
         if (this.getNodeID() != 0) {
             String fk_mapdata = this.getFrmID();
             if (this.getFKFrmAttachment().contains("AthMDtl") == true) {
-                fk_mapdata = this.GetRequestVal("FFK_MapData");
+                fk_mapdata = this.GetRequestVal("FK_MapData");
             }
 
             if ((fk_mapdata == null || fk_mapdata.equals(""))) {

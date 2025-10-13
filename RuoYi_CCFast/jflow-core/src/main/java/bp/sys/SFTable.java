@@ -310,7 +310,7 @@ public class SFTable extends EntityNoName
 		if (Objects.equals(this.getSrcType(), DictSrcType.WebApi))
 		{
 			ResultObj objWeb= bp.en.OverrideFile.Data_WebApi(ht, this.getRequestMethod(), this.getSFDBSrcNo(),
-					this.getSelectStatement(), this.getParamAlia(), this.getPostDoc(),this.getHeaderDoc());
+					this.getSelectStatement(), this.getParamAlia(), this.getPostDoc(),this.getHeaderDoc(),null);
 			if (objWeb.code != 200)
 				throw new Exception("err@错误:" + objWeb.message + " data:" + objWeb.data);
 
@@ -1423,7 +1423,7 @@ public class SFTable extends EntityNoName
 		AtPara para = new AtPara(paras);
 
 		ResultObj obj = bp.en.OverrideFile.Data_WebApi((para.getHisHT()), this.getRequestMethod(), this.getSFDBSrcNo(),
-				this.getSelectStatement(), this.getParamAlia(), this.getPostDoc(), this.getHeaderDoc());
+				this.getSelectStatement(), this.getParamAlia(), this.getPostDoc(), this.getHeaderDoc(),null);
 
 		return obj.data;
 	}
@@ -1473,7 +1473,7 @@ public class SFTable extends EntityNoName
 			AtPara para = new AtPara(paras);
 			ResultObj obj = bp.en.OverrideFile.Data_WebApi(para.getHisHT(), this.getRequestMethod(),
 					this.getSFDBSrcNo(), this.getSelectStatement(), this.getParamAlia(), this.getPostDoc(),
-					this.getHeaderDoc());
+					this.getHeaderDoc(),null);
 
 			return obj.ToSpecString();
 		}catch (Exception ex){

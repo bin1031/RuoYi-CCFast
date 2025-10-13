@@ -35,6 +35,12 @@ public class Cache  implements Serializable {
     private static String ensCacheExtKey = SystemConfig.getRedisCacheKey("EnsDataCacheExt");
     private static String mapCacheKey = SystemConfig.getRedisCacheKey("MapCache");
     private static final String tsMapCacheKey = SystemConfig.getRedisCacheKey("MapCacheTS");
+    private static final String userLockKey = SystemConfig.getRedisCacheKey("UserLock");
+
+    // 记录失败次数
+    private static Hashtable failRecord = new Hashtable();
+    // 记录锁定用户
+    private static Hashtable lockTable = new Hashtable();
 
 
     //定义redis
@@ -44,8 +50,9 @@ public class Cache  implements Serializable {
     private static RMapCache<Object,Object> _EnsData_Cache_Redis;
     private static RMapCache<Object,Object> _EnsData_Cache_Ext_Redis;
     private static RMapCache<Object,Object> _Map_Cache_Redis;
-    private static RMapCache _Map_CacheTS_Redis;
-
+    private static RMapCache<String, java.util.Map<String, Object>> _Map_CacheTS_Redis;
+    //#存储登录密码错误次数信息
+    private static RMapCache<String, Object> _UserLock_Redis;
 
     //不启用redis的存储
     private static Hashtable<String, Object> _BS_Cache = new Hashtable<>();
@@ -65,6 +72,7 @@ public class Cache  implements Serializable {
             getEnsData_Cache_Ext_Redis().clear();
             getMap_Cache_Redis().clear();
             getMapCacheRedsTS().clear();
+            getUserLockRedis().clear();
             return;
         }
         if (_BS_Cache != null) {
@@ -98,6 +106,7 @@ public class Cache  implements Serializable {
             getEnsData_Cache_Ext_Redis().remove(enName);
             getMap_Cache_Redis().remove(enName);
             getMapCacheRedsTS().remove(enName);
+            getUserLockRedis().clear();
             return;
         }
         if (_BS_Cache != null) {
@@ -237,11 +246,17 @@ public class Cache  implements Serializable {
         return _Map_CacheTS;
     }
 
-    public static RMapCache getMapCacheRedsTS() {
+    public static RMapCache<String, java.util.Map<String, Object>> getMapCacheRedsTS() {
         if (SystemConfig.getRedisIsEnable())
             _Map_CacheTS_Redis =redisson.getMapCache(tsMapCacheKey);
         return _Map_CacheTS_Redis;
     }
+    public static RMapCache<String, Object> getUserLockRedis() {
+        if (SystemConfig.getRedisIsEnable())
+            _UserLock_Redis =redisson.getMapCache(userLockKey);
+        return _UserLock_Redis;
+    }
+
     public static SQLCache GetSQL(String clName) {
         if(SystemConfig.getRedisIsEnable()){
             SQLCache tempVar = (SQLCache)getSQL_Cache_Redis().get(clName);
@@ -368,31 +383,87 @@ public class Cache  implements Serializable {
 
     public static Map GetMapTS(String clName) {
         try {
+            Object storedObject = null;
             if(SystemConfig.getRedisIsEnable()){
-                Map tempVar = (Map) getMapCacheRedsTS().get(clName);
-                return (Map) ((tempVar instanceof Map) ? tempVar : null);
+                storedObject = getMapCacheRedsTS().get(clName);
+            } else {
+                storedObject = getMapCacheTS().get(clName);
             }
-            Map tempVar = (Map) getMapCacheTS().get(clName);
-            return (Map) ((tempVar instanceof Map) ? tempVar : null);
+
+            if (storedObject == null)
+                return null;
+
+            if (storedObject instanceof Map) {
+                return (Map) storedObject;
+            }
+
+            if (storedObject instanceof Hashtable) {
+                Hashtable<String, Object> container = (Hashtable<String, Object>) storedObject;
+                if (container.containsKey("map"))
+                    return (Map) container.get("map");
+            }
+            return null;
         } catch (Exception e) {
             return null;
         }
     }
 
     public static void SetMapTS(String clName, Map map) {
+        SetMapTS(clName, map, 0);
+    }
+
+    public static boolean SetMapTS(String clName, Map map, long version) {
         if (clName == null)
-            return;
+            return false;
+
         if (map == null) {
             if(SystemConfig.getRedisIsEnable())
                 getMapCacheRedsTS().remove(clName);
             else
                 getMapCacheTS().remove(clName);
-            return;
+            return true;
         }
+
+        // 比较/更新
+        long currentVersion = 0;
+        Object storedObject = null;
+        if(SystemConfig.getRedisIsEnable()) {
+            storedObject = getMapCacheRedsTS().get(clName);
+        } else {
+            storedObject = getMapCacheTS().get(clName);
+        }
+
+        if (storedObject instanceof Hashtable) {
+            Hashtable<String, Object> container = (Hashtable<String, Object>) storedObject;
+            if (container.containsKey("version")) {
+                Object verObj = container.get("version");
+                if (verObj instanceof Long)
+                    currentVersion = (long)verObj;
+                else if (verObj instanceof Integer)
+                    currentVersion = (long)(int)verObj;
+            }
+        }
+
+        if (version > 0 && version <= currentVersion) {
+            return false;
+        }
+
+        if (version == 0 && currentVersion > 0) {
+            return false;
+        }
+
+        // 生成新缓存
+        Hashtable<String, Object> newContainer = new Hashtable<>();
+        newContainer.put("map", map);
+        newContainer.put("version", version);
+
+        // 更新
         if(SystemConfig.getRedisIsEnable())
-            getMapCacheRedsTS().put(clName, map);
+            getMapCacheRedsTS().put(clName, newContainer);
         else
             getMapCacheTS().put(clName, map);
+
+        return true;
     }
 
     /**
@@ -646,5 +717,116 @@ public class Cache  implements Serializable {
             }
         }
         return paras;
+    }
+
+    // 判断用户是否被锁定
+    public static Long isBeenLock(String userNo)
+    {
+        if(SystemConfig.getRedisIsEnable())
+        {
+            if( getUserLockRedis().containsKey("lock"+userNo))
+            {
+                // 如果正被锁定
+                if (getTimeStamp() < (Long)getUserLockRedis().get("lock"+userNo))
+                {
+                    return (Long)getUserLockRedis().get("lock"+userNo)-getTimeStamp();
+                }
+                else
+                {
+                    // 超时解锁用户
+                    getUserLockRedis().remove("lock"+userNo);
+                    getUserLockRedis().remove("fail"+userNo);
+                    return 0l;
+                }
+            }
+        }else{
+            // 如果包含此用户，判断是否到锁定结束时间。
+            if (lockTable.containsKey(userNo))
+            {
+                // 如果正被锁定
+                if (getTimeStamp() < (Long)lockTable.get(userNo))
+                {
+                    return (Long)lockTable.get(userNo)-getTimeStamp();
+                }
+                else
+                {
+                    // 超时解锁用户
+                    lockTable.remove(userNo);
+                    failRecord.remove(userNo);
+                    return 0l;
+                }
+            }
+        }
+        return 0l;
+    }
+    //用户名密码错误时的
+    public static void handleLoginFail(String userNo)
+    {
+        if(SystemConfig.getRedisIsEnable())
+        {
+            // 没有记录则新增
+            if (!getUserLockRedis().containsKey("fail"+userNo))
+            {
+                int failCount = 1;
+                getUserLockRedis().put("fail"+userNo, failCount);
+            }
+            else
+            {
+                try
+                {
+                    int failCount = (Integer)getUserLockRedis().get("fail"+userNo);
+                    failCount++;
+                    getUserLockRedis().put("fail"+userNo, failCount);
+                    if (failCount >= 3 && !getUserLockRedis().containsKey("lock"+userNo))
+                    {
+                        getUserLockRedis().put("lock"+userNo, getTimeStamp() + Long.parseLong(SystemConfig.getUserLockTimeSeconds()));
+                    }
+                }
+                catch (java.lang.Exception e)
+                {
+                    getUserLockRedis().put("fail"+userNo, 1);
+                }
+            }
+        }else{
+            // 没有记录则新增
+            if (!failRecord.containsKey(userNo))
+            {
+                int failCount = 1;
+                failRecord.put(userNo, failCount);
+            }
+            else
+            {
+                try
+                {
+                    int failCount = (Integer)failRecord.get(userNo);
+                    failCount++;
+                    failRecord.put(userNo, failCount);
+                    if (failCount >= 3 && !lockTable.containsKey(userNo))
+                    {
+                        lockTable.put(userNo, getTimeStamp() + Long.parseLong(SystemConfig.getUserLockTimeSeconds()));
+                    }
+                }
+                catch (java.lang.Exception e)
+                {
+                    failRecord.put(userNo, 1);
+                }
+            }
+        }
+    }
+
+    public static void handleLoginSuccess(String userNo)
+    {
+        if(SystemConfig.getRedisIsEnable())
+        {
+            getUserLockRedis().remove("fail"+userNo);
+        }else{
+            failRecord.remove(userNo);
+        }
+    }
+    private static long getTimeStamp()
+    {
+        long timestamp = System.currentTimeMillis();
+        long seconds = timestamp / 1000;
+        return seconds;
     }
 }

@@ -371,7 +371,7 @@ public class WF_Admin_TestingContainer extends bp.difference.handler.DirectoryPa
 					}
 					break;
 				case ByDeptAndStation:
-					sql += "  pdes.FK_Emp AS No,A.Name AS Name,B.Name AS FK_DeptText  FROM  Port_DeptEmpStation pdes, WF_NodeDept wnd,WF_NodeStation wns,Port_Emp A,Port_Dept B WHERE pdes.FK_Emp=A.No AND pdes.FK_Dept=B.No AND A.FK_Dept=B.NO AND  wnd.FK_Dept = pdes.FK_Dept  AND wnd.NodeID = " + nodeid + " AND  wns.FK_Station = pdes.StationNo  AND wnd.NodeID =" + nodeid + " ORDER BY" + "  pdes.FK_Emp";
+					sql += "  pdes.FK_Emp AS No,A.Name AS Name,B.Name AS FK_DeptText  FROM  Port_DeptEmpStation pdes, WF_NodeDept wnd,WF_NodeStation wns,Port_Emp A,Port_Dept B WHERE pdes.FK_Emp=A.No AND pdes.FK_Dept=B.No AND A.FK_Dept=B.NO AND  wnd.FK_Dept = pdes.FK_Dept  AND wnd.FK_Node = " + nodeid + " AND  wns.FK_Station = pdes.StationNo  AND wnd.FK_Node =" + nodeid + " ORDER BY" + "  pdes.FK_Emp";
 					break;
 				case BySelected: //所有的人员多可以启动, 2016年11月开始约定此规则.
 					if (bp.wf.Glo.getCCBPMRunModel() == CCBPMRunModel.Single)

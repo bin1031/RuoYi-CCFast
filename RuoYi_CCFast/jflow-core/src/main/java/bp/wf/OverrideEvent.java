@@ -525,6 +525,7 @@ public class OverrideEvent {
      * @return 执行信息.
      */
     public static String DoIt(String eventMark, WorkNode wn, String paras, String checkNote, int returnToNodeID, String returnToEmps, String returnMsg) throws Exception {
+
         //发送成功.
         if (eventMark.equals(EventListNode.SendSuccess) == true) {
 
@@ -540,7 +541,7 @@ public class OverrideEvent {
             if (officeBtnEnable.equals("1")) {
                 try {
                     //不抛出异常
-                    data = wn.getHisWork().GetFileFromDB("DBFile", null);
+                    data = wn.getHisWork().GetFileFromDB("GWDBFile", null);
 
                 } catch (Exception ex) {
                     bp.da.Log.DebugWriteError(ex);

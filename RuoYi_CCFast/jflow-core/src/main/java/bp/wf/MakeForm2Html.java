@@ -2663,9 +2663,9 @@ public class MakeForm2Html
 				if (fl.getName().contains("htm")) {
 					continue;
 				}
-				bp.da.Log.DefaultLogWriteLine(LogType.Info, "文件夹中的文件:" + path + "/" + fl.getPath());
-				if ((new File(path + "/" + fl.getPath())).isFile() == true) {
-					(new File(path + "/" + fl.getPath())).delete();
+				bp.da.Log.DefaultLogWriteLine(LogType.Info, "文件夹中的文件:" + path + "/" + fl.getName());
+				if ((new File(path + "/" + fl.getName())).isFile() == true) {
+					(new File(path + "/" + fl.getName())).delete();
 				}
 				bp.da.Log.DefaultLogWriteLine(LogType.Info, "templateFile:" + path + "/" + fl.getPath());
 				bp.da.Log.DefaultLogWriteLine(LogType.Info, "templateFile1:" + Paths.get(fl.getPath()));

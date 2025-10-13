@@ -632,38 +632,18 @@ public class WF_WorkOpt_OneWork extends bp.difference.handler.DirectoryPageBase 
         dt.Columns.Add("Name", String.class);
         dt.Columns.Add("Url", String.class);
         dt.Columns.Add("IsDefault", Integer.class);
-        Flow flow = new Flow(this.getFlowNo());
+
         int nodeID = this.getNodeID();
-        if (nodeID == 0) {
-            GenerWorkFlow gwf = new GenerWorkFlow(this.getWorkID());
+        GenerWorkFlow gwf = new GenerWorkFlow(this.getWorkID());
+        if (nodeID == 0)
             nodeID = gwf.getNodeID();
-        }
+        String flowNo = this.getFlowNo();
+        if(DataType.IsNullOrEmpty(flowNo))
+            flowNo = gwf.getFlowNo();
+        Flow flow = new Flow(flowNo);
         DataRow dr = null;
 
-        String paras = String.format("FK_Node=%s&WorkID=%d&FK_Flow=%s&FID=%d&FromWorkOpt=1&CCSta=" + this.GetRequestValInt("CCSta"), String.valueOf(nodeID), this.getWorkID(), this.getFlowNo(), this.getFID());
-        String url = "";
-		/*if (flow.IsFrmEnable == true)
-		{
-
-		    Node nd = new Node(nodeID);
-		    url = "../../MyView.htm?" + paras;
-		    if ((nd.getHisFormType() == NodeFormType.SDKForm || nd.getHisFormType() == NodeFormType.SelfForm))
-		    {
-		        if (nd.FormUrl.contains("?"))
-		            url = "@url=" + nd.FormUrl + "&IsReadonly=1&" + paras;
-		        else
-		            url = "@url=" + nd.FormUrl + "?IsReadonly=1&" + paras;
-		    }
-		    dr = dt.NewRow();
-		    dr["No"] = "Frm";
-		    dr["Name"] = "表单";
-		    dr["Url"] = url;
-		    dr["IsDefault"] = 0;
-		    dt.Rows.add(dr);
-		}*/
-
-
-
+        String paras = String.format("FK_Node=%s&WorkID=%d&FK_Flow=%s&FID=%d&FromWorkOpt=1&CCSta=" + this.GetRequestValInt("CCSta"), String.valueOf(nodeID), this.getWorkID(), flowNo, this.getFID());
         if (flow.getItIsTimeBaseEnable() == true) {
             dr = dt.NewRow();
             dr.setValue("No", "TimeBase");

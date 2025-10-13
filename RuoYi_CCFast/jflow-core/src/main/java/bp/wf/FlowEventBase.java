@@ -426,7 +426,7 @@ public abstract class FlowEventBase
 
 	 @return
 	*/
-	public String UndoneAfter()
+	public String UndoneAfter() throws Exception
 	{
 		return null;
 	}

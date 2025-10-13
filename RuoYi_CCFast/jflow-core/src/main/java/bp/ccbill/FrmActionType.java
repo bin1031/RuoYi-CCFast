@@ -20,6 +20,10 @@ public class FrmActionType
 	*/
 	public static final String Submit = "Submit";
 	/**
+	 * 归档
+	 */
+	public static final String FilingDone = "FilingDone";
+	/**
 	 撤销提交
 	 */
 	public static final String UnSubmit = "UnSubmit";
@@ -56,4 +60,5 @@ public class FrmActionType
 	 其他
 	*/
 	public static final String Etc = "Etc";
+	public static final String Delete = "Delete";
 }

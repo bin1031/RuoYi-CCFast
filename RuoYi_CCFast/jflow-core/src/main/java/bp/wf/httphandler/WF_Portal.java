@@ -230,8 +230,7 @@ public class WF_Portal extends bp.difference.handler.DirectoryPageBase
 
 	 @return
 	*/
-	public final String Login_InitInfo()
-	{
+	public final String Login_InitInfo() throws Exception {
 		Hashtable ht = new Hashtable();
 		ht.put("SysNo", SystemConfig.getSysNo());
 		ht.put("SysName", SystemConfig.getSysName());
@@ -239,7 +238,14 @@ public class WF_Portal extends bp.difference.handler.DirectoryPageBase
 
 		// 0=内网模式, 1=运营模式.
 		ht.put("SaaSModel", SystemConfig.GetValByKey("SaaSModel", "0"));
-
+		//登录样式
+		ht.put("LoginStyle", 0);
+		WFEmp wfEmp=new WFEmp();
+        wfEmp.setNo("admin");
+        if (wfEmp.RetrieveFromDBSources() >0)
+        {
+          ht.put("LoginStyle", wfEmp.GetValIntByKey(WFEmpAttr.LoginStyle));
+        }
 		return Json.ToJson(ht);
 	}
 	/**
@@ -359,66 +365,6 @@ public class WF_Portal extends bp.difference.handler.DirectoryPageBase
 	}
 	private boolean IsCheckCode = true;
 
-	// 记录失败次数
-	private static Hashtable failRecord = new Hashtable();
-	// 记录锁定用户
-	private static Hashtable lockTable = new Hashtable();
-
-	private long getTimeStamp()
-	{
-		long ts = new Date().getTime() - new Date("1970-01-00 00:00:00").getTime();
-		return ts;
-	}
-
-	// 判断用户是否被锁定
-	private boolean isBeenLock(String userNo)
-	{
-		// 如果包含此用户，判断是否到锁定结束时间。
-		if (lockTable.containsKey(userNo))
-		{
-			// 如果正被锁定
-			if (this.getTimeStamp() < (Long)lockTable.get(userNo))
-			{
-				return true;
-			}
-			else
-			{
-				// 超时解锁用户
-				lockTable.remove(userNo);
-				failRecord.remove(userNo);
-				return false;
-			}
-		}
-		return false;
-	}
-
-	private void handleLoginFail(String userNo)
-	{
-		// 没有记录则新增
-		if (!failRecord.containsKey(userNo))
-		{
-			int failCount = 1;
-			failRecord.put(userNo, failCount);
-
-		}
-		else
-		{
-			try
-			{
-				int failCount = (Integer)failRecord.get(userNo);
-				failCount++;
-				failRecord.put(userNo, failCount);
-				if (failCount >= 3 && !lockTable.containsKey(userNo))
-				{
-					lockTable.put(userNo, this.getTimeStamp() + Long.parseLong(SystemConfig.getUserLockTimeSeconds()));
-				}
-			}
-			catch (java.lang.Exception e)
-			{
-				failRecord.put(userNo, 1);
-			}
-		}
-	}
 
 	public String Login_Submit() throws Exception {
 		try
@@ -442,9 +388,10 @@ public class WF_Portal extends bp.difference.handler.DirectoryPageBase
 
 			String userNo = this.GetRequestVal("TB_No");
 			setCurrentUser(userNo);
-			if (this.isBeenLock(userNo))
+			Long beenLockSecond=Cache.isBeenLock(userNo);
+			if (beenLockSecond>0)
 			{
-				return "err@账号已被锁定";
+				return "err@账号已被锁定"+beenLockSecond+"秒后解锁";
 			}
 			if (userNo == null)
 			{
@@ -520,22 +467,17 @@ public class WF_Portal extends bp.difference.handler.DirectoryPageBase
 					}
 				}
 			}
-			if (isExist == false)
+			if (isExist == false || emp.CheckPass(pass) == false)
 			{
-				this.handleLoginFail(userNo);
-				return "err@用户名或密码错误.";
+				 Cache.handleLoginFail(userNo);
+				 return "err@用户名或密码错误.";
+			}else{
+				Cache.handleLoginSuccess(userNo);
 			}
 
-			///#endregion 校验验证码.
 
-			if (emp.CheckPass(pass) == false)
-			{
-				this.handleLoginFail(userNo);
-				return "err@用户名或者密码错误.";
-			}
 
-     		///#endregion 先校验用户名也密码.
-
+//     		#endregion 先校验用户名也密码.
 			if (DataType.IsNullOrEmpty(userNo) == false && userNo.equals("admin"))
 			{
 				try
@@ -552,48 +494,70 @@ public class WF_Portal extends bp.difference.handler.DirectoryPageBase
 				}
 			}
 			String token = "";
-			if (bp.wf.Glo.getCCBPMRunModel() == CCBPMRunModel.Single)
-			{
-				//调用登录方法.
-				if (DBAccess.IsExitsTableCol("Port_Emp", "EmpSta") == true)
-				{
-					String sql = "SELECT EmpSta FROM Port_Emp WHERE No='" + emp.getNo() + "'";
-					if (DBAccess.RunSQLReturnValInt(sql, 0) == 1)
-					{
-						return "err@该用户已经被禁用.";
-					}
-				}
-				//先登录再获取Token.
-				Dev2Interface.Port_Login(emp.getUserID());
-				token = Dev2Interface.Port_GenerToken("PC");
+            if (bp.wf.Glo.getCCBPMRunModel() == CCBPMRunModel.Single)
+            {
+                //调用登录方法.
+                if (DBAccess.IsExitsTableCol("Port_Emp", "EmpSta") == true)
+                {
+                    String sql = "SELECT EmpSta FROM Port_Emp WHERE No='" + emp.getNo() + "'";
+                    if (DBAccess.RunSQLReturnValInt(sql, 0) == 1)
+                    {
+                        return "err@该用户已经被禁用.";
+                    }
+                }
+                //设置他的组织，信息.
+                HashMap<String, String> ht = new HashMap<>();
+                ht.put("No", emp.getUserID());
+                ht.put("Name", emp.getName());
+                ht.put("FK_Dept", emp.getDeptNo());
+                ht.put("FK_DeptName", emp.getDeptText());
+                WebUser.setItemValues(ht);
+                // 先生成并激活Token，再执行登录，避免Redis里产生多个Token键。
+                String oldTok = bp.web.WebUser.getToken();
+                token = Dev2Interface.Port_GenerToken("PC");
+                try { bp.web.UserContextHolder.setRequestToken(token); } catch (Exception ignore) {}
+                // 执行登录，此时 SignInOfGener 会把上下文写入到新 token 对应的键
+                Dev2Interface.Port_Login(emp.getUserID());
+                // 如启用Redis，清理旧的 WebUser_ 缓存键，避免残留两个或多个Token
+                if (SystemConfig.getRedisIsEnable() && DataType.IsNullOrEmpty(oldTok) == false && oldTok.equals(token) == false)
+                {
+                    try { bp.web.WebUser.getWebUser_Redis().remove("WebUser_" + oldTok); } catch (Exception ignore) {}
+                }
 
-				//HttpContextHelper.RedisUtils.SetInHash(SystemConfig.RedisCacheKey("WebUser"), "WebUser_" + token, token);
-				// log
-				JSONObject log = new JSONObject();
-				log.put("userID", emp.getUserID());
-				log.put("deptText", emp.getDeptText());
-				bp.sys.base.Glo.WriteUserLog(log.toString(), "用户登录[单组织]");
+                // log
+                JSONObject log = new JSONObject();
+                log.put("userID", emp.getUserID());
+                log.put("deptText", emp.getDeptText());
+                bp.sys.base.Glo.WriteUserLog(log.toString(), "用户登录[单组织]");
 
-				// end
-				if (gotoSystem.equals("CCFlow") == true)
-				{
-					return "url@/WF/AppClassic/Home.htm?Token=" + token + "&UserNo=" + emp.getUserID();
-				}
-				else
-				{
-					return "url@Default.htm?Token=" + token + "&UserNo=" + emp.getUserID();
-				}
-			}
+                // end
+                if (gotoSystem.equals("CCFlow") == true)
+                {
+                    return "url@/WF/AppClassic/Home.htm?Token=" + token + "&UserNo=" + emp.getUserID();
+                }
+                else
+                {
+                    return "url@Default.htm?Token=" + token + "&UserNo=" + emp.getUserID();
+                }
+            }
 
 			//设置他的组织，信息.
 			setNo(emp.getUserID()); //登录帐号.
 			setDeptNo(emp.getDeptNo());
 			setDeptName(emp.getDeptText());
 
-			//执行登录.
-			Dev2Interface.Port_Login(emp.getUserID(), emp.getOrgNo());
-			token = Dev2Interface.Port_GenerToken("PC");
-			//HttpContextHelper.RedisUtils.Set("WebUser_" + token, token);
+            // 先生成并激活Token，再执行登录，避免Redis里产生多个Token键。
+            String oldTok = bp.web.WebUser.getToken();
+            token = Dev2Interface.Port_GenerToken("PC");
+            try { bp.web.UserContextHolder.setRequestToken(token); } catch (Exception ignore) {}
+            // 执行登录，此时 SignInOfGener 会把上下文写入到新 token 对应的键
+            Dev2Interface.Port_Login(emp.getUserID(), emp.getOrgNo());
+            // 如启用Redis，清理旧的 WebUser_ 缓存键
+            if (SystemConfig.getRedisIsEnable() && DataType.IsNullOrEmpty(oldTok) == false && oldTok.equals(token) == false)
+            {
+                try { bp.web.WebUser.getWebUser_Redis().remove("WebUser_" + oldTok); } catch (Exception ignore) {}
+            }
+            //HttpContextHelper.RedisUtils.Set("WebUser_" + token, token);
 			// log
 			JSONObject log = new JSONObject();
 			log.put("userID", emp.getUserID());
@@ -761,9 +725,17 @@ public class WF_Portal extends bp.difference.handler.DirectoryPageBase
 						return "err@该用户已经被禁用.";
 					}
 				}
+				// 先生成并激活Token，再执行登录。
+				String oldTok2 = bp.web.WebUser.getToken();
 				String token = Dev2Interface.Port_GenerToken(emp.getNo(),"PC");
+				try { bp.web.UserContextHolder.setRequestToken(token); } catch (Exception ignore) {}
 				//调用登录方法.
 				Dev2Interface.Port_Login(emp.getUserID());
+				// 清理旧Redis键
+				if (SystemConfig.getRedisIsEnable() && DataType.IsNullOrEmpty(oldTok2) == false && oldTok2.equals(token) == false)
+				{
+					try { bp.web.WebUser.getWebUser_Redis().remove("WebUser_" + oldTok2); } catch (Exception ignore) {}
+				}
 				return "url@Default.htm?Token=" + token + "&UserNo=" + emp.getUserID();
 			}
 
@@ -779,9 +751,17 @@ public class WF_Portal extends bp.difference.handler.DirectoryPageBase
 				int i = orgs.Retrieve("Adminer", this.GetRequestVal("TB_No"), null);
 				if (i == 0)
 				{
+					// 先生成并激活Token，再执行登录。
+					String oldTok3 = bp.web.WebUser.getToken();
+					String token = Dev2Interface.Port_GenerToken(emp.getNo(),"PC");
+					try { bp.web.UserContextHolder.setRequestToken(token); } catch (Exception ignore) {}
 					//调用登录方法.
 					Dev2Interface.Port_Login(emp.getUserID(), emp.getOrgNo());
-					String token = Dev2Interface.Port_GenerToken(emp.getNo(),"PC");
+					// 清理旧Redis键
+					if (SystemConfig.getRedisIsEnable() && DataType.IsNullOrEmpty(oldTok3) == false && oldTok3.equals(token) == false)
+					{
+						try { bp.web.WebUser.getWebUser_Redis().remove("WebUser_" + oldTok3); } catch (Exception ignore) {}
+					}
 					return "url@Default.htm?Token=" + token + "&UserNo=" + emp.getUserID() + "&OrgNo=" + emp.getOrgNo();
 				}
 
@@ -800,9 +780,16 @@ public class WF_Portal extends bp.difference.handler.DirectoryPageBase
 			setDeptNo(emp.getDeptNo());
 			setDeptName(emp.getDeptText());
 
-			//执行登录.
+			// 先生成并激活Token，再执行登录。
+			String oldTok4 = bp.web.WebUser.getToken();
 			String token = Dev2Interface.Port_GenerToken(emp.getNo(),"PC");
+			try { bp.web.UserContextHolder.setRequestToken(token); } catch (Exception ignore) {}
 			Dev2Interface.Port_Login(emp.getUserID(), emp.getOrgNo());
+			// 清理旧Redis键
+			if (SystemConfig.getRedisIsEnable() && DataType.IsNullOrEmpty(oldTok4) == false && oldTok4.equals(token) == false)
+			{
+				try { bp.web.WebUser.getWebUser_Redis().remove("WebUser_" + oldTok4); } catch (Exception ignore) {}
+			}
 
 
 

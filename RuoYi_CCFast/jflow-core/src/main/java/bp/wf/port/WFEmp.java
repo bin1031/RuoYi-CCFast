@@ -215,6 +215,8 @@ public class WFEmp extends EntityNoName
 		map.AddTBString(WFEmpAttr.Author, null, "授权人", true, true, 0, 50, 20);
 		map.AddTBString(WFEmpAttr.AuthorDate, null, "授权日期", true, true, 0, 20, 20);
 		map.AddTBString(WFEmpAttr.Token, null, "Token", true, true, 0, 50, 20);
+		map.AddDDLSysEnum(WFEmpAttr.LoginStyle, 0,"登录风格", true, true, "LoginStyle", "@0=默认@1=科技@2=简洁");
+
 		map.AddTBAtParas(3500); //增加字段.
 
 		this.set_enMap(map);

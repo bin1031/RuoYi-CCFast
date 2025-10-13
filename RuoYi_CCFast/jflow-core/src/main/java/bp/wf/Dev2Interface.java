@@ -14,6 +14,9 @@ import bp.wf.template.sflow.*;
 import bp.wf.port.*;
 import com.aspose.cells.DateTime;
 import com.aspose.words.net.System.Data.DataView;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+import org.springframework.scheduling.annotation.Scheduled;
 import org.springframework.scheduling.concurrent.ThreadPoolTaskExecutor;
 import org.springframework.web.context.request.RequestAttributes;
 import org.springframework.web.context.request.RequestContextHolder;
@@ -48,6 +51,8 @@ public class Dev2Interface {
 
     private static final int THREAD_POOL_SIZE = 10; // 线程池大小
     private static final ExecutorService executorService = Executors.newFixedThreadPool(THREAD_POOL_SIZE);
+
+    private static final Logger logger = LoggerFactory.getLogger(Dev2Interface.class);
 
     /// <summary>
     /// 检查当前流程是否有公文模板文件
@@ -604,6 +609,7 @@ public class Dev2Interface {
      */
     public static void DTS_AutoStarterFlow(Flow fl) throws Exception {
 
+        logger.info("DTS_AutoStarterFlow");
         ///#region 读取数据.
         MapExt me = new MapExt();
         int i = me.Retrieve(MapExtAttr.FK_MapData, "ND" + Integer.parseInt(fl.getNo()) + "01", MapExtAttr.ExtType, "PageLoadFull");
@@ -1343,7 +1349,7 @@ public class Dev2Interface {
         //按部门计算、按绑定的其他组织的部门
         String sql2 = "SELECT A.FK_Flow FROM WF_Node A, WF_NodeDept B, Port_DeptEmp C ";
         sql2 += " WHERE  A.NodePosType=0  AND A.NodeID=B.FK_Node AND B.FK_Dept=C.FK_Dept ";
-        sql2 += "  AND A.DeliveryWay=1 OR A.DeliveryWay=101";
+        sql2 += "  AND (A.DeliveryWay=1 OR A.DeliveryWay=101)";
         sql2 += "  AND C.FK_Emp='" + userNo + "' ";
 
         //按人员计算.
@@ -1370,10 +1376,10 @@ public class Dev2Interface {
 //			sql6 += "AND(A.DeliveryWay = 22 OR A.DeliveryWay = 51) ";
 //			sql6 += " AND B.OrgNo='" + WebUser.getOrgNo() + "'";
             //分享给指定组织的流程.
-            sql6 = "SELECT A.No,A.Name,A.IsBatchStart,A.Icon,A.FK_FlowSort,C.Name AS FK_FlowSortText,C.DomainExt,C.MobileColorType,A.IsStartInMobile,A.Idx,A.WorkModel,C.Idx AS SortIdx,A.FlowMark  FROM WF_Flow A,WF_FlowOrg B,WF_FlowSort C WHERE A.No=B.FlowNo AND A.FK_FlowSort=C.No AND A.ShareSln=2 AND B.OrgNo ='" + WebUser.getOrgNo() + "' ";
+            sql6 = "SELECT A.No,A.Name,A.IsBatchStart,A.Icon,A.FK_FlowSort,C.Name AS FK_FlowSortText,C.DomainExt,C.MobileColorType,A.IsStartInMobile,A.Idx,A.WorkModel,C.Idx AS SortIdx,A.FlowMark  FROM WF_Flow A,WF_FlowOrg B,WF_FlowSort C WHERE A.No=B.FlowNo AND A.FK_FlowSort=C.No AND A.ShareSln=2 AND A.IsCanStart=1 AND B.OrgNo ='" + WebUser.getOrgNo() + "' ";
 
             //其他组织分享的给所有组织的流程..
-            sql7 = "SELECT A.No,A.Name,A.IsBatchStart,A.Icon,A.FK_FlowSort,C.Name AS FK_FlowSortText,C.DomainExt,C.MobileColorType,A.IsStartInMobile,A.Idx,A.WorkModel,C.Idx AS SortIdx ,A.FlowMark FROM WF_Flow A,WF_FlowSort C WHERE A.FK_FlowSort=C.No AND A.ShareSln=1 AND A.OrgNo !='" + WebUser.getOrgNo() + "' ";
+            sql7 = "SELECT A.No,A.Name,A.IsBatchStart,A.Icon,A.FK_FlowSort,C.Name AS FK_FlowSortText,C.DomainExt,C.MobileColorType,A.IsStartInMobile,A.Idx,A.WorkModel,C.Idx AS SortIdx ,A.FlowMark FROM WF_Flow A,WF_FlowSort C WHERE A.FK_FlowSort=C.No AND A.ShareSln=1 AND A.IsCanStart=1 AND A.OrgNo !='" + WebUser.getOrgNo() + "' ";
 
         }
 
@@ -4129,44 +4135,50 @@ public class Dev2Interface {
             if (token.length() <= 6)
                 throw new Exception("err@非法的Token." + token);
 
-            if (SystemConfig.getCCBPMRunModel() == CCBPMRunModel.SAAS) {
-                Token mytk = new Token();
-                mytk.setMyPK(token);
-                if (mytk.RetrieveFromDBSources() == 0) {
-                    throw new RuntimeException("@token=[" + token + "]失效");
-                }
-                bp.port.Emp emp = new Emp();
-                emp.setNo(mytk.getOrgNo() + "_" + mytk.getEmpNo());
-                emp.RetrieveFromDBSources();
-                bp.wf.Dev2Interface.Port_Login(emp.getUserID(), mytk.getOrgNo());
-                WebUser.setToken(token);
-                return mytk.getEmpNo();
-            }
 
-            //如果是宽泛模式.
-            if (SystemConfig.getTokenModel() == 0) {
+            //如果是宽泛模式.  saas 模式只有宽泛模式
+            if (SystemConfig.getTokenModel() == 0 || SystemConfig.getCCBPMRunModel() == CCBPMRunModel.SAAS) {
                 Token tk = new Token();
                 tk.setMyPK(token);
                 if (tk.RetrieveFromDBSources() == 0) {
                     throw new RuntimeException("err@ token 过期或失效.");
                 }
+                String rdt=tk.getRDT();
+                if(isOverDateForToken(rdt)){
+                    throw new RuntimeException("err@ token 过期或失效.");
+                }
+                tk.setRDT(NextTime(300)); //下次超时时间.
+                tk.Update();
 
-                WebUser.setNo(tk.getEmpNo());
-                WebUser.setName(tk.getEmpName());
-
-                WebUser.setDeptNo(tk.getDeptNo());
-                WebUser.setDeptName(tk.getDeptName());
-
-                WebUser.setOrgNo(tk.getOrgNo());
-                WebUser.setOrgName(tk.getOrgName());
+                // 先设置 Token，确保后续上下文写入按当前 Token 落到同一 Redis 键。
                 WebUser.setToken(token);
+                try { bp.web.UserContextHolder.setRequestToken(token); } catch (Exception ignore) {}
+
+                // 使用标准登录落盘逻辑，保证一次写入完整上下文，减少多次 set 的不一致。
+                try {
+                    bp.port.Emp emp = new bp.port.Emp(tk.getEmpNo());
+                    // 若需要，可修正组织/部门与 token 中值一致（避免极端场景 DB 与 Token 信息不一致）
+                    if (!DataType.IsNullOrEmpty(tk.getDeptNo())) emp.setDeptNo(tk.getDeptNo());
+                    if (!DataType.IsNullOrEmpty(tk.getOrgNo())) emp.SetValByKey("OrgNo", tk.getOrgNo());
+                    WebUser.SignInOfGener(emp, "CH", false, false, null, null);
+                } catch (Exception ex) {
+                    if (logger.isInfoEnabled()) {
+                        logger.info("Port_LoginByToken: SignInOfGener fallback (saas/loose), empNo={} err={}", tk.getEmpNo(), ex.getMessage());
+                    }
+                    // 兜底：如果标准登录失败，退回逐项写入，避免空上下文返回
+                    try { WebUser.setNo(tk.getEmpNo()); } catch (Exception ignore) {}
+                    try { WebUser.setName(tk.getEmpName()); } catch (Exception ignore) {}
+                    try { WebUser.setDeptNo(tk.getDeptNo()); } catch (Exception ignore) {}
+                    try { WebUser.setDeptName(tk.getDeptName()); } catch (Exception ignore) {}
+                    try { WebUser.setOrgNo(tk.getOrgNo()); } catch (Exception ignore) {}
+                    try { WebUser.setOrgName(tk.getOrgName()); } catch (Exception ignore) {}
+                }
                 return tk.getEmpNo();
             }
 
-
             //String sql = "SELECT No,OrgNo FROM WF_Emp WHERE AtPara LIKE '%" + token + "%'";
             Paras paras = new Paras();
-            String sql = "SELECT No,OrgNo FROM WF_Emp WHERE AtPara LIKE ";
+            String sql = "SELECT No,Name,FK_Dept,OrgNo FROM WF_Emp WHERE AtPara LIKE ";
             if (SystemConfig.getAppCenterDBVarStr().equals("@") || SystemConfig.getAppCenterDBType() == DBType.MySQL || SystemConfig.getAppCenterDBType() == DBType.MSSQL)
                 sql += SystemConfig.getAppCenterDBType() == DBType.MySQL ? (" CONCAT('%'," + SystemConfig.getAppCenterDBVarStr() + "Token,'%')") : (" '%'+" + SystemConfig.getAppCenterDBVarStr() + "Token+'%'");
             else
@@ -4178,11 +4190,37 @@ public class Dev2Interface {
                 throw new RuntimeException("err@token失效." + token);
             }
 
-            String no = dt.Rows.get(0).getValue(0).toString();
-            String orgNo = dt.Rows.get(0).getValue(1) != null ? dt.Rows.get(0).getValue(1).toString() : "";
-            //执行登录.
-            bp.wf.Dev2Interface.Port_Login(no, orgNo);
+            String no = dt.Rows.get(0).getValue("No").toString();
+            String Name = dt.Rows.get(0).getValue("Name").toString();
+            String FK_Dept = dt.Rows.get(0).getValue("FK_Dept").toString();
+            String OrgNo = dt.Rows.get(0).getValue("OrgNo").toString();
+
+            WFEmp emp = new WFEmp(no);
+            String token_dt=emp.GetParaString("Token_PC_DT");
+            if(isOverDateForToken(token_dt)){
+                throw new RuntimeException("err@ token 过期或失效.");
+            }
+            emp.SetPara("Online", "1");
+            //追加失效时间300分钟
+            emp.SetPara( "Token_PC_DT", NextTime(300));
+            emp.Update();
             WebUser.setToken(token);
+            try { bp.web.UserContextHolder.setRequestToken(token); } catch (Exception ignore) {}
+            try {
+                bp.port.Emp port_emp = new bp.port.Emp(no);
+                // 可能需要修正组织/部门
+                if (!DataType.IsNullOrEmpty(FK_Dept)) emp.setDeptNo(FK_Dept);
+                if (!DataType.IsNullOrEmpty(OrgNo)) emp.SetValByKey("OrgNo", OrgNo);
+                WebUser.SignInOfGener(port_emp, "CH", false, false, null, null);
+            } catch (Exception ex) {
+                if (logger.isInfoEnabled()) {
+                    logger.info("Port_LoginByToken: SignInOfGener fallback (strict), empNo={} err={}", no, ex.getMessage());
+                }
+                try { WebUser.setNo(no); } catch (Exception ignore) {}
+                try { WebUser.setName(Name); } catch (Exception ignore) {}
+                try { WebUser.setDeptNo(FK_Dept); } catch (Exception ignore) {}
+                try { WebUser.setOrgNo(OrgNo); } catch (Exception ignore) {}
+            }
             return no;
         } catch (RuntimeException ex) {
             throw ex;
@@ -4190,7 +4228,39 @@ public class Dev2Interface {
             throw new RuntimeException(e);
         }
     }
-
+    //token是否超时
+    private static boolean isOverDateForToken(String oldDate){
+        try{
+            String IsBreakForToken0utTime=SystemConfig.GetValByKey("IsBreakForToken0utTime", "0");
+            //超时不退出
+            if(IsBreakForToken0utTime.equals("0")){
+                return false;
+            }
+            if(DataType.IsNullOrEmpty(oldDate))
+                return true;
+            //判断是否超时.
+            Date dtTo = DataType.ParseSysDateTime2DateTime(oldDate);
+            Date date = Date.from(LocalDateTime.now().atZone(ZoneId.systemDefault()).toInstant());
+            //超时
+            if (dtTo.compareTo(date) < 0) {
+                return true;
+            }else{
+                return false;
+            }
+        }catch (Exception e){
+           return true;
+        }
+    }
+    //下次超时时间
+    private static String NextTime(int activeMinutes){
+        if(DataType.IsNullOrEmpty(activeMinutes)){
+             activeMinutes = 300;
+        }
+        LocalDateTime dtUpdate = LocalDateTime.now();
+        dtUpdate = dtUpdate.plusMinutes(activeMinutes);
+        String nextTiem=dtUpdate.format(DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm:ss"));
+        return nextTiem;
+    }
     /**
      * 登录
      *
@@ -4367,16 +4437,21 @@ public class Dev2Interface {
     }
 
     public static String Port_GenerToken(String logDev, String token) throws Exception {
+        // 记录旧的 Token，用于后续清理 Redis 里遗留的键。
+        String oldTok = "";
+        try { oldTok = bp.web.WebUser.getToken(); } catch (Exception ignore) {}
+
         if (DataType.IsNullOrEmpty(token) == true) {
             token = DBAccess.GenerGUID(0, null, null);
         }
-        exeLogin();
-        //saas版只有宽泛模式
+
+        // saas版只有严格/宽泛切换逻辑保持原样
         if (SystemConfig.getTokenModel() == 1 && SystemConfig.getCCBPMRunModel() != CCBPMRunModel.SAAS) {
+            exeLogin();
+            // 严格模式下走 2021 流程（内部已负责写入 WFEmp Para），此处只做返回。
             return Port_GenerToken_2021(WebUser.getNo(), logDev, 0, true);
         }
-        //宽泛模式
-        //记录token.
+        // 宽泛模式：写入 Port_Token
         Token tk = new Token();
         tk.setMyPK(token);
 
@@ -4387,8 +4462,7 @@ public class Dev2Interface {
         tk.setDeptName(WebUser.getDeptName());
 
         tk.setOrgNo(WebUser.getOrgNo());
-        //  tk.setOrgName( bp.web.WebUser.getOrgName();
-        tk.setRDT(DataType.getCurrentDateTime()); //记录日期.
+        tk.setRDT(NextTime(300)); // 记录下次超时时间
 
         if (logDev.equals("PC")) {
             tk.setSheBei(0);
@@ -4397,7 +4471,15 @@ public class Dev2Interface {
         }
         tk.Insert();
 
+        // 先设置 Token 到 Cookie/会话，再设置当前请求上下文的 Token，保证本次请求内使用新 Token。
         WebUser.setToken(tk.getMyPK());
+        try { bp.web.UserContextHolder.setRequestToken(tk.getMyPK()); } catch (Exception ignore) {}
+
+        // 注：不在此处清理旧的 Redis 键，避免在登录流程未完成前导致新键内容未完全初始化。
+        // 在具体的登录流程（如 WF_Portal.Login_Submit）中完成清理时机控制。
+
+        // 触发登录后置逻辑（首次登录、周期改密检查等）
+        exeLogin();
         return tk.getMyPK();
     }
     //处理登录时的相关事情
@@ -4581,7 +4663,7 @@ public class Dev2Interface {
         WFEmp emp = new WFEmp(userNo);
         emp.SetPara("Online", "1");
         emp.setOrgNo(WebUser.getOrgNo());
-
+        emp.setDeptNo(WebUser.getDeptNo());
         String myGuid = emp.GetParaString(key); //获得token.
         String guidOID_Dt = emp.GetParaString(key + "_DT"); // token 的过期日期.
         WebUser.setCurrentUser(userNo);
@@ -4590,10 +4672,7 @@ public class Dev2Interface {
             String guid = DBAccess.GenerGUID(0, null, null);
             emp.SetPara(key, guid);
 
-            LocalDateTime dt = LocalDateTime.now();
-            dt = dt.plusMinutes(activeMinutes);
-
-            emp.SetPara(key + "_DT", dt.format(DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm:ss")));
+            emp.SetPara(key + "_DT", NextTime(activeMinutes));
             emp.Update();
             WebUser.setToken(guid);
             return guid;
@@ -4616,9 +4695,7 @@ public class Dev2Interface {
             WebUser.setToken(myGuid);
         } else {
             //重新登录，需要重新计算超时时间
-            LocalDateTime dtUpdate = LocalDateTime.now();
-            dtUpdate = dtUpdate.plusMinutes(activeMinutes);
-            emp.SetPara(key + "_DT", dtUpdate.format(DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm:ss")));
+            emp.SetPara(key + "_DT", NextTime(activeMinutes));
             emp.Update();
         }
         WebUser.setToken(myGuid);
@@ -11039,9 +11116,11 @@ public class Dev2Interface {
 
             ///#region 保存从表
             if (dsDtls != null) {
+                MapDtls mapDtls = new MapDtls();
+                mapDtls.Retrieve(MapDtlAttr.FK_MapData, wk.getHisNode().getMapData().getNo(),MapDtlAttr.FK_Node,0);
                 //保存从表
                 for (DataTable dt : dsDtls.Tables) {
-                    for (MapDtl dtl : wk.getHisMapDtls().ToJavaList()) {
+                    for (MapDtl dtl : mapDtls.ToJavaList()) {
                         if (dt.TableName.equals(dtl.getNo()) == false) {
                             if (DataType.IsNullOrEmpty(dtl.getAlias()) == true)
                                 continue;
@@ -11086,8 +11165,9 @@ public class Dev2Interface {
                     String msg = "err@请重新填写明细表必填字段：";
                     MapAttrs mapAttrs = mapDtl.getMapAttrs();
                     GEDtls dtls = new GEDtls(mapDtl.getNo());
-                    dtls.Retrieve(GEDtlAttr.RefPK, workID, "OID");
-
+                    String refPKVal = CCFormAPI.GetDtlRefPKVal(workID,gwf.getPWorkID(),gwf.getFID(),gwf.getNodeID(),mapDtl.getFrmID(),mapDtl);
+                    QueryObject qo = CCFormAPI.GetDtls(dtls,mapDtl,wk,refPKVal,0,"","","");
+                    qo.DoQuery();
                     for (GEDtl dtl : dtls.ToJavaList()) {
                         for (MapAttr mapAttr : mapAttrs.ToJavaList()) {
                             if (mapAttr.getUIIsInput()) {

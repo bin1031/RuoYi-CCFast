@@ -73,6 +73,14 @@ public class WorkUnSend
 		}
 		return this._HisFlow;
 	}
+
+	private GenerWorkFlow _HisGenerWorkFlow = null;
+	public final GenerWorkFlow getHisGenerWorkFlow() throws Exception {
+		if(_HisGenerWorkFlow == null){
+			this._HisGenerWorkFlow = new GenerWorkFlow(this.WorkID);
+		}
+		return this._HisGenerWorkFlow;
+	}
 	/**
 	 工作ID
 	*/
@@ -434,7 +442,15 @@ public class WorkUnSend
 	 @return
 	*/
 	public final String DoUnSend() throws Exception {
+		//像获取撤销节点的WF_GenerWorkerList
+		GenerWorkFlow gwf = this.getHisGenerWorkFlow();
+		GenerWorkerLists gwls = new GenerWorkerLists();
+		gwls.Retrieve(GenerWorkerListAttr.WorkID,this.WorkID,GenerWorkerListAttr.FK_Node,gwf.getNodeID());
+
+
+
 		String str = DoUnSendIt();
+
 		if(str.contains("err@") == false){
 			String table = "ND" + Integer.parseInt(FlowNo) + "Track";
 			String dbStr = SystemConfig.getAppCenterDBVarStr();
@@ -443,11 +459,23 @@ public class WorkUnSend
 			//2. 检查是否原路返回? 如果有，撤销后改变为 退回状态. for:北科大.
 			/* 检查该退回是否是原路返回 ? */
 			Paras ps = new Paras();
-			ps.SQL = "SELECT NDFrom,EmpFrom,EmpFromT FROM "+ table + " WHERE ActionType IN(2,201) AND WorkID=" + dbStr + "WorkID  AND NDTo=" +  nodeID + "   ORDER BY RDT DESC";
+			ps.SQL = "SELECT NDFrom,EmpFrom,EmpFromT,ActionType FROM "+ table + " WHERE ActionType IN(2,201) AND WorkID=" + dbStr + "WorkID  AND NDTo=" +  nodeID + "   ORDER BY RDT DESC";
 			ps.Add(TrackAttr.WorkID, this.WorkID);
 			DataTable mydt = DBAccess.RunSQLReturnTable(ps);
-			if (mydt.Rows.size() != 0)
-				DBAccess.RunSQL("UPDATE WF_GenerWorkFlow SET WFState=5 WHERE WorkID="+this.WorkID);
+			if (mydt.Rows.size() != 0) {
+				//如果是退回并原路返回的是检查退回节点的WF_GenerWorkerList是否存在
+				int actionType = Integer.parseInt(mydt.Rows.get(0).getValue(3).toString());
+				gwf = new GenerWorkFlow(this.WorkID);
+				gwf.setWFState(WFState.ReturnSta);
+				if(actionType == 201){
+					gwf.SetPara("IsBackTracking", 1);
+					for(GenerWorkerList item : gwls.ToJavaList()){
+						if(item.getIsExits()==false)
+							item.Insert();
+					}
+				}
+				gwf.Update();
+			}
 
 			/*int fk_node = DBAccess.RunSQLReturnValInt("SELECT FK_Node FROM WF_GenerWorkFlow WHERE WorkID=" + this.WorkID, 0);
 			//将自己审核的信息和保存的历史审核信息都删除.（历史审核信息保存在ActionType=1的Msg字段中以'WorkCheck@XXX'的形式保存）
@@ -461,7 +489,7 @@ public class WorkUnSend
 	 执行撤消
 	*/
 	private String DoUnSendIt() throws Exception {
-		GenerWorkFlow gwf = new GenerWorkFlow(this.WorkID);
+		GenerWorkFlow gwf = this.getHisGenerWorkFlow();
 		this.FlowNo = gwf.getFlowNo();
 
 		if (gwf.getWFState() == WFState.CompleteByNode)

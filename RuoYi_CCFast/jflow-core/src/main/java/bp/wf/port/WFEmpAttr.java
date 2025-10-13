@@ -43,6 +43,7 @@ public class WFEmpAttr
 
 	public static final String Author = "Author";
 	public static final String AuthorDate = "AuthorDate";
+	public static final String LoginStyle = "LoginStyle";
 
 		///#endregion
 }

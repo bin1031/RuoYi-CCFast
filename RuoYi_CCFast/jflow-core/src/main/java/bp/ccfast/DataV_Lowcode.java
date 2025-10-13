@@ -11,9 +11,7 @@ import bp.ccfast.rpt.Rpt3D;
 import bp.da.*;
 import bp.difference.handler.DirectoryPageBase;
 import bp.en.TSEntityMyPK;
-import bp.sys.Glo;
-import bp.sys.SFDBSrc;
-import bp.sys.SFDBSrcs;
+import bp.sys.*;
 import bp.tools.Json;
 import bp.web.WebUser;
 import com.google.gson.JsonArray;
@@ -107,9 +105,27 @@ public class DataV_Lowcode extends DirectoryPageBase
                     continue;
                 }
                 try{
-                    String sql = window.getDocs();
-                    sql = Glo.DealExp(sql, ht);
-                    window.setDocs(SFDBSrcs.RunSQLReturnTableJson(sql, window.getDBSrc()));
+                    GenerDBSrc src = new GenerDBSrc();
+                    src.setMyPK("Rpt." + pageID + "." + window.getNo() + ".Main");
+                    //新数据源存储方式
+                    if (src.RetrieveFromDBSources()> 0 )
+                    {
+                        DataTable dbsrcDT = GloGenerDBSrc.ExecGenerDBSrc_SFTableSearch(src, null);
+                        window.setDocs(bp.tools.Json.ToJson(dbsrcDT)) ;
+                    }
+//                    else
+//                    {
+                        //历史数据改造时的一种写法
+//                        src.setMyPK("Node." + window.getNo() + ".Main");
+//                        if (src.RetrieveFromDBSources()> 0 )
+//                        {
+//                            DataTable dbsrcDT = GloGenerDBSrc.ExecGenerDBSrc_SFTableSearch(src, null);
+//                            window.setDocs(bp.tools.Json.ToJson(dbsrcDT)) ;
+//                        }
+//                        String sql = window.getDocs();
+//                        sql = Glo.DealExp(sql, ht);
+//                        window.setDocs(SFDBSrcs.RunSQLReturnTableJson(sql, window.getDBSrc()));
+//                    }
                 }catch(Exception e){
                     window.setDocs("err@"+e.getMessage());
                 }

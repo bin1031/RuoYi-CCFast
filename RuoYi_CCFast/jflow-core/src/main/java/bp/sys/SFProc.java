@@ -264,7 +264,7 @@ public class SFProc extends EntityNoName
 			{
 				AtPara para = new AtPara(testParas);
 				ResultObj objDB = bp.en.OverrideFile.Data_WebApi(para.getHisHT(), this.getRequestMethod(), this.getFK_SFDBSrc(),
-						this.getSelectStatement(), this.getParamAlia(), this.getPostDoc(), this.getHeaderDoc());
+						this.getSelectStatement(), this.getParamAlia(), this.getPostDoc(), this.getHeaderDoc(),null);
 				return objDB.ToSpecString();
 			}
 			AtPara at = new AtPara(testParas);
@@ -343,7 +343,7 @@ public class SFProc extends EntityNoName
 		try
 		{
 			ResultObj obj = bp.en.OverrideFile.Data_WebApi(ht, this.getRequestMethod(), this.getFK_SFDBSrc(),
-					this.getSelectStatement(), this.getParamAlia(), this.getPostDoc(), this.getHeaderDoc());
+					this.getSelectStatement(), this.getParamAlia(), this.getPostDoc(), this.getHeaderDoc(),null);
 			return "" + this.GetValByKey("MsgOfOK") + " -:" + obj.data;
 		}
 		catch (RuntimeException ex)

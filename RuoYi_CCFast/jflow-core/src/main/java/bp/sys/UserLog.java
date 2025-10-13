@@ -5,6 +5,8 @@ import bp.en.*;
 import bp.en.Map;
 import bp.difference.*;
 import bp.tools.SystemUtil;
+import bp.web.WebUser;
+import bp.wf.port.WFEmp;
 import com.alibaba.fastjson.JSON;
 import com.alibaba.fastjson.JSONObject;
 
@@ -145,41 +147,58 @@ public class UserLog extends EntityMyPK
 
 	@Override
 	protected boolean beforeInsert() throws Exception {
+		//是否开启日志记录
 		String IsEnableUserLog =SystemConfig.IsEnableUserLog();
-		if (IsEnableUserLog.equals("0")) {
+		if (IsEnableUserLog.equals("0") && !this.getLogFlag().equals("登录")
+				&& !this.getLogFlag().equals("退出") && !this.getLogFlag().contains("删除")) {
 			return false;
 		}
 
 		this.setMyPK(DBAccess.GenerGUID());
 		this.setRDT(DataType.getCurrentDateTime());
+		this.setEmpNo(WebUser.getNo());
+		this.setEmpName(WebUser.getName());
 		if (SystemConfig.isBSsystem()) {
 			this.setIP(bp.difference.Glo.getIP());
 		}
-		if (DataType.IsNullOrEmpty(bp.web.WebUser.getNo()) == true  || this.getLogFlag().equals("登录")
-				|| this.getLogFlag().equals("退出")  || this.getLogFlag().equals("访问") )
+		if (this.getLogFlag().equals("登录")	|| this.getLogFlag().equals("退出")
+				|| this.getLogFlag().equals("访问") || this.getLogFlag().contains("删除") )
 		{
-			if (DataType.IsNullOrEmpty(bp.web.WebUser.getNo()) == true)
+			if (this.getLogFlag().equals("访问") )
 			{
 				this.setEmpNo("访客");
 				this.setEmpName("访客");
-				this.setLogFlag("访问");
+			}else{
+				this.setDocs(WebUser.getToken());
 			}
-			try {
-				String jsonString = SystemUtil.GetCityByIp("");
-				// 将 JSON 字符串转换为对象
-				JSONObject json= JSON.parseObject(jsonString);
-				this.setIP(json.getString("ip"));
-				this.setLocatinon(json.getString("pro")+" "+json.getString("city"));
-				this.setBrower(SystemUtil.GetBrowser());
-				this.setOS(SystemUtil.GetOperatingSystem());
-			}catch(Exception E)
+			//退出时
+			// 1.宽泛模式，根据toke 删除 port_token 对应数据
+			//2.严谨模式时，根据no 修改  wf_emp 表的Atpara 字段 online=0
+			if (this.getLogFlag().equals("退出") )
 			{
+				//严谨模式,saas模式只有宽泛模式
+				if (SystemConfig.getTokenModel() == 1 && SystemConfig.getCCBPMRunModel() != CCBPMRunModel.SAAS) {
+					WFEmp emp = new WFEmp(WebUser.getNo());
+					emp.SetPara("Online", "0");
+					emp.Update();
+				}else{
+					String sql="delete from port_token where mypk='"+WebUser.getToken()+"'";
+                    DBAccess.RunSQL(sql);
+                }
+            }else{ //访客，登录，删除 记录ip详情
+				try {
+					String jsonString = SystemUtil.GetCityByIp("");
+					// 将 JSON 字符串转换为对象
+					JSONObject json= JSON.parseObject(jsonString);
+					this.setIP(json.getString("ip"));
+					this.setLocatinon(json.getString("pro")+" "+json.getString("city"));
+					this.setBrower(SystemUtil.GetBrowser());
+					this.setOS(SystemUtil.GetOperatingSystem());
+				}catch(Exception E)
+				{
 
+				}
 			}
-		}
-		if (DataType.IsNullOrEmpty(this.getEmpNo())) {
-			this.setEmpNo(bp.web.WebUser.getNo());
-			this.setEmpName(bp.web.WebUser.getName());
 		}
 		return super.beforeInsert();
 	}

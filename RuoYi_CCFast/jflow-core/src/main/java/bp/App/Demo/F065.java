@@ -6,7 +6,7 @@ import bp.wf.FlowEventBase;
 import bp.wf.GenerWorkFlow;
 /// <summary>
 /// 报销流程001
-/// 此类库必须放入到 BP.*.dll 才能被解析发射出来。
+/// 此类库必须放入到  才能被解析发射出来。
 /// </summary>
 public class F065 extends FlowEventBase
 {

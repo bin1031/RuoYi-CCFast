@@ -263,8 +263,27 @@ public class WF_CommTS extends bp.difference.handler.DirectoryPageBase
 		String uriComponent = AesEncodeUtil.decryptAES(mapInfo, key);
 		String finalDecodedString = URLDecoder.decode(uriComponent, StandardCharsets.UTF_8.name());
 		Map myMap = bp.ents.Glo.SetMap(this.getClassID(), finalDecodedString);
-		Cache.SetMapTS(this.getClassID(), myMap);
-		return "1";
+
+        String versionCode = this.GetRequestVal("VersionCode");
+        if (DataType.IsNullOrEmpty(versionCode))
+        {
+		    Cache.SetMapTS(this.getClassID(), myMap);
+            return "1";
+        }
+
+        try
+        {
+            long version = Long.parseLong(versionCode);
+            boolean updated = Cache.SetMapTS(this.getClassID(), myMap, version);
+            if (updated)
+                return "1";
+            else
+                return "2";
+        }
+        catch (NumberFormatException ex)
+        {
+            return "err@非法参数";
+        }
 	}
 	/**
 	 检查是否存在Map
@@ -1934,6 +1953,12 @@ public class WF_CommTS extends bp.difference.handler.DirectoryPageBase
 		Entity en = ClassFactory.GetEn(this.getEnName());
 		if(en == null)
 			throw new RuntimeException("err@没有获取到实体["+this.getEnName()+"]的实体信息");
+		String pkval = this.getPKVal();
+		if (DataType.IsNullOrEmpty(pkval)==false)
+		{
+			en.setPKVal(pkval);
+			en.RetrieveFromDBSources();
+		}
 		Hashtable ht = new Hashtable();
 		DBRoles dbRoles = new DBRoles();
 		dbRoles.Retrieve(DBRoleAttr.FrmID,this.getEnName(),DBRoleAttr.DBRole,"RecNew",DBRoleAttr.IsEnable,1);
@@ -1941,11 +1966,16 @@ public class WF_CommTS extends bp.difference.handler.DirectoryPageBase
 			ht.put("IsInsert",CheckDBRole(dbRoles)?1:0);
 		else
 			ht.put("IsInsert",2);
-		dbRoles.Retrieve(DBRoleAttr.FrmID,this.getEnName(),DBRoleAttr.DBRole,"RecDelete",DBRoleAttr.IsEnable,1);
-		if(dbRoles.size()>0)
-			ht.put("IsDelete",CheckDBRole(dbRoles)?1:0);
-		else
-			ht.put("IsDelete",2);
+		if(en.getEnMap().getAttrs().GetAttrByKey("EditType")!=null &&  en.GetValIntByKey("EditType")!=0){
+			ht.put("IsDelete",0);
+		}else{
+			dbRoles.Retrieve(DBRoleAttr.FrmID,this.getEnName(),DBRoleAttr.DBRole,"RecDelete",DBRoleAttr.IsEnable,1);
+			if(dbRoles.size()>0)
+				ht.put("IsDelete",CheckDBRole(dbRoles)?1:0);
+			else
+				ht.put("IsDelete",2);
+		}
+
 		dbRoles.Retrieve(DBRoleAttr.FrmID,this.getEnName(),DBRoleAttr.DBRole,"RecSave",DBRoleAttr.IsEnable,1);
 		if(dbRoles.size()>0)
 			ht.put("IsUpdate",CheckDBRole(dbRoles)?1:0);

@@ -639,6 +639,11 @@ public class FrmAttachmentDB extends EntityMyPK {
                     this.setFileFullName(fileNameU);
                     break;
                 case DB://保存到数据库中
+                    if(this.RetrieveFromDBSources() == 0){
+                        this.DirectInsert();
+                    }else {
+                        this.DirectUpdate();
+                    }
                     if (fileEncrypt == true) {
                         String filePath = bp.difference.SystemConfig.getPathOfTemp() + this.getMyPK() + "_Desc" + ".tmp";
                         AesEncodeUtil.encryptFile(fileFullPath, filePath);//加密

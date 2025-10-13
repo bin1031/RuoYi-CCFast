@@ -499,16 +499,21 @@ public abstract class Entity extends EnObj implements Serializable
 	 @return 执行的结果
 	*/
 	public final int RunSQL(Paras ps) throws Exception {
-		switch (this.getEnMap().getEnDBUrl().getDBUrlType())
-		{
-			case AppCenterDSN:
-				return DBAccess.RunSQL(ps);
+		String dbSrcNo = this.getEnMap().getDBSrc();
+		if(dbSrcNo.equals("local")){
+			switch (this.getEnMap().getEnDBUrl().getDBUrlType())
+			{
+				case AppCenterDSN:
+					return DBAccess.RunSQL(ps);
 
-			case DBSrc:
-				return this.getEnMap().getEnDBUrl().getHisDBSrc().RunSQL(ps.SQL, ps);
-			default:
-				throw new RuntimeException("@没有设置类型。");
+				case DBSrc:
+					return this.getEnMap().getEnDBUrl().getHisDBSrc().RunSQL(ps.SQL, ps);
+				default:
+					throw new RuntimeException("@没有设置类型。");
+			}
 		}
+		return this.getHisDBSrc().RunSQL(ps.SQL,ps);
+
 	}
 	/*public final int RunSQL(String sql, Paras paras) throws Exception {
 		switch (this.getEnMap().getEnDBUrl().getDBUrlType())
