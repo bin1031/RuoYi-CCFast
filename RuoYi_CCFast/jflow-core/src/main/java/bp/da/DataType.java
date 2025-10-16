@@ -774,6 +774,8 @@ public class DataType {
                 line = in.readLine();
                 StringBuffer content = new StringBuffer();
                 while (line != null) {
+                    // 清理不可见字符
+                    line = cleanString(line);
                     content.append(line).append("\n");
                     line = in.readLine();
                 }
@@ -792,6 +794,22 @@ public class DataType {
 
         }
 
+    }
+
+    /**
+     * 清理字符串中的不可见字符
+     *
+     * @param str 待清理的字符串
+     * @return 清理后的字符串
+     */
+    public static String cleanString(String str) {
+        if (str == null) {
+            return null;
+        }
+
+        // 移除BOM和常见的不可见控制字符
+        return str.replaceAll("[\\uFEFF\\u0000-\\u0008\\u000B\\u000C\\u000E-\\u001F\\u007F]", "")
+                .trim();
     }
 
     public static boolean SaveAsFile(String filePath, String doc) {

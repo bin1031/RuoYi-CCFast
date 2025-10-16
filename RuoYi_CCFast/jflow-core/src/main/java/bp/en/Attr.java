@@ -408,7 +408,7 @@ public class Attr  implements Serializable {
                     return null;
                 }
                 try {
-                    return Double.parseDouble(this._defaultVal.toString());
+                    return bp.difference.context.XSSSafeDoubleParser.parse(this._defaultVal.toString());
                 } catch (java.lang.Exception e5) {
                     //throw new RuntimeException("@设置[" + this.getKey() + "]默认值出现错误，[" + _defaultVal.toString() + "]不能向 double 转换。");
                     return null;

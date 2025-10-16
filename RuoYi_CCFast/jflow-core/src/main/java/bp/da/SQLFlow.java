@@ -34,6 +34,12 @@ public class SQLFlow {
         {
             return "SELECT NodeID as No,Name FROM WF_Node WHERE FK_Flow='" + ht.get("FK_Flow") + "' Order by Step ";
         }
+        //显示子流程轨迹显示位置.
+        if (mark.equals("Flow_SubFlowNodes") == true)
+        {
+            return "SELECT ToNode as No,ToNodeName as Name FROM WF_Direction WHERE Node=" + ht.get("FK_Node") + " AND ToNode IN (SELECT NodeID FROM WF_Node WHERE NodeType=3) ";
+        }
+
         if (mark.equals("Flow_NodesByKey") == true)
         {
             return "SELECT NodeID as No,Name FROM WF_Node WHERE FK_Flow='" + key + "' Order by Step ";

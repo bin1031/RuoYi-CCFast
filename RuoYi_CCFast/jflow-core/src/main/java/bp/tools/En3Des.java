@@ -5,6 +5,8 @@ import java.io.File;
 import java.io.FileInputStream;
 import java.io.FileOutputStream;
 import java.io.IOException;
+
+import bp.da.Log;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
@@ -427,7 +429,7 @@ public class En3Des {
           bos.close();
           fis.close();
       } catch (IOException e) {
-          logger.error(e.getMessage());
+          Log.DefaultLogWriteLineError(e.getMessage());
       }
 
     }
@@ -454,7 +456,7 @@ public class En3Des {
               bos.close();
               fis.close();
           } catch (IOException e) {
-              logger.error(e.getMessage());
+              Log.DefaultLogWriteLineError(e.getMessage());
           }
     }
     

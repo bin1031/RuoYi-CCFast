@@ -1168,7 +1168,7 @@ public abstract class EnObj implements Serializable {
                 Attr attr = this.getEnMap().GetAttrByKey(key);
                 if (DataType.IsNullOrEmpty(attr.getDefaultVal()))
                     return new BigDecimal(0);
-                return new BigDecimal(Double.parseDouble(attr.getDefaultVal().toString()));
+                return new BigDecimal(bp.difference.context.XSSSafeDoubleParser.parse(attr.getDefaultVal().toString()));
 
             }
             return new BigDecimal(0);
@@ -1226,7 +1226,7 @@ public abstract class EnObj implements Serializable {
 
     public final double GetValDoubleByKey(String key) throws Exception {
         try {
-            return new DecimalFormat().parse(this.GetValStrByKey(key)).doubleValue();//Double.parseDouble(this.GetValStrByKey(key));
+            return new DecimalFormat().parse(this.GetValStrByKey(key)).doubleValue();//bp.difference.context.XSSSafeDoubleParser.parse(this.GetValStrByKey(key));
         } catch (Exception ex) {
             throw new RuntimeException("@表[" + this.getEnDesc() + "]在获取属性[" + key + "]值,出现错误，不能将[" + this.GetValStringByKey(key) + "]转换为double类型.错误信息：" + ex.getMessage());
         }

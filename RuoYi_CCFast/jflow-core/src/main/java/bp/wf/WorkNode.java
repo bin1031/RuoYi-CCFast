@@ -7352,7 +7352,7 @@ public class WorkNode
 
 		///#region 第1: 安全性检查.
 		//   第1: 检查是否可以处理当前的工作.
-		if ((this.getHisNode().getItIsStartNode() == false || (this.getHisNode().getItIsStartNode() == true && this.getHisGenerWorkFlow().getWFState() == WFState.ReturnSta)) && this.getHisGenerWorkFlow().getTodoEmps().contains(getWebUser().getNo() + ",") == false)
+		if ((this.getHisNode().getItIsStartNode() == false || (this.getHisNode().getItIsStartNode() == true && this.getHisGenerWorkFlow().getWFState() == WFState.ReturnSta)) && this.getHisGenerWorkFlow().getTodoEmps().contains(getWebUser().getNo() + ",") == false || this.getHisNode().getHisRunModel() == RunModel.FL)
 		{
 			if (bp.wf.Dev2Interface.Flow_IsCanDoCurrentWork(this.getWorkID(), this.getExecer()) == false)
 			{

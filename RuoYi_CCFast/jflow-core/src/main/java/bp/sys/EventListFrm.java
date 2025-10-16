@@ -68,7 +68,8 @@ public class EventListFrm
 	 从表保存前
 	*/
 	public static final String DtlRowSaveBefore = "DtlRowSaveBefore";
-	/** 
+	public static final String DtlAllRowSaveBefore = "DtlAllRowSaveBefore";
+	/**
 	 从表保存后
 	*/
 	public static final String DtlRowSaveAfter = "DtlRowSaveAfter";

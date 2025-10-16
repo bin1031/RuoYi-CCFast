@@ -270,7 +270,7 @@ public class MapAttrNum extends EntityMyPK
 			}
 			if (this.getMyDataType() == DataType.AppDouble)
 			{
-				DBAccess.UpdateTableColumnDefaultVal(md.getPTable(), this.getKeyOfEn(), Double.parseDouble(this.getDefVal()));
+				DBAccess.UpdateTableColumnDefaultVal(md.getPTable(), this.getKeyOfEn(), bp.difference.context.XSSSafeDoubleParser.parse(this.getDefVal()));
 			}
 			if (this.getMyDataType() == DataType.AppFloat)
 			{

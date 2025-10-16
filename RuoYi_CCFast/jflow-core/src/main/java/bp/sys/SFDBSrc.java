@@ -1513,11 +1513,11 @@ public class SFDBSrc extends EntityNoName
 		switch (this.getDBSrcType())
 		{
 			case DBSrcType.local:
-				return bp.difference.SystemConfig.getAppCenterDSN();
+				return bp.difference.SystemConfig.getHostURLOfBS();
 			default:
 				String str = this.GetValStringByKey(SFDBSrcAttr.ConnString);
 				if (this.getNo().equals("localWebApi") == true && DataType.IsNullOrEmpty(str))
-					return SystemConfig.getHostURL();
+					return SystemConfig.getHostURLOfBS();
 				return str;
 		}
 	}

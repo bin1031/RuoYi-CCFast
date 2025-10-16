@@ -25,8 +25,8 @@ public class BuessUnit_fsjma_GenerToken extends BuessUnitBase {
      */
     @Override
     public String DoIt() throws Exception {
-        String passWord = DBAccess.RunSQLReturnStringIsNull("SELECT Pass FROM Port_Emp WHERE No='" + bp.web.WebUser.getNo() + "'", null);
-        if (passWord == null)
+        String pass = DBAccess.RunSQLReturnStringIsNull("SELECT Pass FROM Port_Emp WHERE No='" + bp.web.WebUser.getNo() + "'", null);
+        if (pass == null)
         {
             throw new RuntimeException("err@用户不存在或者没有密码.");
         }
@@ -35,9 +35,9 @@ public class BuessUnit_fsjma_GenerToken extends BuessUnitBase {
         String userNo = "fccgy"; // WebUser.No;
         String userName = "方策-陈刚毅"; // WebUser.Name;
         String userType = "comms";
-        passWord = "chan9808";
+        pass = "chan9808";
 
-        String pwd = userNo + DBAccess.GenerMD5(userNo.toLowerCase(), true) + DBAccess.GenerMD5(passWord, true);
+        String pwd = userNo + DBAccess.GenerMD5(userNo.toLowerCase(), true) + DBAccess.GenerMD5(pass, true);
         JSONObject json = new JSONObject();
         json.put("AppName", "Web");
         json.put("UniqueID", DBAccess.GenerGUID());

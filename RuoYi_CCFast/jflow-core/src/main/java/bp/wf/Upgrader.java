@@ -42,30 +42,12 @@ public class Upgrader {
     /// <returns></returns>
     public static String UpdataCCFlowVer() throws Exception {
 
-        SFSearch sfSearch = new SFSearch();
-        sfSearch.CheckPhysicsTable();
-        if (bp.wf.Glo.getCCBPMRunModel() == CCBPMRunModel.SAAS)
-        {
-            return "info@SAAS模式需要手工升级.";
-        }
-        DBAccess.RunSQL("UPDATE GPM_PowerCenter SET CtrlModel='AdminerAndAdmin2' where CtrlModel='AdminerAndAmin2'");
 
-
-        ///#region 检查是否需要升级，并更新升级的业务逻辑.
-        String updataNote = "";
-        /*
-         * 升级版本记录:
-         * 20150330: 优化发起列表的效率, by:zhoupeng.
-         * 2, 升级表单树,支持动态表单树.
-         * 1, 执行一次Sender发送人的升级，原来由GenerWorkerList 转入WF_GenerWorkFlow.
-         * 0, 静默升级启用日期.2014-12
-         */
+        //版本记录库是否存在
         if (DBAccess.IsExitsObject("Sys_Serial") == false)
         {
             return "";
         }
-        //升级SQL
-        UpdataCCFlowVerSQLScript();
 
         //判断数据库的版本.
         String sql = "SELECT IntVal FROM Sys_Serial WHERE CfgKey='Ver'";
@@ -75,19 +57,38 @@ public class Upgrader {
             return null; //不需要升级.
         }
 
-        WebUser.setNo("admin");
-        //初始化数据.
-        InitDBSrc_Loacl();
-        InitDBSrc_LocalWebApi();
-        InitDBSrc_Weather();
-
-       //  #region 升级数据源. 2025-09-22
+        //  #region 升级数据源. 2025-09-22
         // 升级数据源前检查Sys_Rpt表，后续更新程序会用到
         if (!DBAccess.IsExitsObject("Sys_Rpt"))
         {
             Rpt3D rd = new Rpt3D();
             rd.CheckPhysicsTable();
         }
+
+        /**
+         * 以后需要升级的放到到这个判断之前，之前的升级太冗余，慢慢梳理
+         */
+
+//        if(6>0){
+//            return "";
+//        }
+
+
+
+
+
+
+        SFSearch sfSearch = new SFSearch();
+        sfSearch.CheckPhysicsTable();
+        DBAccess.RunSQL("UPDATE GPM_PowerCenter SET CtrlModel='AdminerAndAdmin2' where CtrlModel='AdminerAndAmin2'");
+        //升级SQL
+        UpdataCCFlowVerSQLScript();
+
+        WebUser.setNo("admin");
+        //初始化数据.
+        InitDBSrc_Loacl();
+        InitDBSrc_LocalWebApi();
+        InitDBSrc_Weather();
 
         UpdataGenerDBSrc_ForRpt();
         UpdataGenerDBSrc_FrmEvent();
@@ -189,7 +190,7 @@ public class Upgrader {
         mapdtls.RetrieveAll();
         for(MapDtl dtl : mapdtls.ToJavaList())
         {
-            sql = "SELECT IntVal FROM Sys_Serial WHERE CfgKey='" + dtl.getPTable() + "'";
+            sql = "SELECT COUNT(CfgKey) FROM Sys_Serial WHERE CfgKey='" + dtl.getPTable() + "'";
             int val = DBAccess.RunSQLReturnValInt(sql,0);
             if (val == 0)
             {
@@ -1173,44 +1174,6 @@ public class Upgrader {
 
             FrmRB frmRB = new FrmRB();
             frmRB.CheckPhysicsTable();
-
-            try
-            {
-                DataTable columns = src.GetColumns("Sys_FrmRB");
-                if (columns.Select("No='AtPara'").length == 0)
-                {
-                    switch (src.getHisDBType())
-                    {
-                        case MSSQL:
-                            DBAccess.RunSQL("ALTER TABLE Sys_FrmRB ADD AtPara NVARCHAR(1000) NULL");
-                            break;
-                        case Oracle:
-                        case DM:
-                        case KingBaseR3:
-                        case KingBaseR6:
-                        case GBASE8CByOracle:
-                            DBAccess.RunSQL("ALTER TABLE Sys_FrmRB ADD AtPara NVARCHAR2(1000) NULL");
-                            break;
-                        case PostgreSQL:
-                        case UX:
-                        case HGDB:
-                            DBAccess.RunSQL("ALTER TABLE Sys_FrmRB ADD AtPara VARCHAR2(1000) NULL");
-                            break;
-                        case MySQL:
-                        case Informix:
-                        case GBASE8CByMySQL:
-                        case GBASE8A:
-                            DBAccess.RunSQL("ALTER TABLE Sys_FrmRB ADD AtPara TEXT NULL");
-                            break;
-                        default:
-                            break;
-                    }
-                }
-            }
-            catch (java.lang.Exception e2)
-            {
-            }
-
             ///#endregion
 
             ///#region 其他.
@@ -2095,6 +2058,7 @@ public class Upgrader {
         // #region 枚举
         SysEnumMain sems = new SysEnumMain();
         sems.setNo("XB");
+        sems.setName("性别");
         if (sems.RetrieveFromDBSources() == 0)
         {
             sems.setCfgVal("@0=女@1=男");
@@ -2104,6 +2068,7 @@ public class Upgrader {
 
         sems = new SysEnumMain();
         sems.setNo("ZZMM");
+        sems.setName("政治面貌");
         if (sems.RetrieveFromDBSources() == 0)
         {
             sems.setCfgVal("@0=群中@1=团员@2=党员@3=无党派人士");

@@ -23,6 +23,7 @@ import java.util.Comparator;
 import java.util.Date;
 import java.util.Vector;
 
+import bp.da.Log;
 import org.apache.commons.lang.StringUtils;
 import org.apache.commons.net.ftp.FTP;
 import org.apache.commons.net.ftp.FTPClient;
@@ -173,7 +174,7 @@ public final class FtpUtil {
             }
             catch (Exception e) {
                 this.ftpClient = null;
-                logger.error("{}", e.toString());
+                Log.DefaultLogWriteLineError("{}", e.toString());
                 return "err@FTP登录失败";
             }
         }
@@ -190,7 +191,7 @@ public final class FtpUtil {
                     this.ftpClient.disconnect();
                 }
                 catch (Exception e) {
-                    logger.error("{}", e.toString());
+                    Log.DefaultLogWriteLineError("{}", e.toString());
                 }
                 finally {
                     logger.info("FTP Server:{},用户{}已退出！", this.ip, this.user);
@@ -250,7 +251,7 @@ public final class FtpUtil {
             }
             catch (IOException e) {
                 booResult = false;
-                logger.error("{}", e.toString());
+                Log.DefaultLogWriteLineError("{}", e.toString());
             }
         }
         if (booResult) {
@@ -303,7 +304,7 @@ public final class FtpUtil {
             }
         }
         catch (Exception e) {
-            logger.error("{}", e.toString());
+            Log.DefaultLogWriteLineError("{}", e.toString());
             booResult = false;
         }
         finally {
@@ -352,7 +353,7 @@ public final class FtpUtil {
             }
         }
         catch (Exception e) {
-            logger.error("{}", e.toString());
+            Log.DefaultLogWriteLineError("{}", e.toString());
             booResult = false;
         }
         finally {
@@ -446,7 +447,7 @@ public final class FtpUtil {
         }
         catch (Exception e) {
             booResult = false;
-            logger.error("{}", e.toString());
+            Log.DefaultLogWriteLineError("{}", e.toString());
         }
         finally {
             if (this.closeConnection == true) {
@@ -524,7 +525,7 @@ public final class FtpUtil {
             }
         }
         catch (Exception e) {
-            logger.error("{}", e.toString());
+            Log.DefaultLogWriteLineError("{}", e.toString());
         }
         finally {
             if (this.closeConnection == true) {
@@ -572,7 +573,7 @@ public final class FtpUtil {
                 });
             }
             catch (IllegalArgumentException e) {
-                logger.error("{文件排序发生问题！}", e.toString());
+                Log.DefaultLogWriteLineError("{文件排序发生问题！}", e.toString());
             }
         }
         return ftpFileArray;
@@ -623,7 +624,7 @@ public final class FtpUtil {
             }
         }
         catch (IOException e) {
-            logger.error("{}", e.toString());
+            Log.DefaultLogWriteLineError("{}", e.toString());
             ftpFileArray = null;
         }
         finally {
@@ -676,7 +677,7 @@ public final class FtpUtil {
             }
         }
         catch (IOException e) {
-            logger.error("{}", e.toString());
+            Log.DefaultLogWriteLineError("{}", e.toString());
             ftpFileArray = null;
         }
         return ftpFile;
@@ -710,7 +711,7 @@ public final class FtpUtil {
     private final boolean deleteFileToFtp(String strFileName) {
         boolean booResult = false;
         if (strFileName == null || strFileName.trim().length() <= 0) {
-            logger.error("{}", "被删除文件名不能为空.");
+            Log.DefaultLogWriteLineError("{}", "被删除文件名不能为空.");
         }
         else {
             try {
@@ -722,7 +723,7 @@ public final class FtpUtil {
             }
             catch (IOException e) {
                 booResult = false;
-                logger.error("{}", e.toString());
+                Log.DefaultLogWriteLineError("{}", e.toString());
             }
             finally {
                 if (this.closeConnection == true) {
@@ -771,7 +772,7 @@ public final class FtpUtil {
         }
         catch (IOException e) {
             booResult = false;
-            logger.error("{}", e.toString());
+            Log.DefaultLogWriteLineError("{}", e.toString());
         }
         finally {
             if (this.closeConnection == true) {
@@ -839,7 +840,7 @@ public final class FtpUtil {
             }
             catch (IOException e) {
                 booResult = false;
-                logger.error("{}", e.toString());
+                Log.DefaultLogWriteLineError("{}", e.toString());
             }
             finally {
                 if (this.closeConnection == true) {
@@ -873,7 +874,7 @@ public final class FtpUtil {
             ftpClient.removeDirectory(folderDir);
         }
         catch (IOException e) {
-            logger.error("{}", e.toString());
+            Log.DefaultLogWriteLineError("{}", e.toString());
             return false;
         }
         return true;
@@ -916,7 +917,7 @@ public final class FtpUtil {
             }
         }
         catch (Exception e) {
-            logger.error("{}", e.toString());
+            Log.DefaultLogWriteLineError("{}", e.toString());
         }
         finally {
             if (this.closeConnection == true) {
@@ -981,13 +982,13 @@ public final class FtpUtil {
                     booResult = this.uploadFile(targetFile, in);
                 }
                 else {
-                    logger.error("源文件不存在:{}", sourceFile);
+                    Log.DefaultLogWriteLineError("源文件不存在:{}", sourceFile);
                 }
             }
         }
         catch (Exception e) {
             booResult = false;
-            logger.error("{}", e.toString());
+            Log.DefaultLogWriteLineError("{}", e.toString());
         }
         finally {
             if (this.closeConnection == true) {
@@ -1037,7 +1038,7 @@ public final class FtpUtil {
         }
         catch (Exception e) {
             booResult = false;
-            logger.error("{}", e.toString());
+            Log.DefaultLogWriteLineError("{}", e.toString());
         }
         finally {
             if (this.closeConnection == true) {
@@ -1083,7 +1084,7 @@ public final class FtpUtil {
             uploadFile(file, this.workingDirectory);
             
         } catch (Exception e) {
-            logger.error("上传目录失败:{}", e.getMessage());
+            Log.DefaultLogWriteLineError("上传目录失败:{}", e.getMessage());
         } finally {
             if (this.closeConnection) {
                 this.releaseConnection();
@@ -1141,7 +1142,7 @@ public final class FtpUtil {
                 }
             }
             catch (Exception e) {
-                logger.error("{}", e.toString());
+                Log.DefaultLogWriteLineError("{}", e.toString());
             }
             finally {
                 if (this.closeConnection == true) {
@@ -1197,7 +1198,7 @@ public final class FtpUtil {
             }
             
         } catch (Exception e) {
-            logger.error("下载目录失败:{}", e.getMessage());
+            Log.DefaultLogWriteLineError("下载目录失败:{}", e.getMessage());
         } finally {
             if (this.closeConnection) {
                 this.releaseConnection();

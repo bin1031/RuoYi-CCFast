@@ -455,7 +455,9 @@ public class FlowCheckError
 						sql = sql.replace("@WebUser.Name", "'ss'");
 						sql = sql.replace("@WebUser.FK_DeptName", "'ss'");
 						sql = sql.replace("@WebUser.FK_Dept", "'ss'");
-						sql = sql.replace("@WebUser.DeptNo", "'ss'");
+                        sql = sql.replace("@WebUser.DeptNo", "'ss'");
+
+                        sql = sql.replace("@WorkID", "0"); //@hongyan.
 
 						sql = sql.replace("''''", "''").replace("''0''", "'0'"); //出现双引号的问题.
 

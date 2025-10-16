@@ -1332,6 +1332,39 @@ public class Cond extends EntityMyPK
 			if(result.toLowerCase().equals("true"))
 				return true;
 		}
+		//通用数据源
+		if(this.getHisDataFrom() == ConnDataFrom.GenerDBSrc)
+		{
+			//获取MyPK
+			String mypk = "Node." + this.getMyPK() + ".Main";
+			GenerDBSrc generDBSrc = new GenerDBSrc();
+			generDBSrc.setMyPK(mypk);
+			if (generDBSrc.RetrieveFromDBSources() == 1)
+			{
+				try
+				{
+					DataTable  dt = bp.sys.GloGenerDBSrc.ExecGenerDBSrc_SFTableSearch(generDBSrc, en.getRow());
+					if (dt.Rows.size() == 0)
+						return false;
+					String data = dt.Rows.get(0).getValue(0).toString();
+					if (DataType.IsNumStr(data))
+					{
+						if (Integer.parseInt(data) > 0)
+							return true;
+						return false;
+					}
+					if (data.toLowerCase().equals("true"))
+						return true;
+					return false;
+				}catch(Exception e)
+				{
+					Log.DebugWriteError("方向条件-使用通用数据源报错:" + e.getMessage());
+					return false;
+				}
+
+			}
+
+		}
 		return false;
 	}
 	private DeptEmps GetCondShengFenDepts() throws Exception {
@@ -1591,7 +1624,7 @@ public class Cond extends EntityMyPK
 				case "budengyu": //不等于.
 					if (attr.getItIsNum() == true)
 					{
-						if (en.GetValDoubleByKey(this.getAttrKey()) != Double.parseDouble(this.getOperatorValue().toString()))
+						if (en.GetValDoubleByKey(this.getAttrKey()) != bp.difference.context.XSSSafeDoubleParser.parse(this.getOperatorValue().toString()))
 							return true;
 						else
 							return false;
@@ -1604,7 +1637,7 @@ public class Cond extends EntityMyPK
 				case "dengyu":
 					if (attr.getItIsNum() == true)
 					{
-						if (en.GetValDoubleByKey(this.getAttrKey()) == Double.parseDouble(this.getOperatorValue().toString()))
+						if (en.GetValDoubleByKey(this.getAttrKey()) == bp.difference.context.XSSSafeDoubleParser.parse(this.getOperatorValue().toString()))
 							return true;
 						else
 							return false;
@@ -1615,7 +1648,7 @@ public class Cond extends EntityMyPK
 						return false;
 				case ">":
 				case "dayu":
-					if (en.GetValDoubleByKey(this.getAttrKey()) > Double.parseDouble(this.getOperatorValue().toString()))
+					if (en.GetValDoubleByKey(this.getAttrKey()) > bp.difference.context.XSSSafeDoubleParser.parse(this.getOperatorValue().toString()))
 						return true;
 					else
 						return false;
@@ -1626,13 +1659,13 @@ public class Cond extends EntityMyPK
 				//    return false;
 				case ">=":
 				case "dayudengyu":
-					if (en.GetValDoubleByKey(this.getAttrKey()) >= Double.parseDouble(this.getOperatorValue().toString()))
+					if (en.GetValDoubleByKey(this.getAttrKey()) >= bp.difference.context.XSSSafeDoubleParser.parse(this.getOperatorValue().toString()))
 						return true;
 					else
 						return false;
 				case "<":
 				case "xiaoyu":
-					if (en.GetValDoubleByKey(this.getAttrKey()) < Double.parseDouble(this.getOperatorValue().toString()))
+					if (en.GetValDoubleByKey(this.getAttrKey()) < bp.difference.context.XSSSafeDoubleParser.parse(this.getOperatorValue().toString()))
 						return true;
 					else
 						return false;
@@ -1642,7 +1675,7 @@ public class Cond extends EntityMyPK
 				//    return false;
 				case "<=":
 				case "xiaoyudengyu":
-					if (en.GetValDoubleByKey(this.getAttrKey()) <= Double.parseDouble(this.getOperatorValue().toString()))
+					if (en.GetValDoubleByKey(this.getAttrKey()) <= bp.difference.context.XSSSafeDoubleParser.parse(this.getOperatorValue().toString()))
 						return true;
 					else
 						return false;

@@ -1401,12 +1401,12 @@ public class WF_Admin_AI extends bp.difference.handler.DirectoryPageBase {
 
                 if (bp.da.DataType.IsNullOrEmpty(x) == false)
                 {
-                    iX = (int)Double.parseDouble(x);
+                    iX = (int)bp.difference.context.XSSSafeDoubleParser.parse(x);
                 }
 
                 if (bp.da.DataType.IsNullOrEmpty(y) == false)
                 {
-                    iY = (int)Double.parseDouble(y);
+                    iY = (int)bp.difference.context.XSSSafeDoubleParser.parse(y);
                 }
 
                 Node node = bp.wf.template.TemplateGlo.NewNode(this.getFlowNo(), iX, iY, icon, nodeModel);

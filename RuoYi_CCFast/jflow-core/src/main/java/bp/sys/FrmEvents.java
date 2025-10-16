@@ -88,17 +88,34 @@ public class FrmEvents extends EntitiesMyPK
 		String mypk = null;
 		// #region 处理参数.
 		AtPara ap = new AtPara(atPara);
-		if (ap.getHisHT().containsKey("OID") == false)
-			ap.getHisHT().put("OID", en.getPKVal().toString());
+		Hashtable ht = en.getRow();
+		ht.put("WorkID", en.getPKVal());
 
-		if (ap.getHisHT().containsKey("WorkID") == false)
-			ap.getHisHT().put("WorkID", en.getPKVal().toString());
+		if (DataType.IsNullOrEmpty(nev.getFlowNo()) == false)
+			ht.put("FlowNo", nev.getFlowNo());
 
-		if (DataType.IsNullOrEmpty(nev.getFlowNo()) == false && ap.getHisHT().containsKey("FlowNo") == false)
-			ap.getHisHT().put("FlowNo", nev.getFlowNo());
-
-		if (nev.getNodeID() != 0 && ap.getHisHT().containsKey("NodeID") == false)
-			ap.getHisHT().put("NodeID", String.valueOf(nev.getNodeID()));
+		if (nev.getNodeID() != 0 )
+			ht.put("NodeID", nev.getNodeID());
+		//增加AtPara中的数据
+		for(String key : ap.getHisHT().keySet())
+		{
+			if (ht.containsKey(key) == true)
+				continue;
+			if (DataType.IsNullOrEmpty(key))
+				continue;
+			ht.put(key, ap.GetValStrByKey(key));
+		}
+//		if (ap.getHisHT().containsKey("OID") == false)
+//			ap.getHisHT().put("OID", en.getPKVal().toString());
+//
+//		if (ap.getHisHT().containsKey("WorkID") == false)
+//			ap.getHisHT().put("WorkID", en.getPKVal().toString());
+//
+//		if (DataType.IsNullOrEmpty(nev.getFlowNo()) == false && ap.getHisHT().containsKey("FlowNo") == false)
+//			ap.getHisHT().put("FlowNo", nev.getFlowNo());
+//
+//		if (nev.getNodeID() != 0 && ap.getHisHT().containsKey("NodeID") == false)
+//			ap.getHisHT().put("NodeID", String.valueOf(nev.getNodeID()));
 		// #endregion 处理参数.
 
 
@@ -110,7 +127,7 @@ public class FrmEvents extends EntitiesMyPK
 			enDBSrc.setMyPK(mypk);
 			if (enDBSrc.RetrieveFromDBSources() == 0)
 				return null;
-			return bp.sys.GloGenerDBSrc.ExecGenerDBSrc_SFProc(enDBSrc, ap.getHisHT());
+			return bp.sys.GloGenerDBSrc.ExecGenerDBSrc_SFProc(enDBSrc, ht);
 		}
 		// #endregion 节点事件
 
@@ -121,7 +138,7 @@ public class FrmEvents extends EntitiesMyPK
 			enDBSrc.setMyPK(mypk);
 			if (enDBSrc.RetrieveFromDBSources() == 0)
 				return null;
-			return bp.sys.GloGenerDBSrc.ExecGenerDBSrc_SFProc(enDBSrc, ap.getHisHT());
+			return bp.sys.GloGenerDBSrc.ExecGenerDBSrc_SFProc(enDBSrc, ht);
 		}
 		// #endregion 流程事件
 		// 表单事件
@@ -129,7 +146,7 @@ public class FrmEvents extends EntitiesMyPK
 		enDBSrc.setMyPK(mypk);
 		if (enDBSrc.RetrieveFromDBSources() == 0)
 			return null;
-		return bp.sys.GloGenerDBSrc.ExecGenerDBSrc_SFProc(enDBSrc, ap.getHisHT());
+		return bp.sys.GloGenerDBSrc.ExecGenerDBSrc_SFProc(enDBSrc, ht);
 	}
 	/**
 	 事件

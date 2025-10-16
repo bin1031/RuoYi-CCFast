@@ -31,6 +31,16 @@ public class SystemConfig {
 
     private static boolean _IsBSsystem = true;
 
+    //命令执行敏感词
+    public static String getCommandSensitiveWords() {
+
+        return SystemConfig.GetValByKey("CommandSensitiveWords", "");
+    }
+    //接收或输出内容时敏感词
+    public static String getPassSensitiveWords() {
+
+        return SystemConfig.GetValByKey("PassSensitiveWords", "");
+    }
     public static String getUserLockTimeSeconds() {
 
         return SystemConfig.GetValByKey("UserLockTimeSeconds", "");

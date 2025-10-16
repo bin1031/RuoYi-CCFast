@@ -1538,7 +1538,7 @@ public class CCFormAPI extends Dev2Interface
 				}
 			}
 		}catch(Exception e){
-			logger.error("GenerDBForCCFormDtl异常: {}", e.getMessage());
+			Log.DefaultLogWriteLineError("GenerDBForCCFormDtl异常: {}", e.getMessage());
 		}
 
 
@@ -1624,7 +1624,7 @@ public class CCFormAPI extends Dev2Interface
 			throw new Exception("系统当前繁忙，请稍后重试。", ree);
 		} catch (Exception e) {
 			if (!(e instanceof TimeoutException)) {
-				logger.error("处理 GenerDBForCCFormDtl 时发生未预期错误", e);
+				Log.DefaultLogWriteLineError("处理 GenerDBForCCFormDtl 时发生未预期错误", e);
 			}
 			throw e;
 		}

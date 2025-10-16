@@ -561,6 +561,10 @@ public class Install {
                 sqlscript += "Age integer,";
                 sqlscript += "XB integer,";
                 sqlscript += "ZZMM integer";
+            } else if(SystemConfig.getAppCenterDBType() == DBType.DM) {
+                sqlscript += "Age int,";
+                sqlscript += "XB int,";
+                sqlscript += "ZZMM int";
             } else {
                 sqlscript += "Age int(11),";
                 sqlscript += "XB int(11),";
@@ -604,6 +608,8 @@ public class Install {
             sqlscript += "Names varchar(100),";
             if(SystemConfig.getAppCenterDBType() == DBType.PostgreSQL) {
                 sqlscript += "Grade integer,";
+            } else if(SystemConfig.getAppCenterDBType() == DBType.DM) {
+                sqlscript += "Grade int,";
             } else {
                 sqlscript += "Grade int(11),";
             }

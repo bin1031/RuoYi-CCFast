@@ -21,6 +21,7 @@ import java.util.Date;
 import java.util.Properties;
 import java.util.Vector;
 
+import bp.da.Log;
 import org.apache.commons.lang.StringUtils;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -152,7 +153,7 @@ public class SftpUtil {
 			sftp = (ChannelSftp) channel;
 			sftp.setFilenameEncoding(controlEncoding);
 		} catch (Exception e) {
-			logger.error("{}", e.toString());
+			Log.DefaultLogWriteLineError("{}", e.toString());
 		}
 	}
 
@@ -167,7 +168,7 @@ public class SftpUtil {
 					sftp.getSession().disconnect();
 				}
 			} catch (JSchException e) {
-				logger.error("{}", e.toString());
+				Log.DefaultLogWriteLineError("{}", e.toString());
 			}
 		}
 	}
@@ -193,7 +194,7 @@ public class SftpUtil {
 				}
 			} catch (Exception e) {
 				booResult = false;
-				logger.error("{}", e.toString());
+				Log.DefaultLogWriteLineError("{}", e.toString());
 			}
 		}
 		if (booResult) {
@@ -270,7 +271,7 @@ public class SftpUtil {
 				logger.info("FTP Server:{},工作目录:{},上传文件成功：{}", this.ip, this.workingDirectory, strRemoteFile);
 			}
 		} catch (Exception e) {
-			logger.error("{}", e.toString());
+			Log.DefaultLogWriteLineError("{}", e.toString());
 			booResult = false;
 			throw e;
 		} finally {
@@ -301,7 +302,7 @@ public class SftpUtil {
 				logger.info("FTP Server:{},工作目录:{},上传文件成功：{}", this.ip, this.workingDirectory, strRemoteFile);
 			}
 		} catch (Exception e) {
-			logger.error("{}", e.toString());
+			Log.DefaultLogWriteLineError("{}", e.toString());
 			booResult = false;
 		} finally {
 			try {
@@ -357,7 +358,7 @@ public class SftpUtil {
 			}
 		} catch (Exception e) {
 			booResult = false;
-			logger.error("{}", e.toString());
+			Log.DefaultLogWriteLineError("{}", e.toString());
 		} finally {
 			if (this.closeConnection) {
 				this.releaseConnection();
@@ -398,7 +399,7 @@ public class SftpUtil {
 				}
 			}
 		} catch (Exception e) {
-			logger.error("{}", e.toString());
+			Log.DefaultLogWriteLineError("{}", e.toString());
 		} finally {
 			if (this.closeConnection) {
 				this.releaseConnection();
@@ -424,7 +425,7 @@ public class SftpUtil {
 				lsEntry = (LsEntry) vector.get(0);
 			}
 		} catch (Exception e) {
-			logger.error("{}", e.toString());
+			Log.DefaultLogWriteLineError("{}", e.toString());
 		}
 		if (lsEntry == null) {
 			logger.info("指定的FTP文件不存在，路径：{},文件名：{}。", this.workingDirectory, strFileName);
@@ -452,7 +453,7 @@ public class SftpUtil {
 				}
 			}
 		} catch (Exception e) {
-			logger.error("{}", e.toString());
+			Log.DefaultLogWriteLineError("{}", e.toString());
 			vector = null;
 		} finally {
 			if (this.closeConnection) {
@@ -491,7 +492,7 @@ public class SftpUtil {
 
 		boolean booResult = false;
 		if (strFileName == null || strFileName.trim().length() <= 0) {
-			logger.error("{}", "被删除文件名不能为空.");
+			Log.DefaultLogWriteLineError("{}", "被删除文件名不能为空.");
 		} else {
 			try {
 				if(sftp.isConnected()==false)
@@ -503,7 +504,7 @@ public class SftpUtil {
 				}
 			} catch (Exception e) {
 				booResult = false;
-				logger.error("{}", e.toString());
+				Log.DefaultLogWriteLineError("{}", e.toString());
 			} finally {
 				if (this.closeConnection) {
 					this.releaseConnection();
@@ -533,7 +534,7 @@ public class SftpUtil {
 			}
 		} catch (Exception e) {
 			booResult = false;
-			logger.error("{}", e.toString());
+			Log.DefaultLogWriteLineError("{}", e.toString());
 		} finally {
 			if (this.closeConnection) {
 				this.releaseConnection();
@@ -571,7 +572,7 @@ public class SftpUtil {
 				}
 			} catch (Exception e) {
 				booResult = false;
-				logger.error("{}", e.toString());
+				Log.DefaultLogWriteLineError("{}", e.toString());
 			} finally {
 				if (this.closeConnection) {
 					this.releaseConnection();
@@ -604,7 +605,7 @@ public class SftpUtil {
 			}
 			this.sftp.rmdir(folderDir);
 		} catch (Exception e) {
-			logger.error("{}", e.toString());
+			Log.DefaultLogWriteLineError("{}", e.toString());
 			return false;
 		}
 		return true;
@@ -629,7 +630,7 @@ public class SftpUtil {
 				}
 			}
 		} catch (Exception e) {
-			logger.error("{}", e.toString());
+			Log.DefaultLogWriteLineError("{}", e.toString());
 		} finally {
 			if (this.closeConnection) {
 				this.releaseConnection();
@@ -673,12 +674,12 @@ public class SftpUtil {
 					}
 					booResult = this.uploadFile(targetFile, in);
 				} else {
-					logger.error("源文件不存在:{}", sourceFile);
+					Log.DefaultLogWriteLineError("源文件不存在:{}", sourceFile);
 				}
 			}
 		} catch (Exception e) {
 			booResult = false;
-			logger.error("{}", e.toString());
+			Log.DefaultLogWriteLineError("{}", e.toString());
 		} finally {
 			if (this.closeConnection) {
 				this.releaseConnection();
@@ -708,7 +709,7 @@ public class SftpUtil {
 			}
 		} catch (Exception e) {
 			booResult = false;
-			logger.error("{}", e.toString());
+			Log.DefaultLogWriteLineError("{}", e.toString());
 		} finally {
 			if (this.closeConnection) {
 				this.releaseConnection();
@@ -744,7 +745,7 @@ public class SftpUtil {
 			uploadFile(file, this.sftp.pwd());
 
 		} catch (Exception e) {
-			logger.error("上传目录失败:{}", e.getMessage());
+			Log.DefaultLogWriteLineError("上传目录失败:{}", e.getMessage());
 		} finally {
 			if (this.closeConnection) {
 				this.releaseConnection();
@@ -775,7 +776,7 @@ public class SftpUtil {
 				this.sftp.mkdir(fileName);
 				logger.info("成功创建目录:{}/{}", sftp.pwd(), fileName);
 			} catch (Exception e) {
-				logger.error("创建目录{}失败,{}", fileName, e.getMessage());
+				Log.DefaultLogWriteLineError("创建目录{}失败,{}", fileName, e.getMessage());
 			}
 
 			// 进入目录
@@ -783,7 +784,7 @@ public class SftpUtil {
 			try {
 				this.sftp.cd(file.getName());
 			} catch (SftpException e) {
-				logger.error("进入目录{}失败", file.getName());
+				Log.DefaultLogWriteLineError("进入目录{}失败", file.getName());
 			}
 
 			// 迭代处理：上传文件(目录)到当前目录
@@ -797,7 +798,7 @@ public class SftpUtil {
 			try {
 				this.sftp.cd(pwd);
 			} catch (SftpException e1) {
-				logger.error("进入目录{}失败,{}", pwd, e1.getMessage());
+				Log.DefaultLogWriteLineError("进入目录{}失败,{}", pwd, e1.getMessage());
 			}
 
 			logger.info("正在复制文件:{}", file.getAbsolutePath());
@@ -819,12 +820,12 @@ public class SftpUtil {
 						outstream.write(b, 0, n);
 					}
 				} catch (IOException e) {
-					logger.error("上传文件{}失败,{}", file.getName(), e.getMessage());
+					Log.DefaultLogWriteLineError("上传文件{}失败,{}", file.getName(), e.getMessage());
 				}
 			} catch (SftpException e) {
-				logger.error("上传文件{}失败,{}", file.getName(), e.getMessage());
+				Log.DefaultLogWriteLineError("上传文件{}失败,{}", file.getName(), e.getMessage());
 			} catch (IOException e) {
-				logger.error("上传文件{}失败,{}", file.getName(), e.getMessage());
+				Log.DefaultLogWriteLineError("上传文件{}失败,{}", file.getName(), e.getMessage());
 			} finally {
 				try {
 					// 关闭流
@@ -832,7 +833,7 @@ public class SftpUtil {
 					outstream.close();
 					instream.close();
 				} catch (Exception e2) {
-					logger.error(e2.getMessage());
+					Log.DefaultLogWriteLineError(e2.getMessage());
 				}
 			}
 		}
@@ -885,7 +886,7 @@ public class SftpUtil {
 			}
 
 		} catch (Exception e) {
-			logger.error("下载目录失败:{}", e.getMessage());
+			Log.DefaultLogWriteLineError("下载目录失败:{}", e.getMessage());
 		} finally {
 			if (this.closeConnection) {
 				this.releaseConnection();

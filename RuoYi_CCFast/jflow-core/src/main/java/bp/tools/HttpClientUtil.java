@@ -4,6 +4,7 @@ import java.io.*;
 import java.net.*;
 import java.util.*;
 
+import bp.da.Log;
 import bp.sys.SFDBSrc;
 import com.google.gson.Gson;
 import org.apache.http.Consts;
@@ -49,11 +50,9 @@ public class HttpClientUtil {
                 }
                 resultString = EntityUtils.toString(response.getEntity(), Consts.UTF_8);
             } else {
-                logger.error("执行 GET 请求至 {} 失败，状态码: {}", url, statusCode);
                 EntityUtils.consumeQuietly(response.getEntity());
             }
         }  catch (Exception e) {
-            logger.error("执行 GET 请求至 {} 时发生意外错误", url, e);
         }
         return resultString;
     }
@@ -89,19 +88,19 @@ public class HttpClientUtil {
         }
         catch (ConnectException e)
         {
-            logger.error("调用HttpUtils.sendGet ConnectException, url=" + url + ",param=" + param, e);
+            Log.DefaultLogWriteLineError("调用HttpUtils.sendGet ConnectException, url=" + url + ",param=" + param, e);
         }
         catch (SocketTimeoutException e)
         {
-            logger.error("调用HttpUtils.sendGet SocketTimeoutException, url=" + url + ",param=" + param, e);
+            Log.DefaultLogWriteLineError("调用HttpUtils.sendGet SocketTimeoutException, url=" + url + ",param=" + param, e);
         }
         catch (IOException e)
         {
-            logger.error("调用HttpUtils.sendGet IOException, url=" + url + ",param=" + param, e);
+            Log.DefaultLogWriteLineError("调用HttpUtils.sendGet IOException, url=" + url + ",param=" + param, e);
         }
         catch (Exception e)
         {
-            logger.error("调用HttpsUtil.sendGet Exception, url=" + url + ",param=" + param, e);
+            Log.DefaultLogWriteLineError("调用HttpsUtil.sendGet Exception, url=" + url + ",param=" + param, e);
         }
         finally
         {
@@ -114,7 +113,7 @@ public class HttpClientUtil {
             }
             catch (Exception ex)
             {
-                logger.error("调用in.close Exception, url=" + url + ",param=" + param, ex);
+                Log.DefaultLogWriteLineError("调用in.close Exception, url=" + url + ",param=" + param, ex);
             }
         }
         return result.toString();
@@ -132,7 +131,7 @@ public class HttpClientUtil {
             }
             uri = builder.build();
         } catch (URISyntaxException e) {
-            logger.error("为 GET SSL 请求构建 URI 时出错: {}", url, e);
+            Log.DefaultLogWriteLineError("为 GET SSL 请求构建 URI 时出错: {}", url, e);
             return "";
         }
 
@@ -148,13 +147,13 @@ public class HttpClientUtil {
             if (statusCode >= HttpStatus.SC_OK && statusCode < HttpStatus.SC_MULTIPLE_CHOICES) {
                 resultString = EntityUtils.toString(response.getEntity(), Consts.UTF_8);
             } else {
-                logger.error("执行 GET SSL 请求至 {} 失败，状态码: {}", uri, statusCode);
+                Log.DefaultLogWriteLineError("执行 GET SSL 请求至 {} 失败，状态码: {}", uri, statusCode);
                 EntityUtils.consumeQuietly(response.getEntity());
             }
         } catch (IOException e) {
-            logger.error("执行 GET SSL 请求至 {} 时发生错误", uri, e);
+            Log.DefaultLogWriteLineError("执行 GET SSL 请求至 {} 时发生错误", uri, e);
         } catch (Exception e) {
-            logger.error("执行 GET SSL 请求至 {} 时发生意外错误", uri, e);
+            Log.DefaultLogWriteLineError("执行 GET SSL 请求至 {} 时发生意外错误", uri, e);
         }
         return resultString;
     }
@@ -176,13 +175,13 @@ public class HttpClientUtil {
                 resultString = "";
                 EntityUtils.consumeQuietly(response.getEntity());
             } else {
-                logger.error("执行 POST SSL 请求至 {} 失败，状态码: {}", url, statusCode);
+                Log.DefaultLogWriteLineError("执行 POST SSL 请求至 {} 失败，状态码: {}", url, statusCode);
                 EntityUtils.consumeQuietly(response.getEntity());
             }
         } catch (IOException e) {
-            logger.error("执行 POST SSL 请求至 {} 时发生错误", url, e);
+            Log.DefaultLogWriteLineError("执行 POST SSL 请求至 {} 时发生错误", url, e);
         } catch (Exception e) {
-            logger.error("执行 POST SSL 请求至 {} 时发生意外错误", url, e);
+            Log.DefaultLogWriteLineError("执行 POST SSL 请求至 {} 时发生意外错误", url, e);
         }
         return resultString;
     }
@@ -213,7 +212,7 @@ public class HttpClientUtil {
                 UrlEncodedFormEntity entity = new UrlEncodedFormEntity(paramList, Consts.UTF_8);
                 httpPost.setEntity(entity);
             } catch (Exception e) {
-                logger.error("为 POST 请求至 {} 编码表单参数时出错", url, e);
+                Log.DefaultLogWriteLineError("为 POST 请求至 {} 编码表单参数时出错", url, e);
                 return "";
             }
         }
@@ -227,13 +226,13 @@ public class HttpClientUtil {
                 resultString = "";
                 EntityUtils.consumeQuietly(response.getEntity());
             } else {
-                logger.error("执行 POST (带 context) 请求至 {} 失败，状态码: {}", url, statusCode);
+                Log.DefaultLogWriteLineError("执行 POST (带 context) 请求至 {} 失败，状态码: {}", url, statusCode);
                 EntityUtils.consumeQuietly(response.getEntity());
             }
         } catch (IOException e) {
-            logger.error("执行 POST (带 context) 请求至 {} 时发生错误", url, e);
+            Log.DefaultLogWriteLineError("执行 POST (带 context) 请求至 {} 时发生错误", url, e);
         } catch (Exception e) {
-            logger.error("执行 POST (带 context) 请求至 {} 时发生意外错误", url, e);
+            Log.DefaultLogWriteLineError("执行 POST (带 context) 请求至 {} 时发生意外错误", url, e);
         }
         return resultString;
     }
@@ -245,7 +244,7 @@ public class HttpClientUtil {
         try {
             uri = new URI(url);
         } catch (URISyntaxException e) {
-            logger.error("为 POST 请求 (带 JSON) 提供无效的 URI 语法: {}", url, e);
+            Log.DefaultLogWriteLineError("为 POST 请求 (带 JSON) 提供无效的 URI 语法: {}", url, e);
             throw new Exception("URL 语法无效: " + url, e);
         }
 
@@ -263,15 +262,15 @@ public class HttpClientUtil {
                 EntityUtils.consumeQuietly(response.getEntity());
             } else {
                 String errorMsg = String.format("执行 POST (带 JSON) 请求至 %s 失败，状态码: %d", url, statusCode);
-                logger.error(errorMsg);
+                Log.DefaultLogWriteLineError(errorMsg);
                 EntityUtils.consumeQuietly(response.getEntity());
                 throw new Exception(errorMsg);
             }
         } catch (IOException e) {
-            logger.error("执行 POST (带 JSON) 请求至 {} 时发生 IO 错误", url, e);
+            Log.DefaultLogWriteLineError("执行 POST (带 JSON) 请求至 {} 时发生 IO 错误", url, e);
             throw e;
         } catch (Exception e) {
-            logger.error("执行 POST (带 JSON) 请求至 {} 时发生意外错误", url, e);
+            Log.DefaultLogWriteLineError("执行 POST (带 JSON) 请求至 {} 时发生意外错误", url, e);
             if (!(e instanceof URISyntaxException)) {
                 throw e;
             } else {
@@ -312,13 +311,13 @@ public class HttpClientUtil {
             if (statusCode >= HttpStatus.SC_OK && statusCode < HttpStatus.SC_MULTIPLE_CHOICES) {
                 resultString = EntityUtils.toString(response.getEntity(), Consts.UTF_8);
             } else {
-                logger.error("执行 POST JSON (简化版) 请求至 {} 失败，状态码: {}", url, statusCode);
+                Log.DefaultLogWriteLineError("执行 POST JSON (简化版) 请求至 {} 失败，状态码: {}", url, statusCode);
                 EntityUtils.consumeQuietly(response.getEntity());
             }
         } catch (IOException e) {
-            logger.error("执行 POST JSON (简化版) 请求至 {} 时发生错误", url, e);
+            Log.DefaultLogWriteLineError("执行 POST JSON (简化版) 请求至 {} 时发生错误", url, e);
         } catch (Exception e) {
-            logger.error("执行 POST JSON (简化版) 请求至 {} 时发生意外错误", url, e);
+            Log.DefaultLogWriteLineError("执行 POST JSON (简化版) 请求至 {} 时发生意外错误", url, e);
         }
         return resultString;
     }
@@ -345,16 +344,16 @@ public class HttpClientUtil {
                     success = true;
                     logger.info("文件已成功下载从 {} 到 {}", urlPath, toPath);
                 } catch (IOException e) {
-                    logger.error("将文件写入 {} 时出错 (源: {})", toPath, urlPath, e);
+                    Log.DefaultLogWriteLineError("将文件写入 {} 时出错 (源: {})", toPath, urlPath, e);
                 }
             } else {
-                logger.error("从 {} 下载文件失败，状态码: {}", urlPath, statusCode);
+                Log.DefaultLogWriteLineError("从 {} 下载文件失败，状态码: {}", urlPath, statusCode);
                 EntityUtils.consumeQuietly(response.getEntity());
             }
         } catch (IOException | IllegalArgumentException e) {
-            logger.error("从 {} 下载文件时发生错误", urlPath, e);
+            Log.DefaultLogWriteLineError("从 {} 下载文件时发生错误", urlPath, e);
         } catch (Exception e) {
-            logger.error("从 {} 下载文件时发生意外错误", urlPath, e);
+            Log.DefaultLogWriteLineError("从 {} 下载文件时发生意外错误", urlPath, e);
         }
         return success;
     }
@@ -383,7 +382,7 @@ public class HttpClientUtil {
                 }
             }
         } catch (Exception e) {
-            logger.error("构建 HttpPostConnect_Data 的 API URL 时出错 (dbSrNo={}, exp={})", dbSrNo, exp, e);
+            Log.DefaultLogWriteLineError("构建 HttpPostConnect_Data 的 API URL 时出错 (dbSrNo={}, exp={})", dbSrNo, exp, e);
             throw new Exception("构建 API URL 失败", e);
         }
 
@@ -403,7 +402,7 @@ public class HttpClientUtil {
                 Gson gson = new Gson();
                 jsonBody = gson.toJson(ht);
             } catch (Exception e) {
-                logger.error("序列化 Hashtable 为 JSON 时失败 (HttpPostConnect_Data)", e);
+                Log.DefaultLogWriteLineError("序列化 Hashtable 为 JSON 时失败 (HttpPostConnect_Data)", e);
                 throw new Exception("序列化请求数据失败", e);
             }
         }

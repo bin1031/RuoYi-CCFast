@@ -93,7 +93,7 @@ public class ExportExcelUtil
 				double d = 0;
 				for (DataRow dtr : dt.Rows)
 				{
-					d += Double.parseDouble(dtr.get(attr.get("KeyOfEn").toString()).toString());
+					d += bp.difference.context.XSSSafeDoubleParser.parse(dtr.get(attr.get("KeyOfEn").toString()).toString());
 				}
 				if (paras.contains(attr.get("KeyOfEn") + "=AVG"))
 				{

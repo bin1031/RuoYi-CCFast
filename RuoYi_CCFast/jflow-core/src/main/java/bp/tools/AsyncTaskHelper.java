@@ -2,6 +2,7 @@ package bp.tools;
 
 import bp.da.DataSet;
 import bp.da.DataTable;
+import bp.da.Log;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.web.context.request.RequestAttributes;
@@ -34,7 +35,7 @@ public class AsyncTaskHelper {
                 }
             } catch (ExecutionException ee) {
                 Throwable cause = ee.getCause() != null ? ee.getCause() : ee;
-                logger.error("一个数据加载任务执行失败: {}", cause.getMessage(), cause);
+                Log.DefaultLogWriteLineError("一个数据加载任务执行失败: {}", cause.getMessage(), cause);
             } catch (CancellationException ce) {
                 hasTimeoutOrCancellation = true;
                 logger.warn("一个数据加载任务被取消 (CancellationException)。");
@@ -59,7 +60,7 @@ public class AsyncTaskHelper {
                 }
                 return table;
             } catch (Exception e) {
-                logger.error("任务 [{}] 执行时发生异常", taskName, e);
+                Log.DefaultLogWriteLineError("任务 [{}] 执行时发生异常", taskName, e);
                 throw e;
             } finally {
                 long duration = System.currentTimeMillis() - start;

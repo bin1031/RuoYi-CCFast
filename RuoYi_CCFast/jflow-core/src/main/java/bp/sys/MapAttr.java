@@ -1426,13 +1426,19 @@ public class MapAttr extends EntityMyPK
 		{
 			if (this.getUIContralType() == UIContralType.DDL || this.getUIContralType() == UIContralType.RadioBtn)
 			{
-				//获取枚举
-				SysEnumMain sysEnumMain = new SysEnumMain(this.getUIBindKey());
-				int enumType = sysEnumMain.GetValIntByKey(SysEnumMainAttr.EnumType);
-				if (enumType == 1)
-					this.setMyDataType(DataType.AppString);
-				else
-					this.setMyDataType(DataType.AppInt);
+
+                String[] emumKeywords = { "WFState", "WFSta" }; // 系统枚举关键字无需添加到SysEnumMain
+                java.util.List<String> list = java.util.Arrays.asList(emumKeywords);
+                if (!list.contains(this.getUIBindKey()))
+				{
+                    //获取枚举
+                    SysEnumMain sysEnumMain = new SysEnumMain(this.getUIBindKey());
+                    int enumType = sysEnumMain.GetValIntByKey(SysEnumMainAttr.EnumType);
+                    if (enumType == 1)
+                        this.setMyDataType(DataType.AppString);
+                    else
+                        this.setMyDataType(DataType.AppInt);
+				}
 			}
 			else
 			{

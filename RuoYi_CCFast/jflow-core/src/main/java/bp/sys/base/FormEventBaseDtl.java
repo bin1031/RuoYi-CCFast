@@ -44,6 +44,15 @@ public abstract class FormEventBaseDtl
 	 参数对象.
 	*/
 	private Row _SysPara = null;
+
+    // 从表所有行的数据
+    private String _allRowData = null;
+    public final String getAllRowData() {
+        return _allRowData;
+    }
+    public final void setAllRowData(String value) {
+        _allRowData = value;
+    }
 	/** 
 	 参数
 	*/
@@ -246,10 +255,18 @@ public abstract class FormEventBaseDtl
 	/** 
 	 从表保存前
 	*/
-	public String RowSaveBefore()
-	{
+	public String RowSaveBefore() throws Exception {
 		return null;
 	}
+
+    /**
+     * 从表保存前事件-获取所有从表数据
+     * @return
+     * @throws Exception
+     */
+    public String AllRowSaveBefore() throws Exception {
+        return null;
+    }
 	/** 
 	 从表保存后
 	*/
@@ -359,6 +376,8 @@ public abstract class FormEventBaseDtl
 		{
 			case EventListFrm.DtlRowSaveBefore: // 从表-保存前.。
 				return this.RowSaveBefore();
+            case EventListFrm.DtlAllRowSaveBefore: // 从表-保存前-全部数据.。
+                return this.AllRowSaveBefore();
 			case EventListFrm.DtlRowSaveAfter: // 从表-保存后.。
 				return this.RowSaveAfter();
 			case EventListFrm.DtlRowDelBefore: // 从表-保存前.。

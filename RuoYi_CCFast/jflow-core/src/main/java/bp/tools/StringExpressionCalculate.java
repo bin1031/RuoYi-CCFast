@@ -21,7 +21,7 @@ public class StringExpressionCalculate
 	{
 		String str = CalculateParenthesesExpression(exp);
 		str = str.replace("E+", "");
-		return Math.round(Double.parseDouble(str));
+		return Math.round(bp.difference.context.XSSSafeDoubleParser.parse(str));
 	}
 	
 	public final float TurnToFloat(String exp)
@@ -147,8 +147,8 @@ public class StringExpressionCalculate
 	{
 		// 定义两个栈
 		ArrayList<String> operandList = new ArrayList<String>();
-		float operand1;
-		float operand2;
+		Double operand1;
+		Double operand2;
 		String[] operand3;
 		
 		Expression = Expression.replace(" ", "");
@@ -165,10 +165,10 @@ public class StringExpressionCalculate
 			} else
 			{
 				// 两个操作数退栈和一个操作符退栈计算
-				operand2 = (float) Double.parseDouble(operandList
+				operand2 = bp.difference.context.XSSSafeDoubleParser.parse(operandList
 						.get(operandList.size() - 1));
 				operandList.remove(operandList.size() - 1);
-				operand1 = (float) Double.parseDouble(operandList
+				operand1 = bp.difference.context.XSSSafeDoubleParser.parse(operandList
 						.get(operandList.size() - 1));
 				operandList.remove(operandList.size() - 1);
 				operandList.add((new Float(calculate(operand1, operand2,
@@ -201,7 +201,7 @@ public class StringExpressionCalculate
 	}
 	
 	// 计算
-	private float calculate(float operand1, float operand2, String operator2)
+	private double calculate(double operand1, double operand2, String operator2)
 	{
 		if (operator2.equals("*"))
 		{

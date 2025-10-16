@@ -1,5 +1,6 @@
 package bp.nbport.activeMQ;
 
+import bp.da.Log;
 import bp.nbport.OrgEmpCRUD;
 import net.sf.json.JSONObject;
 import org.slf4j.Logger;
@@ -26,12 +27,12 @@ public class MsgListener {
             logger.info("接收到的Queue消息：{}", message);
             // 判断是否是JSON格式的数据
             if(!isJson(message)){
-                logger.error("消息内容不是有效的JSON格式：{}", message);
+                Log.DefaultLogWriteLineError("消息内容不是有效的JSON格式：{}", message);
                 return;
             }
             orgEmpCRUD.dealOrgEmp(message);
         } catch (Exception e) {
-            logger.error("处理消息时发生异常", e);
+            Log.DefaultLogWriteLineError("处理消息时发生异常", e);
         }
 
     }
@@ -46,12 +47,12 @@ public class MsgListener {
             logger.info("接收到的Topic消息：{}", message);
             // 判断是否是JSON格式的数据
             if(!isJson(message)){
-                logger.error("消息内容不是有效的JSON格式：{}", message);
+                Log.DefaultLogWriteLineError("消息内容不是有效的JSON格式：{}", message);
                 return;
             }
             orgEmpCRUD.dealOrgEmp(message);
         } catch (Exception e) {
-            logger.error("处理消息时发生异常", e);
+            Log.DefaultLogWriteLineError("处理消息时发生异常", e);
         }
     }
 

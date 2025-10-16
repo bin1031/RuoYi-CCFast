@@ -119,29 +119,29 @@ public class ContextHolderUtils implements ApplicationContextAware, DisposableBe
 
     public static void addCookie(String name, int expiry, String value) {
 
-        if (getRequest() != null) {
-            Cookie cookies[] = getRequest().getCookies();
-            if (cookies == null) {
-                Cookie cookie = new Cookie(name, value);
-                cookie.setMaxAge(expiry);
-                getResponse().addCookie(cookie);
-                getRequest().setAttribute(name, value);
-            } else {
-                for (Cookie cookie : cookies) {
-                    if (name.equals(cookie.getName())) {
-                        cookie.setValue(value);
-                        cookie.setMaxAge(expiry);
-                        cookie.setPath("/");
-                        getResponse().addCookie(cookie);
-                        return;
-                    }
-                }
-                Cookie cookie = new Cookie(name, value);
-                cookie.setMaxAge(expiry);
-                cookie.setPath("/");
-                getResponse().addCookie(cookie);
-            }
-        }
+//        if (getRequest() != null) {
+//            Cookie cookies[] = getRequest().getCookies();
+//            if (cookies == null) {
+//                Cookie cookie = new Cookie(name, value);
+//                cookie.setMaxAge(expiry);
+//                getResponse().addCookie(cookie);
+//                getRequest().setAttribute(name, value);
+//            } else {
+//                for (Cookie cookie : cookies) {
+//                    if (name.equals(cookie.getName())) {
+//                        cookie.setValue(value);
+//                        cookie.setMaxAge(expiry);
+//                        cookie.setPath("/");
+//                        getResponse().addCookie(cookie);
+//                        return;
+//                    }
+//                }
+//                Cookie cookie = new Cookie(name, value);
+//                cookie.setMaxAge(expiry);
+//                cookie.setPath("/");
+//                getResponse().addCookie(cookie);
+//            }
+//        }
     }
 
     public static void addCookie(String name, String value) {
@@ -376,24 +376,24 @@ public class ContextHolderUtils implements ApplicationContextAware, DisposableBe
         ContextHolderUtils.springContext = null;
     }
 
-    public static void ResponseWriteFile(byte[] fileData, String fileName) throws IOException {
-        ResponseWriteFile(fileData, fileName, "application/octet-stream");
-    }
+//    public static void ResponseWriteFile(byte[] fileData, String fileName) throws IOException {
+//        ResponseWriteFile(fileData, fileName, "application/octet-stream");
+//    }
 
-    public static void ResponseWriteFile(byte[] fileData, String fileName, String contentType) throws IOException {
-        HttpServletResponse response = getResponse();
-        response.setContentType(contentType + ";charset=utf8");
-        response.setHeader("Content-Disposition",
-                "attachment;filename=" + PubClass.toUtf8String(getRequest(), fileName));
-        response.setHeader("Connection", "close");
-        response.setHeader("Code", "OK");
-        // 读取目标文件，通过response将目标文件写到客户端
-        // 读取文件
-        OutputStream out = response.getOutputStream();
-        out.write(fileData);
-        out.close();
-
-    }
+//    public static void ResponseWriteFile(byte[] fileData, String fileName, String contentType) throws IOException {
+//        HttpServletResponse response = getResponse();
+//        response.setContentType(contentType + ";charset=utf8");
+//        response.setHeader("Content-Disposition",
+//                "attachment;filename=" + PubClass.toUtf8String(getRequest(), fileName));
+//        response.setHeader("Connection", "close");
+//        response.setHeader("Code", "OK");
+//        // 读取目标文件，通过response将目标文件写到客户端
+//        // 读取文件
+//        OutputStream out = response.getOutputStream();
+//        out.write(fileData);
+//        out.close();
+//
+//    }
 
     public static void ResponseWriteFile(String filePath, String fileName, String contentType) throws IOException {
         HttpServletResponse response = getResponse();

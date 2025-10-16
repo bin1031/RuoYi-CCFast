@@ -2780,7 +2780,7 @@ public class SqlBuilder  implements Serializable {
                                 if (DataType.IsNullOrEmpty(attr.getDefaultValOfReal())) {
                                     ps.Add(attr.getKey(), Integer.class);
                                 } else {
-                                    ps.Add(attr.getKey(), (int) Double.parseDouble(attr.getDefaultValOfReal()));
+                                    ps.Add(attr.getKey(), (int) bp.difference.context.XSSSafeDoubleParser.parse(attr.getDefaultValOfReal()));
                                 }
                                 continue;
                             }
@@ -2790,9 +2790,9 @@ public class SqlBuilder  implements Serializable {
                                 if (DataType.IsNullOrEmpty(attr.getDefaultValOfReal()) == true)
                                     ps.Add(attr.getKey(), Integer.class);
                                 else
-                                    ps.Add(attr.getKey(), (int) Double.parseDouble(attr.getDefaultValOfReal()));
+                                    ps.Add(attr.getKey(), (int) bp.difference.context.XSSSafeDoubleParser.parse(attr.getDefaultValOfReal()));
                             } else {
-                                ps.Add(attr.getKey(), (int) Double.parseDouble(strInt));
+                                ps.Add(attr.getKey(), (int) bp.difference.context.XSSSafeDoubleParser.parse(strInt));
                             }
                         }
                         break;

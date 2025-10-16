@@ -680,7 +680,7 @@ public class WF_RptDfine extends bp.difference.handler.DirectoryPageBase
 				case DataType.AppDouble:
 				case DataType.AppFloat:
 				case DataType.AppMoney:
-					qo.AddWhere(attr.getKeyOfEn(), Double.parseDouble(val));
+					qo.AddWhere(attr.getKeyOfEn(), bp.difference.context.XSSSafeDoubleParser.parse(val));
 					break;
 				case DataType.AppInt:
 					qo.AddWhere(attr.getKeyOfEn(), Integer.parseInt(val));
@@ -2312,7 +2312,7 @@ public class WF_RptDfine extends bp.difference.handler.DirectoryPageBase
 				case DataType.AppDouble:
 				case DataType.AppFloat:
 				case DataType.AppMoney:
-					qo.AddWhere(attr.getKey(), Double.parseDouble(val));
+					qo.AddWhere(attr.getKey(), bp.difference.context.XSSSafeDoubleParser.parse(val));
 					break;
 				case DataType.AppInt:
 					qo.AddWhere(attr.getKey(), Integer.parseInt(val));

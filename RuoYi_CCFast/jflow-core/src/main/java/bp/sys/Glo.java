@@ -62,7 +62,7 @@ public class Glo {
             for (Object key : ht.keySet())
             {
                 //值为空或者null不替换
-                if (ht.get(key) == null || ht.get(key).equals("") == true)
+                if (ht.get(key) == null)
                 {
                     continue;
                 }

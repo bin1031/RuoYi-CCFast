@@ -12,6 +12,7 @@ import javax.crypto.Cipher;
 import javax.crypto.spec.IvParameterSpec;
 import javax.crypto.spec.SecretKeySpec;
 
+import bp.da.Log;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
@@ -52,7 +53,7 @@ public class AesEncodeUtil {
             byte[] encryptedData = cipher.doFinal(input, inputOffset, inputLength);
             return encryptedData;
         } catch (Exception e) {
-            logger.error(e.getMessage());
+            Log.DefaultLogWriteLineError(e.getMessage());
             return null;
         }
     }
@@ -66,7 +67,7 @@ public class AesEncodeUtil {
             byte[] decryptedData = cipher.doFinal(input, inputOffset, inputLength);
             return decryptedData;
         } catch (Exception e) {
-            logger.error(e.getMessage());
+            Log.DefaultLogWriteLineError(e.getMessage());
             return null;
         }
     }
@@ -76,7 +77,7 @@ public class AesEncodeUtil {
         try {
             bEnc = encryptAES(cleartext.getBytes(bm), 0, cleartext.length());
         } catch (UnsupportedEncodingException e) {
-            logger.error(e.getMessage());
+            Log.DefaultLogWriteLineError(e.getMessage());
         }
         return bEnc == null ? "" : bytesToHexString(bEnc);
     }
@@ -87,7 +88,7 @@ public class AesEncodeUtil {
             byte[] bDec = decryptAES(byteMi, 0, byteMi.length);
             return bDec == null ? "" : new String(bDec, bm);
         } catch (Exception e) {
-            logger.error(e.getMessage());
+            Log.DefaultLogWriteLineError(e.getMessage());
             return "";
         }
     }
@@ -152,7 +153,7 @@ public class AesEncodeUtil {
             bos.close();
             fis.close();
         } catch (IOException e) {
-            logger.error(e.getMessage());
+            Log.DefaultLogWriteLineError(e.getMessage());
         }
     }
 
@@ -177,7 +178,7 @@ public class AesEncodeUtil {
             bos.close();
             fis.close();
         } catch (IOException e) {
-            logger.error(e.getMessage());
+            Log.DefaultLogWriteLineError(e.getMessage());
         }
     }
     //属性文件value解密处理

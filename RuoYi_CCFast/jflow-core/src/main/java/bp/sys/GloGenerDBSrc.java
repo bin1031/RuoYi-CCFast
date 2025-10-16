@@ -6,6 +6,7 @@ import bp.da.DataType;
 import bp.en.Row;
 import bp.tools.Json;
 import bp.web.WebUser;
+import net.sf.json.JSONObject;
 
 import java.util.Hashtable;
 
@@ -137,7 +138,7 @@ public class GloGenerDBSrc {
         if (en.getDoWay().equals("SelfSQL") == true)
         {
             String doc = en.getDoc();
-            doc = Glo.DealSQLExpHT(doc, paras);
+            doc = Glo.DealExp(doc, paras);
             SFDBSrc dbsrc = new SFDBSrc(en.getDBSrc());
             return dbsrc.RunSQLReturnTable(doc);
         }
@@ -199,7 +200,7 @@ public class GloGenerDBSrc {
         return GenerDBSrc_ResultObj(en, paras);
     }
     private static String ExecGenerDBSrc_SFTableSearch_SelfWebApiGet(GenerDBSrc en, Hashtable paras) throws Exception {
-        String url = en.getDoc();
+        String url = en.GetValByKey("Url").toString();
         url = Glo.DealExp(url, paras);
 
         SFDBSrc src = new SFDBSrc(en.getDBSrc());
@@ -210,7 +211,20 @@ public class GloGenerDBSrc {
             url += "&Token=" + WebUser.getToken();
 
         String data = DataType.ReadURLContext(url);
-        return data;
+        if(data.startsWith("err@"))
+            throw new RuntimeException(data);
+        try{
+            JSONObject jsonObject = JSONObject.fromObject(data);
+            ResultObj obj = new ResultObj();
+            obj.code = jsonObject.getInt("code"); // 200=执行成功, 404=配置错误，500=执行错误.
+            obj.message = jsonObject.getString("message");
+            obj.data =jsonObject.getString("data");
+            if(obj.code == 200)
+                return obj.data;
+            throw new RuntimeException(obj.message+":"+obj.data);
+        }catch(Exception ex){
+            return data;
+        }
     }
     private static String ExecGenerDBSrc_SFTableSearch_SelfWebApiPost(GenerDBSrc en, Hashtable paras) throws Exception {
         String url = en.getDoc();
@@ -226,8 +240,10 @@ public class GloGenerDBSrc {
         String body = Glo.DealExp(en.getBodyDoc(), paras);
         String head = Glo.DealExp(en.getHeadDoc(), paras);
 
-        String data = bp.en.OverrideFile.Data_WebApi_Gener("Post", url, body, head);
-        return data;
+        ResultObj data = bp.en.OverrideFile.Data_WebApi_GenerStandReturnObj("Post", url, body, head);
+        if(data.code == 200)
+            return data.data;
+        throw new Exception(data.message + " " + data.data);
 
     }
  //#endregion B.执行实例获得数据源.
@@ -457,7 +473,7 @@ public class GloGenerDBSrc {
          String flowNo = dt.Rows.get(0).getValue("FK_Flow") instanceof String ? (String)dt.Rows.get(0).getValue("FK_Flow") : null;
          String nodeID = dt.Rows.get(0).getValue("FK_Node") instanceof String ? (String)dt.Rows.get(0).getValue("FK_Node") : null;
          String toNodeID = dt.Rows.get(0).getValue("ToNodeID") instanceof String ? (String)dt.Rows.get(0).getValue("ToNodeID") : null;
-         int condType = Integer.parseInt(dt.Rows.get(0).getValue("CodeType").toString());
+         int condType = Integer.parseInt(dt.Rows.get(0).getValue("CondType").toString());
          //方向条件=2.流程完成条件=1, 抄送=4 , 启动子流程=3. 节点完成条件=0
          if (condType == 2 || condType == 1 || condType == 4 || condType == 3 || condType == 0)
          {

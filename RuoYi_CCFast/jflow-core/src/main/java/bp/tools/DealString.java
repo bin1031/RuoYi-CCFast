@@ -83,7 +83,7 @@ public class DealString
 		
 		try
 		{
-			number = Double.parseDouble(this.inputString);
+			number = bp.difference.context.XSSSafeDoubleParser.parse(this.inputString);
 		} catch (java.lang.Exception e)
 		{
 			this.noteMessage = "传入参数非数字！";

@@ -236,7 +236,7 @@ public class CCFlowAPI {
                         }
                     } catch (ExecutionException ee) {
                         Throwable cause = ee.getCause() != null ? ee.getCause() : ee;
-                        logger.error("[GenerWorkNode]一个数据加载任务执行失败: {}", cause.getMessage(), cause);
+                        Log.DefaultLogWriteLineError("[GenerWorkNode]一个数据加载任务执行失败: {}", cause.getMessage(), cause);
                     } catch (CancellationException ce) {
                         hasTimeoutOrCancellation = true;
                         logger.warn("[GenerWorkNode]一个数据加载任务被取消 (CancellationException)。");

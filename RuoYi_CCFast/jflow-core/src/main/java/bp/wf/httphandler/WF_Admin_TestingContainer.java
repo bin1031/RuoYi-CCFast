@@ -142,6 +142,20 @@ public class WF_Admin_TestingContainer extends bp.difference.handler.DirectoryPa
 		return ens.ToJson("dt");
 	}
 
+	public String SelectSubOrParentFlow_Init() throws Exception {
+		GenerWorkFlows flows = new GenerWorkFlows();
+		flows.Retrieve("PWorkID", this.getWorkID());
+
+		//加入他的父流程,如果有.
+		GenerWorkFlow generWorkFlow = new GenerWorkFlow(this.getWorkID());
+		if (generWorkFlow.getPWorkID() != 0)
+		{
+			GenerWorkFlow subFlow = new GenerWorkFlow(generWorkFlow.getPWorkID());
+			flows.AddEntity(subFlow);
+		}
+		return flows.ToJson();
+	}
+
 	/**
 	 让adminer登录.
 

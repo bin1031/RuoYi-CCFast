@@ -145,21 +145,20 @@ public class MakeForm2Html
 		}
 
 		//生成表头.
+		String flowName = DBAccess.RunSQLReturnString("select Name from wf_flow where no ='"+flowNo+"'");
 		String frmName = mapData.getName();
-		if(flowNo != null)
-			frmName = DBAccess.RunSQLReturnString("select Name from wf_flow where no ='"+flowNo+"'");
+//		sb.append(" <table style='width:950px;height:auto;border:1px solid #cacaca;' >");
+		sb.append(" <div class='form-container'>");
 
-
-		sb.append(" <table style='width:950px;height:auto;border:1px solid #cacaca;' >");
 
 		///#region 生成头部信息.
-		sb.append("<tr>");
-
-		sb.append("<td colspan=4 >");
-
-		sb.append("<table border=0 style='width:950px;'>");
-
-		sb.append("<tr  style='border:0px;' >");
+//		sb.append("<tr>");
+//
+//		sb.append("<td colspan=4 >");
+//
+//		sb.append("<table border=0 style='width:950px;'>");
+//
+//		sb.append("<tr  style='border:0px;' >");
 
 		//二维码显示
 		boolean IsHaveQrcode = true;
@@ -177,12 +176,12 @@ public class MakeForm2Html
 			sb.append("<img src='icon.png' style='height:100px;border:0px;' />");
 			sb.append("</td>");
 		}
-		if (IsHaveImg == false && IsHaveQrcode == false)
-			sb.append("<td style='text-align: center;' colspan=6>");
-		else if ((IsHaveImg == true && IsHaveQrcode == false) || (IsHaveImg == false && IsHaveQrcode == true))
-			sb.append("<td style='text-align: center;' colspan=5>");
-		else
-			sb.append("<td style='text-align: center;' colspan=4>");
+//		if (IsHaveImg == false && IsHaveQrcode == false)
+//			sb.append("<td style='text-align: center;' colspan=6>");
+//		else if ((IsHaveImg == true && IsHaveQrcode == false) || (IsHaveImg == false && IsHaveQrcode == true))
+//			sb.append("<td style='text-align: center;' colspan=5>");
+//		else
+			sb.append("<div class='card'><div class='card-header'>");
 
 		for (DataRow dr : dt.Rows){
 			String step=dr.getValue("NDFromT").toString();
@@ -197,25 +196,27 @@ public class MakeForm2Html
 //			sb.append("<td>");
 //			sb.append(" <img src='QR.png' style='height:100px;'  />");
 //			sb.append("</td>");
-			sb.append("<h2><b>" + frmName + " &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<img src='icon.png' style='height:100px;border:0px;' /></b></h2>");
-			sb.append("</td>");
+			sb.append("<h2><b>" + flowName + " &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<img src='icon.png' style='height:100px;border:0px;' /></b></h2>");
+			sb.append("</div>");
 		}
 		else{
-			sb.append("<h2><b>" + frmName + " &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</b></h2>");
-			sb.append("</td>");
+//			sb.append("<h2><b>" + flowName + " &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</b></h2>");
+			sb.append("<h2><i class=‘fas fa-file-contract’></i>" + flowName + " </h2>");
+
+			sb.append("</div>");
 		}
 
 
-		sb.append("</tr>");
+//		sb.append("</tr>");
 //		sb.append("<tr>");
 //		sb.append("<td colspan=6>");
 ////		成都同步新创科技股份有限公司&nbsp;&nbsp;&nbsp;&nbsp;
 //		sb.append(" <b>创建时间："+en.GetValStrByKey("RDT")+"</b>");
 //		sb.append("</td>");
 //		sb.append("</tr>");
-		sb.append("</table>");
-
-		sb.append("</td>");
+//		sb.append("</table>");
+//
+//		sb.append("</td>");
 		///#endregion 生成头部信息.
 
 		if (DataType.IsNullOrEmpty(FK_Node) == false && DataType.IsNullOrEmpty(flowNo) == false)
@@ -241,14 +242,17 @@ public class MakeForm2Html
 		}
 		DataSet ds = new DataSet();
 		boolean isHaveFWC = false;
+		sb.append("<div class='card-body'>");
+		sb.append("<form>");
 		for (GroupField gf : gfs.ToJavaList())
 		{
 			//输出标题.
+			sb.append("<div class='form-section'>");
 			if ( ! gf.getCtrlType().equals("Ath") && gf.getCtrlType().equals("FWC") == false)
 			{
-				sb.append(" <tr>");
-				sb.append("  <th colspan=4><b>" + gf.getLab() + "</b></th>");
-				sb.append(" </tr>");
+				sb.append("<div class='section-title'>");
+				sb.append("<i class='fas fa-file-alt'></i>" + gf.getLab() );
+				sb.append(" </div>");
 			}
 
 			///#region 输出字段.
@@ -430,7 +434,7 @@ public class MakeForm2Html
 								if(en.GetValStrByKey(attr.getKeyOfEn()).equals("-1"))
 									text = "";
 								else
-									text = en.GetValStrByKey(attr.getKeyOfEn());
+									text = en.GetValRefTextByKey(attr.getKeyOfEn());
 
 							}
 							else
@@ -2484,7 +2488,7 @@ public class MakeForm2Html
 		}
 		catch (RuntimeException ex)
 		{
-			return "err@报表生成错误:" + Log.getStackTraceInfo(ex);
+			return "err@报表生成错误:" + ex.getStackTrace();
 		}
 	}
 
@@ -2925,7 +2929,7 @@ public class MakeForm2Html
 		}
 		catch (RuntimeException ex)
 		{
-			return "err@报表生成错误:" + Log.getStackTraceInfo(ex);
+			return "err@报表生成错误:" + ex.getStackTrace();
 		}
 	}
 
@@ -3010,6 +3014,8 @@ public class MakeForm2Html
 
 		boolean result = true;
 		try {
+			Verify.IsHasSensitiveWords("Command", cmd.toString());
+
 			Process proc = Runtime.getRuntime().exec(cmd.toString());
 			HtmlToPdfInterceptor error = new HtmlToPdfInterceptor(proc.getErrorStream());
 			HtmlToPdfInterceptor output = new HtmlToPdfInterceptor(proc.getInputStream());

@@ -110,7 +110,7 @@ public class DataV_Lowcode extends DirectoryPageBase
                     //新数据源存储方式
                     if (src.RetrieveFromDBSources()> 0 )
                     {
-                        DataTable dbsrcDT = GloGenerDBSrc.ExecGenerDBSrc_SFTableSearch(src, null);
+                        DataTable dbsrcDT = GloGenerDBSrc.ExecGenerDBSrc_SFTableSearch(src, ht);
                         window.setDocs(bp.tools.Json.ToJson(dbsrcDT)) ;
                     }
 //                    else

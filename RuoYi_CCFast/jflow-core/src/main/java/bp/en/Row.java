@@ -44,7 +44,7 @@ public class Row extends Hashtable<String, Object>
 					if(attr.getDefaultVal() ==null)
 						this.put(attr.getKey(),"");
 					else
-						this.put(attr.getKey(), Double.parseDouble(attr.getDefaultVal().toString()));
+						this.put(attr.getKey(), bp.difference.context.XSSSafeDoubleParser.parse(attr.getDefaultVal().toString()));
 					break;
 				default:
 					Object obj = attr.getDefaultVal();

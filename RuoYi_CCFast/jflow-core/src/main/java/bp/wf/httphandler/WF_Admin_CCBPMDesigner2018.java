@@ -42,7 +42,7 @@ public class WF_Admin_CCBPMDesigner2018 extends bp.difference.handler.DirectoryP
 
 			if (DataType.IsNullOrEmpty(y) == false)
 			{
-				iY = (int)Double.parseDouble(y);
+				iY = (int)bp.difference.context.XSSSafeDoubleParser.parse(y);
 			}
 
 			Node node = TemplateGlo.NewEtcNode(this.getFlowNo(), iX, iY, NodeType.CCNode);
@@ -82,12 +82,12 @@ public class WF_Admin_CCBPMDesigner2018 extends bp.difference.handler.DirectoryP
 
 			if (DataType.IsNullOrEmpty(x) == false)
 			{
-				iX = (int)Double.parseDouble(x);
+				iX = (int)bp.difference.context.XSSSafeDoubleParser.parse(x);
 			}
 
 			if (DataType.IsNullOrEmpty(y) == false)
 			{
-				iY = (int)Double.parseDouble(y);
+				iY = (int)bp.difference.context.XSSSafeDoubleParser.parse(y);
 			}
 
 			Node node = TemplateGlo.NewEtcNode(this.getFlowNo(), iX, iY, NodeType.SubFlowNode);
@@ -198,12 +198,12 @@ public class WF_Admin_CCBPMDesigner2018 extends bp.difference.handler.DirectoryP
 
 			if (DataType.IsNullOrEmpty(x) == false)
 			{
-				iX = (int)Double.parseDouble(x);
+				iX = (int)bp.difference.context.XSSSafeDoubleParser.parse(x);
 			}
 
 			if (DataType.IsNullOrEmpty(y) == false)
 			{
-				iY = (int)Double.parseDouble(y);
+				iY = (int)bp.difference.context.XSSSafeDoubleParser.parse(y);
 			}
 
 			Node node = TemplateGlo.NewNode(this.getFlowNo(), iX, iY, icon, nodeModel);
@@ -239,12 +239,12 @@ public class WF_Admin_CCBPMDesigner2018 extends bp.difference.handler.DirectoryP
 
 			if (DataType.IsNullOrEmpty(x) == false)
 			{
-				iX = (int)Double.parseDouble(x);
+				iX = (int)bp.difference.context.XSSSafeDoubleParser.parse(x);
 			}
 
 			if (DataType.IsNullOrEmpty(y) == false)
 			{
-				iY = (int)Double.parseDouble(y);
+				iY = (int)bp.difference.context.XSSSafeDoubleParser.parse(y);
 			}
 
 			Node node = TemplateGlo.NewEtcNode(this.getFlowNo(), iX, iY, NodeType.RouteNode);

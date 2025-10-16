@@ -1,5 +1,6 @@
 package bp.tools;
 
+import bp.da.Log;
 import bp.difference.SystemConfig;
 import org.apache.commons.lang3.StringUtils;
 import org.apache.tools.zip.ZipEntry;
@@ -120,7 +121,7 @@ public class BaseFileUtils extends org.apache.commons.io.FileUtils {
                     outs.close();
                 }
                 catch (IOException oute) {
-                    logger.error(oute.getMessage());
+                    Log.DefaultLogWriteLineError(oute.getMessage());
                 }
             }
             if (ins != null) {
@@ -128,7 +129,7 @@ public class BaseFileUtils extends org.apache.commons.io.FileUtils {
                     ins.close();
                 }
                 catch (IOException ine) {
-                    logger.error(ine.getMessage());
+                    Log.DefaultLogWriteLineError(ine.getMessage());
                 }
             }
         }
@@ -557,7 +558,7 @@ public class BaseFileUtils extends org.apache.commons.io.FileUtils {
                     zouts.closeEntry();
                 }
                 catch (Exception e) {
-                    logger.error(e.getMessage());
+                    Log.DefaultLogWriteLineError(e.getMessage());
                 }
                 return;
             }
@@ -604,7 +605,7 @@ public class BaseFileUtils extends org.apache.commons.io.FileUtils {
                 fin.close();
             }
             catch (Exception e) {
-                logger.error(e.getMessage());
+                Log.DefaultLogWriteLineError(e.getMessage());
             }
         }
     }
@@ -1008,7 +1009,7 @@ public class BaseFileUtils extends org.apache.commons.io.FileUtils {
             }
         }
         catch (Exception e) {
-            logger.error(e.getMessage(), e);
+            Log.DefaultLogWriteLineError(e.getMessage(), e);
         }
         finally {
             if (out != null) {
@@ -1016,7 +1017,7 @@ public class BaseFileUtils extends org.apache.commons.io.FileUtils {
                     out.close();
                 }
                 catch (IOException e) {
-                    logger.error(e.getMessage(), e);
+                    Log.DefaultLogWriteLineError(e.getMessage(), e);
                 }
             }
             if (raf != null) {
@@ -1024,7 +1025,7 @@ public class BaseFileUtils extends org.apache.commons.io.FileUtils {
                     raf.close();
                 }
                 catch (IOException e) {
-                    logger.error(e.getMessage(), e);
+                    Log.DefaultLogWriteLineError(e.getMessage(), e);
                 }
             }
         }

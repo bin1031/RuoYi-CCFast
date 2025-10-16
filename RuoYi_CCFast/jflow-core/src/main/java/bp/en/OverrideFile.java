@@ -68,8 +68,8 @@ public class OverrideFile
 		///#region 方策：获取token.
 		if (dbSrc.getNo().equals("fsjma.cn") == true)
 		{
-			String passWord = DBAccess.RunSQLReturnStringIsNull("SELECT Pass FROM Port_Emp WHERE No='" + WebUser.getNo() + "'", null);
-			if (passWord == null)
+			String pass = DBAccess.RunSQLReturnStringIsNull("SELECT Pass FROM Port_Emp WHERE No='" + WebUser.getNo() + "'", null);
+			if (pass == null)
 			{
 				throw new RuntimeException("err@用户不存在或者没有密码.");
 			}
@@ -77,9 +77,9 @@ public class OverrideFile
 			String url = "http://comms.fsjma.cn:8089/CommonAppServer/Account/Login?commstest=XCDemo";
 			String userNo = "fccgy"; // WebUser.No;
 			String userName = "方策-陈刚毅"; // WebUser.Name;
-			passWord = "chan9808";
+			pass = "chan9808";
 
-			String md5 = userNo + GetMd5Hash(userNo.toLowerCase()) + GetMd5Hash(passWord);
+			String md5 = userNo + GetMd5Hash(userNo.toLowerCase()) + GetMd5Hash(pass);
 			// fccgy
 			//fccgy + md5(fccgy) + md5(chan9808)
 			//username + MD5(username).toString() + MD5(password).toString()

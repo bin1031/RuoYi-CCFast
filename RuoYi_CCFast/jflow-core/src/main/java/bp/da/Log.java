@@ -87,9 +87,28 @@ public class Log {
 	public static void DefaultLogWriteLineError(String msg) {
 		DefaultLogWriteLine(LogType.Error, msg);
 	}
-	
+	public static void DefaultLogWriteLineError(String msg,Object tag1,Object tag2) {
+		msg.replace("{}",tag1.toString());
+		msg.replace("{}",tag2.toString());
+		DefaultLogWriteLine(LogType.Error, msg);
+	}
+	public static void DefaultLogWriteLineError(String msg,Object tag1,Object tag2,Object tag3) {
+		msg.replace("{}",tag1.toString());
+		msg.replace("{}",tag2.toString());
+		msg.replace("{}",tag3.toString());
+		DefaultLogWriteLine(LogType.Error, msg);
+	}
+	public static void DefaultLogWriteLineError(String msg,Object tag1,Object tag2, Throwable ex) {
+		msg.replace("{}",tag1.toString());
+		msg.replace("{}",tag2.toString());
+		Log.DefaultLogWriteLineError(msg, ex);
+	}
+	public static void DefaultLogWriteLineError(String msg,Object tag1) {
+		msg.replace("{}",tag1.toString());
+		DefaultLogWriteLine(LogType.Error, msg);
+	}
 	public static void DefaultLogWriteLineError(String msg, Throwable ex) {
-		logger.error(msg, ex);
+		Log.DefaultLogWriteLineError(msg, ex);
 	}
 
 
@@ -101,7 +120,7 @@ public class Log {
 		case Info:
 			getLocationAwareLogger(2).log(null, FQCN, LocationAwareLogger.INFO_INT, info, EMPTY_ARRAY, null);
 			break;
-	case Warning:
+	    case Warning:
 			getLocationAwareLogger(2).log(null, FQCN, LocationAwareLogger.WARN_INT, info, EMPTY_ARRAY, null);
 			break;
 		case Error:
@@ -113,7 +132,7 @@ public class Log {
 	{
 		if (logger != null)
 		{
-			logger.error(String.valueOf(ex));
+			Log.DefaultLogWriteLineError(String.valueOf(ex));
 		}
 	}
 

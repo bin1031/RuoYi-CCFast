@@ -7,6 +7,7 @@ import bp.difference.handler.CommonFileUtils;
 import bp.pub.PubClass;
 import bp.pub.RTFEngine;
 import bp.sys.*;
+import bp.sys.base.FormEventBaseDtl;
 import bp.tools.*;
 import bp.web.*;
 import bp.wf.CCFormAPI;
@@ -3014,7 +3015,7 @@ public class WF_CCForm extends bp.difference.handler.DirectoryPageBase {
             return "不需要保存";
         }
         ///#region 从表保存前处理事件.
-        if (!fes.isEmpty()) {
+        if (!fes.isEmpty() || mdtl.getFEBD().length() != 0) {
             mainEn = mdtl.GenerGEMainEntity(this.getRefPKVal());
             for (String key : ContextHolderUtils.getRequest().getParameterMap().keySet()) {
                 if (DataType.IsNullOrEmpty(key)) {
@@ -3025,7 +3026,7 @@ public class WF_CCForm extends bp.difference.handler.DirectoryPageBase {
                 }
                 mainEn.SetValByKey(key, ContextHolderUtils.getRequest().getParameter(key.toString()));
             }
-            String msg = fes.DoEventNode(EventListFrm.DtlRowSaveBefore, mainEn);
+
         }
 
         ///#region 处理权限方案。
@@ -3062,8 +3063,22 @@ public class WF_CCForm extends bp.difference.handler.DirectoryPageBase {
         mapper.enable(DeserializationFeature.USE_BIG_DECIMAL_FOR_FLOATS); // 反序列化用BigDecimal
         mapper.configure(JsonGenerator.Feature.WRITE_BIGDECIMAL_AS_PLAIN, true); //
         JsonNode rootNode = mapper.readTree(str);
+        // 执行从表事件-所有行数据
+        FormEventBaseDtl febdGlo = bp.sys.base.Glo.GetFormDtlEventBaseByEnName(mdtl.getNo());
+        if (febdGlo != null)
+        {
+            febdGlo.HisEn = mainEn;
+            febdGlo.HisEnDtl = dtl;
+            febdGlo.setAllRowData(str);
+            febdGlo.DoIt(EventListFrm.DtlAllRowSaveBefore, febdGlo.HisEn, dtl, null);
+        }
         int idx = 0;
+        String dbstr = SystemConfig.getAppCenterDBVarStr();
+        Paras paras = new Paras();
+        String msg = "";
+        int lineCode = 0;
         for(JsonNode node : rootNode){
+            lineCode++;
             Object result = node.get("OID").asText();
             long oid = 0;
             if (result != null) {
@@ -3077,9 +3092,6 @@ public class WF_CCForm extends bp.difference.handler.DirectoryPageBase {
                 String val = node.get(attr.getField()) != null ? node.get(attr.getField()).asText() : "";
 
                 if (attr.getMyDataType() == DataType.AppDateTime || attr.getMyDataType() == DataType.AppDate) {
-//                    if (attr.getUIIsReadonly() == true) {
-//                        continue;
-//                    }
                     dtl.SetValByKey(attr.getKey(), val);
                     continue;
                 }
@@ -3093,6 +3105,37 @@ public class WF_CCForm extends bp.difference.handler.DirectoryPageBase {
                 }
 
                 dtl.SetValByKey(attr.getKey(), val);
+            }
+            //行保存前事件
+            if(fes.size()!=0 || mdtl.getFEBD().length() != 0){
+                try{
+                    if (mdtl.getFEBD().length() != 0)
+                    {
+                        FormEventBaseDtl febd = bp.sys.base.Glo.GetFormDtlEventBaseByEnName(mdtl.getNo());
+                        if (febd != null)
+                        {
+                            febd.HisEn = mainEn;
+                            febd.HisEnDtl = dtl;
+                            febd.DoIt(EventListFrm.DtlRowSaveBefore, febd.HisEn, dtl, null);
+                        }
+                    }
+                    if(fes.size()!=0){
+                        //增加主表的信息
+                        for(String key : mainEn.getRow().keySet()){
+                            if(dtl.getRow().contains(key))
+                                continue;
+                            if(key.equals("OID") || key.equals("RDT") || key.equals("Rec") || key.equals("FID"))
+                                continue;
+                            dtl.getRow().SetValByKey(key,mainEn.GetValStrByKey(key));
+                        }
+                        fes.DoEventNode(EventListFrm.DtlRowSaveBefore, dtl);
+                    }
+
+                }catch(Exception e){
+                    msg = "err@第" + lineCode + "行保存失败：" + e.getMessage();
+                    throw new RuntimeException(msg);
+                }
+
             }
             dtl.SetValByKey("OID", oid);
             //关联主赋值.
@@ -3111,32 +3154,42 @@ public class WF_CCForm extends bp.difference.handler.DirectoryPageBase {
             dtl.SetValByKey("Idx", idx);
             if (oid == 0) {
                 dtl.InsertAsOID(DBAccess.GenerOID(mdtl.getPTable()));
-                //处理从表行数据插入成功后，更新FrmEleDB中数据
-                String dbstr = SystemConfig.getAppCenterDBVarStr();
-                Paras paras = new Paras();
-                if (bp.difference.SystemConfig.getAppCenterDBType() == DBType.DM || bp.difference.SystemConfig.getAppCenterDBType() == DBType.Oracle || bp.difference.SystemConfig.getAppCenterDBType() == DBType.PostgreSQL || bp.difference.SystemConfig.getAppCenterDBType() == DBType.UX || bp.difference.SystemConfig.getAppCenterDBType() == DBType.KingBaseR3 || bp.difference.SystemConfig.getAppCenterDBType() == DBType.KingBaseR6 || SystemConfig.getAppCenterDBType() == DBType.GBASE8CByOracle)
-                    paras.SQL = "UPDATE Sys_FrmEleDB SET RefPKVal=" + dbstr + "RefPKVal,MyPK=EleID||'_'||" + dtl.getOID() + "||'_'||Tag1  WHERE RefPKVal=" + dbstr + "OldRefPKVal AND FK_MapData='" + mdtl.getNo() + "'";
-                else if (bp.difference.SystemConfig.getAppCenterDBType() == DBType.MySQL || SystemConfig.getAppCenterDBType() == DBType.GBASE8CByMySQL || SystemConfig.getAppCenterDBType() == DBType.GBASE8A)
-                    paras.SQL = "UPDATE Sys_FrmEleDB SET RefPKVal=" + dbstr + "RefPKVal,MyPK=CONCAT(EleID,'_'," + dtl.getOID() + ",'_',Tag1)  WHERE RefPKVal=" + dbstr + "OldRefPKVal AND FK_MapData='" + mdtl.getNo() + "'";
-                else
-                    paras.SQL = "UPDATE Sys_FrmEleDB SET RefPKVal=" + dbstr + "RefPKVal,MyPK= EleID+'_'+'" + dtl.getOID() + "'+'_'+Tag1  WHERE RefPKVal=" + dbstr + "OldRefPKVal AND FK_MapData='" + mdtl.getNo() + "'";
-
-                paras.Add("RefPKVal", String.valueOf(dtl.getOID()), false);
-                paras.Add("OldRefPKVal", this.getRefPKVal() + "_" + idx, false);
-                DBAccess.RunSQL(paras);
+                paras.clear();
                 //处理从表行数据插入成功后，更新FrmAttachmentDB中数据
                 paras.SQL = "UPDATE Sys_FrmAttachmentDB SET RefPKVal=" + dbstr + "RefPKVal  WHERE RefPKVal=" + dbstr + "OldRefPKVal AND FK_MapData='" + mdtl.getNo() + "'";
+                paras.Add("RefPKVal", String.valueOf(dtl.getOID()), false);
+                paras.Add("OldRefPKVal", this.getRefPKVal() + "_" + idx, false);
                 DBAccess.RunSQL(paras);
                 idx++;
                 continue;
             }
             dtl.Update();
+            //行保存后事件
+            if(fes.size()!=0 || mdtl.getFEBD().length() != 0){
+                try{
+
+                    if (mdtl.getFEBD().length() != 0)
+                    {
+                        FormEventBaseDtl febd = bp.sys.base.Glo.GetFormDtlEventBaseByEnName(mdtl.getNo());
+                        if (febd != null)
+                        {
+                            febd.HisEn = mainEn;
+                            febd.HisEnDtl = dtl;
+                            febd.DoIt(EventListFrm.DtlRowSaveBefore, febd.HisEn, dtl, null);
+                        }
+                    }
+                    if (!fes.isEmpty()){
+                        fes.DoEventNode(EventListFrm.DtlRowSaveBefore, dtl);
+                    }
+                }catch(Exception e){
+                    msg+=e.getMessage();
+                }
+            }
             idx++;
         }
-        if (!fes.isEmpty()) {
-            fes.DoEventNode(EventListFrm.DtlRowSaveAfter, mainEn);
-        }
 
+        if(DataType.IsNullOrEmpty(msg)==false)
+            return "err@"+msg;
         ///#endregion 保存的业务逻辑.
         DataTable dt = CCFormAPI.GetDtlInfo(mdtl, mainEn, dtlRefPKVal);
 
@@ -5489,7 +5542,7 @@ public class WF_CCForm extends bp.difference.handler.DirectoryPageBase {
                                     AtPara atPara = new AtPara(para.toString());
                                     numScale = atPara.GetValIntByKey("NumScale",2);
                                 }
-                                dtl.SetValByKey(dr.getValue(0).toString(),String.format("%."+numScale+"f", Double.parseDouble(num.toString())));
+                                dtl.SetValByKey(dr.getValue(0).toString(),String.format("%."+numScale+"f", bp.difference.context.XSSSafeDoubleParser.parse(num.toString())));
                             }
                         }
 
@@ -5659,16 +5712,16 @@ public class WF_CCForm extends bp.difference.handler.DirectoryPageBase {
     }
 
 
-    public final void AttachmentDownFromByte() throws Exception {
-        FrmAttachmentDB downDB = new FrmAttachmentDB();
-        downDB.setMyPK(this.getMyPK());
-        downDB.Retrieve();
-        downDB.setFileName(Encodes.urlEncode(downDB.getFileName()));//URLEncoder.encode(downDB.getFileName(), "UTF-8"));
-        byte[] byteList = downDB.GetFileFromDB("FileDB", null);
-        if (byteList != null) {
-            ContextHolderUtils.ResponseWriteFile(byteList, downDB.getFileName(), "application/octet-stream;charset=gb2312");
-        }
-    }
+//    public final void AttachmentDownFromByte() throws Exception {
+//        FrmAttachmentDB downDB = new FrmAttachmentDB();
+//        downDB.setMyPK(this.getMyPK());
+//        downDB.Retrieve();
+//        downDB.setFileName(Encodes.urlEncode(downDB.getFileName()));//URLEncoder.encode(downDB.getFileName(), "UTF-8"));
+//        byte[] byteList = downDB.GetFileFromDB("FileDB", null);
+//        if (byteList != null) {
+//            ContextHolderUtils.ResponseWriteFile(byteList, downDB.getFileName(), "application/octet-stream;charset=gb2312");
+//        }
+//    }
 
     /**
      * 附件ID.

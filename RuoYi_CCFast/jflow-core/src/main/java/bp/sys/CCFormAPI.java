@@ -1031,7 +1031,7 @@ public class CCFormAPI
 			throw new Exception("系统当前繁忙，请稍后重试。", ree);
 		} catch (Exception e) {
 			if (!(e instanceof TimeoutException)) {
-				logger.error("处理 GenerHisDataSet 时发生未预期错误", e);
+				Log.DefaultLogWriteLineError("处理 GenerHisDataSet 时发生未预期错误", e);
 			}
 			throw e;
 		}

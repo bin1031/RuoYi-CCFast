@@ -3655,7 +3655,7 @@ public abstract class Entity extends EnObj implements Serializable
 //					String sql = "exec sp_rename '" + ptable + ".[" + item.getKey() + "]','" + item.getKey() + "','column';";
 //					sfdbSrc.RunSQL(sql);
 //				}catch(Exception e){
-//					logger.error("修改大小写失败，错误信息：{}", e.getMessage());
+//					Log.DefaultLogWriteLineError("修改大小写失败，错误信息：{}", e.getMessage());
 //				}
 //			}
 //		}

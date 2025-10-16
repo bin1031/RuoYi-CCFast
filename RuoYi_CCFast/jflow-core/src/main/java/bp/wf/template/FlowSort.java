@@ -87,6 +87,7 @@ public class FlowSort extends EntityTree
 		map.AddTBInt(FlowSortAttr.Idx, 0, "目录显示顺序(发起列表)", true, false);
 		map.AddDDLSysEnum("DirType", 0, "目录类型", true, false, "DirType", "@0=目录@1=系统");
 		map.AddDDLSysEnum("MobileColorType", 0, "移动端颜色类型", true, false, "MobileColorType", "@0=蓝色@1=橙色@2=绿色");
+        map.AddTBString("Icon", null, "Icon", true, false, 0, 50, 100);
 
 		this.set_enMap(map);
 		return this.get_enMap();

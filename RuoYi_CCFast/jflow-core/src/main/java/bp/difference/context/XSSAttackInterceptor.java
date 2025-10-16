@@ -3,9 +3,14 @@ import org.springframework.stereotype.Component;
 
 import javax.servlet.*;
 import javax.servlet.http.HttpServletRequest;
+import javax.servlet.http.HttpServletResponse;
 import java.io.IOException;
 
-//@Component
+/**
+ * request 拦截器
+ * XSS过滤器
+ */
+@Component
 public class XSSAttackInterceptor  implements Filter {
 
     private static final long serialVersionUID = 7427725804042693717L;
@@ -18,6 +23,7 @@ public class XSSAttackInterceptor  implements Filter {
     @Override
     public void doFilter(ServletRequest request, ServletResponse response, FilterChain filterChain) throws IOException, ServletException {
         XssHttpServletRequestWrapper xssRequest = new XssHttpServletRequestWrapper((HttpServletRequest) request);
+
         filterChain.doFilter(xssRequest, response);
     }
 
@@ -25,4 +31,6 @@ public class XSSAttackInterceptor  implements Filter {
     public void destroy() {
 
     }
+
+
 }

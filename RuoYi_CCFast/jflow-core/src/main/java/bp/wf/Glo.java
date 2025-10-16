@@ -2105,7 +2105,46 @@ public class Glo
 		return ftp;
 
 	}
-	/**
+
+    /**
+     * 处理达梦数据库关键字与字段名称冲突
+     * @param sql
+     * @return
+     */
+    public static String DealDMSQLKey(String sql) {
+        if (SystemConfig.getAppCenterDBType() == DBType.DM) {
+            // 达梦数据库关键字列表，包含Model和其他常见关键字
+            String[] dmKeywords = {"MODEL"};
+
+            for (String keyword : dmKeywords) {
+                // 使用正则表达式匹配关键字，避免误匹配
+                sql = sql.replaceAll("(?i)\\b" + keyword + "\\b", "\"" + keyword + "\"");
+            }
+        }
+        return sql;
+    }
+
+    /**
+     * 处理SQL别名
+     * @param sql
+     * @return
+     */
+    public static String processSqlAlias(String sql) {
+        if (DataType.IsNullOrEmpty(sql)) {
+            return sql;
+        }
+
+        // 处理达梦数据别名规则
+        if(DBType.DM == DBAccess.getAppCenterDBType()){
+            // 使用正则表达式匹配 AS '别名' 的模式，并替换为 AS 别名
+            // 匹配 AS 或 as 后跟单引号包含的别名
+            sql = sql.replaceAll("(?i)\\s+AS\\s+'([^']*)'", " AS $1");
+        }
+
+        return sql;
+    }
+
+    /**
 	 * 操作Word文件
 	 * param Wordpath word文件路径
 	 */

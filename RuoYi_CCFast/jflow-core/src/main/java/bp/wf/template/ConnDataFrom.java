@@ -67,6 +67,10 @@ public enum ConnDataFrom
 	 */
 	CondByFrmDtl(14),
 	/**
+	 * 通用数据源
+	 */
+	GenerDBSrc(50),
+	/**
 	 操作符
 	*/
 	CondOperator(100);

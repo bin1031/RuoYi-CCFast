@@ -157,6 +157,10 @@ public class EnCfg extends EntityNoName
 		map.AddDDLSysEnum("UIRowStyleGlo", 0, "表格数据行风格(应用全局)", true, true);
 		map.AddBoolean("IsEnableDouclickGlo", true, "是否启动双击打开(应用全局)?", true, true);
 
+        map.AddDDLSysEnum("PanelIconSize", 1, "ICON大小", true, true, "PanelIconSize", "@0=小@1=中@2=大");
+
+        map.AddDDLSysEnum("ListDtlShowWay", 0, "表格行展开", true, true, "ListDtlShowWay", "@0=无@1=从表（按配置）@3=简易从表@4=当前行详情");
+
 		map.AddBoolean("IsEnableFocusField", false, "是否启用焦点字段?", true, true);
 		map.AddTBString("FocusField", null, "焦点字段", true, false, 0, 30, 60, true);
 		map.SetHelperAlert("FocusField", "用于显示点击打开的列，比如:Name, Title列.");

@@ -1353,7 +1353,7 @@ public class MapDtlExt extends EntityNoName
 		}
 		else
 		{
-			this.setFEBD(febd.toString());
+			this.setFEBD(febd.getClass().getName());
 		}
 
 

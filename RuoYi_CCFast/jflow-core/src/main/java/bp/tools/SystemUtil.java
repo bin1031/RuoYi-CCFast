@@ -18,25 +18,25 @@ public class SystemUtil {
     public static String GetCityByIp(String addressIp) {
         if (DataType.IsNullOrEmpty(addressIp)) {
             addressIp = ContextHolderUtils.getRequest().getHeader("X-Forwarded-For");
-            Log.DebugWriteInfo("请求头：[X-Forwarded-For]=" + addressIp);
+            // Log.DebugWriteInfo("请求头：[X-Forwarded-For]=" + addressIp);
         }
         if (addressIp == null || addressIp.isEmpty() || "unknown".equalsIgnoreCase(addressIp)) {
             addressIp = ContextHolderUtils.getRequest().getRemoteAddr();
-            Log.DebugWriteInfo("远程地址(RemoteAddr)=" + addressIp);
+            //Log.DebugWriteInfo("远程地址(RemoteAddr)=" + addressIp);
         }
         if ("127.0.0.1".equals(addressIp) || "::1".equals(addressIp)) {
             try {
                 String rstr = HttpClientUtil.doGet("http://httpbin.org/ip");
                 JSONObject json = JSONObject.fromObject(rstr);
                 addressIp = (String) json.get("origin");
-                Log.DebugWriteInfo("查询本地源地址(origin)=" + addressIp);
+                // Log.DebugWriteInfo("查询本地源地址(origin)=" + addressIp);
             } catch (Exception e) {
                 e.printStackTrace();
             }
         }
         String urlString = "http://ip-api.com/json/" + addressIp + "?fields=status,message,country,countryCode,region,regionName,city,lat,lon,timezone,isp,org,as&lang=zh-CN";
 //		String urlString = "http://whois.pconline.com.cn/ipJson.jsp?ip=" + ip + "&json=true";
-        Log.DebugWriteInfo("查询归属地：" + urlString);
+        // Log.DebugWriteInfo("查询归属地：" + urlString);
         return HttpClientUtil.sendGet(urlString, null, "UTF-8");
     }
 

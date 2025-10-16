@@ -9,6 +9,7 @@ import javax.net.ssl.SSLContext;
 import javax.net.ssl.TrustManager;
 import javax.net.ssl.X509TrustManager;
 
+import bp.da.Log;
 import org.apache.http.client.config.CookieSpecs;
 import org.apache.http.client.config.RequestConfig;
 import org.apache.http.config.Registry;
@@ -88,13 +89,13 @@ public class HttpConnectionManager {
             monitorThread.start();
             logger.info("HttpConnectionManager 初始化完成 (SSL 验证已禁用!)");
         } catch (NoSuchAlgorithmException | KeyManagementException e) { // 添加 KeyManagementException 到 catch
-            logger.error("初始化 HttpConnectionManager 失败 (无法配置 SSL 绕过): {}", e.getMessage(), e);
+            Log.DefaultLogWriteLineError("初始化 HttpConnectionManager 失败 (无法配置 SSL 绕过): {}", e.getMessage(), e);
             throw new RuntimeException("无法初始化 HttpConnectionManager", e);
         }
     }
     public static CloseableHttpClient getHttpClient() {
         if (httpClient == null) {
-            logger.error("HttpConnectionManager 未成功初始化，HttpClient 实例为 null!");
+            Log.DefaultLogWriteLineError("HttpConnectionManager 未成功初始化，HttpClient 实例为 null!");
             throw new IllegalStateException("HttpConnectionManager has not been initialized properly.");
         }
         return httpClient;
@@ -117,7 +118,7 @@ public class HttpConnectionManager {
                 logger.debug("HttpClient 已关闭");
             }
         } catch (IOException e) {
-            logger.error("关闭 HttpClient 时出错: {}", e.getMessage(), e);
+            Log.DefaultLogWriteLineError("关闭 HttpClient 时出错: {}", e.getMessage(), e);
         }
         try {
             if (connectionManager != null) {
@@ -125,7 +126,7 @@ public class HttpConnectionManager {
                 logger.debug("PoolingHttpClientConnectionManager 已关闭");
             }
         } catch (Exception e) {
-            logger.error("关闭 PoolingHttpClientConnectionManager 时出错: {}", e.getMessage(), e);
+            Log.DefaultLogWriteLineError("关闭 PoolingHttpClientConnectionManager 时出错: {}", e.getMessage(), e);
         }
         logger.info("HttpConnectionManager 关闭完成");
     }
@@ -156,7 +157,7 @@ public class HttpConnectionManager {
                             connMgr.closeExpiredConnections();
                             connMgr.closeIdleConnections(30, TimeUnit.SECONDS);
                         } catch (Exception e) {
-                            logger.error("闲置连接监控线程运行时出错: {}", e.getMessage(), e);
+                            Log.DefaultLogWriteLineError("闲置连接监控线程运行时出错: {}", e.getMessage(), e);
                         }
                     }
                 }

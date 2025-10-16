@@ -346,22 +346,24 @@ public class WF_Portal extends bp.difference.handler.DirectoryPageBase
 
 		return Json.ToJsonEntityModel(ht);
 	}
-	public final String Login_VerifyState() throws Exception {
-		Cookie cookie = ContextHolderUtils.getCookie(this.getClass().getName() + "_Login_Error");
-		if(cookie == null)
-			return "无需验证";
-		if (DataType.IsNullOrEmpty(cookie.getValue()) == false)
-		{
-			return "err@" + Login_VerifyCode();
-		}
+//	public final String Login_VerifyState() throws Exception {
+//		Cookie cookie = ContextHolderUtils.getCookie(this.getClass().getName() + "_Login_Error");
+//		if(cookie == null)
+//			return "无需验证";
+//		if (DataType.IsNullOrEmpty(cookie.getValue()) == false)
+//		{
+//			return "err@" + Login_VerifyCode();
+//		}
+//
+//		return "无需验证";
+//	}
 
-		return "无需验证";
-	}
-
-	public final String Login_VerifyCode() throws Exception {
-		String userNo = this.GetRequestVal("TB_No");
-
-		return Verify.DrawImage(5, this.toString(), "Login_Error", "VerifyCode", userNo);
+//	public final String Login_VerifyCode() throws Exception {
+//		String userNo = this.GetRequestVal("TB_No");
+//		return Verify.DrawImage(5, this.toString(), "Login_Error", "VerifyCode", userNo);
+//	}
+	public final String get_Login_VerifyCode() throws Exception {
+		return Verify.DrawImage();
 	}
 	private boolean IsCheckCode = true;
 
@@ -385,24 +387,34 @@ public class WF_Portal extends bp.difference.handler.DirectoryPageBase
 			{
 				gotoSystem = "CCFlow";
 			}
-
 			String userNo = this.GetRequestVal("TB_No");
+			if (userNo == null)
+			{
+				userNo = this.GetRequestVal("TB_UserNo");
+			}
+			userNo = userNo.trim();
 			setCurrentUser(userNo);
+
+			//校验验证码
+			String VerifyCode = this.GetRequestVal("VerifyCode");
+			String VerifyCodeKey = this.GetRequestVal("VerifyCodeKey");
+			boolean isVerify= Cache.exeVerifycode(VerifyCodeKey, VerifyCode);
+			//清理验证码缓存
+			Cache.removeVerifycode(VerifyCodeKey);
+            if(!isVerify){
+				return "err@验证码错误";
+			}
+
+
+
+			//判断账号是否锁定
 			Long beenLockSecond=Cache.isBeenLock(userNo);
 			if (beenLockSecond>0)
 			{
 				return "err@账号已被锁定"+beenLockSecond+"秒后解锁";
 			}
-			if (userNo == null)
-			{
-				userNo = this.GetRequestVal("TB_UserNo");
-			}
 
-			userNo = userNo.trim();
-
-
-				///#region 先校验用户名也密码.
-
+			///#region 先校验用户名也密码.
 			String pass = this.GetRequestVal("TB_PW");
 			if (pass == null)
 			{
@@ -474,8 +486,6 @@ public class WF_Portal extends bp.difference.handler.DirectoryPageBase
 			}else{
 				Cache.handleLoginSuccess(userNo);
 			}
-
-
 
 //     		#endregion 先校验用户名也密码.
 			if (DataType.IsNullOrEmpty(userNo) == false && userNo.equals("admin"))
@@ -2239,8 +2249,8 @@ public class WF_Portal extends bp.difference.handler.DirectoryPageBase
 		}
 		///#endregion  2. 根据系统求出模块权限.
 		///#region 3.求出菜单权限.
-		for (Module item : modulesCopy.ToJavaList())
-		{
+//		for (Module item : modulesCopy.ToJavaList())
+//		{
 			for (Menu menu : menus.ToJavaList())
 			{
 				//如果被禁用了.
@@ -2323,7 +2333,7 @@ public class WF_Portal extends bp.difference.handler.DirectoryPageBase
 					}
 				}
 			}
-		}
+//		}
 		///#endregion 3.求出菜单权限.
 		///#region 4.组装数据.
 		DataSet ds = new DataSet();

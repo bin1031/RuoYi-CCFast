@@ -1,7 +1,11 @@
 package bp.tools;
 
 
+import bp.da.Cache;
 import bp.da.DBAccess;
+import bp.da.DataType;
+import bp.da.Log;
+import bp.difference.SystemConfig;
 import org.apache.commons.codec.binary.Base64;
 import bp.difference.ContextHolderUtils;
 import bp.tools.Rand;
@@ -11,10 +15,22 @@ import java.awt.*;
 import java.awt.image.BufferedImage;
 import java.io.ByteArrayOutputStream;
 import java.io.IOException;
+import java.util.Hashtable;
 
 public class Verify
 {
 
+    /**
+     随机码认证
+     param code 生成认证长度
+     */
+    public static String DrawImage() throws Exception {
+        String codeSign =System.currentTimeMillis()+"";
+        String str = Rand.Number(4);
+        Cache.saveVerifycode(codeSign, str);
+        String img= CreateImages(str);
+        return codeSign+img;
+    }
     /**
      随机码认证
 
@@ -98,4 +114,36 @@ public class Verify
         return new Color(ran.nextInt(256), ran.nextInt(256), ran.nextInt(256));
     }
 
+
+    /**
+     * 是否包含指定的敏感词( 敏感词逗号分隔)
+     * type: 敏感词类型
+     *      Command:命令执行
+//     *      Pass:接收或输出内容时敏感词
+     * content: 待检测内容
+     *
+     */
+    public static boolean IsHasSensitiveWords(String type,String  content) {
+        if(DataType.IsNullOrEmpty( content))
+             return false;
+        if(type.equals("Command")){
+            String[] sensitiveWords = SystemConfig.getCommandSensitiveWords().split(",");
+            for (String sensitiveWord : sensitiveWords) {
+                if(content.contains(sensitiveWord)){
+                    Log.DefaultLogWriteLineError(type+"包含敏感词:"+sensitiveWord);
+                    throw new RuntimeException(type+"包含敏感词:"+sensitiveWord);
+                }
+            }
+        }
+//        if(type.equals("Pass")){
+//            String[] sensitiveWords = SystemConfig.getPassSensitiveWords().split(",");
+//            for (String sensitiveWord : sensitiveWords) {
+//                if(content.contains(sensitiveWord)){
+//                    Log.DefaultLogWriteLineError(type+"包含敏感词:"+sensitiveWord);
+//                    throw new RuntimeException(type+"包含敏感词:"+sensitiveWord);
+//                }
+//            }
+//        }
+       return false;
+    }
 }

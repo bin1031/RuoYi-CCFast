@@ -115,7 +115,7 @@ public class DBAccess {
 			case KingBaseR6:
 			case KingBaseR8:
 			case GBASE8CByOracle:
-				sql = "SELECT DATA_TYPE as FTYPE FROM all_tab_columns WHERE table_name = upper('" + tableName + "' AND UPPER(COLUMN_NAME)='" + colName.toUpperCase() + "')";
+                sql = "SELECT DATA_TYPE as FTYPE FROM all_tab_columns WHERE table_name = upper('" + tableName + "') AND UPPER(COLUMN_NAME)='" + colName.toUpperCase() + "'";
 				break;
 			case MySQL:
 				sql = "SELECT DATA_TYPE FTYPE FROM information_schema.columns WHERE table_name='" + tableName + "' AND column_name='"+colName+"' and TABLE_SCHEMA='" + sfdbsrc.GetTableSchema() + "'";
@@ -1802,6 +1802,8 @@ public class DBAccess {
 		Statement stmt = null;
 		NamedParameterStatement pstmt = null;
 		try {
+            sql = bp.wf.Glo.DealDMSQLKey(sql);
+            sql = bp.wf.Glo.processSqlAlias(sql);
 			conn = DBAccess.getGetAppCenterDBConn_Oracle();
 			int i = 0;
 			if (null != paras && paras.size() > 0) {
@@ -2760,7 +2762,6 @@ public class DBAccess {
 			}
 		}
 	}
-
 	/**
 	 * RunSQLReturnTable_200705_DM
 	 *
@@ -2778,6 +2779,8 @@ public class DBAccess {
 			sql = sql.replace("WHERE", "");
 		}
 		try {
+            sql = bp.wf.Glo.DealDMSQLKey(sql);
+            sql = bp.wf.Glo.processSqlAlias(sql);
 			conn = DBAccess.getGetAppCenterDBConn_Oracle();
 
 			DataTable oratb = new DataTable("otb");
@@ -3927,7 +3930,6 @@ public class DBAccess {
 		String sql = "";
 		switch (SystemConfig.getAppCenterDBType()) {
 			case Oracle:
-			case DM:
 				//判断是否有索引
 				sql="SELECT index_name FROM user_indexes WHERE table_name = '"+table+"';";
 				DataTable dt = DBAccess.RunSQLReturnTable(sql);
@@ -3937,6 +3939,9 @@ public class DBAccess {
 				}
 				sql = "ALTER TABLE " + table + " MODIFY (" + fieldName + "  BIGINT)";
 				break;
+            case DM:
+                sql = "ALTER TABLE " + table + " MODIFY (" + fieldName + "  BIGINT)";
+                break;
 			case MSSQL:
 			case GBASE8CByOracle:
 				//判断是否有索引

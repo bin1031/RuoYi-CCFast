@@ -10,6 +10,7 @@ import bp.difference.ContextHolderUtils;
 import bp.difference.SystemConfig;
 import bp.en.*;
 import bp.tools.ConvertTools;
+import bp.tools.Rand;
 import org.redisson.api.RedissonClient;
 import org.redisson.api.RMapCache;
 import org.slf4j.Logger;
@@ -36,12 +37,14 @@ public class Cache  implements Serializable {
     private static String mapCacheKey = SystemConfig.getRedisCacheKey("MapCache");
     private static final String tsMapCacheKey = SystemConfig.getRedisCacheKey("MapCacheTS");
     private static final String userLockKey = SystemConfig.getRedisCacheKey("UserLock");
+    private static final String verifycodeKey = SystemConfig.getRedisCacheKey("verifycode");
 
     // 记录失败次数
     private static Hashtable failRecord = new Hashtable();
     // 记录锁定用户
     private static Hashtable lockTable = new Hashtable();
-
+    //记录验证码
+    private static Hashtable verifycode = new Hashtable();
 
     //定义redis
     private static RMapCache<Object,Object> _BS_Cache_Redis;
@@ -53,7 +56,8 @@ public class Cache  implements Serializable {
     private static RMapCache<String, java.util.Map<String, Object>> _Map_CacheTS_Redis;
     //#存储登录密码错误次数信息
     private static RMapCache<String, Object> _UserLock_Redis;
-
+    //#存储验证码
+    private static RMapCache<String, Object> _verifycode_Redis;
     //不启用redis的存储
     private static Hashtable<String, Object> _BS_Cache = new Hashtable<>();
     private static Hashtable<String, Object> _Bill_Cache = new Hashtable<>();
@@ -73,6 +77,7 @@ public class Cache  implements Serializable {
             getMap_Cache_Redis().clear();
             getMapCacheRedsTS().clear();
             getUserLockRedis().clear();
+            getVerifyCodeRedis().clear();
             return;
         }
         if (_BS_Cache != null) {
@@ -107,6 +112,7 @@ public class Cache  implements Serializable {
             getMap_Cache_Redis().remove(enName);
             getMapCacheRedsTS().remove(enName);
             getUserLockRedis().clear();
+            getVerifyCodeRedis().clear();
             return;
         }
         if (_BS_Cache != null) {
@@ -255,6 +261,11 @@ public class Cache  implements Serializable {
         if (SystemConfig.getRedisIsEnable())
             _UserLock_Redis =redisson.getMapCache(userLockKey);
         return _UserLock_Redis;
+    }
+    public static RMapCache<String, Object> getVerifyCodeRedis() {
+        if (SystemConfig.getRedisIsEnable())
+            _verifycode_Redis =redisson.getMapCache(verifycodeKey);
+        return _verifycode_Redis;
     }
 
     public static SQLCache GetSQL(String clName) {
@@ -828,5 +839,43 @@ public class Cache  implements Serializable {
         long timestamp = System.currentTimeMillis();
         long seconds = timestamp / 1000;
         return seconds;
+    }
+    //记录验证码
+    public static void saveVerifycode(String codeSign,String codeValue) throws Exception {
+        if (SystemConfig.getRedisIsEnable()) {
+            getVerifyCodeRedis().put(codeSign, codeValue.toLowerCase());
+        }else{
+            verifycode.put(codeSign, codeValue.toLowerCase());
+        }
+    }
+    //校验验证码是否正确
+    public static boolean exeVerifycode(String codeSign,String codeValue ) throws Exception {
+        //如果为空，则不处理。只有账号，密码错误过一次才会有验证码并验证
+        if (DataType.IsNullOrEmpty(codeSign) && DataType.IsNullOrEmpty(codeValue)) {
+            return true;
+        }
+        if (SystemConfig.getRedisIsEnable()) {
+            if(getVerifyCodeRedis().containsKey(codeSign)){
+                boolean isEqual = getVerifyCodeRedis().get(codeSign).toString().equals(codeValue.toLowerCase());
+                return isEqual;
+            }
+        }else{
+            if(verifycode.containsKey(codeSign)){
+                boolean isEqual = verifycode.get(codeSign).toString().equals(codeValue.toLowerCase());
+                return isEqual;
+            }
+        }
+        return false;
+    }
+    //清除缓存验证码
+    public static void removeVerifycode(String codeSign) throws Exception {
+        if (DataType.IsNullOrEmpty(codeSign)) {
+            return;
+        }
+        if (SystemConfig.getRedisIsEnable() ) {
+            getVerifyCodeRedis().remove(codeSign);
+        }else {
+            verifycode.remove(codeSign);
+        }
     }
 }

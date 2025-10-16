@@ -899,13 +899,13 @@ public class WF_Comm extends bp.difference.handler.DirectoryPageBase
 					if (paramInfo.getName().equals("float"))
 						myparas[idx] = Float.parseFloat(val);
 					if (paramInfo.getName().equals("double"))
-						myparas[idx] = Double.parseDouble(val);
+						myparas[idx] = bp.difference.context.XSSSafeDoubleParser.parse(val);
 					if (paramInfo.getName().equals("int"))
 						myparas[idx] = Integer.parseInt(val);
 					if (paramInfo.getName().equals("long"))
 						myparas[idx] = Long.parseLong(val);
 					if (paramInfo.getName().equals("java.math.BigDecimal"))
-						myparas[idx] = new BigDecimal(Double.parseDouble(val));
+						myparas[idx] = new BigDecimal(bp.difference.context.XSSSafeDoubleParser.parse(val));
 					if (paramInfo.getName().equals("boolean"))
 					{
 						if (str[idx].toLowerCase().equals("true") || str[idx].equals("1"))
@@ -1245,7 +1245,7 @@ public class WF_Comm extends bp.difference.handler.DirectoryPageBase
 					}
 					if (paramInfo.getSimpleName().equals("Double"))
 					{
-						myparas[idx] = Double.parseDouble(str[idx]);
+						myparas[idx] = bp.difference.context.XSSSafeDoubleParser.parse(str[idx]);
 					}
 					if (paramInfo.getSimpleName().equals("Int32"))
 					{
@@ -1257,7 +1257,7 @@ public class WF_Comm extends bp.difference.handler.DirectoryPageBase
 					}
 					if (paramInfo.getSimpleName().equals("Decimal"))
 					{
-						myparas[idx] = new BigDecimal(Double.parseDouble(str[idx]));
+						myparas[idx] = new BigDecimal(bp.difference.context.XSSSafeDoubleParser.parse(str[idx]));
 					}
 					if (paramInfo.getSimpleName().equals("Boolean"))
 					{
@@ -2862,7 +2862,7 @@ aaa	 @return
 						isFirst = false;
 					}
 					qo.addLeftBracket();
-					qo.AddWhere(attr.getField(), Double.parseDouble(val));
+					qo.AddWhere(attr.getField(), bp.difference.context.XSSSafeDoubleParser.parse(val));
 					qo.addRightBracket();
 					break;
 				case DataType.AppInt:

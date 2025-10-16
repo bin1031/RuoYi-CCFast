@@ -3258,7 +3258,7 @@ public class Dev2Interface {
         Node nd = new Node(gwf.getNodeID());
 
         //判断流程实例的节点和当前节点是否相同
-        if (gwf.getTodoEmps().contains(WebUser.getNo() + ",") == false) {
+        if (gwf.getTodoEmps().contains(WebUser.getNo() + ",") == false || nd.getHisRunModel() == RunModel.FL) {
             if (Flow_IsCanDoCurrentWork(gwf.getWorkID(), WebUser.getNo()) == false) {
                 throw new RuntimeException("@当前工作处于{" + gwf.getNodeName() + "}节点,您({" + WebUser.getName() + "})没有处理权限.");
             }
@@ -15059,8 +15059,12 @@ public class Dev2Interface {
         // 判断连接线
         Directions dirs = new Directions();
         dirs.Retrieve(DirectionAttr.Node, node.getNodeID(), "Idx");
-        DealPreplaceWoker(nodes, dirs, node, WorkID, FlowNo);
-        //nodes = NodeSend_GenerNextStepNode_Ext(node, nodes, FlowNo, WorkID);
+        GERpt rptGe = node.getHisFlow().getHisGERpt();
+        rptGe.setOID(WorkID);
+        rptGe.Retrieve();
+        WebUserCopy _webUserCopy = new WebUserCopy();
+        _webUserCopy.LoadWebUser();
+        DealPreplaceWoker(nodes, dirs, node, WorkID, FlowNo,rptGe,_webUserCopy);
         return nodes;
     }
 
@@ -15074,7 +15078,7 @@ public class Dev2Interface {
      * @param flowNo
      * @throws Exception
      */
-    public static void DealPreplaceWoker(Nodes nodes, Directions dirs, Node currentNode, long workid, String flowNo) throws Exception {
+    public static void DealPreplaceWoker(Nodes nodes, Directions dirs, Node currentNode, long workid, String flowNo,GERpt geRpt,WebUserCopy _webUserCopy) throws Exception {
         int dirSize = dirs.size();
         if (dirSize == 1) {
             //一个连接线
@@ -15086,46 +15090,47 @@ public class Dev2Interface {
             Directions ds = new Directions();
             ds.Retrieve(DirectionAttr.Node, nd.getNodeID(), "Idx");
             if (!ds.isEmpty()) {
-                DealPreplaceWoker(nodes, ds, nd, workid, flowNo);
+                DealPreplaceWoker(nodes, ds, nd, workid, flowNo,geRpt,_webUserCopy);
             }
         } else {
             //多个连接线
             //判断方向条件
-            Conds conds = new Conds();
-            conds.Retrieve(CondAttr.FK_Node, currentNode.getNodeID(), CondAttr.CondType, CondType.Dir.getValue(), CondAttr.Idx);
-            if (conds.size() != (dirSize - 1)) {
-                throw new Exception("节点[" + currentNode.getNodeID() + "," + currentNode.getName() + "]的连接线有[" + dirSize + "]个，方向条件至少设置[" + (dirSize - 1) + "]个");
-            }
-            Node condTrue = null; // 符合方向条件的节点
-            for (Cond cond : conds.ToJavaList()) {
-                if (cond.isPassed()) {
-                    condTrue = new Node(cond.getToNodeID());
-                    break;
+            Directions dirs0Cond = new Directions();
+            for (Direction dir : dirs.ToJavaList()){
+                //查询出来他的条件.
+                Conds conds = new Conds();
+                conds.Retrieve(CondAttr.FK_Node, currentNode.getNodeID(), CondAttr.ToNodeID, dir.getToNode(), CondAttr.CondType, CondType.Dir.getValue(), CondAttr.Idx);
+                //可以到达的节点.
+                if (conds.size() == 0)
+                {
+                    dirs0Cond.AddEntity(dir); //把他加入到里面.
+                    continue;
                 }
-            }
-            // 不符合方向条件，去找没有设置方向条件的节点
-            for (Direction dir : dirs.ToJavaList()) {
-                //判断方向条件
-                Conds findNullConds = new Conds();
-                findNullConds.Retrieve(CondAttr.FK_Node, currentNode.getNodeID(), CondAttr.ToNodeID, dir.getToNode(), CondAttr.CondType, CondType.Dir.getValue(), CondAttr.Idx);
-                if (findNullConds.isEmpty()) {
-                    condTrue = new Node(dir.getToNode());
-                    break;
+                if (conds.GenerResult(geRpt, _webUserCopy,currentNode) == true)
+                {
+                    dirs0Cond.AddEntity(dir); //把他加入到里面.
+                    continue;
                 }
             }
 
-            //确实没有找到符合方向条件的节点
-            if (condTrue == null) {
-                throw new Exception("没有找到符合方向条件的节点");
+            if (dirs0Cond.size() == 0)
+            {
+                throw new RuntimeException("err@流程设计错误:[" + currentNode.getNodeID() + "," + currentNode.getName() + "]到达的节点，所有的条件都不成立.");
             }
 
+            if (dirs0Cond.size() != 1)
+            {
+                throw new RuntimeException("err@流程设计错误:当前节点[" + currentNode.getName() + "]的到达的节点，超过1个节点，没有设置方向条件.");
+            }
+            int toNodeID = dirs0Cond.get(0).GetValIntByKey(DirectionAttr.ToNode);
+            Node condTrue = new Node(toNodeID);
             if (condTrue.getHisDeliveryWay() == DeliveryWay.PreplaceWokerFree || condTrue.getHisDeliveryWay() == DeliveryWay.PreplaceWokerFix) {
                 nodes.add(condTrue);
             }
             Directions ds = new Directions();
             ds.Retrieve(DirectionAttr.Node, condTrue.getNodeID(), "Idx");
             if (!ds.isEmpty()) {
-                DealPreplaceWoker(nodes, ds, condTrue, workid, flowNo);
+                DealPreplaceWoker(nodes, ds, condTrue, workid, flowNo,geRpt,_webUserCopy);
             }
         }
     }
