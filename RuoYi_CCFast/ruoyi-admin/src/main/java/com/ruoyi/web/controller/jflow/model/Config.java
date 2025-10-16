@@ -1,5 +1,9 @@
 package com.ruoyi.web.controller.jflow.model;
 
+import cn.jflow.boot.model.Document;
+import cn.jflow.boot.model.DocumentType;
+import cn.jflow.boot.model.EditConfig;
+
 public class Config {
 
     // 文档配置项目

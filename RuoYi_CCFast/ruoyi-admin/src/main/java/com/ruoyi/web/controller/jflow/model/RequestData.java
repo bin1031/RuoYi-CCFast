@@ -1,4 +1,4 @@
-package com.ruoyi.web.controller.jflow.model;
+package cn.jflow.boot.model;
 
 public class RequestData {
     private String token ;

@@ -1,8 +1,9 @@
-package com.ruoyi.web.controller.jflow.model;
+package cn.jflow.boot.model;
 
 import lombok.Data;
 
 import java.util.HashMap;
+import java.util.List;
 
 @Data
 public class EditConfig {
@@ -34,7 +35,7 @@ public class EditConfig {
     }
 
     // 文档操作用户
-    private User user;
+    private EditConfig.User user;
     public enum Mode {
         edit,
         view

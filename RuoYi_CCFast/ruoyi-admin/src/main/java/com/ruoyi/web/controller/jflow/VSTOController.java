@@ -2,27 +2,37 @@ package com.ruoyi.web.controller.jflow;
 
 import bp.ccbill.GenerBill;
 import bp.da.*;
+import bp.difference.ContextHolderUtils;
 import bp.difference.RefObject;
 import bp.difference.SystemConfig;
 import bp.difference.handler.CommonFileUtils;
 import bp.difference.handler.HttpHandlerBase;
 import bp.en.*;
-import bp.sys.CCFormAPI;
+import bp.en.Map;
 import bp.sys.*;
-import bp.tools.*;
-import bp.web.WebUser;
+import bp.tools.Json;
+import bp.tools.StringUtils;
+import bp.web.*;
+import bp.sys.CCFormAPI;
+import bp.tools.AesEncodeUtil;
+import bp.tools.FtpUtil;
 import bp.wf.*;
 import bp.wf.httphandler.CCMobile_MyFlow;
 import bp.wf.httphandler.HttpHandlerGlo;
 import bp.wf.httphandler.WF_Comm;
 import bp.wf.httphandler.WF_WorkOpt;
+import bp.wf.template.*;
 import bp.wf.template.frm.MapFrmExcel;
 import bp.wf.template.frm.MapFrmWord;
 import bp.wf.template.frm.PrintFileType;
-import com.ruoyi.web.controller.jflow.model.RequestData;
-import org.springframework.web.bind.annotation.RequestBody;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import cn.jflow.boot.model.RequestData;
+import com.google.gson.Gson;
+import io.reactivex.rxjava3.core.Single;
+import io.swagger.annotations.Api;
+import io.swagger.annotations.ApiOperation;
+import org.apache.http.client.methods.HttpGet;
+import org.apache.http.client.methods.HttpPost;
+import org.springframework.web.bind.annotation.*;
 import org.springframework.web.multipart.MultipartFile;
 import org.springframework.web.multipart.MultipartHttpServletRequest;
 
@@ -34,7 +44,7 @@ import java.util.*;
 import java.util.concurrent.locks.Lock;
 import java.util.concurrent.locks.ReentrantLock;
 import java.util.stream.Collectors;
-
+import bp.tools.EncHelper;
 import static bp.wf.Dev2Interface.Port_GenerToken;
 
 @RestController
@@ -103,7 +113,7 @@ public class VSTOController extends HttpHandlerBase {
         }
         catch (Exception ex)
         {
-            Log.DebugWriteException(ex);
+            bp.da.Log.DebugWriteException(ex);
             return Return_Info(500, "失败", ex.getMessage());
         }
     }
@@ -124,7 +134,7 @@ public class VSTOController extends HttpHandlerBase {
         }
         catch (Exception ex)
         {
-            Log.DebugWriteException(ex);
+            bp.da.Log.DebugWriteException(ex);
             return Return_Info(500, "失败", ex.getMessage());
         }
     }
@@ -151,7 +161,7 @@ public class VSTOController extends HttpHandlerBase {
         }
         catch (Exception ex)
         {
-            Log.DebugWriteException(ex);
+            bp.da.Log.DebugWriteException(ex);
             return Return_Info(500, "失败", ex.getMessage());
         }
     }
@@ -176,7 +186,7 @@ public class VSTOController extends HttpHandlerBase {
             {
                 return Return_Info(500, "参数不能为空", null);
             }
-            Dev2Interface.Port_LoginByToken(token);
+            bp.wf.Dev2Interface.Port_LoginByToken(token);
             Node nd = new Node(nodeID);
             Work wk = nd.getHisWork();
             wk.setOID(workId);
@@ -209,7 +219,7 @@ public class VSTOController extends HttpHandlerBase {
         }
         catch (Exception ex)
         {
-            Log.DebugWriteException(ex);
+            bp.da.Log.DebugWriteException(ex);
             return Return_Info(500, ex.getMessage(), null);
         }finally {
             lock.unlock(); // 加锁
@@ -256,7 +266,7 @@ public class VSTOController extends HttpHandlerBase {
         }
         catch (Exception ex)
         {
-            Log.DebugWriteException(ex);
+            bp.da.Log.DebugWriteException(ex);
             return Return_Info(500, "失败", ex.getMessage());
         }
     }
@@ -275,7 +285,7 @@ public class VSTOController extends HttpHandlerBase {
             GenerWorkFlow gwf = new GenerWorkFlow(workID);
 
             //是否可以查看
-            if (Dev2Interface.Flow_IsCanViewTruck(gwf.getFlowNo(), workID, WebUser.getNo()) == false)
+            if (bp.wf.Dev2Interface.Flow_IsCanViewTruck(gwf.getFlowNo(), workID, WebUser.getNo()) == false)
             {
                 String msg = "err@您无权查看该工作,";
                 msg += "\t\n如下情况可以查看该工作.";
@@ -289,14 +299,14 @@ public class VSTOController extends HttpHandlerBase {
             }
 
             //是否可以操作
-            if (Dev2Interface.Flow_IsCanDoCurrentWork(workID, WebUser.getNo()) == false)
+            if (bp.wf.Dev2Interface.Flow_IsCanDoCurrentWork(workID, WebUser.getNo()) == false)
             {
                 String msg = "err@您无权处理该工作.";
                 throw new Exception(msg);
             }
 
             //是否已经有了模板文件
-            if (Dev2Interface.Flow_IsHaveDocFile(workID+"") == false)
+            if (bp.wf.Dev2Interface.Flow_IsHaveDocFile(workID+"") == false)
             {
                 String msg = "err@没有上传公文模板，请您上传模板后重试.";
                 throw new Exception(msg);
@@ -305,7 +315,7 @@ public class VSTOController extends HttpHandlerBase {
         }
         catch (Exception ex)
         {
-            Log.DebugWriteException(ex);
+            bp.da.Log.DebugWriteException(ex);
             return Return_Info(500, "失败", ex.getMessage());
         }
     }
@@ -332,7 +342,7 @@ public class VSTOController extends HttpHandlerBase {
         {
             //生成文件流
             byte[] bytes = null;
-            Dev2Interface.Port_LoginByToken(token);
+            bp.wf.Dev2Interface.Port_LoginByToken(token);
 
             if (DataType.IsNullOrEmpty(frmAttachmentMyPk))
             {
@@ -370,7 +380,8 @@ public class VSTOController extends HttpHandlerBase {
                     if (file.exists() )
                         file.delete();
 
-                    EncHelper.decryptDES(frmAttachmentDB.getFileFullName(), temFilePath);
+//                    EncHelper.decryptDES(frmAttachmentDB.getFileFullName(), temFilePath);
+                    AesEncodeUtil.decryptFile(frmAttachmentDB.getFileFullName(), temFilePath);
                 }
                 else
                 {
@@ -385,7 +396,8 @@ public class VSTOController extends HttpHandlerBase {
                 temFilePath = orignalFile + ".temp";
                 if (fileEncrypt == true && isEncrypt == true)
                 {
-                    EncHelper.decryptDES(orignalFile, temFilePath);
+//                    EncHelper.decryptDES(orignalFile, temFilePath);
+                    AesEncodeUtil.decryptFile(orignalFile, temFilePath);
                     //将下载的临时文件删除掉
                     File file=new File(orignalFile);
                     if (file.exists() )
@@ -404,7 +416,8 @@ public class VSTOController extends HttpHandlerBase {
                     temFilePath = orignalFile + ".temp";
 
                     //根据初试源文件生成解密后的文件
-                    EncHelper.decryptDES(orignalFile, temFilePath);
+//                    EncHelper.decryptDES(orignalFile, temFilePath);
+                    AesEncodeUtil.decryptFile(orignalFile, temFilePath);
                     File file=new File(orignalFile);
                     if (file.exists() )
                         file.delete();
@@ -431,7 +444,7 @@ public class VSTOController extends HttpHandlerBase {
         }
         catch (Exception ex)
         {
-            Log.DebugWriteException(ex);
+            bp.da.Log.DebugWriteException(ex);
             return Return_Info(500, ex.getMessage(), null);
         }finally {
             lock.unlock(); // 确保在 finally 块中解锁
@@ -451,12 +464,12 @@ public class VSTOController extends HttpHandlerBase {
     {
         try
         {
-            Dev2Interface.Port_LoginByToken(token);
+            bp.wf.Dev2Interface.Port_LoginByToken(token);
             MapData md = new MapData(frmID);
             FrmAttachments aths = new FrmAttachments(frmID);
             if (aths.size() == 0)
             {
-                CCFormAPI.CreateOrSaveAthMulti(md.getNo(), "Ath", "附件");
+                bp.sys.CCFormAPI.CreateOrSaveAthMulti(md.getNo(), "Ath", "附件");
                 aths = new FrmAttachments(frmID);
             }
             FrmAttachment ath = (FrmAttachment) aths.get(0);
@@ -500,7 +513,7 @@ public class VSTOController extends HttpHandlerBase {
         }
         catch (Exception ex)
         {
-            Log.DebugWriteException(ex);
+            bp.da.Log.DebugWriteException(ex);
             return Return_Info(500, ex.getMessage(), null);
         }
 
@@ -564,7 +577,7 @@ public class VSTOController extends HttpHandlerBase {
         }
         catch (Exception ex)
         {
-            Log.DebugWriteException(ex);
+            bp.da.Log.DebugWriteException(ex);
             return Return_Info(500, ex.getMessage(), null);
         }
     }
@@ -580,7 +593,7 @@ public class VSTOController extends HttpHandlerBase {
     public Object GenerDBForVSTOExcelFrmModel(String token, String frmID, String pkValue, String atParas)
     {
         //让他登录.
-        Dev2Interface.Port_LoginByToken(token);
+        bp.wf.Dev2Interface.Port_LoginByToken(token);
 
         //解析这个表单.
         try
@@ -591,7 +604,7 @@ public class VSTOController extends HttpHandlerBase {
         }
         catch (Exception ex)
         {
-            Log.DebugWriteException(ex);
+            bp.da.Log.DebugWriteException(ex);
             return Return_Info(500, ex.getMessage(), null);
         }
     }
@@ -610,7 +623,7 @@ public class VSTOController extends HttpHandlerBase {
                 return Return_Info(500, "参数不能为空", null);
 
             DataSet dsDtlsNew=Json.ToDataSet(requestData.getData());
-            Dev2Interface.Port_LoginByToken(requestData.getToken()); //登录.
+            bp.wf.Dev2Interface.Port_LoginByToken(requestData.getToken()); //登录.
 //         #endregion 1.参数登录检查.
 
             MapDtls dtls = new MapDtls(requestData.getFrmID());
@@ -675,7 +688,7 @@ public class VSTOController extends HttpHandlerBase {
         }
         catch (Exception ex)
         {
-            Log.DebugWriteException(ex);
+            bp.da.Log.DebugWriteException(ex);
             return Return_Info(500, ex.getMessage(), null);
         }
 
@@ -687,7 +700,7 @@ public class VSTOController extends HttpHandlerBase {
     {
         try
         {
-            Dev2Interface.Port_LoginByToken(token);
+            bp.wf.Dev2Interface.Port_LoginByToken(token);
             RefObject<byte[]> bytes = new RefObject<>(null);
             MapData md = new MapData(frmID);
 
@@ -706,7 +719,7 @@ public class VSTOController extends HttpHandlerBase {
         }
         catch (Exception ex)
         {
-            Log.DebugWriteException(ex);
+            bp.da.Log.DebugWriteException(ex);
             return Return_Info(500, ex.getMessage(), "");
         }
     }
@@ -723,7 +736,7 @@ public class VSTOController extends HttpHandlerBase {
     {
         try
         {
-            Dev2Interface.Port_LoginByToken(token);
+            bp.wf.Dev2Interface.Port_LoginByToken(token);
             RefObject<byte[]> bytes = new RefObject<>(null);
             MapData md = new MapData(frmID);
 
@@ -743,7 +756,7 @@ public class VSTOController extends HttpHandlerBase {
         }
         catch (Exception ex)
         {
-            Log.DebugWriteException(ex);
+            bp.da.Log.DebugWriteException(ex);
             return Return_Info(500, ex.getMessage(), "");
         }
     }
@@ -759,7 +772,7 @@ public class VSTOController extends HttpHandlerBase {
     public Object Frm_FileSave(String token, String frmID, int workID, String AppID) throws Exception {
         try
         {
-            Dev2Interface.Port_LoginByToken(token);
+            bp.wf.Dev2Interface.Port_LoginByToken(token);
             HttpServletRequest request = getRequest();
             String contentType = request.getContentType();
             if (contentType == null || contentType.indexOf("multipart/form-data") == -1) {
@@ -784,7 +797,7 @@ public class VSTOController extends HttpHandlerBase {
         }
         catch (Exception ex)
         {
-            Log.DebugWriteException(ex);
+            bp.da.Log.DebugWriteException(ex);
             return Return_Info(500, ex.getMessage(), null);
         }
     }
@@ -801,9 +814,9 @@ public class VSTOController extends HttpHandlerBase {
         try
         {
             //执行登录.
-            Dev2Interface.Port_LoginByToken(token);
+            bp.wf.Dev2Interface.Port_LoginByToken(token);
 
-            Hashtable ht = Json.JsonToHashtable(requestData.getData());
+            Hashtable ht = bp.tools.Json.JsonToHashtable(requestData.getData());
             Enumeration<String> keys = ht.keys();
 //         #region 求主表的主键类型.
             String pkType = null;
@@ -894,7 +907,7 @@ public class VSTOController extends HttpHandlerBase {
         }
         catch (Exception ex)
         {
-            Log.DebugWriteException(ex);
+            bp.da.Log.DebugWriteException(ex);
             return Return_Info(500, "执行失败", ex.getMessage());
         }
     }
@@ -910,7 +923,7 @@ public class VSTOController extends HttpHandlerBase {
     public Object Frm_InitFrmDataSet(String token, String frmID, String pkVal, String atParas)
     {
         //让他登录.
-        Dev2Interface.Port_LoginByToken(token);
+        bp.wf.Dev2Interface.Port_LoginByToken(token);
 
         //解析这个表单.
         try
@@ -920,7 +933,7 @@ public class VSTOController extends HttpHandlerBase {
         }
         catch (Exception ex)
         {
-            Log.DefaultLogWriteLineError(ex.getMessage(),ex);
+            bp.da.Log.DefaultLogWriteLineError(ex.getMessage(),ex);
             return Return_Info(500, ex.getMessage(), null);
         }
     }
@@ -935,7 +948,7 @@ public class VSTOController extends HttpHandlerBase {
         }
         catch (Exception ex)
         {
-            Log.DebugWriteException(ex);
+            bp.da.Log.DebugWriteException(ex);
             return Return_Info(500, "执行失败:" + ex.getMessage(), ex.getMessage());
         }
     }
@@ -950,7 +963,7 @@ public class VSTOController extends HttpHandlerBase {
     {
         try
         {
-            Dev2Interface.Port_LoginByToken(token);
+            bp.wf.Dev2Interface.Port_LoginByToken(token);
 
             MapData md;
             //如果是一个实体类.
@@ -973,7 +986,7 @@ public class VSTOController extends HttpHandlerBase {
         }
         catch (Exception ex)
         {
-            Log.DebugWriteException(ex);
+            bp.da.Log.DebugWriteException(ex);
             return Return_Info(500, "获得Excel模板文件时出现异常，调用接口[GenerTemplateFile]\n" + ex.getMessage(), "");
         }
     }
@@ -990,7 +1003,7 @@ public class VSTOController extends HttpHandlerBase {
     {
         try
         {
-            Dev2Interface.Port_LoginByToken(token);
+            bp.wf.Dev2Interface.Port_LoginByToken(token);
 
             RefObject<byte[]> bytes = null;
             MapData md;
@@ -1025,7 +1038,7 @@ public class VSTOController extends HttpHandlerBase {
         }
         catch (Exception ex)
         {
-            Log.DebugWriteException(ex);
+            bp.da.Log.DebugWriteException(ex);
             return Return_Info(500, ex.getMessage(), "");
         }
     }
@@ -1042,12 +1055,12 @@ public class VSTOController extends HttpHandlerBase {
         {
             List<String> arrayList =new ArrayList<String>();
             arrayList.add(name);
-            String json = CCFormAPI.GenerDataTypeByCHName(arrayList);
+            String json = bp.sys.CCFormAPI.GenerDataTypeByCHName(arrayList);
             return Return_Info(200, "成功", json);
         }
         catch (Exception ex)
         {
-            Log.DebugWriteException(ex);
+            bp.da.Log.DebugWriteException(ex);
             return Return_Info(500, ex.getMessage(), null);
         }
     }
@@ -1058,12 +1071,12 @@ public class VSTOController extends HttpHandlerBase {
         {
             //Dev2Interface.Port_LoginByToken(token);
             //此处为字段中文转拼音，设置为最大20个字符，edited by liuxc,2017-9-25
-            String str = CCFormAPI.ParseStringToPinyinField(name, flag, true, 20);
+            String str = bp.sys.CCFormAPI.ParseStringToPinyinField(name, flag, true, 20);
             return Return_Info(200, "成功", str);
         }
         catch (Exception ex)
         {
-            Log.DebugWriteException(ex);
+            bp.da.Log.DebugWriteException(ex);
             return Return_Info(500, ex.getMessage(), null);
         }
     }
@@ -1078,7 +1091,7 @@ public class VSTOController extends HttpHandlerBase {
     {
         try
         {
-            Dev2Interface.Port_LoginByToken(token);
+            bp.wf.Dev2Interface.Port_LoginByToken(token);
             MapData md;
             //如果是一个实体类.
             if (frmID.contains("BP."))
@@ -1103,7 +1116,7 @@ public class VSTOController extends HttpHandlerBase {
         }
         catch (Exception ex)
         {
-            Log.DebugWriteException(ex);
+            bp.da.Log.DebugWriteException(ex);
             return Return_Info(500, "获得Excel模板文件时出现异常，调用接口[GenerTemplateFile]\n" + ex.getMessage(), "");
         }
     }
@@ -1117,7 +1130,7 @@ public class VSTOController extends HttpHandlerBase {
     {
         try
         {
-            Dev2Interface.Port_LoginByToken(token);
+            bp.wf.Dev2Interface.Port_LoginByToken(token);
 
             Hashtable ht = new Hashtable();
             ht.put("No", WebUser.getNo());
@@ -1127,12 +1140,12 @@ public class VSTOController extends HttpHandlerBase {
             ht.put("OrgNo", WebUser.getOrgNo());
             ht.put("OrgName", WebUser.getOrgName());
 
-            String json = Json.ToJson(ht);
+            String json = bp.tools.Json.ToJson(ht);
             return Return_Info(200, "成功", json);
         }
         catch (Exception ex)
         {
-            Log.DebugWriteException(ex);
+            bp.da.Log.DebugWriteException(ex);
             return Return_Info(500, ex.getMessage(), null);
         }
     }
@@ -1150,7 +1163,7 @@ public class VSTOController extends HttpHandlerBase {
         }
         catch (Exception ex)
         {
-            Log.DebugWriteException(ex);
+            bp.da.Log.DebugWriteException(ex);
             return Return_Info(500, ex.getMessage(), null);
         }
     }
@@ -1159,7 +1172,7 @@ public class VSTOController extends HttpHandlerBase {
     {
         try
         {
-            Dev2Interface.Port_LoginByToken(token);
+            bp.wf.Dev2Interface.Port_LoginByToken(token);
             Entities ens = ClassFactory.GetEns(ensName);
             if (ens == null)
                 throw new Exception("类 ensName=[" + ensName + "]拼写不正确,或者不存在.");
@@ -1171,7 +1184,7 @@ public class VSTOController extends HttpHandlerBase {
         }
         catch (Exception ex)
         {
-            Log.DebugWriteException(ex);
+            bp.da.Log.DebugWriteException(ex);
             return Return_Info(500, ex.getMessage(), null);
         }
     }
@@ -1190,7 +1203,7 @@ public class VSTOController extends HttpHandlerBase {
     {
         try
         {
-            Dev2Interface.Port_LoginByToken(token);
+            bp.wf.Dev2Interface.Port_LoginByToken(token);
             Entities ens = ClassFactory.GetEns(ensName);
             if (ens == null)
                 throw new Exception("类 ensName=[" + ensName + "]拼写不正确,或者不存在.");
@@ -1207,7 +1220,7 @@ public class VSTOController extends HttpHandlerBase {
         }
         catch (Exception ex)
         {
-            Log.DebugWriteException(ex);
+            bp.da.Log.DebugWriteException(ex);
             return Return_Info(500, ex.getMessage(), null);
         }
     }
@@ -1224,14 +1237,14 @@ public class VSTOController extends HttpHandlerBase {
     {
         try
         {
-            Dev2Interface.Port_LoginByToken(token);
+            bp.wf.Dev2Interface.Port_LoginByToken(token);
             Entity en = ClassFactory.GetEn(enName);
             if (en == null)
                 throw new Exception("类EnName=[" + enName + "]拼写不正确,或者不存在.");
 
             // row 是一个json数据，怎么把json转化为 ht.
             Attrs attrs = en.getEnMap().getAttrs();
-            DataTable dt = Json.ToDataTable(row); //获得数据.
+            DataTable dt = bp.tools.Json.ToDataTable(row); //获得数据.
             for (DataColumn dc : dt.Columns)
             {
                 String key = null;
@@ -1251,7 +1264,7 @@ public class VSTOController extends HttpHandlerBase {
         }
         catch (Exception ex)
         {
-            Log.DebugWriteException(ex);
+            bp.da.Log.DebugWriteException(ex);
             return Return_Info(500, ex.getMessage(), null);
         }
     }
@@ -1268,7 +1281,7 @@ public class VSTOController extends HttpHandlerBase {
     {
         try
         {
-            Dev2Interface.Port_LoginByToken(token);
+            bp.wf.Dev2Interface.Port_LoginByToken(token);
 
             Entity en = ClassFactory.GetEn(enName);
             if (en == null)
@@ -1278,7 +1291,7 @@ public class VSTOController extends HttpHandlerBase {
 
             // row 是一个json数据，怎么把json转化为 ht.
             Attrs attrs = en.getEnMap().getAttrs();
-            DataTable dt = Json.ToDataTable(row); //获得数据.
+            DataTable dt = bp.tools.Json.ToDataTable(row); //获得数据.
             for (DataColumn dc : dt.Columns)
             {
                 String key = null;
@@ -1299,7 +1312,7 @@ public class VSTOController extends HttpHandlerBase {
         }
         catch (Exception ex)
         {
-            Log.DebugWriteException(ex);
+            bp.da.Log.DebugWriteException(ex);
             return Return_Info(500, ex.getMessage(), null);
         }
     }
@@ -1315,7 +1328,7 @@ public class VSTOController extends HttpHandlerBase {
     {
         try
         {
-            Dev2Interface.Port_LoginByToken(token);
+            bp.wf.Dev2Interface.Port_LoginByToken(token);
 
             Entity en = ClassFactory.GetEn(enName);
             if (en == null)
@@ -1329,7 +1342,7 @@ public class VSTOController extends HttpHandlerBase {
         }
         catch (Exception ex)
         {
-            Log.DebugWriteException(ex);
+            bp.da.Log.DebugWriteException(ex);
             return Return_Info(500, ex.getMessage(), null);
         }
     }
@@ -1344,7 +1357,7 @@ public class VSTOController extends HttpHandlerBase {
     {
         try
         {
-            Dev2Interface.Port_LoginByToken(token);
+            bp.wf.Dev2Interface.Port_LoginByToken(token);
 
             //获得 en.
             Entity en = ClassFactory.GetEn(enName);
@@ -1362,7 +1375,7 @@ public class VSTOController extends HttpHandlerBase {
         }
         catch (Exception ex)
         {
-            Log.DebugWriteException(ex);
+            bp.da.Log.DebugWriteException(ex);
             return Return_Info(500, ex.getMessage(), null);
         }
     }
@@ -1378,7 +1391,7 @@ public class VSTOController extends HttpHandlerBase {
     {
         try
         {
-            Dev2Interface.Port_LoginByToken(token);
+            bp.wf.Dev2Interface.Port_LoginByToken(token);
             Entity en = ClassFactory.GetEn(enName);
             if (en == null)
                 throw new Exception("类EnName=[" + enName + "]拼写不正确,或者不存在.");
@@ -1393,7 +1406,7 @@ public class VSTOController extends HttpHandlerBase {
         }
         catch (Exception ex)
         {
-            Log.DebugWriteException(ex);
+            bp.da.Log.DebugWriteException(ex);
             return Return_Info(500, ex.getMessage(), null);
         }
     }
@@ -1409,7 +1422,7 @@ public class VSTOController extends HttpHandlerBase {
     {
         try
         {
-            Dev2Interface.Port_LoginByToken(token);
+            bp.wf.Dev2Interface.Port_LoginByToken(token);
             Entity en = ClassFactory.GetEn(enName);
             if (en == null)
                 throw new Exception("类EnName=[" + enName + "]拼写不正确,或者不存在.");
@@ -1422,7 +1435,7 @@ public class VSTOController extends HttpHandlerBase {
         }
         catch (Exception ex)
         {
-            Log.DebugWriteException(ex);
+            bp.da.Log.DebugWriteException(ex);
             return Return_Info(500, ex.getMessage(), null);
         }
     }
@@ -1439,7 +1452,7 @@ public class VSTOController extends HttpHandlerBase {
         try
         {
             //执行登录.
-            Dev2Interface.Port_LoginByToken(token);
+            bp.wf.Dev2Interface.Port_LoginByToken(token);
 
             //执行归档
             bp.ccbill.Dev2Interface.MyBill_Delete(frmID, workID);
@@ -1448,7 +1461,7 @@ public class VSTOController extends HttpHandlerBase {
         }
         catch (Exception ex)
         {
-            Log.DebugWriteException(ex);
+            bp.da.Log.DebugWriteException(ex);
             return Return_Info(500, ex.getMessage(), null);
         }
     }
@@ -1464,7 +1477,7 @@ public class VSTOController extends HttpHandlerBase {
         try
         {
             //执行登录.
-            Dev2Interface.Port_LoginByToken(token);
+            bp.wf.Dev2Interface.Port_LoginByToken(token);
 
             //执行归档
             bp.ccbill.Dev2Interface.MyBill_SetEditing(workID);
@@ -1473,7 +1486,7 @@ public class VSTOController extends HttpHandlerBase {
         }
         catch (Exception ex)
         {
-            Log.DebugWriteException(ex);
+            bp.da.Log.DebugWriteException(ex);
             return Return_Info(500, ex.getMessage(), null);
         }
     }
@@ -1490,7 +1503,7 @@ public class VSTOController extends HttpHandlerBase {
         try
         {
             //执行登录.
-            Dev2Interface.Port_LoginByToken(token);
+            bp.wf.Dev2Interface.Port_LoginByToken(token);
 
             //执行归档
             bp.ccbill.Dev2Interface.MyBill_ArchiveUn(workID);
@@ -1499,7 +1512,7 @@ public class VSTOController extends HttpHandlerBase {
         }
         catch (Exception ex)
         {
-            Log.DebugWriteException(ex);
+            bp.da.Log.DebugWriteException(ex);
             return Return_Info(500, ex.getMessage(), null);
         }
     }
@@ -1515,7 +1528,7 @@ public class VSTOController extends HttpHandlerBase {
         try
         {
             //执行登录.
-            Dev2Interface.Port_LoginByToken(token);
+            bp.wf.Dev2Interface.Port_LoginByToken(token);
             //执行归档
             bp.ccbill.Dev2Interface.MyBill_SetFrmOver(workID);
 
@@ -1523,7 +1536,7 @@ public class VSTOController extends HttpHandlerBase {
         }
         catch (Exception ex)
         {
-            Log.DebugWriteException(ex);
+            bp.da.Log.DebugWriteException(ex);
             return Return_Info(500, ex.getMessage(), null);
         }
     }
@@ -1531,7 +1544,7 @@ public class VSTOController extends HttpHandlerBase {
      * 初始化toolbar内容
      * @param token
      * @param frmID
-     * @param workID
+     * @param WorkID
      * @return
      */
     @RequestMapping("MyBill_Toolbar")
@@ -1540,17 +1553,17 @@ public class VSTOController extends HttpHandlerBase {
         try
         {
             //执行登录.
-            Dev2Interface.Port_LoginByToken(token);
+            bp.wf.Dev2Interface.Port_LoginByToken(token);
 
             //获得工具栏的按钮.
             GenerBill gb = new GenerBill(WorkID);
             DataTable dt = gb.GenerToolbar();
 
-            return Return_Info(200, "成功", Json.ToJson(dt));
+            return Return_Info(200, "成功", bp.tools.Json.ToJson(dt));
         }
         catch (Exception ex)
         {
-            Log.DebugWriteException(ex);
+            bp.da.Log.DebugWriteException(ex);
             return Return_Info(500, ex.getMessage(), null);
         }
     }
@@ -1560,18 +1573,18 @@ public class VSTOController extends HttpHandlerBase {
         try
         {
             //执行登录.
-            Dev2Interface.Port_LoginByToken(token);
+            bp.wf.Dev2Interface.Port_LoginByToken(token);
 
             GenerWorkFlow gwf = new GenerWorkFlow(workID);
             //撤销.
-            String msg = Dev2Interface.Flow_DoUnSend(gwf.getFlowNo(), workID);
+            String msg = bp.wf.Dev2Interface.Flow_DoUnSend(gwf.getFlowNo(), workID);
 
             // DataTable dataTable = new DataTable();
             return Return_Info(200, "成功", msg);
         }
         catch (Exception ex)
         {
-            Log.DebugWriteException(ex);
+            bp.da.Log.DebugWriteException(ex);
             return Return_Info(500, ex.getMessage(), null);
         }
     }
@@ -1589,17 +1602,17 @@ public class VSTOController extends HttpHandlerBase {
         try
         {
             //执行登录.
-            Dev2Interface.Port_LoginByToken(token);
+            bp.wf.Dev2Interface.Port_LoginByToken(token);
 
             //执行登录.
-            SendReturnObjs objs = Dev2Interface.Node_SendWork(null, workID, toNodeID, toEmps);
+            SendReturnObjs objs = bp.wf.Dev2Interface.Node_SendWork(null, workID, toNodeID, toEmps);
 
             // DataTable dataTable = new DataTable();
             return Return_Info(200, "成功", objs.ToMsgOfText());
         }
         catch (Exception ex)
         {
-            Log.DebugWriteException(ex);
+            bp.da.Log.DebugWriteException(ex);
             return Return_Info(500, ex.getMessage(), null);
         }
     }
@@ -1609,7 +1622,7 @@ public class VSTOController extends HttpHandlerBase {
         try
         {
             //执行登录.
-            Dev2Interface.Port_LoginByToken(token);
+            bp.wf.Dev2Interface.Port_LoginByToken(token);
 
             GenerWorkFlow gwf = new GenerWorkFlow(workID);
             WF_WorkOpt opt = new WF_WorkOpt();
@@ -1622,7 +1635,7 @@ public class VSTOController extends HttpHandlerBase {
         }
         catch (Exception ex)
         {
-            Log.DebugWriteException(ex);
+            bp.da.Log.DebugWriteException(ex);
             return Return_Info(500, ex.getMessage(), null);
         }
     }
@@ -1632,20 +1645,20 @@ public class VSTOController extends HttpHandlerBase {
         try
         {
             //执行登录.
-            Dev2Interface.Port_LoginByToken(token);
+            bp.wf.Dev2Interface.Port_LoginByToken(token);
 
             boolean _isBackNode = false;
             if (isBackNode == 1)
                 _isBackNode = true;
 
             //获得要退回的节点.
-            String str = Dev2Interface.Node_ReturnWork(workID, toNodeID, toEmpNo, msg, _isBackNode);
+            String str = bp.wf.Dev2Interface.Node_ReturnWork(workID, toNodeID, toEmpNo, msg, _isBackNode);
 
             return Return_Info(200, "成功", str);
         }
         catch (Exception ex)
         {
-            Log.DebugWriteException(ex);
+            bp.da.Log.DebugWriteException(ex);
             return Return_Info(500, ex.getMessage(), null);
         }
     }
@@ -1655,16 +1668,16 @@ public class VSTOController extends HttpHandlerBase {
         try
         {
             //执行登录.
-            Dev2Interface.Port_LoginByToken(token);
+            bp.wf.Dev2Interface.Port_LoginByToken(token);
 
             //获得要退回的节点.
-            DataTable dt = Dev2Interface.DB_GenerWillReturnNodes(workID);
+            DataTable dt = bp.wf.Dev2Interface.DB_GenerWillReturnNodes(workID);
 
-            return Return_Info(200, "成功", Json.ToJson(dt));
+            return Return_Info(200, "成功", bp.tools.Json.ToJson(dt));
         }
         catch (Exception ex)
         {
-            Log.DebugWriteException(ex);
+            bp.da.Log.DebugWriteException(ex);
             return Return_Info(500, ex.getMessage(), null);
         }
     }
@@ -1674,26 +1687,26 @@ public class VSTOController extends HttpHandlerBase {
         try
         {
             //执行登录.
-            Dev2Interface.Port_LoginByToken(token);
+            bp.wf.Dev2Interface.Port_LoginByToken(token);
 
             GenerWorkFlow gwf = new GenerWorkFlow(workID);
 
             //获得消息.
-            DataTable dt = CCFlowAPI.GetFlowAlertMsg(gwf, new Node(gwf.getNodeID()), gwf.getFlowNo(), workID, gwf.getFID());
+            DataTable dt = bp.wf.CCFlowAPI.GetFlowAlertMsg(gwf, new Node(gwf.getNodeID()), gwf.getFlowNo(), workID, gwf.getFID());
 
             //返回信息.
-            return Return_Info(200, "成功", Json.ToJson(dt));
+            return Return_Info(200, "成功", bp.tools.Json.ToJson(dt));
         }
         catch (Exception ex)
         {
-            Log.DebugWriteException(ex);
+            bp.da.Log.DebugWriteException(ex);
             return Return_Info(500, ex.getMessage(), null);
         }
     }
     /**
      * 工作流程
      * @param token
-     * @param workID
+     * @param WorkID
      * @return
      */
     @RequestMapping("MyFlow_Toolbar")
@@ -1702,7 +1715,7 @@ public class VSTOController extends HttpHandlerBase {
         try
         {
             //执行登录.
-            Dev2Interface.Port_LoginByToken(token);
+            bp.wf.Dev2Interface.Port_LoginByToken(token);
 
             GenerWorkFlow gwl = new GenerWorkFlow(WorkID);
             if (gwl.getIsOver() == true)
@@ -1722,14 +1735,14 @@ public class VSTOController extends HttpHandlerBase {
         }
         catch (Exception ex)
         {
-            Log.DebugWriteException(ex);
+            bp.da.Log.DebugWriteException(ex);
             return Return_Info(500, ex.getMessage(), null);
         }
     }
     /**
      * 保存打印设置
       * @param token
-     * @param mypk
+     * @param myPK
      * @return
      */
     @RequestMapping("FrmPrinter_Save")
@@ -1737,7 +1750,7 @@ public class VSTOController extends HttpHandlerBase {
     {
         try
         {
-            Dev2Interface.Port_LoginByToken(token);
+            bp.wf.Dev2Interface.Port_LoginByToken(token);
             HttpServletRequest request = getRequest();
             MultipartHttpServletRequest multipartRequest = CommonFileUtils.getMultipartHttpServletRequest(request);
             // 不能直接保存这个requestFile吗
@@ -1747,7 +1760,7 @@ public class VSTOController extends HttpHandlerBase {
 
             bp.wf.template.Printer.FrmPrintDB frmPrintDB = new bp.wf.template.Printer.FrmPrintDB(myPK);
             //现将上传的文件转存为临时文件.
-            String tempFile = SystemConfig.getPathOfTemp() + frmPrintDB.getMyPK() + ".tmp";
+            String tempFile = bp.difference.SystemConfig.getPathOfTemp() + frmPrintDB.getMyPK() + ".tmp";
 
 
             //下载文件.
@@ -1763,7 +1776,7 @@ public class VSTOController extends HttpHandlerBase {
         }
         catch (Exception ex)
         {
-            Log.DebugWriteException(ex);
+            bp.da.Log.DebugWriteException(ex);
             return Return_Info(500, "失败", ex.getMessage());
         }
     }
@@ -1771,19 +1784,19 @@ public class VSTOController extends HttpHandlerBase {
     /**
      * 初始化文件
      * @param token
-     * @param frmAttachmentMyPk
+     * @param myPK
      * @return
      */
     @RequestMapping("AthHelper_Init")
-    public Object AthHelper_Init(String token, String frmAttachmentMyPk)
+    public Object AthHelper_Init(String token, String myPK)
     {
-        if (DataType.IsNullOrEmpty(frmAttachmentMyPk))
+        if (DataType.IsNullOrEmpty(myPK))
             return Return_Info(500, "参数不能为空", null);
         try
         {
-            Dev2Interface.Port_LoginByToken(token);
+            bp.wf.Dev2Interface.Port_LoginByToken(token);
 
-            FrmAttachmentDB db = new FrmAttachmentDB(frmAttachmentMyPk);
+            FrmAttachmentDB db = new FrmAttachmentDB(myPK);
             String pathfile = db.GenerTempFile(); //下载到一个临时文件.
 
             byte[] bytes = DataType.ConvertFileToByte(pathfile);
@@ -1794,7 +1807,7 @@ public class VSTOController extends HttpHandlerBase {
         }
         catch (Exception ex)
         {
-            Log.DebugWriteException(ex);
+            bp.da.Log.DebugWriteException(ex);
             return Return_Info(500, "失败", ex.getMessage());
         }
     }
@@ -1809,8 +1822,8 @@ public class VSTOController extends HttpHandlerBase {
     {
         try
         {
-            Dev2Interface.Port_LoginByToken(token);
-            Dev2Interface.Port_LoginByToken(token);
+            bp.wf.Dev2Interface.Port_LoginByToken(token);
+            bp.wf.Dev2Interface.Port_LoginByToken(token);
             HttpServletRequest request = getRequest();
             MultipartHttpServletRequest multipartRequest = CommonFileUtils.getMultipartHttpServletRequest(request);
             // 不能直接保存这个requestFile吗
@@ -1821,7 +1834,7 @@ public class VSTOController extends HttpHandlerBase {
             FrmAttachmentDB frmAttachmentDB = new FrmAttachmentDB(mypk);
 
             //现将上传的文件转存为临时文件.
-            String tempFile = SystemConfig.getPathOfTemp() + frmAttachmentDB.getMyPK() + ".tmp";
+            String tempFile = bp.difference.SystemConfig.getPathOfTemp() + frmAttachmentDB.getMyPK() + ".tmp";
 
             //下载文件.
             DataType.getFileByBytes(file.getBytes(), tempFile);
@@ -1837,7 +1850,7 @@ public class VSTOController extends HttpHandlerBase {
         }
         catch (Exception ex)
         {
-            Log.DebugWriteException(ex);
+            bp.da.Log.DebugWriteException(ex);
             return Return_Info(500, "失败", ex.getMessage());
         }
     }
@@ -1881,6 +1894,12 @@ public class VSTOController extends HttpHandlerBase {
             wk.setOID(workId);
             wk.RetrieveFromDBSources();
 
+            String govAthFileName=wk.GetValStringByKey("GovAth");
+            if (DataType.IsNullOrEmpty(govAthFileName)) {
+                govAthFileName = "我的公文";
+
+            }
+
             bytes = wk.GetFileFromDB(GWDBFile, "");
 
             String fileName = "空白模板.docx";
@@ -1890,7 +1909,7 @@ public class VSTOController extends HttpHandlerBase {
             }
             if (bytes == null || bytes.length == 0) {
 
-                String frmVSTOTemplateFilePath = SystemConfig.getPathOfDataUser() + "DocFlow\\" + fileName;
+                String frmVSTOTemplateFilePath = bp.difference.SystemConfig.getPathOfDataUser() + "DocFlow\\" + fileName;
                 File fileInfo = new File(frmVSTOTemplateFilePath);
 
                 if (fileInfo.exists()) {
@@ -1900,7 +1919,7 @@ public class VSTOController extends HttpHandlerBase {
                     return Return_Info(500, "初始化模板文件不存在", "");
                 }
             }
-            HttpHandlerGlo.DownLoadFileByBytes(response, bytes, DBAccess.GenerGUID() + ".docx");
+            HttpHandlerGlo.DownLoadFileByBytes(response, bytes,  govAthFileName + ".docx");
         } catch (Exception ex) {
             return Return_Info(500, ex.getMessage(), "");
         }
@@ -1915,7 +1934,7 @@ public class VSTOController extends HttpHandlerBase {
     /// <param name="workId"></param>
     /// <returns></returns>
     @RequestMapping(value = "/SaveGongWenWord")
-    public Object SaveGongWenWord(String token, String nodeId, String workId)
+    public Object SaveGongWenWord(String token, String nodeID, String workID)
     {
         try
         {
@@ -1934,9 +1953,9 @@ public class VSTOController extends HttpHandlerBase {
 
             byte[] buffer = requestFile.getBytes();
 
-            Node nd = new Node(Integer.parseInt(nodeId));
+            Node nd = new Node(Integer.parseInt(nodeID));
             Work wk = nd.getHisWork();
-            wk.setOID(Integer.parseInt(workId));
+            wk.setOID(Integer.parseInt(workID));
             wk.SaveFileToDB(GWDBFile,buffer);
             return "已成功保存到服务器";
         }
@@ -2256,7 +2275,7 @@ public class VSTOController extends HttpHandlerBase {
     //#region 报表.
     @RequestMapping("/PrinterTemplateDesinger_FileSave")
     public Object PrinterTemplateDesinger_FileSave( String token, String templateID) throws Exception {
-        Dev2Interface.Port_LoginByToken(token);
+        bp.wf.Dev2Interface.Port_LoginByToken(token);
         HttpServletRequest request = getRequest();
         String contentType = request.getContentType();
         if (contentType == null || contentType.indexOf("multipart/form-data") == -1) {
@@ -2289,12 +2308,12 @@ public class VSTOController extends HttpHandlerBase {
 //            }
             byte[] bytes = requestFile.getBytes();
 
-            DBAccess.SaveBytesToDB(bytes, "Sys_FrmPrintTemplate", "MyPK", templateID, "DBFile");
+            DBAccess.SaveBytesToDB(bytes, "Sys_FrmPrintTemplate", "MyPK", templateID, DBFile);
             return Return_Info(200, "成功", "执行成功.");
         }
         catch (RuntimeException ex)
         {
-            Log.DebugWriteException(ex);
+            bp.da.Log.DebugWriteException(ex);
             return Return_Info(500, ex.getMessage(), null);
         }
     }
@@ -2325,7 +2344,7 @@ public class VSTOController extends HttpHandlerBase {
         }
         catch (Exception ex)
         {
-            Log.DefaultLogWriteLineError(ex.getMessage(),ex);
+            bp.da.Log.DefaultLogWriteLineError(ex.getMessage(),ex);
             return Return_Info(500, "获取文件错误Designer_FileTemplateGener:", ex.getMessage());
         }
     }
@@ -2340,7 +2359,7 @@ public class VSTOController extends HttpHandlerBase {
         }
         catch (Exception ex)
         {
-            Log.DebugWriteException(ex);
+            bp.da.Log.DebugWriteException(ex);
             return Return_Info(500, "获取文件错误Designer_FileTemplateGener:", ex.getMessage());
         }
     }
@@ -2349,7 +2368,7 @@ public class VSTOController extends HttpHandlerBase {
     //    #region 表单设计器.
     @RequestMapping("/Designer_FileTemplateSave")
     public Object Designer_FileTemplateSave( String token, String frmID) throws Exception {
-        Dev2Interface.Port_LoginByToken(token);
+        bp.wf.Dev2Interface.Port_LoginByToken(token);
         HttpServletRequest request = getRequest();
         String contentType = request.getContentType();
         if (contentType == null || contentType.indexOf("multipart/form-data") == -1) {
@@ -2387,7 +2406,7 @@ public class VSTOController extends HttpHandlerBase {
         }
         catch (RuntimeException ex)
         {
-            Log.DebugWriteException(ex);
+            bp.da.Log.DebugWriteException(ex);
             return Return_Info(500, ex.getMessage(), null);
         }
     }
@@ -2402,7 +2421,7 @@ public class VSTOController extends HttpHandlerBase {
     {
         try
         {
-            Dev2Interface.Port_LoginByToken(token);
+            bp.wf.Dev2Interface.Port_LoginByToken(token);
             RefObject<byte[]> bytes = new RefObject(null);
             MapData md = new MapData(frmID);
 //            md.ExcelGenerFile(bytes);
@@ -2425,7 +2444,7 @@ public class VSTOController extends HttpHandlerBase {
         }
         catch (RuntimeException ex)
         {
-            Log.DebugWriteException(ex);
+            bp.da.Log.DebugWriteException(ex);
             return Return_Info(500, "获取文件错误Designer_FileTemplateGener:", ex.getMessage());
         } catch (Exception e) {
             throw new RuntimeException(e);
@@ -2451,12 +2470,12 @@ public class VSTOController extends HttpHandlerBase {
                 return Return_Info(200, "成功", "err@从表[" + dtlID + "]已经存在.");
             }
 
-            CCFormAPI.CreateOrSaveDtl(frmID, dtlID, dtlName);
+            bp.sys.CCFormAPI.CreateOrSaveDtl(frmID, dtlID, dtlName);
             return Return_Info(200, "成功", "创建成功.");
         }
         catch (RuntimeException ex)
         {
-            Log.DebugWriteException(ex);
+            bp.da.Log.DebugWriteException(ex);
             return Return_Info(500, ex.getMessage(), null);
         } catch (Exception e) {
             throw new RuntimeException(e);
@@ -2466,7 +2485,7 @@ public class VSTOController extends HttpHandlerBase {
     public final Object Designer_FrmExcelDataSet(String token, String frmID) throws Exception {
         synchronized (WF_Comm.frmVSTOTemplateLock)
         {
-            Dev2Interface.Port_LoginByToken(token);
+            bp.wf.Dev2Interface.Port_LoginByToken(token);
         }
 
         DataSet ds = new DataSet();
@@ -2495,4 +2514,711 @@ public class VSTOController extends HttpHandlerBase {
 
     }
      //   #endregion 设计器.
+
+
+
+    /// <summary>
+    /// 初始化表单数据202507Oraclmax
+    /// </summary>
+    /// <param name="token"></param>
+    /// <param name="frmID"></param>
+    /// <param name="pkVal"></param>
+    /// <param name="atParas"></param>
+    /// <param name="specDtlFrmID"></param>
+    /// <returns></returns>
+    @RequestMapping("/Frm_InitFrmData")
+    public Object Frm_InitFrmData(String token, String frmID, String pkVal, String atParas, String specDtlFrmID)
+    {
+        //让他登录.
+        bp.wf.Dev2Interface.Port_LoginByToken(token);
+
+        //解析这个表单.
+        try
+        {
+                /*
+                DataSet myds = new DataSet();
+                MapData md = new MapData(frmID);
+                GEEntity myen = new GEEntity(frmID, pkVal);
+                DBEles HisDBEles = new DBEles();
+                DBDtls HisDBDtls = new DBDtls();
+                */
+
+            //数据容器,就是要返回的对象.
+            DataSet myds = new DataSet();
+            //映射实体.
+            MapData md = new MapData(frmID);
+            Map map = md.GenerHisMap();
+
+            Entity en = null;
+            if (map.getAttrs().contains("OID") == true)
+            {
+                //实体.
+                GEEntityOID wk = new GEEntityOID(frmID);
+                wk.setOID(Integer.parseInt(pkVal.toString()));
+                if (wk.RetrieveFromDBSources() == 0)
+                    wk.Insert();
+
+                ExecEvent.DoFrm(md, EventListFrm.FrmLoadBefore, wk, null);
+                en = wk;
+            }
+            if (map.getAttrs().contains("MyPK") == true)
+            {
+                //实体.
+                GEEntityMyPK wk = new GEEntityMyPK(frmID);
+                wk.setMyPK(pkVal.toString());
+                if (wk.RetrieveFromDBSources() == 0)
+                    wk.Insert();
+                ExecEvent.DoFrm(md, EventListFrm.FrmLoadBefore, wk, null);
+                en = wk;
+            }
+
+            //加载事件.
+
+            //把参数放入到 En 的 Row 里面。
+            if (DataType.IsNullOrEmpty(atParas) == false)
+            {
+                AtPara ap = new AtPara(atParas);
+                for (String key : ap.getHisHT().keySet())
+                {
+                    switch (key)
+                    {
+                        case "FrmID":
+                        case "FK_MapData":
+                            continue;
+                        default:
+                            break;
+                    }
+
+                    if (en.getRow().containsKey(key) == true) //有就该变.
+                        en.getRow().put(key,ap.GetValStrByKey(key));
+                    else
+                        en.getRow().put(key,ap.GetValStrByKey(key)); //增加他.
+                }
+            }
+
+            //属性.
+            MapExt me = null;
+            DataTable dtMapAttr = null;
+            MapExts mes = null;
+
+//                #region 表单模版信息.（含主、从表的，以及从表的枚举/外键相关数据）.
+            //增加表单字段描述.
+            String sql = "SELECT * FROM Sys_MapData WHERE No='" + frmID + "' ";
+            DataTable dt = DBAccess.RunSQLReturnTable(sql);
+            dt.TableName = "Sys_MapData";
+            myds.Tables.add(dt);
+
+            //增加表单字段描述.
+            sql = "SELECT * FROM Sys_MapAttr WHERE FK_MapData='" + frmID + "' ";
+            dt = DBAccess.RunSQLReturnTable(sql);
+            dt.TableName = "Sys_MapAttr";
+            myds.Tables.add(dt);
+
+            if (md.getEntityType() == EntityType.SingleFrm)
+            {
+                GenerWorkFlow gwf = new GenerWorkFlow(Integer.parseInt(pkVal.toString()));
+                Node nd = new Node(gwf.getNodeID());
+                FrmNode frmNode = new FrmNode();
+                if (nd.getHisFormType() == NodeFormType.RefOneFrmTree
+                        || nd.getHisFormType() == NodeFormType.FoolTruck)
+                {
+
+                    int count = frmNode.Retrieve(FrmNodeAttr.FK_Frm, nd.getNodeFrmID(), FrmNodeAttr.FK_Node, nd.getNodeID());
+                    if (count == 0)
+                        frmNode.setItIsEnableLoadData(true) ;
+                    if (count != 0 && frmNode.getFrmSln() == FrmSln.Self)
+                    {
+                        FrmFields fls = new FrmFields(nd.getNodeFrmID(), frmNode.getNodeID());
+                        for (FrmField item : fls.ToJavaList())
+                        {
+                            for (DataRow dr  : myds.get("Sys_MapAttr").Rows)
+                            {
+                                String keyOfEn = dr.getValue("KeyOfEn").toString();
+                                if (keyOfEn.equals(item.getKeyOfEn()) == false)
+                                    continue;
+
+                                if (item.getItIsSigan() == true)
+                                    dr.setValue("UIIsEnable", false);
+
+                                if (item.getUIIsEnable() == true)
+                                   dr.setValue("UIIsEnable", 1);
+
+                                else
+                                    dr.setValue("UIIsEnable", 0);
+
+                                if (item.getItIsNotNull()== true)
+                                    dr.setValue("UIIsInput", 1);
+                                else
+                                    dr.setValue("UIIsInput", 0);
+
+                                if (item.getUIVisible()== true)
+                                    dr.setValue("UIVisible", 1);
+                                else
+                                    dr.setValue("UIVisible", 0);
+
+                                if (item.getItIsSigan() == true)
+                                    dr.setValue("IsSigan", 1);
+                                else
+                                    dr.setValue("IsSigan", 0);
+
+                                dr.setValue("DefVal", item.getDefVal());
+
+                            }
+                        }
+                    }
+                }
+            }
+
+            //增加从表信息.
+            sql = "SELECT * FROM Sys_MapDtl WHERE FK_MapData='" + frmID + "' ";
+            dt = DBAccess.RunSQLReturnTable(sql);
+            dt.TableName = "Sys_MapDtl";
+            myds.Tables.add(dt);
+
+
+            //主表的配置信息.
+            sql = "SELECT * FROM Sys_MapExt WHERE FK_MapData='" + frmID + "'";
+            dt = DBAccess.RunSQLReturnTable(sql);
+            dt.TableName = "Sys_MapExt";
+            myds.Tables.add(dt);
+
+
+//                #region 加载 从表表单模版信息.（含 从表的枚举/外键相关数据）
+            for (MapDtl item : md.getMapDtls().ToJavaList())
+            {
+//                    #region 返回指定的明细表的数据.
+                if (DataType.IsNullOrEmpty(specDtlFrmID) == true)
+                {
+                }
+                else
+                {
+                    if (item.getNo() != specDtlFrmID)
+                        continue;
+                }
+//                    #endregion 返回指定的明细表的数据.
+
+                //明细表的主表描述
+                sql = "SELECT * FROM Sys_MapDtl WHERE No='" + item.getNo() + "'";
+                dt = DBAccess.RunSQLReturnTable(sql);
+                dt.TableName = "Sys_MapDtl_For_" + item.getNo();
+                myds.Tables.add(dt);
+
+                //明细表的表单描述
+                sql = "SELECT * FROM Sys_MapAttr WHERE FK_MapData='" + item.getNo() + "'";
+                dtMapAttr = DBAccess.RunSQLReturnTable(sql);
+                dtMapAttr.TableName = "Sys_MapAttr_For_" + item.getNo();
+                myds.Tables.add(dtMapAttr);
+
+                //明细表的配置信息.
+                sql = "SELECT * FROM Sys_MapExt WHERE FK_MapData='" + item.getNo() + "'";
+                dt = DBAccess.RunSQLReturnTable(sql);
+                dt.TableName = "Sys_MapExt_For_" + item.getNo();
+                myds.Tables.add(dt);
+
+//                    #region 从表的 外键表/枚举
+                mes = new MapExts(item.getNo());
+                for (DataRow dr : dtMapAttr.Rows)
+                {
+                    String lgType = dr.getValue("LGType").toString();
+                    String uiContralType = dr.getValue("UIContralType").toString();
+
+                    String uiBindKey =  dr.getValue("UIBindKey").toString();
+                    String mypk = dr.getValue("MyPK").toString();
+//                        #region 枚举字段
+                    if (lgType.equals("1"))
+                    {
+                        // 如果是枚举值, 判断是否存在.
+                        if (myds.Tables.contains(uiBindKey) == true)
+                            continue;
+
+                        String mysql = "SELECT IntKey AS No, Lab as Name FROM " + bp.sys.base.Glo.SysEnum() + " WHERE EnumKey='" + uiBindKey + "' ORDER BY IntKey ";
+                        DataTable dtEnum = DBAccess.RunSQLReturnTable(mysql);
+                        dtEnum.TableName = uiBindKey;
+                        myds.Tables.add(dtEnum);
+                        continue;
+                    }
+
+                    //外键下拉
+                    if ((lgType == "0" && uiContralType == "1"))
+                    {
+                        myds.Tables.add(bp.pub.PubClass.GetDataTableByUIBineKey(uiBindKey));
+                    }
+//                        #endregion
+
+                    String UIIsEnable = dr.getValue("UIIsEnable").toString();
+                    if (UIIsEnable.equals("0")) //字段未启用
+                        continue;
+
+//                        #region 外键字段
+                    // 检查是否有下拉框自动填充。
+                    String keyOfEn =dr.getValue("KeyOfEn").toString() ;
+
+//                        #region 处理下拉框数据范围. for 小杨.
+                        me = (MapExt) mes.GetEntityByKey(MapExtAttr.ExtType, MapExtXmlList.AutoFullDLL, MapExtAttr.AttrOfOper, keyOfEn);
+                    if (me != null && me.getDoWay().equals("0") == false) //有范围限制时
+                    {
+                        String fullSQL = me.getDoc();
+                        if (DataType.IsNullOrEmpty(fullSQL) == true)
+                            throw new Exception("err@没有给AutoFullDLL配置SQL：MapExt：=" + me.getMyPK() + ",原始的配置SQL为:" + me.getDoc());
+                        fullSQL = fullSQL.replace("~", ",");
+                        fullSQL = bp.wf.Glo.DealExp(fullSQL, en, null);
+
+                        dt = DBAccess.RunSQLReturnTable(fullSQL);
+
+                        dt.TableName = mypk;
+                        myds.Tables.add(dt);
+                        continue;
+                    }
+//                        #endregion 处理下拉框数据范围.
+                  else //无范围限制时
+                    {
+                        // 判断是否存在.
+                        if (myds.Tables.contains(uiBindKey) == true)
+                            continue;
+
+                        myds.Tables.add(bp.pub.PubClass.GetDataTableByUIBineKey(uiBindKey));
+                    }
+//                        #endregion 外键字段
+                }
+//                    #endregion 从表的 外键表/枚举
+
+            }
+//                #endregion 加载 从表表单模版信息.（含 从表的枚举/外键相关数据）
+//                #endregion 表单模版信息.（含主、从表的，以及从表的枚举/外键相关数据）.
+
+//                #region 主表数据
+            if (bp.difference.SystemConfig.isBSsystem() == true)
+            {
+                // 处理传递过来的参数。
+                HttpServletRequest request = ContextHolderUtils.getRequest();
+                if(request != null) {
+                    java.util.Map<String, String[]> parameterMap = request.getParameterMap();
+                    if(parameterMap != null) {
+                        for (String k : ContextHolderUtils.getRequest().getParameterMap().keySet()) {
+                            if (DataType.IsNullOrEmpty(k)) {
+                                continue;
+                            }
+                            en.SetValByKey(k, ContextHolderUtils.getRequest().getParameter(k));
+                        }
+                    }
+                }
+            }
+
+            // 执行表单事件..
+            String msg = ExecEvent.DoFrm(md, EventListFrm.FrmLoadBefore, en);
+            if (DataType.IsNullOrEmpty(msg) == false)
+                throw new Exception("err@错误:" + msg);
+
+            //重设默认值.
+            en.ResetDefaultVal();
+
+            //执行主表装载填充.
+            //MapExts mapExtsMaintable = new MapExts();
+            //if (mapExtsMaintable.Retrieve(MapExtAttr.ExtType, MapExtXmlList.PageLoadFullMainTable, MapExtAttr.FK_MapData, frmID) == 1)
+            //{
+            //    //执行通用的装载方法.
+            //    MapAttrs attrs = new MapAttrs(frmID);
+            //    en = BP.WF.CCFormAPI.DealPageLoadFullVue(en, mapExtsMaintable, attrs) as GEEntityOID;
+            //}
+
+            //增加主表数据.
+            DataTable mainTable = en.ToDataTableField(md.getNo());
+            mainTable.TableName = "MainTable";
+            myds.Tables.add(mainTable);
+
+//                #endregion 主表数据
+//
+//                #region  从表数据
+            for (MapDtl dtl : md.getMapDtls().ToJavaList())
+            {
+
+//                    #region 返回指定的明细表的数据.
+                if (DataType.IsNullOrEmpty(specDtlFrmID) == true)
+                {
+                }
+                else
+                {
+                    if (!dtl.getNo().equals(specDtlFrmID) )
+                        continue;
+                }
+//                    #endregion 返回指定的明细表的数据.
+
+                GEDtls dtls = new GEDtls(dtl.getNo());
+                QueryObject qo = null;
+
+                if (dtl.getRefPK().equals(""))
+                {
+                    try
+                    {
+                        qo = new QueryObject(dtls);
+                        switch (dtl.getDtlOpenType())
+                        {
+                            case ForEmp:  // 按人员来控制.
+                                qo.AddWhere(GEDtlAttr.RefPK, pkVal);
+                                qo.addAnd();
+                                qo.AddWhere(GEDtlAttr.Rec, WebUser.getNo());
+                                break;
+                            case ForWorkID: // 按工作ID来控制
+                                qo.AddWhere(GEDtlAttr.RefPK, pkVal);
+                                break;
+                            case ForPWorkID: // 按工作ID来控制
+                                qo.AddWhere(GEDtlAttr.RefPK, DBAccess.RunSQLReturnValInt("SELECT PWorkID FROM WF_GenerWorkFlow WHERE WorkID=" + pkVal));
+                                break;
+                            case ForFID: // 按流程ID来控制.
+                                qo.AddWhere(GEDtlAttr.FID, pkVal);
+                                break;
+                        }
+                    }
+                    catch(Exception e)
+                    {
+                        dtls.getNewEntity().CheckPhysicsTable();
+                    }
+                }
+                else
+                {
+                    qo = new QueryObject(dtls);
+                    qo.AddWhere(dtl.getRefPK(), pkVal);
+                }
+
+                //条件过滤.
+                if (DataType.IsNullOrEmpty(dtl.getFilterSQLExp()) == false)
+                {
+                    String[] strs = dtl.getFilterSQLExp().split("=");
+                    qo.addAnd();
+                    qo.AddWhere(strs[0], strs[1]);
+                }
+
+                qo.addOrderBy("Idx");
+                //排序.
+                if (DataType.IsNullOrEmpty(dtl.getOrderBySQLExp()) == false)
+                {
+                    qo.addOrderBy(dtl.getOrderBySQLExp());
+                }
+
+                //从表
+                DataTable dtDtl = qo.DoQueryToTable();
+
+                //从表集合为空时填充从表的情况
+                if (dtDtl.Rows.size() == 0)
+                {
+                    GEDtl endtl = null;
+                    //1.行初始化字段，设置了改字段值时默认就添加枚举值集合的行数据，一般不再新增从表数据
+                    if (DataType.IsNullOrEmpty(dtl.getInitDBAttrs()) == false)
+                    {
+                        String[] keys = dtl.getInitDBAttrs().split(",");
+                        MapAttrs mapAttrs = dtl.getMapAttrs();
+                        MapAttr attr = null;
+                        for (String keyOfEn : keys)
+                        {
+                            Entity ent = mapAttrs.GetEntityByKey(dtl.getNo() + "_" + keyOfEn);
+                            if (ent == null)
+                                continue;
+                            attr = (MapAttr) ent;
+                            if (DataType.IsNullOrEmpty(attr.getUIBindKey()) == true)
+                                continue;
+                            DataTable dataTableDtl = null;
+                            //枚举字段
+                            if (attr.getLGType() == FieldTypeS.Enum && attr.getMyDataType()== DataType.AppInt)
+                                dataTableDtl = myds.GetTableByName(attr.getUIBindKey());
+                            //外键、外部数据源
+                            if ((attr.getLGType() == FieldTypeS.FK && attr.getMyDataType() == DataType.AppString)
+                                    || (attr.getLGType() == FieldTypeS.Normal && attr.getMyDataType() == DataType.AppString && attr.getUIContralType() == UIContralType.DDL))
+                                dataTableDtl = myds.GetTableByName(attr.getUIBindKey());
+                            if (dataTableDtl == null)
+                                continue;
+                            for (DataRow dr : dataTableDtl.Rows)
+                            {
+                                endtl = new GEDtl(dtl.getNo());
+                                endtl.ResetDefaultVal();
+                                endtl.SetValByKey(keyOfEn, dr.getValue(0));
+                                if (mapAttrs.contains(dtl.getNo() + "_" + keyOfEn + "T"))
+                                    endtl.SetValByKey(keyOfEn + "T", dr.getValue(1));
+                                endtl.setRefPK(pkVal.toString());
+                                endtl.setFID(en.GetValInt64ByKey("FID"));
+                                endtl.InsertAsOID(DBAccess.GenerOID(dtl.getPTable()));
+                            }
+
+                        }
+                    }
+                    //2.从表装载填充
+                    MapExt mapExtDtl = new MapExt();
+                    mapExtDtl.Retrieve(MapExtAttr.ExtModel, MapExtXmlList.PageLoadFullDtl, MapExtAttr.FK_MapData, dtl.getNo());
+                    if (mapExtDtl != null && mapExtDtl.getDoWay().equals("None") == false && DataType.IsNullOrEmpty(mapExtDtl.getDoc()) == false)
+                    {
+                        String paras = "";
+                        bp.en.Row row = en.getRow();
+                        for (String key : row.keySet())
+                        {
+                            //值为空或者null不替换
+                            if (row.get(key) == null || row.get(key).equals("") == true)
+                                continue;
+                            paras += "@" + key + "=" + row.get(key).toString();
+                        }
+                        mapExtDtl.SetValByKey("Tag5", mapExtDtl.getDoWay());
+                        mapExtDtl.SetValByKey("Tag1", dtl.getNo());
+                        mapExtDtl.GetFullDataDtl(paras, en.GetValStringByKey("OID"));
+                    }
+
+                    dtDtl = GetDtlInfo(dtl, en, pkVal.toString(),false);
+                }
+
+                // 为明细表设置默认值.
+                MapAttrs mattrs = new MapAttrs(dtl.getNo());
+                for (MapAttr attr : mattrs.ToJavaList())
+                {
+                    //处理它的默认值.
+                    if (attr.getDefValReal().contains("@") == false)
+                        continue;
+
+                    for (DataRow dr : dtDtl.Rows)
+                    dr.setValue(attr.getKeyOfEn(), attr.getDefVal());
+                }
+
+                //将从表的子表加入进去
+                MapDtls dtlCardDtls = dtl.getMapDtls();
+                for (MapDtl mapDtlCardDtl : dtlCardDtls.ToJavaList())
+                {
+
+                    //从表的子表数据
+                    DataTable dtDtlCard = mapDtlCardDtl.ToDataTableField("Sys_MapDtl_For_DtlCard_Dtl_" + mapDtlCardDtl.getNo());
+                    myds.Tables.add(dtDtlCard);
+
+                    MapAttrs mapAttrsDtlCard = mapDtlCardDtl.getMapAttrs();
+                    myds.Tables.add(mapAttrsDtlCard.ToDataTableField("Sys_MapAttr_For_DtlCard_Dtl_" + mapDtlCardDtl.getNo()));
+
+                    GEDtls enDtls = new GEDtls(mapDtlCardDtl.getNo());
+                    enDtls.RetrieveAll();
+                    myds.Tables.add(enDtls.ToDataTableField("DTCardDtls_" + mapDtlCardDtl.getNo()));
+                }
+
+
+                dtDtl.TableName = dtl.getNo(); //edited by liuxc,2017-10-10.如果有别名，则使用别名，没有则使用No
+                myds.Tables.add(dtDtl); //加入这个明细表, 如果没有数据，xml体现为空.
+            }
+//                #endregion 从表数据
+//
+//                #region 主表的 外键表/枚举
+            dtMapAttr = myds.GetTableByName("Sys_MapAttr");
+            mes = md.getMapExts();
+            for (DataRow dr : dtMapAttr.Rows)
+            {
+                String uiBindKey = dr.getValue("UIBindKey").toString();
+                if (DataType.IsNullOrEmpty(uiBindKey) == true)
+                    continue;
+
+                String myPK = dr.getValue("MyPK").toString();
+                String lgType = dr.getValue("LGType").toString();
+                if (lgType.equals("1"))
+                {
+                    // 如果是枚举值, 判断是否存在.,
+                    if (myds.Tables.contains(uiBindKey) == true)
+                        continue;
+
+                    String mysql = "SELECT IntKey AS No, Lab as Name FROM " + bp.sys.base.Glo.SysEnum() + " WHERE EnumKey='" + uiBindKey + "' ORDER BY IntKey ";
+                    DataTable dtEnum = DBAccess.RunSQLReturnTable(mysql);
+                    dtEnum.TableName = uiBindKey;
+                    myds.Tables.add(dtEnum);
+                    continue;
+                }
+
+                if (lgType.equals("2") == false)
+                    continue;
+
+                String UIIsEnable =dr.getValue("UIIsEnable").toString();
+                if (UIIsEnable.equals("0"))
+                    continue;
+
+                // 检查是否有下拉框自动填充。
+                String keyOfEn =dr.getValue("KeyOfEn").toString();
+                String fk_mapData =dr.getValue("FK_MapData").toString();
+
+//                    #region 处理下拉框数据范围. for 小杨.
+                    me = (MapExt) mes.GetEntityByKey(MapExtAttr.ExtType, MapExtXmlList.AutoFullDLL, MapExtAttr.AttrOfOper, keyOfEn);
+                if (me != null && me.getDoWay().equals("0") == false)
+                {
+                    String fullSQL = me.getDoc();
+                    if (DataType.IsNullOrEmpty(fullSQL) == true)
+                        throw new Exception("err@没有给AutoFullDLL配置SQL：MapExt：=" + me.getMyPK() + ",原始的配置SQL为:" + me.getDoc());
+                    fullSQL = fullSQL.replace("~", ",");
+                    fullSQL = bp.wf.Glo.DealExp(fullSQL, en, null);
+                    dt = DBAccess.RunSQLReturnTable(fullSQL);
+                    dt.TableName = myPK; //可能存在隐患，如果多个字段，绑定同一个表，就存在这样的问题.
+                    myds.Tables.add(dt);
+                    continue;
+                }
+//                    #endregion 处理下拉框数据范围.
+
+                dt = bp.pub.PubClass.GetDataTableByUIBineKey(uiBindKey);
+                dt.TableName = uiBindKey;
+                myds.Tables.add(dt);
+            }
+//                #endregion 主表的 外键表/枚举
+
+                /*
+                //遍历实体属性.
+                foreach (Attr attr in myen.EnMap.Attrs)
+                {
+                    if (attr.MyFieldType == FieldType.Enum)
+                    {
+                        HisDBEles.Add(attr.Key, attr.Desc, myen.GetValRefTextByKey(attr.Key), attr.MyDataType, myen.FrmID);
+                        continue;
+                    }
+                    if (attr.MyDataType == BP.DA.DataType.AppBoolean)
+                    {
+                        if (myen.GetValIntByKey(attr.Key) == 1)
+                            HisDBEles.Add(attr.Key, attr.Desc, "是", attr.MyDataType, myen.FrmID);
+                        else
+                            HisDBEles.Add(attr.Key, attr.Desc, "否", attr.MyDataType, myen.FrmID);
+                        continue;
+                    }
+                    //其他类型.
+                    HisDBEles.Add(attr.Key, attr.Desc, myen.GetValByKey(attr.Key), attr.MyDataType, myen.FrmID);
+                }
+                DataTable mainTable = myen.ToDataTableField(md.No);
+                mainTable.TableName = "MainTable";
+                myds.Tables.Add(mainTable);
+
+
+                MapDtls dtls = new MapDtls(frmID);
+                foreach (MapDtl dtl in dtls) {
+                    GEDtls gEDtls = new GEDtls(dtl.No, long.Parse(pkVal));
+
+                    DataTable dtDtl = gEDtls.ToDataTableField();
+                    dtDtl.TableName = dtl.No;
+                    myds.Tables.Add(dtDtl);
+
+                    DBDtl mydtl = new DBDtl();
+                    mydtl.No = dtl.No;
+                    mydtl.Name = dtl.Alias;
+                    mydtl.HisDB = gEDtls.ToDataTableField(); // sFSearch.GenerHisDataTable(en.Row);
+                    HisDBDtls.Add(mydtl);
+
+                }
+                */
+
+            DataSet ds = myds;
+
+                /*
+                var data = new
+                {
+                    Entity = myen,
+                    HisDBEles = HisDBEles,
+                    HisDBDtls = HisDBDtls
+                };
+
+                string json = JsonConvert.SerializeObject(data);
+                */
+            //string json = Json.ToJson(data);
+
+            //MapDtls dtls = new MapDtls(src.RefFrmID);
+            //DB HisDB = new BP.Sys.Printer.DB(frmID, frmID, pkVal, long.Parse(pkVal));
+            //var ss = HisDB.HisDBEles;
+            //var ss2 = HisDB.HisDBDtls;
+            //DataSet ds = BP.WF.CCFormAPI.GenerDBForVSTOExcelFrmModel(frmID, pkVal, atParas);
+            //DataSet ds = null;
+
+
+            return Return_Info(200, "执行成功",Json.ToJson(myds) );
+        }
+        catch (Exception ex)
+        {
+            bp.da.Log.DebugWriteException(ex);
+            return Return_Info(500, ex.getMessage(), null);
+        }
+    }
+
+    public static DataTable GetDtlInfo(MapDtl dtl, Entity en, String dtlRefPKVal, boolean isReload ) throws Exception {
+        QueryObject qo = null;
+        GEDtls dtls = new GEDtls(dtl.getNo());
+        try
+        {
+            qo = new QueryObject(dtls);
+            switch (dtl.getDtlOpenType())
+            {
+                case ForEmp:  // 按人员来控制.
+                    qo.AddWhere(dtl.getDtlOpenField(), dtlRefPKVal);
+                    qo.addAnd();
+                    qo.AddWhere(GEDtlAttr.Rec, WebUser.getNo());
+                    break;
+                case ForWorkID: // 按工作ID来控制
+                case ForPWorkID:
+                case ForFID: // 按工作ID来控制
+                case ForPFID:
+                    qo.AddWhere(dtl.getDtlOpenField(), dtlRefPKVal);
+                    break;
+                case ForWorkIDAndSpecEmpNo: // 按照指定的字段是当前登录人员账号计算.
+                    qo.AddWhere(dtl.getDtlOpenField(), dtlRefPKVal);
+                    qo.addAnd();
+                    String attr = dtl.GetParaString("DtlOpenPara");
+                    if (DataType.IsNullOrEmpty(attr) == true)
+                        throw new Exception("err@当前数据显示规则按照ForWorkIDAndSpecEmpNo计算，但是您没有设置人员账号字段名称,");
+                    qo.AddWhere(attr, WebUser.getNo());
+                    break;
+                case ForWorkIDAndOpenPara:
+                    String attr1 = dtl.GetParaString("DtlOpenPara");
+                    if (DataType.IsNullOrEmpty(attr1) == true)
+                        throw new Exception("err@按照WorkID-计算并指定查询的字段计算，但是您没有选择字段,");
+                    qo.AddWhere(attr1, dtlRefPKVal);
+                    break;
+                default:
+                    qo.AddWhere(dtl.getDtlOpenField(), dtlRefPKVal);
+                    break;
+            }
+
+            //条件过滤.
+            String exp = dtl.getFilterSQLExp();
+            if (DataType.IsNullOrEmpty(exp) == false)
+            {
+                exp = bp.wf.Glo.DealExp(exp, en);
+                exp = exp.replace("''", "'");
+
+                if (exp.substring(0, 5).toLowerCase().contains("and") == false)
+                    exp = " AND " + exp;
+                qo.setSQL(exp);
+            }
+
+            //排序.
+            if (DataType.IsNullOrEmpty(dtl.getOrderBySQLExp()) == false)
+            {
+                qo.addOrderBy(dtl.getOrderBySQLExp());
+            }
+            else
+            {
+                //增加排序.
+                qo.addOrderBy("Idx");
+            }
+
+            int pageSize = dtl.GetParaInt("PageSize");
+            if (pageSize == 0)
+                qo.DoQuery();
+            else
+                qo.DoQuery("OID", pageSize, 1);
+            //放入一个空白的实体，用与获取默认值.
+            GEDtl dtlBlank = new GEDtl(dtl.getNo());
+            dtlBlank.ResetDefaultVal();
+            if (dtls.size() == 0 && dtl.getRow().size()!= 0 && dtl.getItIsInsert() == true && DataType.IsNullOrEmpty(dtl.getInitDBAttrs()) == true)
+            {
+                for (int i = 0; i < dtl.getRow().size(); i++)
+                {
+                    GEDtl geDtl = new GEDtl(dtl.getNo());
+                    geDtl.Copy(dtlBlank);
+                    dtls.AddEntity(geDtl);
+                }
+            }
+            return dtls.ToDataTableField();
+        }
+        catch (Exception ex)
+        {
+//            dtl.IntMapAttrs();
+            dtls.getNewEntity().CheckPhysicsTable();
+            CacheFrmTemplate.Remove(dtl.getNo());
+            Cache.SetMap(dtl.getNo(), null);
+            Cache.getSQL_Cache().remove(dtl.getNo());
+            if (isReload == false)
+                return GetDtlInfo(dtl, en, dtlRefPKVal, true);
+            else
+                throw new Exception("获取从表[" + dtl.getName() + "]失败,错误:" + ex.getMessage());
+        }
+
+    }
 }

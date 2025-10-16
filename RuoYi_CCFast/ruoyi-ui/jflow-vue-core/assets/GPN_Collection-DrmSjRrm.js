@@ -1,0 +1,54 @@
+var A=Object.defineProperty;var _=(c,s,o)=>s in c?A(c,s,{enumerable:!0,configurable:!0,writable:!0,value:o}):c[s]=o;var e=(c,s,o)=>_(c,typeof s!="symbol"?s+"":s,o);var x=(c,s,o)=>new Promise((p,a)=>{var d=l=>{try{m(o.next(l))}catch(t){a(t)}},S=l=>{try{m(o.throw(l))}catch(t){a(t)}},m=l=>l.done?p(l.value):Promise.resolve(l.value).then(d,S);m((o=o.apply(c,s)).next())});import{P as G,L as I,p as h,G as w,i as C,bm as E,C as D,W as F,H as U,D as k}from"./entry/index-BMZcAQo7-1760608356090.js";import{Menus as L}from"./Menu-n8iSTDtB.js";import{Collection as f}from"./Collection-DpQTHtQL.js";import{F as g}from"./FrmBill-Dt4KCc2x.js";import{Methods as K}from"./Method-DxcPy-zq.js";import{FlowSort as V}from"./FlowSort-exUCb_mA.js";import{MySystem as O}from"./MySystem-CTvs2J7I.js";import{b as v}from"./antd-cEIZCWN5.js";import"./vue-BLfRiYCM.js";import"./PCenter-BMD16e1X.js";import"./PowerCenter-CQVcM8bb.js";import"./FrmAdm-UV59YukZ.js";import"./MapData-BpIlY8Nk.js";import"./EnumLab-CsLi93T0.js";import"./SysEvent-D29PhH1W.js";import"./PG_Group2Method-pOe9XJiz.js";import"./PageBasePanelGroup-RisdSOYY.js";import"./GroupMethod-cuX9xczy.js";import"./SearchFKEnum-vEehMF6o.js";import"./GPE_ActiveDDL-CdMqlqEa.js";import"./PageBaseGroupEdit-ldXH8Jb7.js";import"./Help-D0bDMZWg.js";import"./MapExt-Mmp5Ylg4.js";import"./GPEActiveDDLSelfSetting2025-YlzRkOn4.js";import"./GPE_AutoFullDLL-tCEfm_Vb.js";import"./GPEAutoFullDLL-DwrbPW0z.js";import"./GPEAutoFullDDLSFTable-C85DlZHL.js";import"./DBRole-ghP6n3bZ.js";import"./GPE_FrmType-CB0qeNR4.js";import"./Flow-BPnk_hrX.js";import"./SelfCheck-LKL4jRH1.js";import"./ByEmpNo-tsCv1Ad7.js";import"./MapExtSearchCol-zd2Ur7Vl.js";import"./FlowAdm-VKUWCgNO.js";import"./PG_Module2Menu-BwdOgFC-.js";import"./Module-CLmdAFUm.js";import"./FrameworkExt-CCcdiwaa.js";import"./BaseEntityExt-3AR52S3C.js";import"./ModuleLang-D_pk9Cxh.js";import"./MapFrmFool-Bnb8a6gd.js";import"./FrmPrintTemplate-Ct6apZcg.js";import"./FrmPrintDB-Nw1XwtRm.js";import"./MapDataVer-t5XqFzP3.js";import"./AttrString-BJnTe-Zn.js";import"./AttrHide-CV9RBIXQ.js";import"./AttrEnum-CPt0usFy.js";import"./AttrNum-YRrHPU2c.js";import"./AttrSFSQL-aoSvaKjq.js";import"./AttrDT-BnB774zy.js";import"./GPE_FrmReferencePanel-ZFYMRKaK.js";import"./GPN_FrmExpImp-XNoXXQjk.js";import"./Entity-w7yL-Qad.js";import"./Request-DDcAPPxt.js";import"./GroupField-Ddsc9AR2.js";import"./EntityOID-D1cwnucb.js";import"./download-BqlSVUI7.js";import"./base64Conver-t-3tszFb.js";import"./BSEntities-D-tc9ZIX.js";import"./Node-C6PiYWhK.js";import"./EntityNodeID-BlmrcCAj.js";import"./GroupFieldLang-BTzccKWy.js";import"./MapAttrLang-D2VnD_WG.js";import"./MapDtlLang-DdvXP4YB.js";import"./MapDtl-C7TvvuKs.js";import"./FrmAttachmentLang-BjY0ICVi.js";import"./FrmAttachment-Mc19Ajpj.js";import"./GPE_FrmBodySecret-BPAjNC6P.js";import"./GPE_FrmWorkModel-KAVIEypn.js";import"./SysEnumLang-yenCfS-T.js";import"./GroupMethodLang-DXOWAO4m.js";import"./MethodLang-CvKKqUMJ.js";import"./GPE_GenerDBSrcSearch-CIzHsoJj.js";import"./GenerDBSrc-DIgrJcQs.js";import"./FrmOrg-BHu3cLut.js";import"./MenuLang-CxKdNCCF.js";import"./MySystemLang-kMpGJZO6.js";class r{}e(r,"SearchCond","SearchCond"),e(r,"Link","Link"),e(r,"QRCodeAddDict","QRCodeAddDict"),e(r,"FlowNewEntity","FlowNewEntity"),e(r,"Func","Func"),e(r,"Bill","Bill"),e(r,"LinkCollection","LinkCollection"),e(r,"FlowEntityBatchStart","FlowEntityBatchStart");class No extends G{constructor(){super("GPN_Collection");e(this,"DocsLink","暂未开放");e(this,"FlowNewEntity",`
+  #### 帮助
+  - 比如：xxx登记、供应商申请、xx申请、入党申请、材料入库申请
+  - 流程运行完毕后，就写入该条数据到实体列表中.
+  #### 开发说明
+  - 点击确定后，系统自动创建一个流程，并且开流程为绑定表单库的表单模式模式。
+  - 该流程绑定的表单就是该实体表单
+  - 用户发起流程实例就是直接在该表单上增加一笔记录，流程结束后，或者指定的节点结束后，该记录变为提交状态。
+  `);e(this,"Docs0",`
+  
+  #### 帮助
+   - 该模式的表单定义是自由的,每个节点上都可以定义不同的表单方案. 
+   - 每个节点上都可以灵活定义个性化的表单,而不需要统一管理. 
+        
+        `);e(this,"Desc100","暂未开放");e(this,"DocSelfUrl",`
+  #### 帮助
+   - 自定义URL菜单， 您可以使用右上角的下拉框选择自己要定义的菜单类型. 
+   
+   - 菜单连接： http://ccbpm.cn/MyUrl.htm  
+   - 菜单连接： http://ccbpm.cn/MyUrl.htm  
+   - 链接： /WF/Comm/Search.htm?EnsName=TS.ZS.Projcets 查询
+   - 链接： /WF/Comm/Group.htm?EnsName=TS.ZS.Projcets  分析
+   - 链接： /WF/MyFlow.htm?FK_Flow=001 发起指定的流程. 
+   
+   -  可以使用相对路径，也可以使用绝对路径。
+   -  用户输入的Url:  http://ccbpm.cn/MyUrl.htm
+   -  打开的Url : http://ccbpm.cn/MyUrl.htm?UserNo=xxxx&Token=xxxx。
+   -  SID就类似于token, UserNo就是当前登录用户的编号。
+   -  <img src="SelfUrl.png" class="HelpImg" />
+  `);e(this,"DescQRCodeAddDict",`
+      扫码在手机上新建.
+        `);e(this,"Docs1",`
+  
+   #### 帮助
+    - 该表单是固定格式的表单,可以展现4列6列展现. 
+    - 使用批量设置审核组件的状态,来满足不同的审批需要,审核组件有启用禁用只读三个状态. 
+    - 用于简单的表单审批场景,第1个节点填写表单,第2个节点之后表单都是只读的,使用审核组件填写审核意见. 
+    - 优点:开发效率高,展现简洁,学习成本低,业务人员可以入手. 
+    - 缺点:展示样式固定.
+  `);e(this,"Docs2",`
+  
+   #### 帮助
+    - 该流程所有的节点都禁用了审核组件,审核信息写入到了审核分组里的字段里.
+    - 流程在运动过程中,每个节点的人员都在当前节点上填写一些信息,走到最后一个节点才是完整的表单,所以整个表单就像累加起来的一样.
+    - 我们把符合整个特征的流程,称为累加表单流程.
+    
+  `);e(this,"Docs3",`
+   #### 帮助
+   
+    - 第三方软件向特定的表 WF_Task 中写入数据，每写入一条数据系统就会自动发起一条流程。
+    - ccBPM就会读取这张表来完成流程的发起,发起成功后就把这条记录设置成已经发起的状态。
+    - 详见设置以及该表的结构参考操作手册.
+    
+  `);this.PageTitle="新建列表组件",this.ForEntityClassID="TS.CCBill.Collection"}Init(){return x(this,null,function*(){const o=this.RefPKVal,p=new g(o);yield p.Retrieve(),this.AddGroup("A","无需集合支持"),this.TextBox2_NameNo(r.Link,"自定义链接",this.DocsLink,"","链接名称","URL链接","我的链接"),this.TextBox1_Name(r.QRCodeAddDict,"扫码填报",this.DescQRCodeAddDict,"标签","扫码填报");const a=`新建${p.Name}流程`;this.TextBox1_Name(r.FlowNewEntity,"注册/新增实体类流程",this.FlowNewEntity,"流程名称",a),this.AddGroup("B","需要集合支持");const d=I.SQLOfGpnCollection(this.RefPKVal);if(yield new K().Retrieve("MethodModel","Func","FrmID",this.RefPKVal),this.SelectItemsByList(r.Func,"实体方法",this.Desc100,!1,d),this.TextBox1_Name(r.Bill,"单据:批量发起(未解析)",this.Docs0,"单据名称","出入证明"),this.TextBox2_NameNo(r.LinkCollection,"自定义链接",this.Docs0,"","链接标签","URL链接","我的链接"),p.EntityType!=1){const m=`批量发起:${p.Name}流程`;this.TextBox1_Name(r.FlowEntityBatchStart,"批量发起流程",this.Docs0,"流程名称",m)}})}GenerSorts(o){return Promise.resolve([])}Save_TextBox_X(o,p,a,d,S){return x(this,null,function*(){if(o===r.Link){const t=new f;t.FrmID=this.RefPKVal,t.MethodID="Link",t.Mark="Link",t.Name=a,t.MethodModel="Link",t.UrlExt=d,t.Tag1=d,t.Icon="icon-drop",t.SetPara("EnName","TS.CCBill.CollectionLink"),t.No=a+"_"+this.RefPKVal,t.Idx=100,yield t.Insert();const N=h.UrlEn(t.GetParaString("EnName",""),t.No);return new w(C.GoToUrl,N)}if(o===r.QRCodeAddDict){const t=new f;t.FrmID=this.RefPKVal,t.MethodID=o,t.Mark=o,t.Name=a,t.MethodModel=o,t.SetPara("EnName","TS.CCBill.CollectionQRCodeAddDict"),t.Icon="icon-drop",t.Idx=100,t.No=a+"_"+this.RefPKVal,yield t.Insert();const N=h.UrlEn(t.GetParaString("EnName",""),t.No);return new w(C.GoToUrl,N)}let m=this.RefPKVal;m||(m=this.RequestVal("FrmID"));let l="";if(o===r.FlowNewEntity||o===r.FlowEntityBatchStart){const t=new L;if(yield t.Retrieve("FrmID",m),t.filter(i=>i.MenuModel==="Bill"||i.MenuModel==="EntityNoName"||i.MenuModel==="Dict").length==0){v.error("没有查询到关于FrmID="+m+"菜单.");return}const u=t[0];let R="",M="CCFast",T="";E.CCBPMRunModel!=D.Single&&(M="CCFast_"+F.OrgNo),l=u.SystemNo;const B=new O;B.No=l,yield B.Retrieve(),R=B.Name,T="低代码流程";const n=new V;if(n.No=l,(yield n.IsExits())==!1&&(n.No=M,(yield n.IsExits())==!1&&(n.Name=T,E.CCBPMRunModel==D.Single?n.ParentNo="1":n.ParentNo=F.OrgNo,n.OrgNo=F.OrgNo,yield n.Insert()),n.No=l,n.Name=R,E.CCBPMRunModel==D.Single?n.ParentNo=M:n.ParentNo=F.OrgNo,n.OrgNo=F.OrgNo,yield n.Insert()),o===r.FlowNewEntity){const i=new U("BP.CCBill.WF_CCBill_Admin_Collection");i.AddPara("FlowName",a),i.AddPara("Name",a),i.AddPara("FrmID",m),i.AddPara("FlowDevModel",1),i.AddPara("ModuleNo",u.ModuleNo),i.AddPara("SortNo",n.No);const P=yield i.DoMethodReturnString("FlowNewEntity_Save"),y=h.UrlEn("TS.CCBill.CollectionFlowNewEntity",P);return new w(C.GoToUrl,y)}if(o===r.FlowEntityBatchStart){const i=new U("BP.CCBill.WF_CCBill_Admin_Collection");i.AddPara("SortNo",n.No),i.AddPara("FlowName",a),i.AddPara("Name",a),i.AddPara("FrmID",m),i.AddPara("FlowDevModel",1),i.AddPara("ModuleNo",u.ModuleNo),i.AddPara("IsCanBatch",1);const P=yield i.DoMethodReturnString("FlowEntityBatchStart_Save");if(P.indexOf("err@")==0){alert(P);return}const y=h.UrlEn("TS.CCBill.CollectionFlowNewEntity",P);return new w(C.GoToUrl,y)}}if(o===r.Func){const t=new f;t.FrmID=this.RefPKVal,t.MethodID=a,t.Mark=o,t.Name=d,t.MethodModel=o,t.SetPara("EnName","TS.CCBill.CollectionFunc"),t.Icon="icon-energy",t.Idx=100,t.No=a+"_"+this.RefPKVal,yield t.Insert();const N=h.UrlEn(t.GetParaString("EnName",""),t.No);return new w(C.GoToUrl,N)}if(o===r.LinkCollection){const t=new f;t.FrmID=this.RefPKVal,t.MethodID=a,t.Mark=o,t.Name=d,t.MethodModel=o,t.SetPara("EnName","TS.CCBill.CollectionLink"),t.Icon="icon-energy",t.Idx=100,t.No=k.GenerGUID(),yield t.Insert();const N=h.UrlEn(t.GetParaString("EnName",""),t.No);return new w(C.GoToUrl,N)}alert("没有判断的PageID:"+o)})}}export{r as CollectionModel,No as GPN_Collection};

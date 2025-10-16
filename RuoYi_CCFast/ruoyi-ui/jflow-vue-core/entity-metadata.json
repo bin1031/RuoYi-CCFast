@@ -728,6 +728,14 @@
     "baseClass": "EntityNoName"
   },
   {
+    "classId": "TS.CCFast.Rpt3D",
+    "tableName": "GPM_Menu",
+    "desc": "三维报表",
+    "filePath": "src/CCFast/CCBill/Components/RptBlue/Rpt3D.ts",
+    "className": "Rpt3D",
+    "baseClass": "EntityNoName"
+  },
+  {
     "classId": "TS.CCFast.RptBlue",
     "tableName": "GPM_Menu",
     "desc": "蓝色大屏",
@@ -773,6 +781,14 @@
     "desc": "不分页视图",
     "filePath": "src/CCFast/CCBill/DBList/GLDBView.ts",
     "className": "GLDBView",
+    "baseClass": "EntityNoName"
+  },
+  {
+    "classId": "TS.CCBill.GLDBViewSQL",
+    "tableName": "Sys_MapData",
+    "desc": "不分页视图SQL模式",
+    "filePath": "src/CCFast/CCBill/DBList/GLDBViewSQL.ts",
+    "className": "GLDBViewSQL",
     "baseClass": "EntityNoName"
   },
   {
@@ -4325,6 +4341,14 @@
     "desc": "父子流程",
     "filePath": "src/WF/TSClass/FrmSubFlow.ts",
     "className": "FrmSubFlow",
+    "baseClass": "EntityNodeID"
+  },
+  {
+    "classId": "TS.WF.Template.FrmSubFlowNode",
+    "tableName": "WF_Node",
+    "desc": "父子流程",
+    "filePath": "src/WF/TSClass/FrmSubFlowNode.ts",
+    "className": "FrmSubFlowNode",
     "baseClass": "EntityNodeID"
   },
   {

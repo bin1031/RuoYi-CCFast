@@ -1,5 +1,7 @@
-package com.ruoyi.web.controller.jflow.model;
+package cn.jflow.boot.model;
 
+import cn.jflow.boot.model.ActionEnum;
+import cn.jflow.boot.model.OnlyOfficeFile;
 import lombok.Builder;
 @Builder
 public class DefaultFileBuilder {

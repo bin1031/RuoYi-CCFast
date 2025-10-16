@@ -1,4 +1,0 @@
-var n=Object.defineProperty;var h=(i,e,t)=>e in i?n(i,e,{enumerable:!0,configurable:!0,writable:!0,value:t}):i[e]=t;var r=(i,e,t)=>h(i,typeof e!="symbol"?e+"":e,t);import{PageBaseGroupEdit as l}from"./PageBaseGroupEdit-Ccfb3zj2.js";import{Node as m,NodeAttr as c}from"./Node-LeffwKtY.js";import"./entry/index-LSLZDryC-1760315960165.js";import"./vue-DTi-L95t.js";import"./antd-Dt_EHnxm.js";import"./Help-D0bDMZWg.js";import"./EntityNodeID-Cf6aytZJ.js";class u extends l{constructor(){super("GPE_CancelRole");r(this,"Desc0",`
-  #### 帮助
-   - 无
-`);this.PageTitle="撤销规则"}Init(){this.entity=new m,this.KeyOfEn=c.CancelRole,this.AddGroup("A","+撤销规则"),this.Blank("0","上一步可以撤销",this.Desc0),this.Blank("1","不能撤销",this.Desc0),this.Blank("2","上一步与开始节点可以撤销",this.Desc0),this.Blank("3","指定的节点可以撤销",this.Desc0)}AfterSave(t,o){if(t==o)throw new Error("Method not implemented.")}BtnClick(t,o,s){if(t==o||t===s)throw new Error("Method not implemented.")}}export{u as GPE_CancelRole};
