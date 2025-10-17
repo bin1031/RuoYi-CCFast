@@ -1,0 +1,1 @@
+import{bw as o}from"./entry/index-DH2PiaXz-1760670841976.js";import"./vue-BLfRiYCM.js";import"./antd-C5ejuQXR.js";const r=o(),a={barColor:r.primaryColor,tabTextColorHoverLine:r.primaryColor,tabTextColorActiveLine:r.primaryColor};export{a as default};

@@ -1261,6 +1261,7 @@ public class SFDBSrc extends EntityNoName
 				sql = "ALTER TABLE " + tab + " ADD CONSTRAINT  " + tab + "px PRIMARY KEY(" + pk + ")";
 				break;
 			case HGDB:
+			case PostgreSQL:
 				sql="ALTER TABLE " + tab.toUpperCase() + " ADD  PRIMARY KEY (" + pk.toUpperCase() + ")";
 				break;
 			default:
@@ -2234,6 +2235,7 @@ public class SFDBSrc extends EntityNoName
 				sql = "SELECT COLUMN_NAME FNAME,DATA_TYPE FTYPE,CHARACTER_MAXIMUM_LENGTH FLEN,COLUMN_COMMENT FDESC FROM information_schema.columns WHERE table_name='" + tableName + "' and TABLE_SCHEMA='" + GetTableSchema() + "'";
 				break;
 			case HGDB:
+			case PostgreSQL:
 				sql="SELECT c.column_name as FNAME,c.data_type as FTYPE,c.character_maximum_length as FLEN,t.description as FDESC FROM    pg_class as  p LEFT JOIN information_schema.columns as c ON  p.relname=c.table_name  " +
 						"LEFT  JOIN  pg_description as t ON   t.objoid=p.oid and  c.ordinal_position=t.objsubid WHERE p.relname = '"+tableName+"'";
 			default:

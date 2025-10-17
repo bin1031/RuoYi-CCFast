@@ -1,0 +1,7 @@
+import{E as n,U as o,f as a,p as s,i as d}from"./entry/index-DH2PiaXz-1760670841976.js";import{WindowTemplateAttr as r}from"./WindowTemplate-SxCIRUCI.js";import{Jump as u}from"./Jump-B3uFTZOE.js";import"./vue-BLfRiYCM.js";import"./antd-C5ejuQXR.js";class w extends n{constructor(e){super("TS.CCFast.Windows.ChartRadar"),e&&this.setPKVal(e)}get HisUAC(){const e=new o;return e.IsDelete=!1,e.IsUpdate=!0,e.IsInsert=!1,e}get EnMap(){const e=new a("GPM_WindowTemplate","雷达图");e.GroupBarShowModel=0,e.AddGroupAttr("基本信息"),e.AddTBStringPK(r.No,null,"编号",!0,!0,1,40,200),e.AddTBInt(r.ColSpan,1,"占的列数",!0,!1),e.AddTBInt(r.RowSpan,1,"占的行数",!0,!1),e.SetHelperAlert(r.RowSpan,"换算高度为360px * rowspan"),e.AddTBString(r.Name,null,"标题",!0,!1,0,300,20,!0),e.AddTBString(r.Icon,null,"Icon",!0,!1,0,100,20,!0),e.AddTBString(r.MoreLab,null,"更多标签",!0,!1,0,300,20,!0),e.AddTBString(r.MoreUrl,null,"更多链接",!0,!1,0,300,20,!0),e.SetHelperAlert(r.MoreUrl,`
+    #### 帮助
+    - url链接可以配置外链，以http:// 或者 https:// 开头
+      外链可以为任意互联网地址 - 例如ccflow官网: http://ccflow.org
+    - url链接也可以配置系统内部的链接， 以self://开头
+      系统内部链接可以配置系统工作地址 - 例如打开编号001的流程: self://WF/MyFlow?FK_Flow=001 
+    `),e.AddDDLSysEnum(r.MoreLinkModel,0,"打开方式",!0,!0,r.MoreLinkModel,"@0=新窗口@1=本窗口@2=覆盖新窗口"),e.AddBoolean("IsLine",!0,"雷达图",!0,!1);const l=s.UrlGPEExt("GPE_GenerDBSrcSearch","@No","&MarkID=Main");e.AddLink("C3Ens","设置-数据源",l,!1,d.OpenUrlByDrawer50,"","icon-settings"),e.AddGroupAttr("明细设置");const t=new u;return e.AddAttrs(t._enMap.attrs),e.loaders=[...e.loaders,...t._enMap.loaders],this._enMap=e,this._enMap}}export{w as ChartRadar};

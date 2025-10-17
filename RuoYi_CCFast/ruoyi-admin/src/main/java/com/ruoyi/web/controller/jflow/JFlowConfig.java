@@ -54,7 +54,7 @@ public class JFlowConfig {
 		String schema = env.getProperty("spring.datasource.druid.master.datasource");
 		String username = env.getProperty("spring.datasource.druid.master.username");
 		String password = env.getProperty("spring.datasource.druid.master.password");
-		String testQuery = env.getProperty("spring.datasource.druid.master.connection-test-query");
+		String testQuery = env.getProperty("spring.datasource.druid.validationQuery");
 		props.put("AppCenterDSN", url);
 		props.put("AppCenterDBType", platform);
 		props.put("AppCenterDBDatabase", schema);
