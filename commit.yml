@@ -3,18 +3,24 @@ branches: {
   }
 fileChange:
   /RuoYi_CCFast:
-    newFile: !uuid 'c30542388e29018e7344da1c1ba0e057969a8d02'
-    oldFile: !uuid '93b0a38d3b6e0504b88e7fc5b7c8dffe9586a9c9'
-  /RuoYi_CCFast/sql:
-    newFile: !uuid '5cb8a96299399407655dc4bf5e3652166ec9f07d'
-    oldFile: !uuid '6ecdd153010de38b4014e19ac887a90103eda259'
-  /RuoYi_CCFast/sql/MySQL_RuoyiJFlow.sql:
-    newFile: null
-    oldFile: !uuid '606cb351d74b662564c76bbe3e53395985548e84'
-  /RuoYi_CCFast/sql/ruoyijflowvue3rel.sql:
-    newFile: !uuid '74f431a30cd9f46f3357033bc9cee0ea9550dee3'
-    oldFile: null
-gitCommitId: !uuid '4539b83af3ee0386a5c2b11f130dd474b938e4d2'
-renames:
-  /RuoYi_CCFast/sql/ruoyijflowvue3rel.sql: /RuoYi_CCFast/sql/MySQL_RuoyiJFlow.sql
-revisionId: 567
+    newFile: !uuid 'ab6e44e6345bdcd3d5f65215d26f34905a8edf1a'
+    oldFile: !uuid 'c30542388e29018e7344da1c1ba0e057969a8d02'
+  /RuoYi_CCFast/ruoyi-ui:
+    newFile: !uuid '3aea521608ec8ca581e8fb361e2ba15dc384b498'
+    oldFile: !uuid '41fbcd48f28168d80a89b08408370a62d1344ea3'
+  /RuoYi_CCFast/ruoyi-ui/src:
+    newFile: !uuid '37df2527add92c0881a945cdff0cdf557112d044'
+    oldFile: !uuid '51b24c478e0d029037b7e995e64a43164202970f'
+  /RuoYi_CCFast/ruoyi-ui/src/layout:
+    newFile: !uuid 'f9b243407f6d57c1820b34dbc212c980ff3484ce'
+    oldFile: !uuid '565801812ce278f2da320ae87c471cbf2b4304df'
+  /RuoYi_CCFast/ruoyi-ui/src/layout/components:
+    newFile: !uuid '6a5bd2cfe2389320569cd907091e6b8b13255c75'
+    oldFile: !uuid 'ec809b9ae43167641e3225cd770519faeafa6579'
+  /RuoYi_CCFast/ruoyi-ui/src/layout/components/Navbar.vue:
+    newFile: !uuid 'f9e90f04c777686c0f0c738ebd1741892759bfee'
+    oldFile: !uuid '3bbd28c2e85dac931f78d9acec9a5541ad0e8926'
+gitCommitId: !uuid 'aca4c0297258f29be2d7b20cb51053cc02402e36'
+renames: {
+  }
+revisionId: 568
