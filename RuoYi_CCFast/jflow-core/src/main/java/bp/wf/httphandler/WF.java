@@ -180,7 +180,16 @@ public class WF extends bp.difference.handler.DirectoryPageBase
 			{
 				continue;
 			}
-
+			if(uiBindKey.equals("CommGenerDBSrc")){
+				GenerDBSrc generDBSrc = new GenerDBSrc();
+				generDBSrc.setMyPK("Frm."+fk_mapData+"_+"+keyOfEn+".Main");
+				if(generDBSrc.RetrieveFromDBSources()==1 && generDBSrc.getDoWay().equals("None")==false){
+					DataTable dtt = GloGenerDBSrc.ExecGenerDBSrc_SFTableSearch(generDBSrc,null);
+					dtt.TableName = keyOfEn;
+					myds.Tables.add(dtt);
+				}
+				continue;
+			}
 			DataTable mydt = bp.pub.PubClass.GetDataTableByUIBineKey(uiBindKey, null);
 			if (mydt == null)
 			{

@@ -1,1 +1,0 @@
-import{aR as a}from"./entry/index-DH2PiaXz-1760670841976.js";import{a4 as e,a1 as r,a8 as t}from"./vue-BLfRiYCM.js";import"./antd-C5ejuQXR.js";const o={};function n(c,s){return r(),e("p",null,t("开发中"))}const i=a(o,[["render",n]]);export{i as default};

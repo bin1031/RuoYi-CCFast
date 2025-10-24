@@ -281,71 +281,122 @@ public class PubGlo {
         return HttpPostConnect(serverUrl, postData, "POST");
     }
     public static String HttpPostConnect(String serverUrl, String postData, String requestMethod) throws Exception {
-        return HttpPostConnect(serverUrl, postData, requestMethod, false);
+        return HttpPostConnect(serverUrl, postData, requestMethod, true);
     }
     public static String HttpPostConnect(String serverUrl, String postData, String requestMethod,boolean isJsonModel) throws Exception {
         return HttpPostConnect(serverUrl, postData, requestMethod, isJsonModel,"");
     }
 
-    public static String HttpPostConnect(String serverUrl, String postData, String requestMethod, boolean isJsonModel,String headerData) throws Exception {
+    public static String HttpPostConnect(String serverUrl, String postData, String requestMethod,
+                                         boolean isJsonModel, String headerData) throws Exception {
         byte[] dataArray = postData.getBytes(java.nio.charset.StandardCharsets.UTF_8);
-        //创建请求
-        URL requestUrl = new URL(serverUrl);
-        HttpURLConnection connection = (HttpURLConnection) requestUrl.openConnection();
-        connection.setRequestMethod(requestMethod);
-        connection.setFixedLengthStreamingMode(dataArray.length);
-        connection.setDoInput(true);
-        connection.setDoOutput(true);
-        //设置上传服务的数据格式  设置之后不好使
-        //connection.setRequestProperty("Content-Type", "application/x-www-form-urlencoded");
-        //请求的身份验证信息为默认
-        //request.Credentials = CredentialCache.DefaultCredentials;
 
-        if (isJsonModel == true) {
-            connection.setRequestProperty("Content-Type", "application/json");
-        } else {
-            connection.setRequestProperty("Content-Type", "application/x-www-form-urlencoded");
-        }
+        HttpURLConnection connection = null;
+        OutputStream dataStream = null;
+        BufferedReader reader = null;
 
-        //ServicePointManager.SecurityProtocol = SecurityProtocolType.Tls12;
-        if (DataType.IsNullOrEmpty(headerData) == false)
-        {
-            JSONObject jsonObject = JSONObject.fromObject(headerData);
-            Iterator<String> keys = jsonObject.keys();
-            // 获取当前元素
-            while (keys.hasNext()) {
-                String key = keys.next();
-                Object value = jsonObject.get(key);
-                connection.setRequestProperty(key,  value.toString());
+        try {
+            // 创建请求
+            URL requestUrl = new URL(serverUrl);
+            connection = (HttpURLConnection) requestUrl.openConnection();
+
+            // 设置基本参数
+            connection.setRequestMethod(requestMethod.toUpperCase());
+            connection.setDoInput(true);
+            connection.setDoOutput(true);
+
+            // 设置超时时间
+            connection.setConnectTimeout(15000);
+            connection.setReadTimeout(15000);
+
+            // 设置内容类型
+            if (isJsonModel) {
+                connection.setRequestProperty("Content-Type", "application/json; charset=utf-8");
+            } else {
+                connection.setRequestProperty("Content-Type", "application/x-www-form-urlencoded; charset=utf-8");
             }
-        }
-        //请求超时时间
-        connection.setConnectTimeout(10000);
-        //创建输入流
-        OutputStream dataStream;
-        if (requestMethod.toLowerCase().equals("get") == false) {
-            try {
-                dataStream = connection.getOutputStream() ;
-                //发送请求
+
+            // 设置固定长度，对于大数据量可以考虑使用分块传输
+            if (dataArray.length > 0) {
+                connection.setFixedLengthStreamingMode(dataArray.length);
+            }
+
+            // 添加自定义请求头
+            if (headerData != null && !headerData.trim().isEmpty()) {
+                JSONObject jsonObject = JSONObject.fromObject(headerData);
+                Iterator<String> keys = jsonObject.keys();
+                while (keys.hasNext()) {
+                    String key = keys.next();
+                    Object value = jsonObject.get(key);
+                    if (value != null) {
+                        connection.setRequestProperty(key, value.toString());
+                    }
+                }
+            }
+
+            // 添加User-Agent等常用头信息
+            connection.setRequestProperty("User-Agent", "Mozilla/5.0 (Java HTTP Client)");
+            connection.setRequestProperty("Accept-Charset", "UTF-8");
+
+            // 发送POST/PUT数据
+            if (!"GET".equalsIgnoreCase(requestMethod) && dataArray.length > 0) {
+                dataStream = connection.getOutputStream();
                 dataStream.write(dataArray);
-                dataStream.close();
-            } catch (RuntimeException e) {
-                return "0"; //连接服务器失败
+                dataStream.flush();
+            }
+
+            // 获取响应码
+            int responseCode = connection.getResponseCode();
+
+            // 读取响应内容
+            InputStream inputStream;
+            if (responseCode >= 200 && responseCode < 300) {
+                inputStream = connection.getInputStream();
+            } else {
+                inputStream = connection.getErrorStream();
+                if (inputStream == null) {
+                    inputStream = connection.getInputStream();
+                }
+            }
+
+            reader = new BufferedReader(new InputStreamReader(inputStream, java.nio.charset.StandardCharsets.UTF_8));
+            StringBuilder responseText = new StringBuilder();
+            String line;
+            while ((line = reader.readLine()) != null) {
+                responseText.append(line);
+            }
+
+            // 对于非成功响应，可以抛出异常或返回特定格式
+            if (responseCode >= 400) {
+                throw new IOException("HTTP Request Failed with response code: " + responseCode +
+                        ", Response: " + responseText.toString());
+            }
+
+            return responseText.toString();
+
+        } catch (Exception e) {
+            // 更详细的错误处理
+            if (connection != null) {
+                try {
+                    int responseCode = connection.getResponseCode();
+                    throw new IOException("HTTP Request Failed with code: " + responseCode + ", Error: " + e.getMessage(), e);
+                } catch (IOException ex) {
+                    throw new IOException("HTTP Request Failed: " + e.getMessage(), e);
+                }
+            }
+            throw e;
+        } finally {
+            // 确保资源被正确关闭
+            if (dataStream != null) {
+                try { dataStream.close(); } catch (IOException e) { /* ignore */ }
+            }
+            if (reader != null) {
+                try { reader.close(); } catch (IOException e) { /* ignore */ }
+            }
+            if (connection != null) {
+                connection.disconnect();
             }
         }
-
-        InputStreamReader sr = new InputStreamReader(connection.getInputStream(), java.nio.charset.StandardCharsets.UTF_8);
-        BufferedReader reader = new BufferedReader(sr);
-        //读取返回消息
-        int responseCode = connection.getResponseCode();
-        StringBuilder responseText = new StringBuilder();
-        String line;
-        while ((line = reader.readLine()) != null) {
-            responseText.append(line);
-        }
-        reader.close();
-        connection.disconnect();
-        return responseText.toString();
     }
 
     public static String HttpPostConnect(String serverUrl, Hashtable headerMap, String postData) throws Exception {

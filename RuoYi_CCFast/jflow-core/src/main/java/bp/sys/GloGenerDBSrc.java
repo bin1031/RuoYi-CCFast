@@ -200,6 +200,7 @@ public class GloGenerDBSrc {
         return GenerDBSrc_ResultObj(en, paras);
     }
     private static String ExecGenerDBSrc_SFTableSearch_SelfWebApiGet(GenerDBSrc en, Hashtable paras) throws Exception {
+
         String url = en.GetValByKey("Url").toString();
         url = Glo.DealExp(url, paras);
 
@@ -207,8 +208,14 @@ public class GloGenerDBSrc {
         url = src.getConnString() + "/" + url;
         url = url.replace("\\\\", "\\");
         url = url.replace("\\\\", "\\");
-        if (url.toLowerCase().indexOf("token") == -1)
-            url += "&Token=" + WebUser.getToken();
+        
+        if (url.toLowerCase().indexOf("token") == -1) {
+            if (url.contains("?")) {
+                url += "&Token=" + WebUser.getToken();
+            } else {
+                url += "?Token=" + WebUser.getToken();
+            }
+        }
 
         String data = DataType.ReadURLContext(url);
         if(data.startsWith("err@"))
@@ -389,7 +396,10 @@ public class GloGenerDBSrc {
                  || me.getExtModel().equals("AutoFullDLL") == true)
          {
              // AttrOfOper 是字段的 KeyOfEn.
-             en.setMyPK("Frm." + me.getAttrOfOper() + "." + me.getTag1() + "." + markID);
+             if(markID.equals("FullDataBody") || markID.equals("TBFullCtrl") || DataType.IsNullOrEmpty(me.getTag1()))
+                 en.setMyPK("Frm." + me.getFrmID() + "_" + me.getAttrOfOper()  + "." + markID);
+             else
+                 en.setMyPK("Frm." + me.getFrmID() + "_" + me.getAttrOfOper() + "." + me.getTag1() + "." + markID);
              if (en.RetrieveFromDBSources() == 0)
              {
                  en.SetValByKey("ObjModel", "Frm"); //模式.

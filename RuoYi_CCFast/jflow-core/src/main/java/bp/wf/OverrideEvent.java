@@ -528,35 +528,6 @@ public class OverrideEvent {
 
         //发送成功.
         if (eventMark.equals(EventListNode.SendSuccess) == true) {
-
-            // xxx   WFState=0 空白.
-            //	long workid=bp.wf.Dev2Interface.Node_CreateBlankWork("qingjia");
-            //	bp.wf.Dev2Interface.Node_SetDraft(workid); //WFSTate=1
-            //创建一个新的workid.
-            //	long workid2=bp.wf.Dev2Interface.Node_CreateBlankWork("qingjia");
-            //写入公文版本在track表中
-            //OfficeBtnEnable 0-不可用 1-可编辑 2-不可编辑
-            String officeBtnEnable = wn.getHisNode().GetValStrByKey(BtnAttr.OfficeBtnEnable);
-            byte[] data = null;
-            if (officeBtnEnable.equals("1")) {
-                try {
-                    //不抛出异常
-                    data = wn.getHisWork().GetFileFromDB("GWDBFile", null);
-
-                } catch (Exception ex) {
-                    bp.da.Log.DebugWriteError(ex);
-                }
-                if (data != null) {
-                    String msg = "发送保存公文数据";
-                    if (wn.getHisNode().getFrmWorkCheckSta() == FrmWorkCheckSta.Enable) {
-                        msg = checkNote;
-                    }
-
-                    Dev2Interface.WriteTrackGovDoc(wn.getHisFlow().getNo(), wn.getHisNode().getNodeID(), wn.getHisNode().getName(), wn.getWorkID(), wn.getHisWork().getFID(), msg, data);
-
-                }
-
-            }
             return SendSuccess(wn,eventMark);
         }
 

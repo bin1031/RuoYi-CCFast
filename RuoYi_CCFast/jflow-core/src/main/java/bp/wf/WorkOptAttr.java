@@ -54,6 +54,7 @@ public class WorkOptAttr
 	 抄送内容
 	*/
 	public static final String CCNote = "CCNote";
+	public static final String CCTitle="CCTitle";
 	public static final String FlowNo = "FlowNo";
 
 		///#endregion

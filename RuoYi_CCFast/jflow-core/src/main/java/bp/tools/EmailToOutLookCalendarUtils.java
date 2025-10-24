@@ -108,7 +108,8 @@ public class EmailToOutLookCalendarUtils {
 	/*
 	 * 发送日历
 	 */
-	public  static Map<String,String> sendCalendar(String subject,String bodyMessage,String location,String startTime,String endtime,List<String> sendToEmail) {
+	public  static Map<String,String> sendCalendar(String subject,String bodyMessage,String location,String startTime,String endtime,List<String> sendToEmail,
+			List<String> optionalEmailTo,List<String> ccemailTolist) {
 
 		MessageInfo messageInfo = new MessageInfo();
 		messageInfo.setEmailAccount(SystemConfig.getAppSettings().get("OutLookAccount").toString());
@@ -119,17 +120,17 @@ public class EmailToOutLookCalendarUtils {
 		messageInfo.setStartTime(startTime);
 		messageInfo.setEndTime(endtime);
 		messageInfo.setEmailTo(sendToEmail);
+		messageInfo.setCcEmailTo(ccemailTolist);
+		messageInfo.setOptionalEmailTo(optionalEmailTo);
 		// 发送日历
-		Map<String,String> mapmsg= sendEmailToOutLook(messageInfo);
-		System.out.println("itemid ==> " + mapmsg.get(""));
-
-		messageInfo.setEmailFrom(SystemConfig.getAppSettings().get("OutLookEmailFrom").toString());
+		Map<String, String> sgmap = sendEmailToOutLook(messageInfo);
+		System.out.println("itemid ==> " + sgmap.get("IS_OK_MESSAGE"));
 		//发送邮件
 //		int isok = sendOrdinaryMail(messageInfo);
 		// 取消会议  itemId用于取消日历时使用
 //		int isok = cancelEmailToOutLook(messageInfo.getEmailAccount(), messageInfo.getEmailPassword(), itemId, "不开会了不开会了");
 //		System.out.println("isok  ==>  " + isok);
-		return mapmsg;
+		return sgmap;
 	}
 	/*
 	 * 发送邮件且同时发送日历

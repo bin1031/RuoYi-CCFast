@@ -1629,6 +1629,7 @@ public class Glo
 					ps.SQL = "SELECT TOP 1 SDTOfNode, TodoEmps FROM WF_GenerWorkFlow  WHERE WorkID=" + dbstr + "WorkID ";
 					break;
 				case Oracle:
+                case DM:
 				case KingBaseR3:
 				case KingBaseR6:
 					ps.SQL = "SELECT SDTOfNode, TodoEmps FROM WF_GenerWorkFlow  WHERE WorkID=" + dbstr + "WorkID  ";
@@ -2113,12 +2114,17 @@ public class Glo
      */
     public static String DealDMSQLKey(String sql) {
         if (SystemConfig.getAppCenterDBType() == DBType.DM) {
-            // 达梦数据库关键字列表，包含Model和其他常见关键字
+            // 处理达梦数据库中包含MODEL关键字的字段名
             String[] dmKeywords = {"MODEL"};
-
             for (String keyword : dmKeywords) {
-                // 使用正则表达式匹配关键字，避免误匹配
-                sql = sql.replaceAll("(?i)\\b" + keyword + "\\b", "\"" + keyword + "\"");
+                // 正则表达式说明：
+                // 1. 匹配字段名出现的常见场景（SELECT子句、WHERE条件、JOIN条件等）
+                // 2. 避免匹配字符串中的内容
+                // 3. 使用单词边界确保精确匹配
+                sql = sql.replaceAll(
+                        "(?i)(?<!')\\b" + keyword + "\\b(?!')(?!\\s*=)",
+                        "\"" + keyword.toUpperCase() + "\""
+                );
             }
         }
         return sql;

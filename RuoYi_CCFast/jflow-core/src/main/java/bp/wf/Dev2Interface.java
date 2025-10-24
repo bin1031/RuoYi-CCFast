@@ -6361,6 +6361,7 @@ public class Dev2Interface {
                 pas.SQL = "SELECT TOP 1 MyPK,ActionType,ActionTypeText,FID,WorkID,NDFrom,NDFromT,NDTo,NDToT,EmpFrom,EmpFromT,EmpTo,EmpToT,RDT,WorkTimeSpan,Msg,NodeData,Tag,Exer FROM ND" + Integer.parseInt(gwf.getFlowNo()) + "Track WHERE WorkID=" + dbstr + "WorkID  AND NDTo=" + dbstr + "NDTo AND (ActionType=1 OR ActionType=" + ActionType.Skip.getValue() + ") ORDER BY RDT DESC";
                 break;
             case Oracle:
+            case DM:
             case KingBaseR3:
             case KingBaseR6:
             case GBASE8CByOracle:
@@ -10779,9 +10780,8 @@ public class Dev2Interface {
                     throw new RuntimeException(ex);
                 }
             }
-
             //发送邮件.
-            bp.wf.Dev2Interface.Port_SendMsg(toEmpNo, msgTitle, "CC" + nd.getNodeID() + "_" + workID + "_", bp.wf.SMSMsgType.CC, "CC", nd.getFlowNo(), nd.getNodeID(), workID, 0, null);
+            bp.wf.Dev2Interface.Port_SendMsg(toEmpNo, msgTitle, msgDoc,"CC" + nd.getNodeID() + "_" + workID + "_", bp.wf.SMSMsgType.CC,  nd.getFlowNo(), nd.getNodeID(), workID, 0, null);
         }
         //记录日志.
         Glo.AddToTrack(ActionType.CC, nd.getFlowNo(), workID, 0, nd.getNodeID(), nd.getName(), WebUser.getNo(), WebUser.getName(), nd.getNodeID(), nd.getName(), nos, names, msgTitle, null);

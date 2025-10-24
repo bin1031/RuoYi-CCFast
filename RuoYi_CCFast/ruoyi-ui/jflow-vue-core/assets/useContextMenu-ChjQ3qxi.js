@@ -1,0 +1,1 @@
+import{c as n,d as t}from"./index-CpwvLvH8.js";import{g as o,b as r}from"./vue-DTi-L95t.js";import"./ContextMenu.vue_vue_type_style_index_0_lang-CGCdeb4H.js";import"./entry/index-CAik1gEW-1761303463927.js";import"./antd-COCqnrzr.js";function p(e=!0){return o()&&e&&r(()=>{t()}),[n,t]}export{p as useContextMenu};

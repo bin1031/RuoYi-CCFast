@@ -1,5 +1,11 @@
 [
   {
+    "classId": "GPN_ADImp",
+    "pageTitle": "导入广告",
+    "className": "GPN_ADImp",
+    "filePath": "src/App/AD/GPN_ADImp.ts"
+  },
+  {
     "classId": "GPN_Topic",
     "pageTitle": "新建专题",
     "relateEntity": "TS.CCOA.CCInfo.Topic",
@@ -33,6 +39,19 @@
     "filePath": "src/App/CCOA/Notepad/GPN_Notepad.ts"
   },
   {
+    "classId": "GPN_SelectDtls",
+    "pageTitle": "选择子项",
+    "relateEntity": "TS.CG.CGDtl",
+    "className": "GPN_SelectDtls",
+    "filePath": "src/App/CaiGou/GPN_SelectDtls.ts"
+  },
+  {
+    "classId": "GPN_Demo",
+    "pageTitle": "新建Demo - GPN组件示例",
+    "className": "GPN_Demo",
+    "filePath": "src/App/Demo/GPN_Demo.ts"
+  },
+  {
     "classId": "GPN_Student",
     "pageTitle": "新建学生",
     "relateEntity": "TS.Demo.Student",
@@ -52,6 +71,273 @@
     "relateEntity": "TS.Quest.TuiYan",
     "className": "GPN_TuiYan",
     "filePath": "src/App/Demo/Stock2/GPN_TuiYan.ts"
+  },
+  {
+    "classId": "GPN_TuiYanExt",
+    "pageTitle": "推演",
+    "className": "GPN_TuiYanExt",
+    "filePath": "src/App/Demo/Stock2/GPN_TuiYanExt.ts"
+  },
+  {
+    "classId": "GPN_HREmp",
+    "pageTitle": "新建人员",
+    "className": "GPN_HREmp",
+    "filePath": "src/App/HR/Employee/GPN_HREmp.ts"
+  },
+  {
+    "classId": "GPN_HROrg",
+    "pageTitle": "新建组织",
+    "className": "GPN_HROrg",
+    "filePath": "src/App/HR/Organization/GPN_HROrg.ts"
+  },
+  {
+    "classId": "GPN_WeiTuo",
+    "pageTitle": "委托",
+    "className": "GPN_WeiTuo",
+    "filePath": "src/App/LIMS/1.WT/GPN_WeiTuo.ts"
+  },
+  {
+    "classId": "GPN_TaoCan",
+    "pageTitle": "套餐",
+    "relateEntity": "TS.LI.TaoCanDtl",
+    "className": "GPN_TaoCan",
+    "filePath": "src/App/LIMS/1.WT/TaoCan/GPN_TaoCan.ts"
+  },
+  {
+    "classId": "GPN_SelectCYFrm",
+    "pageTitle": "采样",
+    "className": "GPN_SelectCYFrm",
+    "filePath": "src/App/LIMS/2.CY/GPN_SelectCYFrm.ts"
+  },
+  {
+    "classId": "GPN_DtlBZQX",
+    "pageTitle": "标准曲线",
+    "className": "GPN_DtlBZQX",
+    "filePath": "src/App/LIMS/HY/GPN_DtlBZQX.ts"
+  },
+  {
+    "classId": "GPN_DtlZKY",
+    "pageTitle": "新增质控样",
+    "className": "GPN_DtlZKY",
+    "filePath": "src/App/LIMS/HY/GPN_DtlZKY.ts"
+  },
+  {
+    "classId": "GPN_SelectYangBensInPool",
+    "pageTitle": "分析",
+    "className": "GPN_SelectYangBensInPool",
+    "filePath": "src/App/LIMS/HY/GPN_SelectYangBensInPool.ts"
+  },
+  {
+    "classId": "FrmDtlBtnClick",
+    "pageTitle": "从表重写类",
+    "className": "FrmDtlBtnClick",
+    "filePath": "src/App/LIMS/Portal/OverrideFiles/FrmDtlBtnClick.ts"
+  },
+  {
+    "classId": "GPN_StartFlowHT",
+    "pageTitle": "新建收入合同",
+    "relateEntity": "TS.PM.HTIncome",
+    "className": "GPN_StartFlowHT",
+    "filePath": "src/App/PrjAdmin/HeTong/GPN_StartFlowHT.ts"
+  },
+  {
+    "classId": "GPN_StartFlowZHT",
+    "pageTitle": "新建收入合同",
+    "relateEntity": "TS.PM.ZHTIncome",
+    "className": "GPN_StartFlowZHT",
+    "filePath": "src/App/PrjAdmin/HeTong/GPN_StartFlowZHT.ts"
+  },
+  {
+    "classId": "GPN_StartFlow004",
+    "pageTitle": "新建主营分包流程",
+    "relateEntity": "TS.PM.FenBaoSQ",
+    "className": "GPN_StartFlow004",
+    "filePath": "src/App/PrjAdmin/HeTongFB/GPN_StartFlow004.ts"
+  },
+  {
+    "classId": "GPN_StartFlow006",
+    "pageTitle": "新建主营分包流程",
+    "relateEntity": "TS.PM.BoFuSQ",
+    "className": "GPN_StartFlow006",
+    "filePath": "src/App/PrjAdmin/HeTongFB/GPN_StartFlow006.ts"
+  },
+  {
+    "classId": "GPN_ImpPMTSEntity",
+    "pageTitle": "导入实体数据",
+    "className": "GPN_ImpPMTSEntity",
+    "filePath": "src/App/PrjAdmin/Import/GPN_ImpPMTSEntity.ts"
+  },
+  {
+    "classId": "GPN_StartFlow003",
+    "pageTitle": "新建开票流程",
+    "relateEntity": "TS.PM.KaiPiaoSQ",
+    "className": "GPN_StartFlow003",
+    "filePath": "src/App/PrjAdmin/KaiPiao/GPN_StartFlow003.ts"
+  },
+  {
+    "classId": "GPN_StartFlow001",
+    "pageTitle": "新建项目",
+    "relateEntity": "TS.PM.Prj",
+    "className": "GPN_StartFlow001",
+    "filePath": "src/App/PrjAdmin/XiangMu/GPN_StartFlow001.ts"
+  },
+  {
+    "classId": "GPN_StartSSLC",
+    "pageTitle": "项目送审流程表",
+    "relateEntity": "TS.PM.PrjSSLC",
+    "className": "GPN_StartSSLC",
+    "filePath": "src/App/PrjAdmin/XiangMu/GPN_StartSSLC.ts"
+  },
+  {
+    "classId": "GPN_StartZGZL",
+    "pageTitle": "项目总工作量审批表",
+    "relateEntity": "TS.PM.PrjZGZL",
+    "className": "GPN_StartZGZL",
+    "filePath": "src/App/PrjAdmin/XiangMu/GPN_StartZGZL.ts"
+  },
+  {
+    "classId": "GPN_StartZGZLBG",
+    "pageTitle": "项目总工作量变更审批表",
+    "relateEntity": "TS.PM.PrjZGZLBG",
+    "className": "GPN_StartZGZLBG",
+    "filePath": "src/App/PrjAdmin/XiangMu/GPN_StartZGZLBG.ts"
+  },
+  {
+    "classId": "GPN_StartFlow009",
+    "pageTitle": "非轨道收入子项确认",
+    "relateEntity": "TS.PM.FGDSubproject",
+    "className": "GPN_StartFlow009",
+    "filePath": "src/App/PrjAdmin/XiangMuHS/GPN_StartFlow009.ts"
+  },
+  {
+    "classId": "GPN_ImpAfterSale",
+    "pageTitle": "售后问题导入",
+    "className": "GPN_ImpAfterSale",
+    "filePath": "src/App/QMS/AfterSale/GPN_ImpAfterSale.ts"
+  },
+  {
+    "classId": "GPN_ImpKM",
+    "pageTitle": "导入知识库",
+    "className": "GPN_ImpKM",
+    "filePath": "src/App/QMS/KM/GPN_ImpKM.ts"
+  },
+  {
+    "classId": "GPN_ImpKPI",
+    "pageTitle": "导入知识库",
+    "className": "GPN_ImpKPI",
+    "filePath": "src/App/QMS/KPI/GPN_ImpKPI.ts"
+  },
+  {
+    "classId": "GPN_ImpActionItem",
+    "pageTitle": "导入行动项",
+    "className": "GPN_ImpActionItem",
+    "filePath": "src/App/QMS/Plan/GPN_ImpActionItem.ts"
+  },
+  {
+    "classId": "GPN_ImpExtTaskRicheng",
+    "pageTitle": "导入日程",
+    "className": "GPN_ImpExtTaskRicheng",
+    "filePath": "src/App/QMS/Plan/GPN_ImpExtTaskRicheng.ts"
+  },
+  {
+    "classId": "GPN_ImpTaskRicheng",
+    "pageTitle": "导入日程",
+    "className": "GPN_ImpTaskRicheng",
+    "filePath": "src/App/QMS/Plan/GPN_ImpTaskRicheng.ts"
+  },
+  {
+    "classId": "GPN_Plan",
+    "pageTitle": "新建计划",
+    "relateEntity": "TS.QMS.Plan",
+    "className": "GPN_Plan",
+    "filePath": "src/App/QMS/Plan/GPN_Plan.ts"
+  },
+  {
+    "classId": "GPN_Task",
+    "pageTitle": "新建任务",
+    "className": "GPN_Task",
+    "filePath": "src/App/QMS/Plan/GPN_Task.ts"
+  },
+  {
+    "classId": "GPN_ImpProblem",
+    "pageTitle": "导入问题",
+    "className": "GPN_ImpProblem",
+    "filePath": "src/App/QMS/Problem/GPN_ImpProblem.ts"
+  },
+  {
+    "classId": "GPN_ProductRequirementList",
+    "pageTitle": "需求清单",
+    "className": "GPN_ProductRequirementList",
+    "filePath": "src/App/QMS/Product/productRequirementList/GPN_ProductRequirementList.ts"
+  },
+  {
+    "classId": "GPN_SelectEmp",
+    "pageTitle": "选择人员",
+    "className": "GPN_SelectEmp",
+    "filePath": "src/App/QMS/QIA/GPN_SelectEmp.ts"
+  },
+  {
+    "classId": "GPN_ImpTraining",
+    "pageTitle": "培训管理",
+    "className": "GPN_ImpTraining",
+    "filePath": "src/App/QMS/Training/GPN_ImpTraining.ts"
+  },
+  {
+    "classId": "GPN_Daily",
+    "pageTitle": "新建项目",
+    "className": "GPN_Daily",
+    "filePath": "src/App/TA/TSClass/Template/GPN_Daily.ts"
+  },
+  {
+    "classId": "GPN_Section",
+    "pageTitle": "新建固定项目",
+    "className": "GPN_Section",
+    "filePath": "src/App/TA/TSClass/Template/GPN_Section.ts"
+  },
+  {
+    "classId": "GPN_TaskTemplate",
+    "pageTitle": "新建项目模板",
+    "className": "GPN_TaskTemplate",
+    "filePath": "src/App/TA/TSClass/Template/GPN_TaskTemplate.ts"
+  },
+  {
+    "classId": "GPN_TaskTree",
+    "pageTitle": "新建任务树",
+    "className": "GPN_TaskTree",
+    "filePath": "src/App/TA/TSClass/Template/GPN_TaskTree.ts"
+  },
+  {
+    "classId": "GPN_DtlImpContract",
+    "pageTitle": "导入合同",
+    "className": "GPN_DtlImpContract",
+    "filePath": "src/App/YNJT/GPN_DtlImpContract.ts"
+  },
+  {
+    "classId": "GPN_DeptFrms",
+    "pageTitle": "新建部门表单",
+    "relateEntity": "TS.YS.DeptFrm",
+    "className": "GPN_DeptFrms",
+    "filePath": "src/App/YNJT/YS/GPN_DeptFrms.ts"
+  },
+  {
+    "classId": "GPN_NewBatch",
+    "pageTitle": "新建批次号",
+    "relateEntity": "TS.YS.YSBatch",
+    "className": "GPN_NewBatch",
+    "filePath": "src/App/YNJT/YS/GPN_NewBatch.ts"
+  },
+  {
+    "classId": "GPN_NewBatchFrm",
+    "pageTitle": "依据批次创建任务",
+    "relateEntity": "TS.YS.YSBatchFrm",
+    "className": "GPN_NewBatchFrm",
+    "filePath": "src/App/YNJT/YS/GPN_NewBatchFrm.ts"
+  },
+  {
+    "classId": "GPN_NewBatchFrmOneOrg",
+    "pageTitle": "补增组织填报",
+    "className": "GPN_NewBatchFrmOneOrg",
+    "filePath": "src/App/YNJT/YS/GPN_NewBatchFrmOneOrg.ts"
   },
   {
     "classId": "GPN_SearchFKEnum",

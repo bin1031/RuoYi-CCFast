@@ -132,6 +132,7 @@ public class WorkNodePlus
 				 *  在这里产生临时的workid.
 				 */
 				wl.setWorkID(DBAccess.GenerOIDByGUID());
+				wl.SetPara("IsNew",1);
 			}
 			else
 			{
@@ -154,7 +155,12 @@ public class WorkNodePlus
 
 
 			///#region 执行更新批量 sql.
-		DBAccess.RunSQL(sqls);
+		try{
+			DBAccess.RunSQL(sqls);
+		} catch (Exception e) {
+			Log.DebugWriteError(e.getMessage());
+		}
+
 		workids = workids.substring(1);
 		if (DataType.IsNullOrEmpty(workids) == false)
 		{

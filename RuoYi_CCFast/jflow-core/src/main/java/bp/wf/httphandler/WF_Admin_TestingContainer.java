@@ -150,8 +150,10 @@ public class WF_Admin_TestingContainer extends bp.difference.handler.DirectoryPa
 		GenerWorkFlow generWorkFlow = new GenerWorkFlow(this.getWorkID());
 		if (generWorkFlow.getPWorkID() != 0)
 		{
-			GenerWorkFlow subFlow = new GenerWorkFlow(generWorkFlow.getPWorkID());
-			flows.AddEntity(subFlow);
+			GenerWorkFlow subFlow = new GenerWorkFlow();
+			subFlow.setWorkID(generWorkFlow.getPWorkID());
+			if(subFlow.RetrieveFromDBSources() == 1)
+				flows.AddEntity(subFlow);
 		}
 		return flows.ToJson();
 	}

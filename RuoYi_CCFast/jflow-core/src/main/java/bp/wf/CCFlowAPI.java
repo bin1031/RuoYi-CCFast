@@ -719,18 +719,27 @@ public class CCFlowAPI {
                 //执行装载填充.
                 if (DataType.IsNullOrEmpty(pageType) == false && pageType.equals("Vue3")) {
                     if (frmNode.getItIsEnableLoadData() == true) {
-                        MapExts mapExts = new MapExts();
-                        for (MapExt mapExt : mes.ToJavaList()) {
-                            if (mapExt.getDoWay().equals("0") == false && (mapExt.getExtModel().equals(MapExtXmlList.PageLoadFullMainTable)
-                                    || mapExt.getExtModel().equals(MapExtXmlList.PageLoadFullDDL) || mapExt.getExtModel().equals(MapExtXmlList.PageLoadFullDtl)))
-                                mapExts.AddEntity(mapExt);
-                        }
-                        if (mapExts.size() != 0) {
-                            //执行通用的装载方法.
-                            MapAttrs attrs = md.getMapAttrs();
-                            Entity tempVar3 = bp.wf.CCFormAPI.DealPageLoadFullVue(wk, mapExts, attrs);
+                        MapAttrs attrs = md.getMapAttrs();
+                        //先判断GenerDBSrc中是否启用了装载填充 @hongyan
+                        GenerDBSrc generDBSrc = new GenerDBSrc();
+                        generDBSrc.setMyPK("Frm." + md.getNo() + ".PageLoadFullMainTable");
+                        if(generDBSrc.RetrieveFromDBSources() == 1 && generDBSrc.getDoWay().equals("None") == false)
+                        {
+                            Entity tempVar3 = bp.wf.CCFormAPI.DealPageLoadFullVue(wk, me, attrs, generDBSrc);
                             wk = tempVar3 instanceof Work ? (Work) tempVar3 : null;
                             wk.Update();
+                        }
+                        else
+                        {
+                            Entity en = mes.GetEntityByKey(MapExtAttr.ExtModel, MapExtXmlList.PageLoadFullMainTable);
+                            if (en != null) me = (MapExt)en;
+                            if (me != null && me.getDoWay().equals("None") == false && me.getDoWay().equals("0") == false)
+                            {
+                                //执行通用的装载方法.
+                                Entity tempVar3 = bp.wf.CCFormAPI.DealPageLoadFullVue(wk, me, attrs, null);
+                                wk = tempVar3 instanceof Work ? (Work) tempVar3 : null;
+                                wk.Update();
+                            }
                         }
                     }
 
@@ -867,7 +876,16 @@ public class CCFlowAPI {
                 if (myds.contains(uiBindKey) == true) {
                     continue;
                 }
-
+                if(uiBindKey.equals("CommGenerDBSrc")){
+                    GenerDBSrc generDBSrc = new GenerDBSrc();
+                    generDBSrc.setMyPK("Frm."+fk_mapData+"_"+keyOfEn+".Main");
+                    if(generDBSrc.RetrieveFromDBSources()==1 && generDBSrc.getDoWay().equals("None")==false){
+                        DataTable dtt = GloGenerDBSrc.ExecGenerDBSrc_SFTableSearch(generDBSrc,null);
+                        dtt.TableName = keyOfEn;
+                        myds.Tables.add(dtt);
+                    }
+                    continue;
+                }
                 DataTable mydt = bp.pub.PubClass.GetDataTableByUIBineKey(uiBindKey, null);
                 if (mydt == null) {
                     DataRow ddldr = ddlTable.NewRow();

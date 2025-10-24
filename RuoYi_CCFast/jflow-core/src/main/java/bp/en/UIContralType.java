@@ -97,6 +97,10 @@ public enum UIContralType
 	*/
 	BigText(60),
 	/**
+	 * 关联流程
+	 */
+	FlowRefLink(200),
+	/**
 	 * 附件表格
 	 */
 	AthTable(600),

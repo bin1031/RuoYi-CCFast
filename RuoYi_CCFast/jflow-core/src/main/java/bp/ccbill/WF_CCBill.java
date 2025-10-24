@@ -1177,6 +1177,11 @@ public class WF_CCBill extends bp.difference.handler.DirectoryPageBase {
             for (Object item : ht.keySet()) {
                 if (item == null)
                     continue;
+//                if(item.toString().startsWith("AP_") && ht.get(item)!=null){
+//                    rpt.SetPara(item.toString(), ht.get(item).toString());
+//                    continue;
+//                }
+
                 rpt.SetValByKey(item.toString(), ht.get(item));
             }
             String starter = rpt.GetValStrByKey("Starter");
@@ -1195,8 +1200,18 @@ public class WF_CCBill extends bp.difference.handler.DirectoryPageBase {
         //执行保存.
         try {
             rpt.setOID(this.getWorkID());
+            // 处理变量，这个rpt2有可能会重新查询.
+            GEEntityOID rpt2 = new GEEntityOID(this.getFrmID());
+            rpt2.setRow((Row) rpt.getRow().clone());
+            MapData md = new MapData(this.getFrmID());
+            //执行保存前事件
+            ExecEvent.DoFrm(md, EventListFrm.SaveBefore, rpt2, null);
             rpt.Update();
+            //执行保存后事件
+            String result = ExecEvent.DoFrm(md, EventListFrm.SaveAfter, rpt, null);
             String str = bp.ccbill.Dev2Interface.SaveBillWork(this.getWorkID());
+            if(DataType.IsNullOrEmpty(result) == false)
+                return "数据保存成功,执行事件获取信息："+result;
             return str;
         } catch (RuntimeException ex) {
             return "err@方法：MyBill_SaveIt 错误，在执行 SaveWork 期间出现错误:" + ex.getMessage();
@@ -2759,7 +2774,7 @@ public class WF_CCBill extends bp.difference.handler.DirectoryPageBase {
             row.setValue("KeyOfEn", attr.getKeyOfEn());
             row.setValue("Name", attr.getName());
             row.setValue("Width", attr.getUIWidthInt());
-            row.setValue("UIContralType", attr.getUIContralType().getValue());
+            row.setValue("UIContralType", attr.getUIContralType()!=null?attr.getUIContralType().getValue():0);
             row.setValue("LGType", attr.getLGType().getValue());
             row.setValue("MyDataType", attr.getMyDataType());
             row.setValue("UIBindKey", attr.getUIBindKey());
@@ -4302,9 +4317,9 @@ public class WF_CCBill extends bp.difference.handler.DirectoryPageBase {
             }
             if (sql.toLowerCase().startsWith("call") == false)
                 sql = "CALL " + sql;
-            DataTable dt = DBAccess.RunProcReturnTable(sql, paras);
-            dt.TableName = "DT";
-            ds.Tables.add(dt); //把数据加入里面.
+//            DataTable dt = DBAccess.RunProcReturnTable(sql, paras);
+//            dt.TableName = "DT";
+//            ds.Tables.add(dt); //把数据加入里面.
         }
 
         ///#endregion 存储过程的查询
@@ -4364,26 +4379,8 @@ public class WF_CCBill extends bp.difference.handler.DirectoryPageBase {
 
         dt.Rows.add(dr);
         ds.Tables.add(dt);
-        String srcModel = mapData.GetParaString("DBViewSrcModel", "Self");
-        String expEn = mapData.getExpEn();
-        if (srcModel.equals("Self")) {
-            //结果的查询
-            String dbSrc = mapData.getDBSrc();
-            if (DataType.IsNullOrEmpty(dbSrc))
-                dbSrc = "local";
-
-            if (DataType.IsNullOrEmpty(expEn))
-                return "err@没有设置查询列表的数据源,请联系相关的人员查看配置情况";
-            SFDBSrc sfdbSrc = new SFDBSrc(dbSrc);
-            expEn = bp.sys.Glo.DealExp(expEn, null);
-            dt = sfdbSrc.RunSQLReturnTable(expEn);
-        } else {
-            SFSearch sfSearch = new SFSearch();
-            sfSearch.setNo(expEn);
-            if (sfSearch.RetrieveFromDBSources() == 0)
-                return "err@没有获取到查询值为[" + expEn + "]的查询";
-            dt = sfSearch.GenerHisDataTable();
-        }
+        GenerDBSrc src = new GenerDBSrc("Frm." + this.getFrmID() + ".Main");
+        dt = GloGenerDBSrc.ExecGenerDBSrc_SFTableSearch(src, null);
         dt.setTableName("Data");
         if (DataType.IsNullOrEmpty(labContent) == false && DataType.IsNullOrEmpty(labField) == false) {
             labContent = "@" + labContent.replace(";", "@");
@@ -5653,11 +5650,17 @@ public class WF_CCBill extends bp.difference.handler.DirectoryPageBase {
             //外部数据源
             if (item.getMyFieldType() == FieldType.Normal && item.getMyDataType() == DataType.AppString && item.getUIContralType() == UIContralType.DDL) {
                 String uiBindKey = item.getUIBindKey();
-                if (DataType.IsNullOrEmpty(uiBindKey) == true) {
-                    errInfo += "err@外部数据源[" + item.getKey() + "][" + item.getDesc() + "]，绑定的外键为空";
+                DataTable mydt = null;
+                if (uiBindKey.equals("CommGenerDBSrc")){
+                    GenerDBSrc generDBSrc = new GenerDBSrc();
+                    generDBSrc.setMyPK("Frm."+fbill.getNo()+"_"+item.getKey()+".Main");
+                    if(generDBSrc.RetrieveFromDBSources()==1 && generDBSrc.getDoWay().equals("None")==false){
+                        mydt = GloGenerDBSrc.ExecGenerDBSrc_SFTableSearch(generDBSrc,null);
+                    }
+                }else{
+                    mydt = bp.pub.PubClass.GetDataTableByUIBineKey(uiBindKey, null);
                 }
-                DataTable mydt = bp.pub.PubClass.GetDataTableByUIBineKey(uiBindKey, null);
-                if (mydt.Rows.size() == 0) {
+                if (mydt == null || mydt.Rows.size() == 0) {
                     errInfo += "err@外部数据源[" + item.getKey() + "][" + item.getDesc() + "],对应的外键没有获取到外键列表";
                 }
                 boolean isHave = false;
@@ -6156,12 +6159,21 @@ public class WF_CCBill extends bp.difference.handler.DirectoryPageBase {
 
             // 检查是否有下拉框自动填充。
             String keyOfEn = mapAttr.getKeyOfEn();
-            String fk_mapDat = mapAttr.getFrmID();
+            String fk_mapData = mapAttr.getFrmID();
 
             // 判断是否存在.
             if (ds.Tables.contains(uiBindKey) == true)
                 continue;
-
+            if(uiBindKey.equals("CommGenerDBSrc")){
+                GenerDBSrc generDBSrc = new GenerDBSrc();
+                generDBSrc.setMyPK("Frm."+fk_mapData+"_"+keyOfEn+".Main");
+                if(generDBSrc.RetrieveFromDBSources()==1 && generDBSrc.getDoWay().equals("None")==false){
+                    DataTable dtt = GloGenerDBSrc.ExecGenerDBSrc_SFTableSearch(generDBSrc,null);
+                    dtt.TableName = keyOfEn;
+                    ds.Tables.add(dtt);
+                }
+                continue;
+            }
             DataTable dt = bp.pub.PubClass.GetDataTableByUIBineKey(uiBindKey);
             dt.TableName = keyOfEn;
 

@@ -89,12 +89,13 @@ public class FrmEvents extends EntitiesMyPK
 		// #region 处理参数.
 		AtPara ap = new AtPara(atPara);
 		Hashtable ht = en.getRow();
-		ht.put("WorkID", en.getPKVal());
+		if (ht.containsKey("WorkID") == false)
+			ht.put("WorkID", en.getPKVal());
 
-		if (DataType.IsNullOrEmpty(nev.getFlowNo()) == false)
+		if (DataType.IsNullOrEmpty(nev.getFlowNo()) == false && ht.containsKey("FlowNo") == false)
 			ht.put("FlowNo", nev.getFlowNo());
 
-		if (nev.getNodeID() != 0 )
+		if (nev.getNodeID() != 0 && ht.containsKey("NodeID") == false)
 			ht.put("NodeID", nev.getNodeID());
 		//增加AtPara中的数据
 		for(String key : ap.getHisHT().keySet())

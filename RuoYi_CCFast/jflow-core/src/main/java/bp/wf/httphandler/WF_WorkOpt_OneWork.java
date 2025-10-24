@@ -240,6 +240,7 @@ public class WF_WorkOpt_OneWork extends bp.difference.handler.DirectoryPageBase 
         if (gwf.getIsOver()==false) {
             GenerWorkerLists gwls = new GenerWorkerLists();
             gwls.Retrieve(GenerWorkerListAttr.WorkID, this.getWorkID(), GenerWorkerListAttr.Idx);
+            
 
             //warning 补偿式的更新.  做特殊的判断，当会签过了以后仍然能够看isPass=90的错误数据.
             for (GenerWorkerList item : gwls.ToJavaList()) {
@@ -249,14 +250,15 @@ public class WF_WorkOpt_OneWork extends bp.difference.handler.DirectoryPageBase 
                 }
             }
             Node nd = new Node(gwf.getNodeID());
-            if (nd.getHisRunModel() == RunModel.FL || nd.getHisRunModel() == RunModel.FHL) {
+            if (nd.getHisRunModel() == RunModel.FL || nd.getHisRunModel() == RunModel.FHL || nd.getHisRunModel() == RunModel.HL) {
                 //获取是否存在退回的分合流点
                 GenerWorkerLists tgwls = new GenerWorkerLists();
-                tgwls.Retrieve(GenerWorkerListAttr.FID, this.getWorkID(), GenerWorkerListAttr.FK_Node, gwf.getNodeID(), GenerWorkerListAttr.IsPass, 0, GenerWorkerListAttr.Idx);
+                tgwls.Retrieve(GenerWorkerListAttr.FID, this.getWorkID(),  GenerWorkerListAttr.IsPass, 0, GenerWorkerListAttr.Idx);
                 for (GenerWorkerList gwl : tgwls.ToJavaList()) {
                     gwls.AddEntity(gwl);
                 }
             }
+            ds.Tables.add(nd.ToDataTableField("WF_Node"));
             ds.Tables.add(gwls.ToDataTableField("WF_GenerWorkerlist"));
         }
 

@@ -2128,7 +2128,7 @@ public class MakeForm2Html
 
 			//ht.put("htm", SystemConfig.GetValByKey("HostURLOfBS", "../../DataUser") + "/InstancePacketOfData/" + "ND" + node.getNodeID() + "/" + workid + "/index.htm");
 			//生成pdf文件
-			String pdfPath = "";
+			String pdfPath = path + "/pdf";
 			if (DataType.IsNullOrEmpty(pdfPath) == true)
 				pdfPath = path + "/pdf";
 			if ((new File(pdfPath)).isDirectory() == false) {

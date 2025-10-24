@@ -534,6 +534,7 @@ public class SQLFrm {
                 case PostgreSQL:
                     return "SELECT 0 AS No,'不计算节假日' AS Name  UNION SELECT  1 AS No,'计算节假日' AS Name ";
                 case Oracle:
+                case DM:
                 case KingBaseR3:
                 case KingBaseR6:
                     return "SELECT 0 AS No,'不计算节假日' AS Name  FROM DUAL UNION SELECT 1 AS No,'计算节假日' AS Name FROM DUAL";

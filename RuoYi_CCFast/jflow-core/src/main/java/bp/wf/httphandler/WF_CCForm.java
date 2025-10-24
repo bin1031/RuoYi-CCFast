@@ -1264,7 +1264,16 @@ public class WF_CCForm extends bp.difference.handler.DirectoryPageBase {
                 if (ds.Tables.contains(uiBindKey) == true) {
                     continue;
                 }
-
+                if(uiBindKey.equals("CommGenerDBSrc")){
+                    GenerDBSrc generDBSrc = new GenerDBSrc();
+                    generDBSrc.setMyPK("Frm."+fk_mapData+"_"+keyOfEn+".Main");
+                    if(generDBSrc.RetrieveFromDBSources()==1 && generDBSrc.getDoWay().equals("None")==false){
+                        DataTable dtt = GloGenerDBSrc.ExecGenerDBSrc_SFTableSearch(generDBSrc,null);
+                        dtt.TableName = keyOfEn;
+                        ds.Tables.add(dtt);
+                    }
+                    continue;
+                }
                 DataTable dataTable = bp.pub.PubClass.GetDataTableByUIBineKey(uiBindKey, null);
                 if (dataTable != null) {
                     ds.Tables.add(dataTable);
@@ -1451,7 +1460,16 @@ public class WF_CCForm extends bp.difference.handler.DirectoryPageBase {
                 if (ds.Tables.contains(uiBindKey) == true) {
                     continue;
                 }
-
+                if(uiBindKey.equals("CommGenerDBSrc")){
+                    GenerDBSrc generDBSrc = new GenerDBSrc();
+                    generDBSrc.setMyPK("Frm."+fk_mapData+"_"+keyOfEn+".Main");
+                    if(generDBSrc.RetrieveFromDBSources()==1 && generDBSrc.getDoWay().equals("None")==false){
+                        DataTable dtt = GloGenerDBSrc.ExecGenerDBSrc_SFTableSearch(generDBSrc,null);
+                        dtt.TableName = keyOfEn;
+                        ds.Tables.add(dtt);
+                    }
+                    continue;
+                }
                 DataTable dataTable = bp.pub.PubClass.GetDataTableByUIBineKey(uiBindKey, null);
                 if (dataTable != null) {
                     ds.Tables.add(dataTable);
@@ -1665,7 +1683,16 @@ public class WF_CCForm extends bp.difference.handler.DirectoryPageBase {
                 // 判断是否存在.
                 if (ds.Tables.contains(uiBindKey) == true)
                     continue;
-
+                if(uiBindKey.equals("CommGenerDBSrc")){
+                    GenerDBSrc generDBSrc = new GenerDBSrc();
+                    generDBSrc.setMyPK("Frm."+fk_mapData+"_"+keyOfEn+".Main");
+                    if(generDBSrc.RetrieveFromDBSources()==1 && generDBSrc.getDoWay().equals("None")==false){
+                        DataTable dtt = GloGenerDBSrc.ExecGenerDBSrc_SFTableSearch(generDBSrc,null);
+                        dtt.TableName = keyOfEn;
+                        ds.Tables.add(dtt);
+                    }
+                    continue;
+                }
                 DataTable dataTable = bp.pub.PubClass.GetDataTableByUIBineKey(uiBindKey);
 
                 if (dataTable != null)
@@ -1927,15 +1954,27 @@ public class WF_CCForm extends bp.difference.handler.DirectoryPageBase {
                 }
             }
             if(DataType.IsNullOrEmpty(pageType)==false && pageType.equals("Vue3") && GetRequestValInt("IsTest") != 1 ){
-                Object tempVar2 = mes.GetEntityByKey("ExtModel", MapExtXmlList.PageLoadFullMainTable);
-                me = tempVar2 instanceof MapExt ? (MapExt) tempVar2 : null;
-                if(isLoadData == true && me!=null && me.getDoWay().equals("None")==false ){
+                GenerDBSrc generDBSrc = new GenerDBSrc();
+                generDBSrc.setMyPK("Frm." + md.getNo() + ".PageLoadFullMainTable");
+                if (generDBSrc.RetrieveFromDBSources() == 1 && generDBSrc.getDoWay().equals("None") == false)
+                {
                     //执行通用的装载方法.
                     MapAttrs attrs = md.getMapAttrs();
-                    Entity tempVar3 = bp.wf.CCFormAPI.DealPageLoadFullVue(en, mes, attrs) ;
+                    Entity tempVar3 = bp.wf.CCFormAPI.DealPageLoadFullVue(en, me, attrs, generDBSrc);
                     en = tempVar3 instanceof GEEntityOID ? (GEEntityOID)tempVar3 : null;
                     en.Update();
+                }else{
+                    Object tempVar2 = mes.GetEntityByKey("ExtModel", MapExtXmlList.PageLoadFullMainTable);
+                    me = tempVar2 instanceof MapExt ? (MapExt) tempVar2 : null;
+                    if(isLoadData == true && me!=null && me.getDoWay().equals("None")==false ){
+                        //执行通用的装载方法.
+                        MapAttrs attrs = md.getMapAttrs();
+                        Entity tempVar3 = bp.wf.CCFormAPI.DealPageLoadFullVue(en, me, attrs,null) ;
+                        en = tempVar3 instanceof GEEntityOID ? (GEEntityOID)tempVar3 : null;
+                        en.Update();
+                    }
                 }
+
             }
             //执行事件, 不应该加.
             if (1 == 2) {
@@ -2023,7 +2062,16 @@ public class WF_CCForm extends bp.difference.handler.DirectoryPageBase {
                 if (ds.Tables.contains(uiBindKey) == true) {
                     continue;
                 }
-
+                if(uiBindKey.equals("CommGenerDBSrc")){
+                    GenerDBSrc generDBSrc = new GenerDBSrc();
+                    generDBSrc.setMyPK("Frm."+fk_mapData+"_"+keyOfEn+".Main");
+                    if(generDBSrc.RetrieveFromDBSources()==1 && generDBSrc.getDoWay().equals("None")==false){
+                        DataTable dtt = GloGenerDBSrc.ExecGenerDBSrc_SFTableSearch(generDBSrc,null);
+                        dtt.TableName = keyOfEn;
+                        ds.Tables.add(dtt);
+                    }
+                    continue;
+                }
                 DataTable dataTable = bp.pub.PubClass.GetDataTableByUIBineKey(uiBindKey, null);
 
                 if (dataTable != null) {
@@ -3267,6 +3315,7 @@ public class WF_CCForm extends bp.difference.handler.DirectoryPageBase {
                 eleSQL = "UPDATE Sys_FrmEleDB SET RefPKVal=SUBSTRING(RefPKVal,0,CHARINDEX('_', RefPKVal, CHARINDEX('_', RefPKVal) + 1))  WHERE RefPKVal LIKE " + dbstr + "RefPKVal+'[_]%[_]%' AND FK_MapData=" + dbstr + "FK_MapData";
                 break;
             case Oracle:
+            case DM:
             case KingBaseR3:
             case KingBaseR6:
             case GBASE8CByOracle:
@@ -3692,9 +3741,9 @@ public class WF_CCForm extends bp.difference.handler.DirectoryPageBase {
 
             //没有绑定外键
             String uiBindKey = attr.getUIBindKey();
-            if (DataType.IsNullOrEmpty(uiBindKey) == true)
+            if (DataType.IsNullOrEmpty(uiBindKey) == true){
                 continue;
-
+            }
             //#region 枚举字段
             if (attr.getLGType() == FieldTypeS.Enum) {
                 // 如果是枚举值, 判断是否存在.
@@ -3762,7 +3811,16 @@ public class WF_CCForm extends bp.difference.handler.DirectoryPageBase {
             // 判断是否存在.
             if (myds.Tables.contains(uiBindKey) == true)
                 continue;
-
+            if(uiBindKey.equals("CommGenerDBSrc")){
+                GenerDBSrc generDBSrc = new GenerDBSrc();
+                generDBSrc.setMyPK("Frm."+attr.getMyPK()+".Main");
+                if(generDBSrc.RetrieveFromDBSources()==1 && generDBSrc.getDoWay().equals("None")==false){
+                    DataTable dtt = GloGenerDBSrc.ExecGenerDBSrc_SFTableSearch(generDBSrc,null);
+                    dtt.TableName = attr.getKeyOfEn();
+                    myds.Tables.add(dtt);
+                }
+                continue;
+            }
             // 获得数据.
             DataTable mydt = bp.pub.PubClass.GetDataTableByUIBineKey(uiBindKey, null);
             if (uiBindKey.toLowerCase().equals("blank"))
@@ -4123,7 +4181,16 @@ public class WF_CCForm extends bp.difference.handler.DirectoryPageBase {
             // 判断是否存在.
             if (ds.Tables.contains(uiBindKey) == true)
                 continue;
-
+            if(uiBindKey.equals("CommGenerDBSrc")){
+                GenerDBSrc generDBSrc = new GenerDBSrc();
+                generDBSrc.setMyPK("Frm."+attr.getMyPK()+".Main");
+                if(generDBSrc.RetrieveFromDBSources()==1 && generDBSrc.getDoWay().equals("None")==false){
+                    DataTable dtt = GloGenerDBSrc.ExecGenerDBSrc_SFTableSearch(generDBSrc,null);
+                    dtt.TableName = keyOfEn;
+                    ds.Tables.add(dtt);
+                }
+                continue;
+            }
             // 获得数据.
             DataTable mydt = bp.pub.PubClass.GetDataTableByUIBineKey(uiBindKey, en.getRow());
             if (uiBindKey.toLowerCase().equals("blank"))
@@ -6491,7 +6558,16 @@ public class WF_CCForm extends bp.difference.handler.DirectoryPageBase {
             if (ds.Tables.contains(uiBindKey) == true) {
                 continue;
             }
-
+            if(uiBindKey.equals("CommGenerDBSrc")){
+                GenerDBSrc generDBSrc = new GenerDBSrc();
+                generDBSrc.setMyPK("Frm."+attr.getMyPK()+".Main");
+                if(generDBSrc.RetrieveFromDBSources()==1 && generDBSrc.getDoWay().equals("None")==false){
+                    DataTable dtt = GloGenerDBSrc.ExecGenerDBSrc_SFTableSearch(generDBSrc,null);
+                    dtt.TableName = keyOfEn;
+                    ds.Tables.add(dtt);
+                }
+                continue;
+            }
             DataTable dataTable = bp.pub.PubClass.GetDataTableByUIBineKey(uiBindKey, null);
 
             if (dataTable != null) {

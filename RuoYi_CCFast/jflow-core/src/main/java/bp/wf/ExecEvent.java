@@ -147,10 +147,27 @@ public class ExecEvent
 		//如果执行了节点发送成功时间.
 		if (doType.equals(EventListNode.SendSuccess) == true)
 		{
-			//if (wn.getHisFlow().getItIsFullSA() == true && wn.getHisGenerWorkFlow().getHuiQianTaskSta() ==HuiQianTaskSta.None)
-			//	DBAccess.RunSQL("UPDATE WF_CCList SET Sta=0,RDT='"+DataType.getCurrentDateTime()+"' WHERE NodeIDWork=" + wn.getHisNode().getNodeID() + " AND WorkID=" + wn.getWorkID());
 
 			WorkNodePlus.SendDraftSubFlow(wn); //执行自动发送子流程草稿.
+			//#region 处理公文流程.
+			String officeBtnEnable = wn.getHisNode().GetValStrByKey(BtnAttr.OfficeBtnEnable);
+			byte[] data = null;
+			//只能是编辑模式下保存公文版本
+			if (officeBtnEnable.equals("1"))
+			{
+				try
+				{
+					//不抛出异常
+					data = wn.getHisWork().GetFileFromDB("GWDBFile", null);
+					if (data != null)
+						Dev2Interface.WriteTrackGovDoc(wn.getHisFlow().getNo(), wn.getHisNode().getNodeID(), wn.getHisNode().getName(), wn.getWorkID(), wn.getHisWork().getFID(), "保存公文数据", data);
+				}
+				catch (Exception ex)
+				{
+					bp.da.Log.DebugWriteError(ex);
+				}
+			}
+			//#endregion 处理公文流程.
 		}
 
 

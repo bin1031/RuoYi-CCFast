@@ -218,7 +218,7 @@ public class FindWorker
 					ps.SQL = "SELECT " + empFild + ", * FROM " + dtl.getPTable() + " WHERE RefPK=" + dbStr + "OID ORDER BY OID";
 					if (bp.difference.SystemConfig.getAppCenterDBType() == DBType.MySQL)
 					{
-						ps.SQL = "SELECT " + empFild + ", A.* FROM " + dtl.getPTable() + " A WHERE RefPK=" + dbStr + "OID ORDER BY OID";
+						ps.SQL = "SELECT " + empFild + ", A.FID,A.Idx,A.RDT,A.Rec,A.RefPK,A.OID FROM " + dtl.getPTable() + " A WHERE RefPK=" + dbStr + "OID ORDER BY OID";
 					}
 					ps.Add("OID", dtlRefPKVal);
 					dt = DBAccess.RunSQLReturnTable(ps);

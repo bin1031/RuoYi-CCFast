@@ -1,0 +1,1 @@
+import{aS as e}from"./entry/index-CAik1gEW-1761303463927.js";import{a4 as r,a1 as t,a8 as a}from"./vue-DTi-L95t.js";import"./antd-COCqnrzr.js";const o={};function n(c,s){return t(),r("p",null,a("开发中"))}const i=e(o,[["render",n]]);export{i as default};

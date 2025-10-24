@@ -6335,7 +6335,8 @@ public class WF_WorkOpt extends bp.difference.handler.DirectoryPageBase
 		String[] vals = returnToNode.split("=>");
 		if(vals.length < 2)
 			vals = this.GetRequestVal("ReturnToNode").split("[@]", -1);
-
+		if(vals.length < 2)
+			vals = returnToNode.split("=&gt;");
 		int toNodeID = Integer.parseInt(vals[0]);
 
 		String toEmp = vals[1];

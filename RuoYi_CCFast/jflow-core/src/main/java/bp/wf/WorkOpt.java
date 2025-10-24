@@ -100,6 +100,13 @@ public class WorkOpt extends EntityMyPK
 		SetValByKey(WorkOptAttr.CCNote, value);
 	}
 
+	public final String getCCTitle() {
+		return this.GetValStringByKey(WorkOptAttr.CCTitle);
+	}
+	public final void setCCTitle(String value) throws Exception {
+		SetValByKey(WorkOptAttr.CCTitle, value);
+	}
+
 	public final String getSendRDT()  {
 		return this.GetValStrByKey(WorkOptAttr.SendRDT);
 	}
@@ -179,6 +186,7 @@ public class WorkOpt extends EntityMyPK
 		map.AddTBString(WorkOptAttr.CCStations, null, "抄送到角色", true, true, 0, 100, 10, true);
 		map.AddTBString(WorkOptAttr.CCStations + "T", null, "抄送到部门", false, false, 0, 500, 10, true);
 		map.AddTBStringDoc(WorkOptAttr.CCNote, null, "抄送说明", true, true, true, 10);
+		map.AddTBStringDoc(WorkOptAttr.CCTitle, null, "抄送标题", true, true, true, 10);
 
 		map.AddGroupAttr("工作信息", "");
 		map.AddTBString(WorkOptAttr.Title, null, "标题", true, true, 0, 200, 10, true);

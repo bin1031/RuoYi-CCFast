@@ -235,7 +235,8 @@ public class OverrideFile
 		}
 		if(!StringUtils.isEmpty(bodyData)){
 			bodyData = bodyData.replace("~~", "\"");
-			bodyData = bodyData.replace("~", "\'");
+			bodyData = bodyData.replace("~", "\"");
+			bodyData = bodyData.replaceAll("\n", "");
 			bodyData = DealContext(bodyData, ht);
 		}else
 			bodyData = "";

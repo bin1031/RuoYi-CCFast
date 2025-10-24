@@ -10,6 +10,7 @@ import bp.wf.GERptAttr;
 import bp.wf.GenerWorkFlow;
 import bp.wf.Node;
 import bp.wf.data.NDXRptBaseAttr;
+import org.apache.commons.lang3.StringUtils;
 
 import java.math.BigDecimal;
 import java.util.Enumeration;
@@ -131,10 +132,10 @@ public class WF_Rpt extends bp.difference.handler.DirectoryPageBase {
             attr.setMyPK(attr.getFrmID() + "_" + attr.getKeyOfEn());
             attr.DirectInsert();
         }
-        if (attr.IsExit(MapAttrAttr.FK_MapData, frmID, MapAttrAttr.KeyOfEn, NDXRptBaseAttr.FlowEmps) == false) {
+        if (attr.IsExit(MapAttrAttr.FK_MapData, frmID, MapAttrAttr.KeyOfEn, "Emps") == false) {
             attr = new MapAttr();
             attr.setFrmID(frmID);
-            attr.SetValByKey(MapAttrAttr.KeyOfEn, NDXRptBaseAttr.FlowEmps);
+            attr.SetValByKey(MapAttrAttr.KeyOfEn, "Emps");
             attr.setName("参与人");
             attr.setIdx(-97);
             attr.setUIVisible(false);
@@ -142,46 +143,46 @@ public class WF_Rpt extends bp.difference.handler.DirectoryPageBase {
             attr.setMyPK(attr.getFrmID() + "_" + attr.getKeyOfEn());
             attr.DirectInsert();
         }
-        if (attr.IsExit(MapAttrAttr.FK_MapData, frmID, MapAttrAttr.KeyOfEn, NDXRptBaseAttr.FlowStarter) == false) {
+        if (attr.IsExit(MapAttrAttr.FK_MapData, frmID, MapAttrAttr.KeyOfEn, "Starter") == false) {
             attr = new MapAttr();
             attr.setFrmID(frmID);
-            attr.SetValByKey(MapAttrAttr.KeyOfEn, NDXRptBaseAttr.FlowStarter);
+            attr.SetValByKey(MapAttrAttr.KeyOfEn, "Starter");
             attr.setName("发起人");
             attr.setIdx(-96);
-            attr.setUIVisible(true);
+            attr.setUIVisible(false);
             attr.setMyDataType(DataType.AppString);
             attr.setMyPK(attr.getFrmID() + "_" + attr.getKeyOfEn());
             attr.DirectInsert();
         }
-        if (attr.IsExit(MapAttrAttr.FK_MapData, frmID, MapAttrAttr.KeyOfEn, NDXRptBaseAttr.FlowStartRDT) == false) {
+        if (attr.IsExit(MapAttrAttr.FK_MapData, frmID, MapAttrAttr.KeyOfEn, "FlowRDT") == false) {
             attr = new MapAttr();
             attr.setFrmID(frmID);
-            attr.SetValByKey(MapAttrAttr.KeyOfEn, NDXRptBaseAttr.FlowStartRDT);
+            attr.SetValByKey(MapAttrAttr.KeyOfEn, "FlowRDT");
             attr.setName("发起日期");
             attr.setIdx(-95);
-            attr.setUIVisible(true);
+            attr.setUIVisible(false);
             attr.setMyDataType(DataType.AppDateTime);
             attr.setMyPK(attr.getFrmID() + "_" + attr.getKeyOfEn());
             attr.DirectInsert();
         }
-        if (attr.IsExit(MapAttrAttr.FK_MapData, frmID, MapAttrAttr.KeyOfEn, NDXRptBaseAttr.FlowEndNode) == false) {
+        if (attr.IsExit(MapAttrAttr.FK_MapData, frmID, MapAttrAttr.KeyOfEn, "FK_Node") == false) {
             attr = new MapAttr();
             attr.setFrmID(frmID);
-            attr.SetValByKey(MapAttrAttr.KeyOfEn, NDXRptBaseAttr.FlowEndNode);
+            attr.SetValByKey(MapAttrAttr.KeyOfEn, "FK_Node");
             attr.setName("节点编号");
             attr.setIdx(-94);
-            attr.setUIVisible(true);
+            attr.setUIVisible(false);
             attr.setMyDataType(DataType.AppInt);
             attr.setMyPK(attr.getFrmID() + "_" + attr.getKeyOfEn());
             attr.DirectInsert();
         }
-        if (attr.IsExit(MapAttrAttr.FK_MapData, frmID, MapAttrAttr.KeyOfEn, NDXRptBaseAttr.FlowEndNodeName) == false) {
+        if (attr.IsExit(MapAttrAttr.FK_MapData, frmID, MapAttrAttr.KeyOfEn, "NodeName") == false) {
             attr = new MapAttr();
             attr.setFrmID(frmID);
-            attr.SetValByKey(MapAttrAttr.KeyOfEn, NDXRptBaseAttr.FlowEndNodeName);
+            attr.SetValByKey(MapAttrAttr.KeyOfEn, "NodeName");
             attr.setName("节点名称");
             attr.setIdx(-93);
-            attr.setUIVisible(true);
+            attr.setUIVisible(false);
             attr.setMyDataType(DataType.AppString);
             attr.setMyPK(attr.getFrmID() + "_" + attr.getKeyOfEn());
             attr.DirectInsert();
@@ -213,46 +214,65 @@ public class WF_Rpt extends bp.difference.handler.DirectoryPageBase {
 
         //数据.
         GEEntitys ges = new GEEntitys(frmID);
+        String sql  = ges.getNewEntity().getSQLCache().Select;
+        String ptable = ges.getNewEntity().getEnMap().getPhysicsTable();
+        String systemFields="Starter,StarterName,FK_Node,NodeName,TodoEmps,Emps,FlowRDT,SendDT,PRI,WFState";
+        //系统字段增加B.
+        String[] systemFieldArray = systemFields.split(",");
+        sql = sql.substring(0,sql.toUpperCase().lastIndexOf("WHERE"));
+        sql = sql+" ,WF_GenerWorkFlow  WHERE 1=1 AND "+ptable+".OID=WF_GenerWorkFlow.WorkID ";
+        for(String key :systemFieldArray){
+            if(key.equals("FlowRDT") == true){
+                sql = sql.replace(ptable+".FlowRDT", "WF_GenerWorkFlow.RDT ");
+                continue;
+            }
+            sql = sql.replace(ptable+"."+key,"WF_GenerWorkFlow."+key);
+        }
+
         Attrs attrs = ges.getNewEntity().getEnMap().getAttrs();
         if(attrs.contains("WFState")==false)
             SearchFlow_InitFields();
         if(attrs.contains("FlowEndNode")==false)
             SearchFlow_InitFields();
-
         //设置查询条件.
         QueryObject qo = new QueryObject(ges);
-
+        qo.clear();
+        qo.setSQL(sql);
         ///#region 控制状态.
         //已经完成的.
         if (this.getWFSta() == 1) {
-            qo.AddWhere(NDXRptBaseAttr.WFState, "=", 3); //必须的条件.
+            qo.addAnd();
+            qo.AddWhereByTable("WF_GenerWorkFlow","WFState","=",3);
         }
 
         //进行中的.
         if (this.getWFSta() == 0) {
-            qo.AddWhereNotIn(NDXRptBaseAttr.WFState, "3,7,11"); //必须的条件.
             qo.addAnd();
-            qo.AddWhere(NDXRptBaseAttr.WFState, ">", 1); //必须的条件.
+            qo.addSQL("WF_GenerWorkFlow.WFState  NOT IN (3,7,11)"); //必须的条件.
+            qo.addAnd();
+            qo.AddWhereByTable("WF_GenerWorkFlow",NDXRptBaseAttr.WFState, ">", 1); //必须的条件.
         }
 
         if (this.getWFSta() == 2) {
+            qo.addAnd();
             qo.addLeftBracket();
-            qo.AddWhere(NDXRptBaseAttr.WFState, ">", 3); //必须的条件.
+            qo.AddWhereByTable("WF_GenerWorkFlow",NDXRptBaseAttr.WFState, ">", 3); //必须的条件.
             qo.addOr();
-            qo.addSQL(NDXRptBaseAttr.WFState+"=1");
+            qo.addSQL("WF_GenerWorkFlow.WFState=1");
             qo.addRightBracket();
         }
 
         //全部的.
         if (this.getWFSta() == 3) {
-            qo.AddWhere(NDXRptBaseAttr.WFState, ">=", 1); //必须的条件.
+            qo.addAnd();
+            qo.AddWhereByTable("WF_GenerWorkFlow",NDXRptBaseAttr.WFState, ">=", 1); //必须的条件.
         }
         ///#endregion 控制状态.
 
         //#region 根据流程停留节点查询
         if(this.getNodeID() != 0){
             qo.addAnd();
-            qo.AddWhere(NDXRptBaseAttr.FlowEndNode, "=", this.getNodeID());
+            qo.AddWhereByTable("WF_GenerWorkFlow","FK_Node", "=", this.getNodeID());
         }
         //#endregion 根据流程停留节点查询
 
@@ -260,10 +280,10 @@ public class WF_Rpt extends bp.difference.handler.DirectoryPageBase {
         if (DataType.IsNullOrEmpty(dtTo) == false) {
             qo.addAnd();
             qo.addLeftBracket();
-            qo.AddWhere(NDXRptBaseAttr.FlowStartRDT, ">=", dtFrom);
+            qo.AddWhereByTable("WF_GenerWorkFlow","RDT", ">=", dtFrom);
             qo.addAnd();
             //    qo.AddWhere(NDXRptBaseAttr.FlowStartRDT, "<=", dtTo);
-            qo.setSQL("(  FlowStartRDT <=  '" + dtTo + "' )");
+            qo.setSQL("(  WF_GenerWorkFlow.RDT <=  '" + dtTo + "' )");
             qo.addRightBracket();
         }
         ///#endregion 时间范围.
@@ -272,13 +292,13 @@ public class WF_Rpt extends bp.difference.handler.DirectoryPageBase {
         //我参与的
         if (this.getSearchType() == 0) {
             qo.addAnd();
-            qo.AddWhere(bp.wf.GERptAttr.FlowEmps, " LIKE ", "%" + WebUser.getNo() + "%");
+            qo.setSQL("WF_GenerWorkFlow.Emps  LIKE '%" + WebUser.getNo() + "%'");
         }
 
         //我发起的
         if (this.getSearchType() == 1) {
             qo.addAnd();
-            qo.AddWhere(bp.wf.GERptAttr.FlowStarter, WebUser.getNo());
+            qo.AddWhereByTable("WF_GenerWorkFlow","Starter","=", WebUser.getNo());
         }
 
         //全部范围
@@ -333,13 +353,16 @@ public class WF_Rpt extends bp.difference.handler.DirectoryPageBase {
                 if (this.CheckDB(dtDBRole, "Dept") == true)
                 {
                     qo.addAnd();
-                    qo.AddWhere("DeptNo", "=", WebUser.getDeptNo());
+                    if(DBAccess.IsExitsTableCol(ptable,"DeptNo"))
+                        qo.AddWhere("DeptNo","=", WebUser.getDeptNo());
+                    else
+                        qo.AddWhereByTable("WF_GenerWorkFlow","FK_Dept",  "=", WebUser.getDeptNo());
                 }
                 else
                 {
                     //最后按照人员的权限判断.
                     qo.addAnd();
-                    qo.AddWhere("FlowStarter", "=", WebUser.getNo());
+                    qo.AddWhereByTable("WF_GenerWorkFlow","Starter", "=", WebUser.getNo());
                 }
             }
         }
@@ -348,31 +371,78 @@ public class WF_Rpt extends bp.difference.handler.DirectoryPageBase {
         ///#region 关键字..
         if (DataType.IsNullOrEmpty(keyWord) == false) {
             qo.addAnd();
+            qo.addLeftBracket();
             qo.AddWhere(bp.wf.GERptAttr.Title, " LIKE ", "'%" + keyWord + "%'");
             qo.addOr();
             qo.AddWhere(GERptAttr.BillNo, " LIKE ", "'%" + keyWord + "%'");
+            qo.addRightBracket();
         }
         ///#endregion 关键字..
 
+        //#region 外键或者枚举的查询
+        //取出来查询条件.
+        UserRegedit ur = new UserRegedit(WebUser.getNo(), this.getFrmID() + "_SearchAttrs");
+        //获得关键字.
+        AtPara ap = new AtPara(ur.getVals());
+        Attr ddattr = null;
+        for(String str : ap.getHisHT().keySet())
+        {
+            if(DataType.IsNullOrEmpty(str)==true)
+                continue;
+            String val = ap.GetValStrByKey(str);
+            if (val.equals("all") || val.equals("null") || val.equals(""))
+                continue;
+            qo.addAnd();
+
+            qo.addLeftBracket();
+            ddattr = attrs.GetAttrByKeyOfEn(str);
+            if (val.indexOf(",") != -1)
+            {
+                if (ddattr.getItIsNum() == true)
+                {
+                    qo.AddWhere(str, "IN", "(" + val + ")");
+                    qo.addRightBracket();
+                    continue;
+                }
+                val = "('" + val.replace(",", "','") + "')";
+                qo.AddWhere(str, "IN", val);
+                qo.addRightBracket();
+                continue;
+            }
+            if (bp.difference.SystemConfig.getAppCenterDBFieldIsParaDBType() == true)
+            {
+                Object typeVal = bp.sys.base.Glo.GenerRealType(attrs, str, ap.GetValStrByKey(str));
+                qo.AddWhere(str, typeVal);
+
+            }
+            else
+            {
+                qo.AddWhere(str, ap.GetValStrByKey(str));
+            }
+
+            qo.addRightBracket();
+        }
+        //#endregion 外键或者枚举的查询
+
         //增加关键字查询.
         // if (this.SearchType == 2) { if (isHaveAnd == true)
-        qo.addOrderByDesc("FlowStartRDT");
-        DataTable dt = qo.DoQueryToTable();
+        qo.addOrderByDesc("WF_GenerWorkFlow.RDT");
+        DataTable dt = qo.DoQuerySeachToTable();
         dt.TableName = "dt";
         
-        //增加PRI
-        dt.Columns.Add("PRI", Integer.class);
-        dt.Columns.Add("NodeID", Integer.class);
-        dt.Columns.Add("NodeName", String.class);
-        for (DataRow dr : dt.Rows) {
-            long workid = Long.parseLong(dr.getValue("OID").toString());
-            GenerWorkFlow gwf = new GenerWorkFlow(workid);
-            dr.setValue("PRI", gwf.getPRI());
-            dr.setValue("NodeID", gwf.getNodeID());
-            dr.setValue("NodeName", gwf.getNodeName());
-        }
+//        //增加PRI
+//        dt.Columns.Add("PRI", Integer.class);
+//        dt.Columns.Add("NodeID", Integer.class);
+//        dt.Columns.Add("NodeName", String.class);
+//        for (DataRow dr : dt.Rows) {
+//            long workid = Long.parseLong(dr.getValue("OID").toString());
+//            GenerWorkFlow gwf = new GenerWorkFlow(workid);
+//            dr.setValue("PRI", gwf.getPRI());
+//            dr.setValue("NodeID", gwf.getNodeID());
+//            dr.setValue("NodeName", gwf.getNodeName());
+//        }
 
-        if (SystemConfig.getAppCenterDBFieldCaseModel() == FieldCaseModel.Lowercase)
+        if (SystemConfig.getAppCenterDBFieldCaseModel() != FieldCaseModel.None )
         {
             for (DataColumn dc : dt.Columns){
                 String cName = dc.ColumnName.toLowerCase();
@@ -754,6 +824,10 @@ public class WF_Rpt extends bp.difference.handler.DirectoryPageBase {
                 if (key.contains("=") == true) {
                     continue;
                 }
+                if(key.equals("WFState"))
+                    selectSQL += "WF_GenerWorkFlow."+key + " \"" + key + "\",";
+                else
+                    selectSQL += key + " \"" + key + "\",";
                 selectSQL += key + " \"" + key + "\",";
                 groupBy += key + ",";
                 // 加入组里面。
@@ -800,58 +874,97 @@ public class WF_Rpt extends bp.difference.handler.DirectoryPageBase {
                 orderby += " DESC ";
             }
         }
+        String sql = ges.getNewEntity().getSQLCache().Select;
+        String ptable = ges.getNewEntity().getEnMap().getPhysicsTable();
+        String systemFields = "Starter,StarterName,FK_Node,NodeName,TodoEmps,Emps,FlowRDT,SendDT,PRI,WFState,FK_Dept";
+        //系统字段增加B.
+        String[] systemFieldArray = systemFields.split(",");
+        sql = sql.substring(0, sql.toUpperCase().lastIndexOf("WHERE"));
+        sql = sql + " ,WF_GenerWorkFlow  WHERE 1=1 AND " + ptable + ".OID=WF_GenerWorkFlow.WorkID ";
+        for(String key : systemFieldArray)
+        {
+            if (key.equals("FlowRDT") == true)
+            {
+                sql = sql.replace(ptable + ".FlowRDT", "WF_GenerWorkFlow.RDT ");
+                continue;
+            }
+            sql = sql.replace(ptable + "." + key, "WF_GenerWorkFlow." + key);
+        }
 
         //查询语句
         QueryObject qo = new QueryObject(ges);
-
-        ///#region 控制状态.
-        if (this.getWFSta() == 1) {
-            qo.AddWhere(NDXRptBaseAttr.WFState, "=", 3); //必须的条件.
-        }
-
+        qo.clear();
+        qo.setSQL(sql);
+        //#region 控制状态.
         //进行中的.
-        if (this.getWFSta() == 0) {
-            qo.AddWhereNotIn(NDXRptBaseAttr.WFState, "3,7,11"); //必须的条件.
+        if (this.getWFSta() == 0)
+        {
             qo.addAnd();
-            qo.AddWhere(NDXRptBaseAttr.WFState, ">", 1); //必须的条件.
+            qo.addSQL("WF_GenerWorkFlow.WFState  NOT IN (3,7,11)"); //必须的条件.
+            qo.addAnd();
+            qo.AddWhereByTable("WF_GenerWorkFlow", NDXRptBaseAttr.WFState, ">=", 1); //必须的条件.
+        }
+        //已经完成的.
+        if (this.getWFSta() == 1)
+        {
+            qo.addAnd();
+            qo.AddWhereByTable("WF_GenerWorkFlow", NDXRptBaseAttr.WFState, "=", 3); //必须的条件.
         }
 
-        if (this.getWFSta() == 2) {
+
+        //其他
+        if (this.getWFSta() == 2)
+        {
+            qo.addAnd();
             qo.addLeftBracket();
-            qo.AddWhere(NDXRptBaseAttr.WFState, ">", 3); //必须的条件.
+            qo.AddWhereByTable("WF_GenerWorkFlow", NDXRptBaseAttr.WFState, ">", 3); //必须的条件.
             qo.addOr();
-            qo.addSQL(NDXRptBaseAttr.WFState+"=1");
+            qo.addSQL(NDXRptBaseAttr.WFState + "=1");
             qo.addRightBracket();
         }
 
-        //全部的.
-        if (this.getWFSta() == 3) {
-            qo.AddWhere(NDXRptBaseAttr.WFState, ">=", 1); //必须的条件.
+        if (this.getWFSta() == 3)
+        {
+            qo.addAnd();
+            qo.AddWhereByTable("WF_GenerWorkFlow", NDXRptBaseAttr.WFState, ">=", 1);
         }
-        ///#endregion 控制状态.
 
-        ///#region 时间范围.
-        if (DataType.IsNullOrEmpty(dtTo) == false) {
+        //#endregion 控制状态.
+
+        //#region 根据流程停留节点查询
+        if (this.getNodeID() != 0)
+        {
+            qo.addAnd();
+            qo.AddWhereByTable("WF_GenerWorkFlow", "FK_Node", "=", this.getNodeID());
+        }
+         //#endregion 根据流程停留节点查询
+
+        //#region 时间范围.
+        if (DataType.IsNullOrEmpty(dtTo) == false)
+        {
             qo.addAnd();
             qo.addLeftBracket();
-            qo.AddWhere(NDXRptBaseAttr.FlowStartRDT, ">=", dtFrom);
+            qo.AddWhereByTable("WF_GenerWorkFlow", "RDT", ">=", dtFrom);
             qo.addAnd();
-            qo.setSQL("(  FlowStartRDT <=  '" + dtTo + "' )");
+            //    qo.AddWhere(NDXRptBaseAttr.FlowStartRDT, "<=", dtTo);
+            qo.setSQL("(  WF_GenerWorkFlow.RDT <=  '" + dtTo + "' )");
             qo.addRightBracket();
         }
-        ///#endregion 时间范围.
+        //#endregion 时间范围.
 
-        ///#region 权限范围..
+        //#region 权限范围..
         //我参与的
-        if (this.getSearchType() == 0) {
+        if (this.getSearchType() == 0)
+        {
             qo.addAnd();
-            qo.AddWhere(bp.wf.GERptAttr.FlowEmps, " LIKE ", "%" + WebUser.getNo() + "%");
+            qo.setSQL("WF_GenerWorkFlow.Emps  LIKE '%" + WebUser.getNo() + "%'");
         }
 
         //我发起的
-        if (this.getSearchType() == 1) {
+        if (this.getSearchType() == 1)
+        {
             qo.addAnd();
-            qo.AddWhere(bp.wf.GERptAttr.FlowStarter, WebUser.getNo());
+            qo.AddWhereByTable("WF_GenerWorkFlow", "Starter", "=", WebUser.getNo());
         }
         if(this.getSearchType() == 2){
             //判断是否有列表权限的控制
@@ -904,14 +1017,15 @@ public class WF_Rpt extends bp.difference.handler.DirectoryPageBase {
                 if (this.CheckDB(dtDBRole, "Dept") == true)
                 {
                     qo.addAnd();
-                    qo.AddWhere("DeptNo", "=", WebUser.getDeptNo());
-                }
+                    if(DBAccess.IsExitsTableCol(ptable,"DeptNo"))
+                        qo.AddWhere("DeptNo","=", WebUser.getDeptNo());
+                    else
+                        qo.AddWhereByTable("WF_GenerWorkFlow","FK_Dept",  "=", WebUser.getDeptNo());                }
                 else
                 {
                     //最后按照人员的权限判断.
                     qo.addAnd();
-                    qo.AddWhere("FlowStarter", "=", WebUser.getNo());
-                }
+                    qo.AddWhereByTable("WF_GenerWorkFlow", "Starter", "=", WebUser.getNo());                }
             }
         }
 
@@ -922,6 +1036,46 @@ public class WF_Rpt extends bp.difference.handler.DirectoryPageBase {
             qo.addAnd();
             qo.AddWhere(bp.wf.GERptAttr.Title, " LIKE ", "%" + keyWord + "%");
         }
+        //#region 外键或者枚举的查询
+        //取出来查询条件.
+        UserRegedit ur = new UserRegedit(WebUser.getNo(), this.getFrmID() + "_SearchAttrs");
+        //获得关键字.
+        AtPara ap = new AtPara(ur.getVals());
+        Attr ddattr = null;
+        Attrs attrss = ges.getNewEntity().getEnMap().getAttrs();
+        for(String str : ap.getHisHT().keySet())
+        {
+            String val = ap.GetValStrByKey(str);
+            if (val.equals("all") || val.equals("null") || val.equals(""))
+                continue;
+            qo.addAnd();
+            qo.addLeftBracket();
+            ddattr = attrss.GetAttrByKeyOfEn(str);
+            if (val.indexOf(",") != -1)
+            {
+                if (ddattr.getItIsNum() == true)
+                {
+                    qo.AddWhere(str, "IN", "(" + val + ")");
+                    qo.addRightBracket();
+                    continue;
+                }
+                val = "('" + val.replace(",", "','") + "')";
+                qo.AddWhere(str, "IN", val);
+                qo.addRightBracket();
+                continue;
+            }
+            if (bp.difference.SystemConfig.getAppCenterDBFieldIsParaDBType() == true)
+            {
+                Object typeVal = bp.sys.base.Glo.GenerRealType(attrss, str, ap.GetValStrByKey(str));
+                qo.AddWhere(str, typeVal);
+            }
+            else
+            {
+                qo.AddWhere(str, ap.GetValStrByKey(str));
+            }
+            qo.addRightBracket();
+        }
+        //#endregion 外键或者枚举的查询
         ///#endregion 关键字..
         //执行查询
         DataTable dt2 = qo.DoGroupQueryToTable(selectSQL + groupKey, groupBy, orderby);
@@ -980,9 +1134,9 @@ public class WF_Rpt extends bp.difference.handler.DirectoryPageBase {
                 }
             }
 
-            String sql = "";
+            sql = "";
             String whereOFLJ = "";
-            AtPara ap = new AtPara("");
+            ap = new AtPara("");
             /** #region 获得查询数据.
              */
             for (String str : ap.getHisHT().keySet()) {
@@ -1074,29 +1228,22 @@ public class WF_Rpt extends bp.difference.handler.DirectoryPageBase {
                 }
                 continue;
             }
-            if(attr.getLGType() == FieldTypeS.FK) {
-                for (DataRow dr : dt.Rows) {
-                    Entity myen = attr.getHisAttr().getHisFKEn();
-                    String val = dr.getValue(attr.getKeyOfEn()).toString();
-                    myen.SetValByKey(attr.getKeyOfEn() + "Text", val);
-                    try {
-                        myen.Retrieve();
-                        dr.setValue(attr.getKeyOfEn() + "T", myen.GetValStrByKey(attr.getUIRefKeyText()));
-                    } catch (Exception e) {
-                        if (val == null || val.length() <= 1) {
-                            dr.setValue(attr.getKeyOfEn() + "T", val);
-                        } else if (Objects.equals(val.substring(0, 2), "63")) {
-                            try {
-                                Dept Dept = new Dept(val);
-                                dr.setValue(attr.getKeyOfEn() + "T", Dept.getName());
-                            } catch (Exception e2) {
-                                dr.setValue(attr.getKeyOfEn() + "T", val);
-                            }
-                        } else {
-                            dr.setValue(attr.getKeyOfEn() + "T", val);
-                        }
-                    }
+            DataTable dtt = null;
+            if (attr.getUIBindKey().equals("CommGenerDBSrc"))
+            {
+                GenerDBSrc generDBSrc = new GenerDBSrc();
+                generDBSrc.setMyPK("Frm." + attr.getMyPK() + ".Main");
+                if (generDBSrc.RetrieveFromDBSources() == 1 && generDBSrc.getDoWay().equals("None") == false)
+                {
+                    dtt = GloGenerDBSrc.ExecGenerDBSrc_SFTableSearch(generDBSrc, null);
                 }
+            }
+            else
+                dtt = bp.pub.PubClass.GetDataTableByUIBineKey(attr.getUIBindKey(), null);
+            for(DataRow dr : dt.Rows)
+            {
+                DataRow[] drr = dtt.Select("No='" + dr.getValue(attr.getKeyOfEn()) + "'");
+                if(drr.length >0) dr.setValue(attr.getKeyOfEn() + "T",drr[0].getValue("Name"));
             }
         }
         ds.Tables.add(dt);

@@ -79,7 +79,7 @@ public class SFSearch extends EntityNoName
 		if (src.getDBSrcType().equals("WebApi") == true)
 		{
 			//执行POST
-			ResultObj postData = bp.en.OverrideFile.Data_WebApi(ht,this.getRequestMethod(), this.getFKSFDBSrc(), this.getSelectStatement(), this.getPostDoc(), this.getParamAlia());
+			ResultObj postData = bp.en.OverrideFile.Data_WebApi(ht,this.getRequestMethod(), this.getFKSFDBSrc(), this.getSelectStatement(), this.getParamAlia() ,this.getPostDoc());
 			if(postData.code != 200){
 				throw new RuntimeException("err@执行WebApi接口[" + this.getSelectStatement() + "]返回异常:" + postData.code + " - " + postData.message);
 			}

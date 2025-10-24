@@ -2,6 +2,8 @@ package bp.tools;
 
 import bp.da.*;
 import bp.difference.SystemConfig;
+import com.alibaba.fastjson.JSON;
+import com.alibaba.fastjson.parser.Feature;
 import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;
 import com.google.gson.TypeAdapter;
@@ -393,7 +395,7 @@ public class Json
         
         if (dataType == Double.class || dataType == double.class ||
             dataType == Float.class || dataType == float.class ||
-            dataType == float.class) {
+            dataType == float.class || dataType == BigDecimal.class) {
             // 处理浮点数，避免科学计数法
             try {
                 BigDecimal bd = new BigDecimal(stringValue);
@@ -1125,7 +1127,9 @@ public class Json
 	public static DataSet ToDataSet(String json) throws Exception {
 		if(DataType.IsNullOrEmpty(json)==true)
 			return null;
-		JSONObject obj =  JSONObject.fromObject(json);
+		JSON.DEFAULT_PARSER_FEATURE |= Feature.UseBigDecimal.getMask();
+		com.alibaba.fastjson.JSONObject obj = com.alibaba.fastjson.JSON.parseObject(json,  Feature.UseBigDecimal);
+		//JSONObject obj =  JSONObject.fromObject(json);
 		DataSet ds = new DataSet();
 		DataTable dt = null;
 		DataRow row = null;
@@ -1136,25 +1140,26 @@ public class Json
 		for (Object k : obj.keySet()){
 			Object v = obj.get(k);
 			//如果内层不是json数组，数据格式有错误，不能转成DataTable
-			if(v instanceof JSONArray == false){
+			if(v instanceof com.alibaba.fastjson.JSONArray == false){
 				Log.DebugWriteError("err@字符串["+json+"]转DataTable失败");
 				throw new Exception("err@字符串转DataTable失败");
 			}
-			JSONArray array = (JSONArray)v;
+			com.alibaba.fastjson.JSONArray array = (com.alibaba.fastjson.JSONArray)v;
 			dt = new DataTable(k.toString());
 			int idx=0;
 			for(int i = 0;i < array.size();i++) {
-				JSONObject pjson = (JSONObject)array.get(i);
+				com.alibaba.fastjson.JSONObject pjson = (com.alibaba.fastjson.JSONObject)array.get(i);
 				@SuppressWarnings("unchecked")
-				Iterator<String> iterator = pjson.keys();
+				Iterator<Map.Entry<String, Object>> iterator = pjson.entrySet().iterator();
 				row = dt.NewRow();
 				dc = new DataColumn();
 				if(idx == 0){
 					while(iterator.hasNext())
 					{
-						key = (String) iterator.next();
+						Map.Entry<String, Object> entry = iterator.next();
+						key = entry.getKey();
 						dc.ColumnName = key;
-						value = pjson.get(key);
+						value =entry.getValue();
 						dt.Columns.Add(dc.ColumnName,value.getClass());
 						row.setValue(key, value);
 					}
@@ -1162,8 +1167,9 @@ public class Json
 				idx++;
 				while(iterator.hasNext())
 				{
-					key = (String) iterator.next();
-					value = pjson.get(key);
+					Map.Entry<String, Object> entry = iterator.next();
+					key = entry.getKey();
+					value =entry.getValue();
 					row.setValue(key, value);
 				}
 				dt.Rows.add(i, row);

@@ -1,0 +1,1 @@
+import{WaiGuaBaseEntity as t}from"./WaiGuaBaseEntity-Cp4MRHt2.js";import"./WaiGuaBaseFrm-Bsmf6uDx.js";import"./entry/index-CAik1gEW-1761303463927.js";import"./vue-DTi-L95t.js";import"./antd-COCqnrzr.js";import"./MapExt-Dy57cvkN.js";class s extends t{constructor(){super("WGEntity_HTIncome","TS.PM.HTIncome"),this.SearchOptBtnsWidth=360}}export{s as WGEntity_HTIncome};

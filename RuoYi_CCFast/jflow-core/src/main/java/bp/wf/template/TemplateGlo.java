@@ -1741,7 +1741,7 @@ public class TemplateGlo
 		if (flow.getFlowDevModel() == FlowDevModel.JiJian)
 		{
 			nd.setFlowNo(flowNo);
-			nd.setFormType(NodeFormType.FoolForm); //设置为经典表单.
+			nd.setHisFormType(NodeFormType.RefOneFrmTree); //设置为经典表单.
 			nd.setNodeFrmID( "ND" + Integer.parseInt(flow.getNo()) + "01");
 			nd.setFrmWorkCheckSta(FrmWorkCheckSta.Enable);
 			nd.DirectUpdate();

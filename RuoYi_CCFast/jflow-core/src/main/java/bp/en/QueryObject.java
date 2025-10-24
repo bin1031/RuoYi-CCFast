@@ -458,6 +458,26 @@ public class QueryObject
 			this.getMyParas().Add(attr, val);
 		}
 	}
+	public final void AddWhereByTable(String ptable,String attr, String exp, Object val) throws Exception
+	{
+		if (attr.equals("RowNum"))
+		{
+			this.setSQL("(" + ptable+"."+attr + " " + exp + " " + val + ")");
+		}
+		else
+		{
+			if (this.getHisVarStr().equals("?"))
+			{
+				this.setSQL("(" + ptable+"."+attr + " " + exp + "?)");
+			}
+			else
+			{
+				this.setSQL("(" + ptable+"."+attr + " " + exp + this.getHisVarStr() + attr + ")");
+			}
+
+			this.getMyParas().Add(attr, val);
+		}
+	}
 	public final void AddHD() throws Exception
 	{
 		this.setSQL("(  1=1 ) ");
@@ -740,6 +760,8 @@ public class QueryObject
 	 @return
 	*/
 	private String attr2Field(String attrKey) throws Exception {
+		if(attrKey.contains("."))
+			return attrKey;
 		Attr attr = this.getHisMap().GetAttrByKey(attrKey);
 		if (attr.getItIsRefAttr()  == true)
 		{
@@ -1652,6 +1674,28 @@ public class QueryObject
 			throw ex;
 		}
 	}
+	public final DataTable DoQuerySeachToTable() throws Exception
+	{
+		try
+		{
+			String sql = this._sql + _groupBy + this._orderBy;
+			sql = sql.replace("WHERE (1=1) AND ( AND ( ( ( 1=1 ) ) AND ( ( 1=1 ) ) ) )", "");
+
+			return DBAccess.RunSQLReturnTable(sql, this.getMyParas());
+		}
+		catch (RuntimeException ex)
+		{
+			if (this._en == null)
+			{
+				this.getEns().getNewEntity().CheckPhysicsTable();
+			}
+			else
+			{
+				this._en.CheckPhysicsTable();
+			}
+			throw ex;
+		}
+	}
 	private boolean checkedTable = false;
 	/**
 	 得到返回的数量
@@ -1801,6 +1845,19 @@ public class QueryObject
 			}
 			sql = selectSQl + sql + groupBy + orderBy;
 		}
+		return this.getEn().RunSQLReturnTable(sql, this.getMyParas());
+
+	}
+	public final DataTable DoGroupQuerySearchToTable(String selectSQl, String groupBy, String orderBy) throws Exception
+	{
+		String sql = this._sql;
+		sql = sql.substring(sql.indexOf(" FROM "));
+		if (sql.indexOf("ORDER BY") >= 0)
+		{
+			sql = sql.substring(0, sql.indexOf("ORDER BY") - 1);
+		}
+		sql = selectSQl + sql + groupBy + orderBy;
+
 		return this.getEn().RunSQLReturnTable(sql, this.getMyParas());
 
 	}

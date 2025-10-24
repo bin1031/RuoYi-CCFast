@@ -1913,6 +1913,9 @@ public class WorkNode
 				String emps = workOpt.getCCEmps();
 				emps +=","+ bp.port.Glo.GenerEmpNosByDeptNos(workOpt.getCCDepts());
 				emps +=","+ bp.port.Glo.GenerEmpNosByStationNos(workOpt.getCCStations());
+				String ccTitle = this.getHisGenerWorkFlow().getTitle();
+				if (DataType.IsNullOrEmpty(workOpt.getCCTitle()) == false)
+					ccTitle = bp.wf.Glo.DealExp(workOpt.getCCTitle(), this.getHisWork());
 				String ccMsg = Dev2Interface.Node_CCToEmps(workOpt.getNodeID(), workOpt.getWorkID(), emps, "来自" + WebUser.getName() + "的抄送", workOpt.getCCNote());
 				if(DataType.IsNullOrEmpty(ccMsg) == false)
 					this.addMsg("HandlerCC",ccMsg);
@@ -3300,7 +3303,7 @@ public class WorkNode
 		//判断当前节点是否存在分合流信息（退回的原因）。
 		boolean IsHaveFH = false;
 		ps = new Paras();
-		ps.SQL = "SELECT COUNT(WorkID) FROM WF_GenerWorkerlist WHERE FID=" + dbStr + "OID AND FK_Node=" + dbStr + "FK_Node AND FK_Emp="+dbStr+"FK_Emp";
+		ps.SQL = "SELECT COUNT(WorkID) FROM WF_GenerWorkerlist WHERE FID=" + dbStr + "OID AND FK_Node=" + dbStr + "FK_Node AND FK_Emp="+dbStr+"FK_Emp AND AtPara NOT LIKE '%@IsNew=1%' ";
 		ps.Add("OID", this.getWorkID());
 		ps.Add("FK_Node", toNode.getNodeID());
 		ps.Add("FK_Emp", WebUser.getNo());
@@ -3636,7 +3639,7 @@ public class WorkNode
 			if (isHaveEmp == false)
 			{
 				ps = new Paras();
-				ps.SQL = "UPDATE WF_GenerWorkerlist SET WorkID=" + dbStr + "WorkID1 WHERE WorkID=" + dbStr + "WorkID2";
+				ps.SQL = "UPDATE WF_GenerWorkerlist SET WorkID=" + dbStr + "WorkID1,AtPara=REPLACE(AtPara,'@IsNew=1','') WHERE WorkID=" + dbStr + "WorkID2";
 				ps.Add("WorkID1", mywk.getOID());
 				ps.Add("WorkID2", wl.getWorkID()); //临时的ID,更新最新的workid.
 				int num = DBAccess.RunSQL(ps);
@@ -3649,7 +3652,7 @@ public class WorkNode
 			{
 				//修改状态，不是0或者1改成0
 				ps = new Paras();
-				ps.SQL = "UPDATE WF_GenerWorkerlist SET IsPass=0 WHERE WorkID=" + dbStr + "WorkID AND FK_Emp=" + dbStr + "FK_Emp AND FK_Node=" + dbStr + "FK_Node AND IsPass NOT IN(0,1)";
+				ps.SQL = "UPDATE WF_GenerWorkerlist SET IsPass=0,AtPara=REPLACE(AtPara,'@IsNew=1','') WHERE WorkID=" + dbStr + "WorkID AND FK_Emp=" + dbStr + "FK_Emp AND FK_Node=" + dbStr + "FK_Node AND IsPass NOT IN(0,1)";
 				ps.Add("WorkID", mywk.getOID());
 				ps.Add("FK_Emp", wl.getEmpNo(), false);
 				ps.Add("FK_Node", wl.getNodeID());

@@ -238,14 +238,20 @@ public class WF_Portal extends bp.difference.handler.DirectoryPageBase
 
 		// 0=内网模式, 1=运营模式.
 		ht.put("SaaSModel", SystemConfig.GetValByKey("SaaSModel", "0"));
-		//登录样式
-		ht.put("LoginStyle", 0);
-		WFEmp wfEmp=new WFEmp();
-        wfEmp.setNo("admin");
-        if (wfEmp.RetrieveFromDBSources() >0)
-        {
-          ht.put("LoginStyle", wfEmp.GetValIntByKey(WFEmpAttr.LoginStyle));
-        }
+		//客户编号
+		ht.put("CustomerNo", SystemConfig.getCustomerNo());
+//		if (bp.wf.Glo.getCCBPMRunModel() == CCBPMRunModel.Single)
+//		{
+//			//登录样式
+//			ht.put("LoginStyle", 0);
+//			WFEmp wfEmp=new WFEmp();
+//			wfEmp.setNo("admin");
+//			if (wfEmp.RetrieveFromDBSources() >0)
+//			{
+//				ht.put("LoginStyle", wfEmp.GetValIntByKey(WFEmpAttr.LoginStyle));
+//			}
+//		}
+
 		return Json.ToJson(ht);
 	}
 	/**

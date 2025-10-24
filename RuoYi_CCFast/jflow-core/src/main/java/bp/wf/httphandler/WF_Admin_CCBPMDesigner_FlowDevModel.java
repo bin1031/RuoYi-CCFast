@@ -119,6 +119,7 @@ public class WF_Admin_CCBPMDesigner_FlowDevModel extends bp.difference.handler.D
 			for (Node nd : nds.ToJavaList())
 			{
 				nd.setNodeFrmID( "ND" + Integer.parseInt(fl.getNo()) + "01");
+				nd.setHisFormType(NodeFormType.RefOneFrmTree);
 				if (nd.getItIsStartNode() == false)
 				{
 					nd.setFrmWorkCheckSta(FrmWorkCheckSta.Enable);

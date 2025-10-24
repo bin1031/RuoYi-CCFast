@@ -129,6 +129,8 @@ public class Verify
         if(type.equals("Command")){
             String[] sensitiveWords = SystemConfig.getCommandSensitiveWords().split(",");
             for (String sensitiveWord : sensitiveWords) {
+                if(DataType.IsNullOrEmpty(sensitiveWord))
+                    continue;
                 if(content.contains(sensitiveWord)){
                     Log.DefaultLogWriteLineError(type+"包含敏感词:"+sensitiveWord);
                     throw new RuntimeException(type+"包含敏感词:"+sensitiveWord);

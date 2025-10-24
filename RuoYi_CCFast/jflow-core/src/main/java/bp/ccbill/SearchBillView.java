@@ -7,6 +7,8 @@ import bp.da.DataType;
 import bp.en.*;
 import bp.sys.*;
 
+import java.math.BigDecimal;
+
 public class SearchBillView extends EntityNoName {
     @Override
     public UAC getHisUAC()
@@ -211,23 +213,33 @@ public class SearchBillView extends EntityNoName {
 
         try
         {
-            String exp = this.GetValStrByKey("ExpEn").replace("~", "'");
-            DataTable dt =null;
-            String srcModel = this.GetParaString("DBViewSrcModel","Self");
-            if(srcModel.equals("Self")){
-                SFDBSrc src = new SFDBSrc(this.GetValStrByKey("DBSrc"));
-                dt = src.RunSQLReturnTable(exp);
-            }
+            //#region 如果数据源没有数据，就初始化一笔数据.
+            String myPK = "Frm." + this.getNo() + ".Main";
+            GenerDBSrc src = new GenerDBSrc();
+            src.setMyPK(myPK); //初始化一笔数据.
+            if (src.RetrieveFromDBSources() == 0)
+            {
+                src.SetValByKey("FrmID", this.getNo());
+                src.SetValByKey("MarkID", "Main");
+                src.SetValByKey("DoWay", "SelfSQL");
+                src.SetValByKey("ObjModel", "Frm");
+                src.SetValByKey("DBSrc", "local");
+                String sql = "";
+                if (bp.difference.SystemConfig.getCCBPMRunModel() == CCBPMRunModel.Single)
+                    sql = "SELECT A.No as OID, A.No as BillNo, a.Name AS Title, A.Tel,A.Email , A.FK_Dept as DeptNo, B.Name AS DeptT, A.EmpSta  FROM Port_Emp A, Port_Dept B WHERE A.FK_Dept=B.No ";
+                else
+                    sql = "SELECT A.No as OID, A.No as BillNo, a.Name AS Title, A.Tel ,A.Email , A.FK_Dept as DeptNo, B.Name AS DeptT, A.EmpSta  FROM Port_Emp A, Port_Dept B WHERE A.FK_Dept=B.No  AND A.OrgNo='@WebUser.OrgNo' ";
 
-            else{
-                SFSearch sfSearch = new SFSearch();
-                sfSearch.setNo(exp);
-                if(sfSearch.RetrieveFromDBSources() == 0)
-                    return "err@没有获取到查询值为["+exp+"]的查询";
-                dt = sfSearch.GenerHisDataTable();
+                src.SetValByKey("Doc", sql);
+                src.Insert();
+                this.SetPara("EnName", "TS.CCBill.GLDBViewSQL");
+                this.Update();
             }
+            //#endregion 如果数据源没有数据，就初始化一笔数据.
+
+            DataTable dt = GloGenerDBSrc.ExecGenerDBSrc_SFTableSearch(src, null);
             String msg = "";
-            for (DataColumn dc : dt.Columns)
+            for(DataColumn dc : dt.Columns)
             {
                 MapAttr attr = new MapAttr();
                 attr.setMyPK(this.getNo() + "_" + dc.ColumnName);
@@ -235,7 +247,6 @@ public class SearchBillView extends EntityNoName {
                 {
                     continue;
                 }
-
                 attr.setKeyOfEn(this.getNo());
                 attr.setKeyOfEn(dc.ColumnName);
 
@@ -245,19 +256,13 @@ public class SearchBillView extends EntityNoName {
                 attr.setFrmID(this.getNo());
 
                 if (dc.DataType == Integer.class)
-                {
-                    attr.setMyDataType(DataType.AppInt);
-                }
+                attr.setMyDataType(DataType.AppInt);
 
                 if (dc.DataType == Float.class)
-                {
-                    attr.setMyDataType(DataType.AppFloat);
-                }
+                attr.setMyDataType(DataType.AppFloat);
 
-                if (dc.DataType == java.math.BigDecimal.class)
-                {
+                if (dc.DataType == BigDecimal.class)
                     attr.setMyDataType(DataType.AppDouble);
-                }
 
                 if (dc.ColumnName.equals("OID") || dc.ColumnName.equals("Rec") || dc.ColumnName.equals("AtPara") || dc.ColumnName.equals("OrgNo") || dc.ColumnName.equals("RDT") || dc.ColumnName.equals("BillState") || dc.ColumnName.equals("FID") || dc.ColumnName.equals("FK_Dept"))
                 {
@@ -278,16 +283,13 @@ public class SearchBillView extends EntityNoName {
 
             MapAttrs attrs = new MapAttrs();
             attrs.Retrieve("FK_MapData", this.getNo());
-            for (MapAttr attr : attrs.ToJavaList())
+            for(MapAttr attr : attrs.ToJavaList())
             {
                 if (dt.Columns.contains(attr.getKeyOfEn()) == true)
-                {
                     continue;
-                }
                 attr.Delete(); //删除他.
                 msg += "@字段：" + attr.getKeyOfEn() + " - " + attr.getName() + "被删除.";
             }
-
             return "检查成功:" + msg;
         }
         catch (Exception ex)

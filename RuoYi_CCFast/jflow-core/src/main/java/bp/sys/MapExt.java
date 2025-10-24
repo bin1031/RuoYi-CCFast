@@ -848,7 +848,12 @@ public class MapExt extends EntityMyPK
 	/// <param name="paras"></param>
 	/// <returns></returns>
 	/// <exception cref="Exception"></exception>
-	public final String GetFullData(String paras, String oid) throws Exception {
+	///
+	public String GetFullData(String paras, String oid) throws Exception {
+		DataTable dt = GetFullDataDataTable(paras, oid);
+		return bp.tools.Json.ToJson(dt);
+	}
+	public final DataTable GetFullDataDataTable(String paras, String oid) throws Exception {
 		String tag5 = this.GetValStringByKey(MapExtAttr.Tag5);
 		String tag6 = this.GetValStringByKey(MapExtAttr.Tag6);
 		if (DataType.IsNullOrEmpty(tag6))
@@ -857,7 +862,8 @@ public class MapExt extends EntityMyPK
 			if (tag5.equals("SFTable") || tag5.equals("2"))
 			{
 				SFSearch sfs = new SFSearch(tag6);
-				return sfs.GenerDataOfJsonUesingSln(paras, this.getMyPK());
+				String json = sfs.GenerDataOfJsonUesingSln(paras, this.getMyPK());
+				return bp.tools.Json.ToDataTable(json);
 			}
 			if (tag5.equals("Self") || tag5.equals("1"))
 			{
@@ -872,7 +878,7 @@ public class MapExt extends EntityMyPK
 					}
 					dt.Rows.AddRow(dr);
 				}
-				return bp.tools.Json.ToJson(dt);
+				return dt;
 			}
 			throw new Exception("err@没有判断的方式：" + this.getMyPK());
 		}
