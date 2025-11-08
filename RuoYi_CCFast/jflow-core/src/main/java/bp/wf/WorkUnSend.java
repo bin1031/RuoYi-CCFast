@@ -339,7 +339,6 @@ public class WorkUnSend
 			WorkNode ppPri = wnOfCancelTo.GetPreviousWorkNode();
 			GenerWorkerList wl = new GenerWorkerList();
 			wl.Retrieve(GenerWorkerListAttr.FK_Node, wnOfCancelTo.getHisNode().getNodeID(), GenerWorkerListAttr.WorkID, this.WorkID);
-			// DBAccess.RunSQL("UPDATE WF_GenerWorkerlist SET IsPass=0 WHERE FK_Node=" + backtoNodeID + " AND WorkID=" + this.WorkID);
 			RememberMe rm = new RememberMe();
 			rm.Retrieve(RememberMeAttr.FK_Node, wnOfCancelTo.getHisNode().getNodeID(), RememberMeAttr.FK_Emp, ppPri.getHisWork().getRec());
 

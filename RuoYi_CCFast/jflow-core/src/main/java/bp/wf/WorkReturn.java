@@ -646,8 +646,10 @@ public class WorkReturn
 		{
 			if (nd.getNodeID() == this.HisNode.getNodeID())
 			{
-				sql = "DELETE FROM WF_SelectAccper WHERE FK_Node=" + this.HisNode.getNodeID() + " AND WorkID=" + this.WorkID;
-				DBAccess.RunSQL(sql);
+				if(this.HisNode.getHisDeliveryWay()!= DeliveryWay.PreplaceWokerFree && this.HisNode.getHisDeliveryWay()!= DeliveryWay.PreplaceWokerFix) {
+					sql = "DELETE FROM WF_SelectAccper WHERE FK_Node=" + this.HisNode.getNodeID() + " AND WorkID=" + this.WorkID;
+					DBAccess.RunSQL(sql);
+				}
 				isNeedDeleteSpanNodes = false;
 			}
 		}
@@ -669,14 +671,17 @@ public class WorkReturn
 
 				if (isDelBegin)
 				{
-					sql = "DELETE FROM WF_SelectAccper WHERE FK_Node=" + nodeID + " AND WorkID=" + this.WorkID;
+					sql = "DELETE FROM WF_SelectAccper WHERE FK_Node=" + nodeID + " AND WorkID=" + this.WorkID +" AND AtPara NOT LIKE '%@IsPreplaceWoker=1%'";
 					DBAccess.RunSQL(sql);
 				}
 			}
 
 			// 删除当前节点信息.
-			sql = "DELETE FROM WF_SelectAccper WHERE FK_Node=" + this.HisNode.getNodeID() + " AND WorkID=" + this.WorkID;
-			DBAccess.RunSQL(sql);
+			if(this.HisNode.getHisDeliveryWay()!= DeliveryWay.PreplaceWokerFree && this.HisNode.getHisDeliveryWay()!= DeliveryWay.PreplaceWokerFix){
+				sql = "DELETE FROM WF_SelectAccper WHERE FK_Node=" + this.HisNode.getNodeID() + " AND WorkID=" + this.WorkID;
+				DBAccess.RunSQL(sql);
+			}
+
 
 			//删除抄送信息
 			DBAccess.RunSQL("DELETE FROM WF_WorkOpt WHERE NodeID="+this.ReturnToNode.getNodeID()+" AND WorkID="+this.WorkID);

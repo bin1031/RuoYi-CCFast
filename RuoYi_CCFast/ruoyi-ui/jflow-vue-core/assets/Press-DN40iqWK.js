@@ -1,0 +1,1 @@
+import{aS as e}from"./entry/index-HS4fR-_V-1762592299580.js";import{a4 as o,a1 as t}from"./vue-DTi-L95t.js";const r={};function _(n,a){return t(),o("div")}const c=e(r,[["render",_]]),f=Object.freeze(Object.defineProperty({__proto__:null,default:c},Symbol.toStringTag,{value:"Module"}));export{f as _};

@@ -61,7 +61,7 @@ public class RTFEngine
 		try {
 			rr = str.getBytes("gb2312");
 		} catch (UnsupportedEncodingException e) {
-			e.printStackTrace();
+			Log.DebugWriteError(e.getMessage());
 		}
 		for (byte b : rr) {
 			if (b > 122) {
@@ -201,7 +201,7 @@ public class RTFEngine
 		try {
 			image = ImageIO.read(new File(path));
 		} catch (IOException e) {
-			e.printStackTrace();
+			Log.DebugWriteError(e.getMessage());
 		}
 
 		// 将要插入的图片转换为16进制字符串
@@ -263,14 +263,14 @@ public class RTFEngine
 				try {
 					fis.close();
 				} catch (IOException e) {
-					e.printStackTrace();
+					Log.DebugWriteError(e.getMessage());
 				}
 			}
 			if (bos != null) {
 				try {
 					bos.close();
 				} catch (IOException e) {
-					e.printStackTrace();
+					Log.DebugWriteError(e.getMessage());
 				}
 			}
 
@@ -473,7 +473,7 @@ public class RTFEngine
 		try {
 			image = ImageIO.read(new File(path));
 		} catch (IOException e) {
-			e.printStackTrace();
+			Log.DebugWriteError(e.getMessage());
 		}
 		// 将要插入的图片转换为16进制字符串
 		String imgHexString;
@@ -531,7 +531,7 @@ public class RTFEngine
 		try {
 			image = ImageIO.read(new File(filePath));
 		} catch (IOException e) {
-			e.printStackTrace();
+			Log.DebugWriteError(e.getMessage());
 		}
 		// 将要插入的图片转换为16进制字符串
 		String imgHexString;
@@ -593,7 +593,7 @@ public class RTFEngine
 					try {
 						image = ImageIO.read(new File(path1));
 					} catch (IOException e) {
-						e.printStackTrace();
+						Log.DebugWriteError(e.getMessage());
 					}
 
 					// 将要插入的图片转换为16进制字符串

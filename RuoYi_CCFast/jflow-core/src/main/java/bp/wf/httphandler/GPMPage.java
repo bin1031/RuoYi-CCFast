@@ -497,6 +497,7 @@ public class GPMPage extends bp.difference.handler.DirectoryPageBase
 		if (requestFile == null) {
 			throw new RuntimeException("没有获取到文件");
 		}
+
 		String ext = ".xls";
 		String fileNmae = requestFile.getOriginalFilename();
 		if(fileNmae.endsWith(".xlsx"))
@@ -583,7 +584,7 @@ public class GPMPage extends bp.difference.handler.DirectoryPageBase
 
 		String msg = "岗位/角色导入成功，<br>已新增角色:[" + addStationNames.stream().filter(Objects::nonNull).collect(Collectors.joining(",")) + "]，<br>共计新增" + addStationNames.size() + "个角色；";
 		msg += "<br>岗位/角色类型导入成功，<br>已新增角色类型:[" + addStationTypes.stream().filter(Objects::nonNull).collect(Collectors.joining(",")) + "]，<br>共计新增" + addStationTypes.size() + "个角色类型。";
-
+		bp.sys.base.Glo.WriteUserLog(msg,"岗位导入");
 		return msg;
 	}
 	//单组织版组织结导入

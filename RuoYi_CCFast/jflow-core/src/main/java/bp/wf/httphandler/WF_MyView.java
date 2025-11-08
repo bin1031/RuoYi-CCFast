@@ -37,7 +37,13 @@ public class WF_MyView extends bp.difference.handler.DirectoryPageBase
 		this.setCurrND(null);
 		this.setCurrFlow(null);
 	}
-
+	protected void initMyView() {
+		this.setNodeID(0);
+		this.setWorkID(0);
+		this.setCurrND(null);
+		this.setCurrFlow(null);
+		this.setHisGenerWorkFlow(null);
+	}
 
 		///#region 表单查看.
 	/**
@@ -189,6 +195,9 @@ public class WF_MyView extends bp.difference.handler.DirectoryPageBase
 			_HisGenerWorkFlow = new GenerWorkFlow(this.getWorkID());
 		}
 		return _HisGenerWorkFlow;
+	}
+	public final void setHisGenerWorkFlow(GenerWorkFlow value)  {
+		this._HisGenerWorkFlow = value;
 	}
 	private Node _currNode = null;
 
@@ -723,45 +732,41 @@ public class WF_MyView extends bp.difference.handler.DirectoryPageBase
 	public final boolean IsCanView(GenerWorkFlow gwf) throws Exception {
 		//是否可以处理当前工作？
 		boolean isCanDoCurrWorker = gwf.getTodoEmps().contains(WebUser.getNo() + "," + WebUser.getName() + ";");
-		//   bool isCanDoCurrWorker = gwf.TodoEmps.contains(WebUser.getNo() + ",");
 
 		if (isCanDoCurrWorker)
-		{
 			return true;
-		}
 
 		//如果是发起人.
 		if (gwf.getStarter().equals(WebUser.getNo()))
-		{
 			return true;
-		}
 
 		//如果是本部门发起的.
 		if (gwf.getDeptNo().equals(WebUser.getDeptNo()))
-		{
 			return true;
-		}
 
 		//是否是工作参与人?
 		String emps = gwf.getEmps();
 		if (DataType.IsNullOrEmpty(emps) == false)
-		{
 			emps += "@";
-		}
 		boolean isWorker = gwf.getEmps().contains("@" + WebUser.getNo() + "," + WebUser.getName());
 		if (isWorker == true || emps.contains("@" + WebUser.getNo() + "@") == true)
-		{
 			return true;
-		}
 
 		if (WebUser.getNo().equals("admin") == true)
-		{
 			return true;
-		}
 
 		if (WebUser.getIsAdmin() == true && gwf.getOrgNo().equals(WebUser.getOrgNo()) == true)
-		{
 			return true;
+
+		//如果是子流程查看父流程
+		long subFlowWorkID = this.GetRequestValInt64("SubFlowWorkID");
+		if(subFlowWorkID!=0){
+			GenerWorkFlow subGWF = new GenerWorkFlow();
+			subGWF.setWorkID(subFlowWorkID);
+			if(subGWF.RetrieveFromDBSources() == 1){
+				if(subGWF.getPWorkID()==gwf.getWorkID() && (subGWF.getTodoEmps().contains(WebUser.getNo()+",") || subGWF.getEmps().contains("@" + WebUser.getNo() + "," + WebUser.getName()) == true))
+					return true;
+			}
 		}
 		//权限中心.
 		PowerCenters pcs = new PowerCenters();
@@ -816,6 +821,7 @@ public class WF_MyView extends bp.difference.handler.DirectoryPageBase
 	 @return
 	*/
 	public final String MyView_Init() throws Exception {
+		initMyView();
 		//获得注册实体.
 		GenerWorkFlow gwf = new GenerWorkFlow();
 		gwf.setWorkID(this.getWorkID());
@@ -1639,8 +1645,7 @@ public class WF_MyView extends bp.difference.handler.DirectoryPageBase
 		try
 		{
 			// 先置空防止从缓存中获取
-			this.setNodeID(0);
-			this.setWorkID(0);
+			initMyView();
 
 			DataSet ds = new DataSet();
 			if(this.getNodeID() == 0){

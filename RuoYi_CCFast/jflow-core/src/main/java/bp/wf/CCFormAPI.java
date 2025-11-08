@@ -554,7 +554,7 @@ public class CCFormAPI extends Dev2Interface
 				}
 
 				//外键下拉
-				if ((lgType == "0" && uiContralType == "1")) {
+				if ((lgType.equals("0") && uiContralType.equals("1"))) {
 
 					myds.Tables.add(bp.pub.PubClass.GetDataTableByUIBineKey(uiBindKey));
 				}
@@ -653,7 +653,7 @@ public class CCFormAPI extends Dev2Interface
 			GEDtls dtls = new GEDtls(dtl.getNo());
 			QueryObject qo = null;
 
-			if (dtl.getRefPK() == "") {
+			if (DataType.IsNullOrEmpty(dtl.getRefPK()) == true) {
 				try {
 					qo = new QueryObject(dtls);
 					switch (dtl.getDtlOpenType()) {
@@ -701,6 +701,7 @@ public class CCFormAPI extends Dev2Interface
 			//从表集合为空时填充从表的情况
 			if (dtDtl.Rows.stream().count() == 0) {
 				GEDtl endtl = null;
+				boolean isLoadData = false;
 				//1.行初始化字段，设置了改字段值时默认就添加枚举值集合的行数据，一般不再新增从表数据
 				if (DataType.IsNullOrEmpty(dtl.getInitDBAttrs()) == false) {
 					String[] keys = dtl.getInitDBAttrs().split(",");
@@ -724,6 +725,7 @@ public class CCFormAPI extends Dev2Interface
 							dataTableDtl = myds.GetTableByName(attr.getUIBindKey());
 						if (dataTableDtl == null)
 							continue;
+						isLoadData = true;
 						for(DataRow dr : dataTableDtl.Rows)
 						{
 							endtl = new GEDtl(dtl.getNo());
@@ -739,9 +741,7 @@ public class CCFormAPI extends Dev2Interface
 					}
 				}
 				//2.从表装载填充
-				MapExt mapExtDtl = new MapExt();
-				mapExtDtl.Retrieve(MapExtAttr.ExtModel, MapExtXmlList.PageLoadFullDtl, MapExtAttr.FK_MapData, dtl.getNo());
-				if (mapExtDtl != null && mapExtDtl.getDoWay().equals("None") == false && DataType.IsNullOrEmpty(mapExtDtl.getDoc()) == false) {
+				if(isLoadData == false){
 					String paras = "";
 					bp.en.Row row = en.getRow();
 					for(String key : row.keySet())
@@ -751,11 +751,38 @@ public class CCFormAPI extends Dev2Interface
 							continue;
 						paras += "@" + key + "=" + row.GetValByKey(key).toString();
 					}
-					mapExtDtl.SetValByKey("Tag5", mapExtDtl.getDoWay());
-					mapExtDtl.SetValByKey("Tag1", dtl.getNo());
-					mapExtDtl.GetFullDataDtl(paras, en.GetValStringByKey("OID"));
-				}
+					generDBSrc = new GenerDBSrc();
+					generDBSrc.setMyPK("Frm." + dtl.getNo() + ".PageLoadFullDtl");
+					if (generDBSrc.RetrieveFromDBSources() == 1){
+						if (generDBSrc.getDoWay().equals("None") == false) {
+							DataTable dtt = GloGenerDBSrc.ExecGenerDBSrc_SFTableSearch(generDBSrc, new AtPara(paras).getHisHT());
+							//填充从表数据
+							for (DataRow dr : dtt.Rows) {
+								GEDtl mydtl = new GEDtl(dtl.getNo());
+								mydtl.ResetDefaultVal(null, null, 0);
+								for (DataColumn dc : dt.Columns) {
+									mydtl.SetValByKey(dc.ColumnName, dr.getValue(dc.ColumnName) != null ? dr.getValue(dc.ColumnName).toString() : "");
+								}
+								mydtl.setRefPK(oid);
+								if (mydtl.getOID() > 100) {
+									mydtl.InsertAsOID(mydtl.getOID());
+								} else {
+									mydtl.setOID(0);
+									mydtl.InsertAsOID(DBAccess.GenerOID(mydtl.getEnMap().getPhysicsTable()));
+								}
+							}
+						}
+					}else{
+						MapExt mapExtDtl = new MapExt();
+						mapExtDtl.Retrieve(MapExtAttr.ExtModel, MapExtXmlList.PageLoadFullDtl, MapExtAttr.FK_MapData, dtl.getNo());
+						if (mapExtDtl != null && mapExtDtl.getDoWay().equals("None") == false && DataType.IsNullOrEmpty(mapExtDtl.getDoc()) == false) {
 
+							mapExtDtl.SetValByKey("Tag5", mapExtDtl.getDoWay());
+							mapExtDtl.SetValByKey("Tag1", dtl.getNo());
+							mapExtDtl.GetFullDataDtl(paras, en.GetValStringByKey("OID"));
+						}
+					}
+				}
 				dtDtl = GetDtlInfo(dtl, en, oid);
 			}
 
@@ -1346,7 +1373,7 @@ public class CCFormAPI extends Dev2Interface
 				continue;
 
 			//开始赋值.
-			if (DataType.IsNullOrEmpty(en.GetValStringByKey(dc.ColumnName)) || en.GetValStringByKey(dc.ColumnName) == "0" || en.GetValStringByKey(dc.ColumnName).contains("0.0"))
+			if (DataType.IsNullOrEmpty(en.GetValStringByKey(dc.ColumnName)) || en.GetValStringByKey(dc.ColumnName).equals("0") || en.GetValStringByKey(dc.ColumnName).contains("0.0"))
 			{
 				en.SetValByKey(dc.ColumnName, dr.getValue(dc.ColumnName).toString());
 				continue;
@@ -1799,13 +1826,8 @@ public class CCFormAPI extends Dev2Interface
 		mainTable.TableName = "MainTable";
 		myds.Tables.add(mainTable);
 
-			///#endregion 把主表数据放入.
-
-
-
-
-
-			///#region  把从表的数据放入.
+		///#endregion 把主表数据放入.
+		///#region  把从表的数据放入.
 		DataTable dtDtl = null;
 		if(ishistoryData == false){
 			dtDtl = GetDtlInfo(dtl, en, dtlRefPKVal);
@@ -1830,6 +1852,7 @@ public class CCFormAPI extends Dev2Interface
 		if (dtDtl.Rows.size() == 0)
 		{
 			GEDtl endtl = null;
+			boolean isLoadData  = false;
 			//1.行初始化字段，设置了改字段值时默认就添加枚举值集合的行数据，一般不再新增从表数据
 			if (DataType.IsNullOrEmpty(dtl.getInitDBAttrs()) == false)
 			{
@@ -1864,6 +1887,7 @@ public class CCFormAPI extends Dev2Interface
 					{
 						continue;
 					}
+					isLoadData = true;
 					for (DataRow dr : dt.Rows)
 					{
 						endtl = new GEDtl(dtl.getNo());
@@ -1879,53 +1903,56 @@ public class CCFormAPI extends Dev2Interface
 				}
 			}
 			//2.从表装载填充
-			String paras = "";
-			Row row = en.getRow();
-			for (String key : row.keySet())
-			{
-				//值为空或者null不替换
-				if (row.get(key) == null || row.get(key).equals("") == true)
-					continue;
-				paras += "@" + key + "=" + row.get(key).toString();
-			}
-			GenerDBSrc generDBSrc = new GenerDBSrc();
-			generDBSrc.setMyPK("Frm." + dtl.getNo() + ".PageLoadFullDtl");
-			if (generDBSrc.RetrieveFromDBSources() == 1){
-				if(generDBSrc.getDoWay().equals("None") == false)
+			if(isLoadData == false){
+				String paras = "";
+				Row row = en.getRow();
+				for (String key : row.keySet())
 				{
-					DataTable dtt = GloGenerDBSrc.ExecGenerDBSrc_SFTableSearch(generDBSrc, new AtPara(paras).getHisHT());
-					//填充从表数据
-					for(DataRow dr : dtt.Rows)
+					//值为空或者null不替换
+					if (row.get(key) == null || row.get(key).equals("") == true)
+						continue;
+					paras += "@" + key + "=" + row.get(key).toString();
+				}
+				GenerDBSrc generDBSrc = new GenerDBSrc();
+				generDBSrc.setMyPK("Frm." + dtl.getNo() + ".PageLoadFullDtl");
+				if (generDBSrc.RetrieveFromDBSources() == 1){
+					if(generDBSrc.getDoWay().equals("None") == false)
 					{
-						GEDtl mydtl = new GEDtl(dtl.getNo());
-						mydtl.ResetDefaultVal(null, null, 0);
-						for(DataColumn dc : dtt.Columns)
+						DataTable dtt = GloGenerDBSrc.ExecGenerDBSrc_SFTableSearch(generDBSrc, new AtPara(paras).getHisHT());
+						//填充从表数据
+						for(DataRow dr : dtt.Rows)
 						{
-							mydtl.SetValByKey(dc.ColumnName, dr.getValue(dc.ColumnName).toString());
-						}
-						mydtl.setRefPK(pkval);
-						if (mydtl.getOID() > 100)
-						{
-							mydtl.InsertAsOID(mydtl.getOID());
-						}
-						else
-						{
-							mydtl.setOID(0);
-							mydtl.InsertAsOID(DBAccess.GenerOID(mydtl.getEnMap().getPhysicsTable()));
+							GEDtl mydtl = new GEDtl(dtl.getNo());
+							mydtl.ResetDefaultVal(null, null, 0);
+							for(DataColumn dc : dtt.Columns)
+							{
+								mydtl.SetValByKey(dc.ColumnName, dr.getValue(dc.ColumnName).toString());
+							}
+							mydtl.setRefPK(pkval);
+							if (mydtl.getOID() > 100)
+							{
+								mydtl.InsertAsOID(mydtl.getOID());
+							}
+							else
+							{
+								mydtl.setOID(0);
+								mydtl.InsertAsOID(DBAccess.GenerOID(mydtl.getEnMap().getPhysicsTable()));
+							}
 						}
 					}
-				}
-			}else{
-				MapExt mapExtDtl = new MapExt();
-				mapExtDtl.Retrieve(MapExtAttr.ExtModel, MapExtXmlList.PageLoadFullDtl, MapExtAttr.FK_MapData, dtl.getNo());
-				if (mapExtDtl != null && mapExtDtl.getDoWay().equals("None") == false && DataType.IsNullOrEmpty(mapExtDtl.getDoc()) == false)
-				{
+				}else{
+					MapExt mapExtDtl = new MapExt();
+					mapExtDtl.Retrieve(MapExtAttr.ExtModel, MapExtXmlList.PageLoadFullDtl, MapExtAttr.FK_MapData, dtl.getNo());
+					if (mapExtDtl != null && mapExtDtl.getDoWay().equals("None") == false && DataType.IsNullOrEmpty(mapExtDtl.getDoc()) == false)
+					{
 
-					mapExtDtl.SetValByKey("Tag5", mapExtDtl.getDoWay());
-					mapExtDtl.SetValByKey("Tag1", dtl.getNo());
-					mapExtDtl.GetFullDataDtl(paras, mapData.getEntityType() == EntityType.FrmEntityNoName? en.GetValStringByKey("No"):en.GetValStringByKey("OID"));
+						mapExtDtl.SetValByKey("Tag5", mapExtDtl.getDoWay());
+						mapExtDtl.SetValByKey("Tag1", dtl.getNo());
+						mapExtDtl.GetFullDataDtl(paras, mapData.getEntityType() == EntityType.FrmEntityNoName? en.GetValStringByKey("No"):en.GetValStringByKey("OID"));
+					}
 				}
 			}
+
 			dtDtl = GetDtlInfo(dtl, en, pkval.toString());
 		}
 

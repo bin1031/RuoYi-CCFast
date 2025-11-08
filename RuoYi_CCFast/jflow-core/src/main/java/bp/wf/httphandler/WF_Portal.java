@@ -39,6 +39,7 @@ import static bp.web.WebUser.*;
 */
 public class WF_Portal extends bp.difference.handler.DirectoryPageBase
 {
+    private final ThreadPoolTaskExecutor threadPoolTaskExecutor = JflowThreadPoolTaskExecutor.getInstance();
 	public final String getPageID()
 	{
 		String pageID = this.GetRequestVal("PageID");
@@ -269,22 +270,19 @@ public class WF_Portal extends bp.difference.handler.DirectoryPageBase
 		}
 //		Log.DebugWriteError("获取访问登录页信息11111111111111111");
 		ThreadPoolTaskExecutor threadPoolTaskExecutor = JflowThreadPoolTaskExecutor.getInstance();
-		threadPoolTaskExecutor.submit(new Callable<Boolean>() {
-			@Override
-			public Boolean call() throws Exception {
-				try {
-					// 获取访问登录页信息.
-					UserLog en = new UserLog();
-					en.setLogFlag("访问");
-					en.Save();
+		threadPoolTaskExecutor.submit(() -> {
+            try {
+                // 获取访问登录页信息.
+                UserLog en = new UserLog();
+                en.setLogFlag("访问");
+                en.Save();
 
-				} catch (Exception e) {
-					e.printStackTrace();
-					Log.DebugWriteError("err@操作信息错误");
-				}
-				return true;
-			}
-		});
+            } catch (Exception e) {
+                e.printStackTrace();
+                Log.DebugWriteError("err@操作信息错误");
+            }
+            return true;
+        });
 //		Log.DebugWriteError("获取访问登录页信息22222222222222222222");
 //         获取访问登录页信息.
 
@@ -399,7 +397,7 @@ public class WF_Portal extends bp.difference.handler.DirectoryPageBase
 				userNo = this.GetRequestVal("TB_UserNo");
 			}
 			userNo = userNo.trim();
-			setCurrentUser(userNo);
+			WebUser.setCurrentUser(userNo);
 
 			//校验验证码
 			String VerifyCode = this.GetRequestVal("VerifyCode");
@@ -538,6 +536,7 @@ public class WF_Portal extends bp.difference.handler.DirectoryPageBase
                 if (SystemConfig.getRedisIsEnable() && DataType.IsNullOrEmpty(oldTok) == false && oldTok.equals(token) == false)
                 {
                     try { bp.web.WebUser.getWebUser_Redis().remove("WebUser_" + oldTok); } catch (Exception ignore) {}
+                    try { bp.difference.ContextHolderUtils.getRedisson().getBucket(SystemConfig.getRedisCacheKey("WebUser:") + oldTok).delete(); } catch (Exception ignore) {}
                 }
 
                 // log
@@ -559,6 +558,7 @@ public class WF_Portal extends bp.difference.handler.DirectoryPageBase
 
 			//设置他的组织，信息.
 			setNo(emp.getUserID()); //登录帐号.
+			setName(emp.getName()); // 用户名称.
 			setDeptNo(emp.getDeptNo());
 			setDeptName(emp.getDeptText());
 
@@ -572,6 +572,7 @@ public class WF_Portal extends bp.difference.handler.DirectoryPageBase
             if (SystemConfig.getRedisIsEnable() && DataType.IsNullOrEmpty(oldTok) == false && oldTok.equals(token) == false)
             {
                 try { bp.web.WebUser.getWebUser_Redis().remove("WebUser_" + oldTok); } catch (Exception ignore) {}
+                try { bp.difference.ContextHolderUtils.getRedisson().getBucket(SystemConfig.getRedisCacheKey("WebUser:") + oldTok).delete(); } catch (Exception ignore) {}
             }
             //HttpContextHelper.RedisUtils.Set("WebUser_" + token, token);
 			// log
@@ -751,6 +752,7 @@ public class WF_Portal extends bp.difference.handler.DirectoryPageBase
 				if (SystemConfig.getRedisIsEnable() && DataType.IsNullOrEmpty(oldTok2) == false && oldTok2.equals(token) == false)
 				{
 					try { bp.web.WebUser.getWebUser_Redis().remove("WebUser_" + oldTok2); } catch (Exception ignore) {}
+					try { bp.difference.ContextHolderUtils.getRedisson().getBucket(SystemConfig.getRedisCacheKey("WebUser:") + oldTok2).delete(); } catch (Exception ignore) {}
 				}
 				return "url@Default.htm?Token=" + token + "&UserNo=" + emp.getUserID();
 			}
@@ -777,6 +779,7 @@ public class WF_Portal extends bp.difference.handler.DirectoryPageBase
 					if (SystemConfig.getRedisIsEnable() && DataType.IsNullOrEmpty(oldTok3) == false && oldTok3.equals(token) == false)
 					{
 						try { bp.web.WebUser.getWebUser_Redis().remove("WebUser_" + oldTok3); } catch (Exception ignore) {}
+						try { bp.difference.ContextHolderUtils.getRedisson().getBucket(SystemConfig.getRedisCacheKey("WebUser:") + oldTok3).delete(); } catch (Exception ignore) {}
 					}
 					return "url@Default.htm?Token=" + token + "&UserNo=" + emp.getUserID() + "&OrgNo=" + emp.getOrgNo();
 				}
@@ -805,6 +808,7 @@ public class WF_Portal extends bp.difference.handler.DirectoryPageBase
 			if (SystemConfig.getRedisIsEnable() && DataType.IsNullOrEmpty(oldTok4) == false && oldTok4.equals(token) == false)
 			{
 				try { bp.web.WebUser.getWebUser_Redis().remove("WebUser_" + oldTok4); } catch (Exception ignore) {}
+				try { bp.difference.ContextHolderUtils.getRedisson().getBucket(SystemConfig.getRedisCacheKey("WebUser:") + oldTok4).delete(); } catch (Exception ignore) {}
 			}
 
 
@@ -1683,6 +1687,8 @@ public class WF_Portal extends bp.difference.handler.DirectoryPageBase
 		return json;
 
 	}
+
+
 	/**
 	 比较两个字符串是否有交集
 
@@ -1727,25 +1733,20 @@ public class WF_Portal extends bp.difference.handler.DirectoryPageBase
 		return false;
 	}
 	public final String Default_LogOut() throws Exception {
-
-		ThreadPoolTaskExecutor threadPoolTaskExecutor = JflowThreadPoolTaskExecutor.getInstance();
-		threadPoolTaskExecutor.submit(new Callable<Boolean>() {
-			@Override
-			public Boolean call() throws Exception {
-				try {
-					UserLog en = new UserLog();
-					en.setLogFlag("退出");
-					en.Save();
-				} catch (Exception e) {
-					Log.DebugWriteError("err@操作信息错误");
-				}
-				return true;
-			}
-		});
+		threadPoolTaskExecutor.submit(() -> {
+            try {
+                UserLog en = new UserLog();
+                en.setLogFlag("退出");
+                en.Save();
+            } catch (Exception e) {
+                Log.DebugWriteError("err@操作信息错误");
+            }
+            return true;
+        });
 		String orgNo = WebUser.getOrgNo();
 		setOrgName("");//退出登录时，清理组织名称
 		setOrgNo("");//退出登录时，清理组织名称
-		Exit();
+		logout();
 
 		if (SystemConfig.getCCBPMRunModel() == CCBPMRunModel.SAAS)
 		{
@@ -1942,8 +1943,8 @@ public class WF_Portal extends bp.difference.handler.DirectoryPageBase
 		String isVue3 = this.GetRequestVal("isVue3");
 
 		//如果是admin.
-		if (WebUser.getNo().toLowerCase().equals("admin") == true && this.getItIsMobile() == false)
-			return Default_Init_Admin_Menums(isVue3);
+//		if (WebUser.getNo().toLowerCase().equals("admin") == true && this.getItIsMobile() == false)
+//			return Default_Init_Admin_Menums(isVue3);
 
 		if (SystemConfig.getCCBPMRunModel() == CCBPMRunModel.GroupInc)
 			return Default_Init_GroupInc_Menums();

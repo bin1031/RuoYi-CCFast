@@ -22,6 +22,7 @@ import bp.wf.template.sflow.*;
 import bp.wf.template.frm.*;
 import bp.wf.*;
 import com.aspose.words.*;
+import org.apache.commons.lang3.tuple.Pair;
 import org.apache.poi.xwpf.usermodel.*;
 import org.apache.poi.xwpf.usermodel.ParagraphAlignment;
 import org.openxmlformats.schemas.wordprocessingml.x2006.main.*;
@@ -33,7 +34,6 @@ import org.springframework.web.context.request.ServletRequestAttributes;
 import javax.servlet.http.HttpServletRequest;
 import java.math.BigInteger;
 import java.nio.charset.StandardCharsets;
-import java.nio.file.Paths;
 import java.text.SimpleDateFormat;
 import java.util.*;
 import java.io.*;
@@ -1984,6 +1984,10 @@ public class WF_WorkOpt extends bp.difference.handler.DirectoryPageBase
 	public WF_WorkOpt()
 	{
 	}
+	protected void InitWorkOpt(){
+		this.setWorkID(0);
+		this.setNodeID(0);
+	}
 	/**
 	 打包下载
 
@@ -2226,8 +2230,7 @@ public class WF_WorkOpt extends bp.difference.handler.DirectoryPageBase
 			try {
 				CommonFileUtils.upload(request, "file", new File(path));
 			} catch (Exception e) {
-				e.printStackTrace();
-				return "err@请上传模版";
+				return "err@请上传模版:"+e.getMessage();
 			}
 		}
 		//插入模版.
@@ -4238,13 +4241,11 @@ public class WF_WorkOpt extends bp.difference.handler.DirectoryPageBase
 	public final String WorkTrack_Init() throws Exception {
 		if (DataType.IsNullOrEmpty(WebUser.getNo()))
 			return "err@登录信息丢失,请重新登录.";
-
+		InitWorkOpt();
 		DataSet ds = new DataSet();
 		//流程实例信息
 		GenerWorkFlow gwf = new GenerWorkFlow(this.getWorkID());
 		int curNodeID = this.GetRequestValInt("CCNodeID");
-		//if(curNodeID ==0)
-		//	curNodeID = this.getNodeID();
 		if(curNodeID ==0)
 			curNodeID = gwf.getNodeID();
 		//审核组件表
@@ -4252,16 +4253,19 @@ public class WF_WorkOpt extends bp.difference.handler.DirectoryPageBase
 		//当前节点的审核组件
 		NodeWorkCheck wcDesc = new NodeWorkCheck(curNodeID);
 		ds.Tables.add(wcDesc.ToDataTableField("WF_FrmWorkCheck"));
+		String dbStr = SystemConfig.getAppCenterDBVarStr();
 		//已经运行过的节点
-		String runNodes = "";
+		StringBuilder runNodesBuilder = new StringBuilder();
 		if(gwf.getIsOver()==false){
-			String sql="SELECT DISTINCT(FK_Node) From(SELECT FK_Node From WF_GenerWorkerList WHERE WorkID="+this.getWorkID()+") A";
-			DataTable dt = DBAccess.RunSQLReturnTable(sql);
+			Paras ps = new Paras();
+			ps.SQL = "SELECT DISTINCT(FK_Node) FROM (SELECT FK_Node FROM WF_GenerWorkerList WHERE WorkID="+dbStr+"WorkID) A";
+			ps.Add("WorkID", this.getWorkID());
+			DataTable dt = DBAccess.RunSQLReturnTable(ps);
 			for(DataRow dr : dt.Rows){
-				runNodes+=dr.getValue(0).toString()+",";
+				runNodesBuilder.append(dr.getValue(0)).append(",");
 			}
 		}
-
+		String runNodes = runNodesBuilder.toString();
 		//获取当前节点是否可以审批
 		//是不是只读?
 		boolean isReadonly = this.GetRequestVal("IsReadonly") != null && this.GetRequestVal("IsReadonly").equals("1") ? true : false;
@@ -4363,10 +4367,15 @@ public class WF_WorkOpt extends bp.difference.handler.DirectoryPageBase
 		StringBuilder nodes = new StringBuilder();
 		Tracks tks = wc.getHisWorkChecks();
 		Tracks tracks = new Tracks();
+		StringBuilder ids = new StringBuilder();
 		for (Track tk : tks.ToJavaList()) {
 			ActionType actionType = tk.getHisActionType();
-			if(actionType != ActionType.WorkCheck && actionType != ActionType.AutoWorkCheck && actionType != ActionType.Route)
+			if(actionType != ActionType.WorkCheck && actionType != ActionType.AutoWorkCheck && actionType != ActionType.Route){
 				tracks.add(tk);
+				if(DataType.IsNullOrEmpty(ids.toString()) == true || ids.toString().contains(tk.getNDFrom()+",")==false)
+					ids.append(tk.getNDFrom()+",");
+			}
+
 			if (actionType == ActionType.FlowBBS)
 				continue;
 			if (wcDesc.getFWCMsgShow() == 1 && !tk.getEmpFrom().equals(WebUser.getNo()))
@@ -4393,45 +4402,16 @@ public class WF_WorkOpt extends bp.difference.handler.DirectoryPageBase
 			}
 		}
 
-		int trackIdx = 0;
 		String curTrackEmpNos =",";
+		String sql = "SELECT NodeID, SigantureEnabel, FWCAth FROM WF_Node WHERE NodeID IN (" + ids.toString().substring(0,ids.length()-1) + ")";
+		DataTable cfg = DBAccess.RunSQLReturnTable(sql);
+		Map<Integer, Pair<String,String>> nodeCfg = new HashMap<>();
+		for (DataRow r : cfg.Rows) nodeCfg.put((Integer)r.getValue(0), Pair.of(String.valueOf(r.getValue(1)), String.valueOf(r.getValue(2))));
 		for (Track tk : tracks.ToJavaList())
 		{
 			ActionType actionType = tk.getHisActionType();
-			//倒叙
-		/*	if(wc.FWCTimeModel == 0){
-				if((trackIdx-1)>=0){
-					Track track = (Track)tracks.get(trackIdx-1) ;
-					if(track.getHisActionType()==ActionType.UnSend){
-						trackIdx++;
-						continue;
-					}
-				}
-			} else {
-				if(tracks.size()>(trackIdx+1)){
-					Track track = (Track)tracks.get(trackIdx+1) ;
-					if(track.getHisActionType()==ActionType.UnSend){
-						trackIdx++;
-						continue;
-					}
-				}
-			}*/
-
-			trackIdx++;
 			if (!nodes.toString().contains(tk.getNDFrom() + ","))
 				continue;
-			//退回
-//			if (actionType == ActionType.Return || actionType == ActionType.ReturnAndBackWay)
-//			{
-//				//0.不显示退回意见
-//				if (wcDesc.getFWCIsShowReturnMsg() == 0)
-//					continue;
-//				//1.退回到的节点显示
-//				//zsy5.23修改为无论任何节点都正常展示
-//				if (wcDesc.getFWCIsShowReturnMsg() == 1 && tk.getNDTo() != this.getNodeID())
-//					continue;
-//			}
-
 			// 如果是当前的节点.当前人员可以处理, 已经审批通过的人员.
 			if (actionType !=ActionType.Shift && actionType !=ActionType.UnSend && actionType !=ActionType.Return && actionType !=ActionType.ReturnAndBackWay && tk.getNDFrom() == this.getNodeID() && isCanDo == true && tk.getEmpFrom() .equals(WebUser.getNo()) == false && checkerPassed.contains("," + tk.getEmpFrom()  + ",") == false)
 				continue;
@@ -4442,10 +4422,6 @@ public class WF_WorkOpt extends bp.difference.handler.DirectoryPageBase
 				if (tk.getNDFrom() == this.getNodeID() && isShowCurrNodeInfo == false)
 					continue;
 			}
-
-			//手动抄送也需要展示track信息
-//			if(tk.getHisActionType() == ActionType.CC && tk.getNDFrom()==tk.getNDTo())
-//				continue;
 			//历史审核信息现在存放在流程前进的节点中
 			switch (actionType)
 			{
@@ -4505,25 +4481,12 @@ public class WF_WorkOpt extends bp.difference.handler.DirectoryPageBase
 					row.setValue("DeptName", DeptName);
 					row.setValue("ActionType", tk.getHisActionType().getValue());
 					row.setValue("Tag", tk.getTag());
-
-
 					//获取每个节点的签名方式
-					String sql = "SELECT SigantureEnabel FROM WF_Node WHERE NodeID=" + tk.getNDFrom();
-					String sigantureEnabel = DBAccess.RunSQLReturnString(sql);
-					if (DataType.IsNullOrEmpty(sigantureEnabel) == true)
-					{
-						sigantureEnabel = "0";
-					}
+					Pair<String,String> cfgPair = nodeCfg.get(tk.getNDFrom());
+					String sigantureEnabel = cfgPair != null ? cfgPair.getLeft() : "0";
 					row.setValue("SigantureEnabel", sigantureEnabel);
-
 					//获取每个节点的附件上传
-					sql = "SELECT FWCAth FROM WF_Node WHERE NodeID=" + tk.getNDFrom();
-					String fwcAth = DBAccess.RunSQLReturnString(sql);
-					if (DataType.IsNullOrEmpty(fwcAth) == true)
-					{
-						fwcAth = "0";
-					}
-
+					String fwcAth =cfgPair != null ? cfgPair.getRight() : "0";
 					//添加执行人，前端须查询执行人的附件
 					row.setValue("Exer", tk.getExer());
 
@@ -4703,7 +4666,7 @@ public class WF_WorkOpt extends bp.difference.handler.DirectoryPageBase
 			List<String> runIds = new ArrayList<>(Arrays.asList(runNodes.split(",")));
 			//MyView增加当前节点
 			if(isReadonly){
-				String nd = String.valueOf(this.getNodeID());
+				String nd = String.valueOf(gwf.getNodeID());
 				if(!idsList.contains(nd)){
 					idsList.add(nd);
 				}
@@ -4785,7 +4748,7 @@ public class WF_WorkOpt extends bp.difference.handler.DirectoryPageBase
 			row.setValue("Tag", Dev2Interface.GetCheckTag(gwf.getFlowNo(), this.getWorkID(), this.getNodeID(), WebUser.getNo()));
 			if (wcDesc.getSigantureEnabel() == 5)
 			{
-				String sql = "Select MyPK From " + trackTable + "  WHERE ActionType=" + ActionType.WorkCheck.getValue() + " AND  NDFrom=" + this.getNodeID() + " AND WorkID=" + this.getWorkID() + " AND EmpFrom = '" + WebUser.getNo() + "'";
+				sql = "Select MyPK From " + trackTable + "  WHERE ActionType=" + ActionType.WorkCheck.getValue() + " AND  NDFrom=" + this.getNodeID() + " AND WorkID=" + this.getWorkID() + " AND EmpFrom = '" + WebUser.getNo() + "'";
 				String mypk = DBAccess.RunSQLReturnStringIsNull(sql, "");
 				if (DataType.IsNullOrEmpty(mypk) == false)
 				{
@@ -4801,7 +4764,7 @@ public class WF_WorkOpt extends bp.difference.handler.DirectoryPageBase
 			}
 			if (wcDesc.getSigantureEnabel() == 2 || wcDesc.getSigantureEnabel() == 3)
 			{
-				String sql = "Select MyPK From " + trackTable + "  WHERE ActionType=" + ActionType.WorkCheck.getValue() + " AND  NDFrom=" + this.getNodeID() + " AND WorkID=" + this.getWorkID() + " AND EmpFrom = '" + WebUser.getNo() + "'";
+				sql = "Select MyPK From " + trackTable + "  WHERE ActionType=" + ActionType.WorkCheck.getValue() + " AND  NDFrom=" + this.getNodeID() + " AND WorkID=" + this.getWorkID() + " AND EmpFrom = '" + WebUser.getNo() + "'";
 				String mypk = DBAccess.RunSQLReturnStringIsNull(sql, "");
 				if (DataType.IsNullOrEmpty(mypk) == false)
 				{
@@ -4815,7 +4778,7 @@ public class WF_WorkOpt extends bp.difference.handler.DirectoryPageBase
 			}
 			if (wcDesc.getSigantureEnabel() == 4)
 			{
-				String sql = "Select MyPK From " + trackTable + "  WHERE ActionType=" + ActionType.WorkCheck.getValue() + " AND  NDFrom=" + this.getNodeID() + " AND WorkID=" + this.getWorkID() + " AND EmpFrom = '" + WebUser.getNo() + "'";
+				sql = "Select MyPK From " + trackTable + "  WHERE ActionType=" + ActionType.WorkCheck.getValue() + " AND  NDFrom=" + this.getNodeID() + " AND WorkID=" + this.getWorkID() + " AND EmpFrom = '" + WebUser.getNo() + "'";
 				String mypk = DBAccess.RunSQLReturnStringIsNull(sql, "");
 				if (DataType.IsNullOrEmpty(mypk) == false)
 				{
@@ -6205,7 +6168,6 @@ public class WF_WorkOpt extends bp.difference.handler.DirectoryPageBase
 		}
 		catch (Exception ex)
 		{
-			ex.printStackTrace();
 			return "err@" + ex.getMessage();
 		}
 	}
@@ -6254,7 +6216,7 @@ public class WF_WorkOpt extends bp.difference.handler.DirectoryPageBase
 	 */
 	public final String Node_AddNextStepAccepters() throws Exception{
 		String emps=this.GetRequestVal("toEmps");
-		return bp.wf.Dev2Interface.Node_AddNextStepAccepters(this.getWorkID(),this.getNodeID(),emps,"");
+		return bp.wf.Dev2Interface.Node_AddNextStepAccepters(this.getWorkID(),this.getNodeID(),emps,"",null, true,true);
 	}
 	/**
 	 执行回滚操作

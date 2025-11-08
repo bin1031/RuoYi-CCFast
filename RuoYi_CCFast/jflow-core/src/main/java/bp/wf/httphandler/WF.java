@@ -3,6 +3,7 @@ package bp.wf.httphandler;
 import bp.da.*;
 import bp.difference.StringHelper;
 import bp.difference.handler.CommonUtils;
+import bp.en.QueryObject;
 import bp.sys.*;
 import bp.sys.CCFormAPI;
 import bp.web.*;
@@ -878,7 +879,7 @@ public class WF extends bp.difference.handler.DirectoryPageBase
 			em.Insert();
 		}
 
-		//json = DBAccess.GetBigTextFromDB("WF_Emp", "No", userNo, "StartFlows");
+		json = DBAccess.GetBigTextFromDB("WF_Emp", "No", userNo, "StartFlows");
 		if (DataType.IsNullOrEmpty(json) == false)
 		{
 			return json;
@@ -1600,6 +1601,79 @@ public class WF extends bp.difference.handler.DirectoryPageBase
 		}
 		return Json.ToJson(dt);
 	}
+
+    /**
+     * 获取关联流程列表数据
+     * @return DataSet 数据集 {Sys_MapAttr，Sys_Enum，MainData}
+     */
+    public final String FlowRefLinkList_Init()
+    {
+        String keyOfEn = this.GetRequestVal("KeyOfEn");
+        String flowNo = this.GetRequestVal("FlowNo");
+        String frmID = this.GetRequestVal("FrmID");
+        String workIDs = this.GetRequestVal("WorkIDs");
+        try {
+            // 关联流程的数据 以及 显示列的数据
+            DataSet ds = new DataSet();
+			Node nd = new Node();
+			nd.setNodeID(Integer.parseInt( Integer.parseInt(flowNo) + "01"));
+			if(nd.RetrieveFromDBSources() == 0)
+				return "err@流程编号["+flowNo+"]获取节点信息失败";
+			String refFrmID = nd.getNodeFrmID();
+
+            MapData md = new MapData(refFrmID);
+            String pTable = md.getPTable();
+            MapAttr mapAttr = new MapAttr();
+            mapAttr.setMyPK(frmID + "_" + keyOfEn);
+            if (mapAttr.RetrieveFromDBSources() == 1) {
+                String defaultColumns = ",OID,Title,RDT";
+                String columns = mapAttr.GetValStrByKey("Tag3"); // 显示的列
+                columns += defaultColumns;
+                columns = columns.replace("，", ",");
+                // 按逗号分割字符串
+                String[] parts = columns.split(",");
+                // 拼接单引号和逗号
+                StringBuilder result = new StringBuilder();
+                for (int i = 0; i < parts.length; i++) {
+                    String item = parts[i].trim();
+                    if (item.isEmpty()) {
+                        continue;
+                    }
+                    result.append("'").append(item).append("'");
+                    // 最后一个元素后不加逗号
+                    if (i != parts.length - 1) {
+                        result.append(",");
+                    }
+                }
+				MapAttrs mapAttrs = new MapAttrs();
+				QueryObject qo = new QueryObject(mapAttrs);
+				qo.AddWhere("FK_MapData",refFrmID);
+				qo.addAnd();
+				qo.AddWhereIn("KeyOfEn","(" + result.toString() + ")");
+				qo.DoQuery();
+                ds.Tables.add(mapAttrs.ToDataTableField("Sys_MapAttr"));
+
+				String filterCond = mapAttr.GetValStrByKey("Tag"); // 过滤数据条件
+				Paras  ps = new Paras();
+				ps.SQL = "SELECT *,OID AS WorkID,'" + flowNo + "' AS FK_Flow FROM " + pTable + " WHERE WFState=3";
+				if (!DataType.IsNullOrEmpty(filterCond)){
+					ps.SQL = "SELECT *,OID AS WorkID,'" + flowNo + "' AS FK_Flow FROM " + pTable + " WHERE WFState=3 AND (" + filterCond + ")";
+				}
+                if(!DataType.IsNullOrEmpty(workIDs)){
+                    ps.SQL += " AND OID IN (" + workIDs + ")";
+                }
+				DataTable dt = DBAccess.RunSQLReturnTable(ps);
+				dt.setTableName("MainData");
+				ds.Tables.add(dt);
+				//获取枚举值
+				SysEnums sysEnums = md.getSysEnums();
+				ds.Tables.add(sysEnums.ToDataTableField("Sys_Enum"));
+            }
+            return bp.tools.Json.ToJson(ds);
+        } catch (Exception e) {
+            throw new RuntimeException(e);
+        }
+    }
 	/**
 	 协作模式待办
 

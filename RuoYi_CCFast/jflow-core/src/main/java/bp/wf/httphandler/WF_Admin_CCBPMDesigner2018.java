@@ -126,23 +126,24 @@ public class WF_Admin_CCBPMDesigner2018 extends bp.difference.handler.DirectoryP
 		//复制相关的属性: 岗位.
 		NodeStations stations = new NodeStations();
 		stations.Retrieve("FK_Node", this.getNodeID());
-		String staNos = "";
-		String staNames = "";
+
+		StringBuilder strNos = new StringBuilder();
+		StringBuilder strNames = new StringBuilder();
 		for (NodeStation item : stations.ToJavaList())
 		{
-			staNos += item.getStationNo() + ",";
-			staNames += item.getStationT() + ",";
-
+			strNos.append(item.getStationNo()).append(",");
+			strNames.append(item.getStationT()).append(",");
 			item.SetValByKey("FK_Node", nodeIDTo);
 			item.Save();
 		}
-
-		staNos = staNos != "" ? staNos.substring(0, staNos.lastIndexOf(",")) : staNos;
-		staNames = staNames != "" ? staNames.substring(0, staNames.lastIndexOf(",")) : staNames;
+		String staNos = strNos.toString();
+		String staNames = strNames.toString();
+		staNos = DataType.IsNullOrEmpty(staNos)==false ? staNos.substring(0, staNos.lastIndexOf(",")) : staNos;
+		staNames = DataType.IsNullOrEmpty(staNames)==false? staNames.substring(0, staNames.lastIndexOf(",")) : staNames;
 
 		//复制相关的属性: 部门.
-		String deptNos = "";
-		String deptNames = "";
+		strNos = new StringBuilder();
+		strNames = new StringBuilder();
 		NodeDepts depts = new NodeDepts();
 		depts.Retrieve("FK_Node", this.getNodeID());
 		for (NodeDept item : depts.ToJavaList())
@@ -150,11 +151,13 @@ public class WF_Admin_CCBPMDesigner2018 extends bp.difference.handler.DirectoryP
 			item.SetValByKey("FK_Node", nodeIDTo);
 			item.Save();
 
-			deptNos += item.getDeptNo() + ",";
-			deptNames += item.getDeptName() + ",";
+			strNos.append(item.getDeptNo()).append(",");
+			strNames.append(item.getDeptName() ).append(",");
 		}
-		deptNos = deptNos != "" ? deptNos.substring(0, deptNos.lastIndexOf(",")) : deptNos;
-		deptNames = deptNames != "" ? deptNames.substring(0, deptNames.lastIndexOf(",")) : deptNames;
+		String deptNos = strNos.toString();
+		String deptNames = strNames.toString();
+		deptNos = DataType.IsNullOrEmpty(deptNos)==false ? deptNos.substring(0, deptNos.lastIndexOf(",")) : deptNos;
+		deptNames = DataType.IsNullOrEmpty(deptNames)==false ? deptNames.substring(0, deptNames.lastIndexOf(",")) : deptNames;
 
 		//复制相关的属性: 人员.
 		NodeEmps emps = new NodeEmps();
@@ -169,8 +172,8 @@ public class WF_Admin_CCBPMDesigner2018 extends bp.difference.handler.DirectoryP
 			empNos += item.getEmpNo() + ",";
 			empNames += item.getEmpName() + ",";
 		}
-		empNos = empNos != "" ? empNos.substring(0, empNos.lastIndexOf(",")) : empNos;
-		empNames = empNames != "" ? empNames.substring(0, empNames.lastIndexOf(",")) : empNames;
+		empNos = DataType.IsNullOrEmpty(empNos)==false ? empNos.substring(0, empNos.lastIndexOf(",")) : empNos;
+		empNames = DataType.IsNullOrEmpty(empNames)==false ? empNames.substring(0, empNames.lastIndexOf(",")) : empNames;
 
 		nodeTo.Update();
 

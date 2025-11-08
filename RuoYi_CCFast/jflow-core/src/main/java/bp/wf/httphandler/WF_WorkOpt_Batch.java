@@ -384,7 +384,7 @@ public class WF_WorkOpt_Batch extends bp.difference.handler.DirectoryPageBase {
         if (errorCount != 0)
             msg += "@发送失败信息如下:" + errorMsg;
 
-        if (msg == "")
+        if (DataType.IsNullOrEmpty(msg) == true)
             msg = "没有选择需要处理的工作";
 
         return msg;
@@ -541,7 +541,7 @@ public class WF_WorkOpt_Batch extends bp.difference.handler.DirectoryPageBase {
         if (errorCount != 0)
             msg += "@发送失败信息如下:<br/>" + errorMsg;
 
-        if (msg == "")
+        if (DataType.IsNullOrEmpty(msg) == true)
             return "没有选择需要处理的工作";
 
         return "本次批量发送成功" + successCout + "件，失败" + errorCount + "件。<br>" + msg;

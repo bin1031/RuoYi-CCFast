@@ -170,6 +170,7 @@ public class WorkFlowBuessRole
 	 @return
 	*/
 	public static String GenerTitle(Flow fl, Work wk) throws Exception {
+        wk.Retrieve();
 		String titleRole = fl.getTitleRole();
 		// 判斷是否存在@AtPara需要替換
 		if (titleRole.contains("@AtPara"))
@@ -300,6 +301,7 @@ public class WorkFlowBuessRole
 	 @return
 	*/
 	public static String GenerTitle(Flow fl, GERpt wk) throws Exception {
+        wk.Retrieve();
 		String titleRole = fl.getTitleRole();
 		// 判斷是否存在@AtPara需要替換
 		if (titleRole.contains("@AtPara"))
@@ -1771,7 +1773,7 @@ public class WorkFlowBuessRole
 				sql += "(SELECT  FK_Emp  FROM Port_DeptEmpStation  WHERE FK_Station IN (SELECT FK_Station FROM WF_NodeStation WHERE FK_Node=" + dbStr + "FK_Node ) )";
 				sql += " AND " + bp.sys.base.Glo.getUserNoWhitOutAS() + " IN ";
 
-				if (deptNo == "1")
+				if (deptNo.equals("1"))
 				{
 					sql += "(SELECT " + bp.sys.base.Glo.getUserNoWhitOutAS() + " as FK_Emp FROM Port_Emp WHERE " + bp.sys.base.Glo.getUserNoWhitOutAS() + "!=" + dbStr + "FK_Emp ) ";
 				}

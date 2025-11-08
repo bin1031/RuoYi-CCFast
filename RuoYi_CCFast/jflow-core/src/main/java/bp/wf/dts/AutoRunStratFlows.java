@@ -1,16 +1,18 @@
 package bp.wf.dts;
 
+
 import bp.da.*;
-import bp.port.Emp;
-import bp.tools.StringHelper;
-import bp.web.*;
 import bp.en.*;
-import bp.sys.*;
+import bp.sys.GEEntity;
+import bp.sys.GloVar;
+import bp.sys.MapData;
+import bp.tools.StringHelper;
+import bp.web.WebUser;
 import bp.wf.*;
-import bp.wf.Glo;
 import bp.wf.template.Task;
 
 import java.time.format.DateTimeFormatter;
+import java.time.format.DateTimeParseException;
 import java.util.*;
 import java.time.*;
 
@@ -47,6 +49,59 @@ public class AutoRunStratFlows extends Method
 		return true;
 	}
 
+    // 灵活解析时间为今天的完整时间点，支持：
+    // HH:mm、H:mm、HH:mm:ss、H:mm:ss、MM-dd HH:mm、M-d H:m、MM-dd HH:mm:ss、M-d H:m:s、
+    // yyyy-MM-dd HH:mm、yyyy-M-d H:m、yyyy-MM-dd HH:mm:ss、yyyy-M-d H:m:s
+    private LocalDateTime parseFlexibleDateTime(String timeStr) {
+        String s = timeStr.trim();
+
+        // 1) 带年份
+        String[] yearPatterns = new String[]{
+                "yyyy-MM-dd HH:mm:ss",
+                "yyyy-M-d H:m:s",
+                "yyyy-MM-dd HH:mm",
+                "yyyy-M-d H:m"
+        };
+        for (String p : yearPatterns) {
+            try {
+                DateTimeFormatter f = DateTimeFormatter.ofPattern(p);
+                return LocalDateTime.parse(s, f);
+            } catch (DateTimeParseException ignored) { }
+        }
+
+        // 2) 月-日 + 时间（补全年份）
+        String[] mdPatterns = new String[]{
+                "MM-dd HH:mm:ss",
+                "M-d H:m:s",
+                "MM-dd HH:mm",
+                "M-d H:m"
+        };
+        for (String p : mdPatterns) {
+            try {
+                String withYear = LocalDate.now().getYear() + "-" + s;
+                DateTimeFormatter f = DateTimeFormatter.ofPattern("yyyy-" + p);
+                return LocalDateTime.parse(withYear, f);
+            } catch (DateTimeParseException ignored) { }
+        }
+
+        // 3) 仅时间（补齐今天日期）
+        String[] timePatterns = new String[]{
+                "HH:mm:ss",
+                "H:m:s",
+                "HH:mm",
+                "H:m"
+        };
+        for (String p : timePatterns) {
+            try {
+                DateTimeFormatter f = DateTimeFormatter.ofPattern(p);
+                LocalTime t = LocalTime.parse(s, f);
+                return LocalDateTime.of(LocalDate.now(), t);
+            } catch (DateTimeParseException ignored) { }
+        }
+
+        throw new DateTimeParseException("无法解析时间格式: " + timeStr, timeStr, 0);
+    }
+
 
 	/** 
 	 执行
@@ -60,9 +115,7 @@ public class AutoRunStratFlows extends Method
 
 		String msg = "开始执行自动发起流程 :" + DataType.getCurrentDateTimess();
 
-		LocalDateTime dt = LocalDateTime.now();
-		int week = dt.getDayOfWeek().getValue();
-		week++;
+        LocalDateTime dt = LocalDateTime.now();
 
 
 			///#region 自动启动流程
@@ -77,20 +130,30 @@ public class AutoRunStratFlows extends Method
 
 
 				///#region 高级设置模式，是否达到启动的时间点？
-			if (fl.getHisFlowRunWay() == FlowRunWay.SpecEmpAdv || fl.getHisFlowRunWay() == FlowRunWay.SpecEmp)
-			{
-				String currTime = DataType.getCurrentDateTime(); //2022-09-01 09:10
-				String[] strs = null;
+            // 高级设置模式，是否达到启动的时间点？
+            // 包含：指定人员按时启动、指定人员按时启动（高级）、让管理员发送给指定人员
+            if (fl.getHisFlowRunWay() == FlowRunWay.SpecEmpAdv
+                    || fl.getHisFlowRunWay() == FlowRunWay.SpecEmp
+                    || fl.getHisFlowRunWay() == FlowRunWay.LetAdminSendSpecEmp)
+            {
+                String currTime = DataType.getCurrentDateTime(); //2022-09-01 09:10
+                String[] strs = null;
 
-				if (fl.getHisFlowRunWay() == FlowRunWay.SpecEmp)
-				{
-					strs = fl.getRunObj().split("[@]", -1);
-				}
+                if (fl.getHisFlowRunWay() == FlowRunWay.SpecEmp)
+                {
+                    strs = fl.getRunObj().split("[@]", -1);
+                }
 
-				if (fl.getHisFlowRunWay() == FlowRunWay.SpecEmpAdv)
-				{
-					strs = fl.getStartGuidePara2().split("[@]", -1); //@11:15@12:15
-				}
+                if (fl.getHisFlowRunWay() == FlowRunWay.SpecEmpAdv
+                        || fl.getHisFlowRunWay() == FlowRunWay.LetAdminSendSpecEmp)
+                {
+                    String guide2 = fl.getStartGuidePara2();
+                    if (DataType.IsNullOrEmpty(guide2)) {
+                        // 未配置时间点则跳过
+                        continue;
+                    }
+                    strs = guide2.split("[@]", -1); //@11:15@12:15
+                }
 
 				boolean isHave = false; //是否可以执行.
 				for (String s : strs)
@@ -156,25 +219,35 @@ public class AutoRunStratFlows extends Method
 						str = str.replace("LastDayOfMonth", "").trim();
 					}
 
-					//如果自动发起流程过多，会延迟判断时间点，要补偿自动发起
-					if (!str.contains(":"))
+				//如果自动发起流程过多，会延迟判断时间点，要补偿自动发起
+				if (!str.contains(":"))
+				{
+					continue;
+				}
+
+				// 逻辑修正， 不包含: 不执行，不用再判断:
+				//是不是到时间了？
+				//if (str.contains(":"))
+				//{
+					int i = str.length();
+					String currTime01 = currTime.substring(currTime.length() - i);
+					
+					// 使用灵活解析，统一支持多种格式
+					LocalDateTime dt1;
+					LocalDateTime dt2;
+					try {
+						dt1 = parseFlexibleDateTime(str);
+						dt2 = parseFlexibleDateTime(currTime01);
+					} catch (Exception parseEx) {
+						Log.DebugWriteError("解析时间点失败: " + str + ", 错误: " + parseEx.getMessage());
+						continue;
+					}
+					
+					if (dt1.compareTo(dt2) > 0)
 					{
 						continue;
 					}
-
-					// 逻辑修正， 不包含: 不执行，不用再判断:
-					//是不是到时间了？
-					//if (str.contains(":"))
-					//{
-						int i = str.length();
-						String currTime01 = currTime.substring(currTime.length() - i);
-						LocalDateTime dt1 = LocalDateTime.parse(str);
-						LocalDateTime dt2 = LocalDateTime.parse(currTime01);
-						if (dt1.compareTo(dt2) > 0)
-						{
-							continue;
-						}
-					//}
+				//}
 
 					//记录执行过的时间点，如果有该时间点，就不要在执行了。
 					// 这里的时间点是有问题的，之前是根据当前时刻计算，其实是不对的。
@@ -189,7 +262,7 @@ public class AutoRunStratFlows extends Method
 					{
 						pkval = "AutoFlow_" + fl.getNo() + "_" + dt1.format(DateTimeFormatter.ofPattern("yyyyMMdd")) + dt.getDayOfWeek() + str;
 					}
-					else if (str.length() <= 6)
+					else if (str.contains(":"))
 					{
 						pkval = "AutoFlow_" + fl.getNo() + "_" + dt1.format(DateTimeFormatter.ofPattern("yyyyMMdd")) + str;
 					}
@@ -238,19 +311,19 @@ public class AutoRunStratFlows extends Method
 					msg += "<br>触发了:指定人员按时运行 高级模式.";
 					msg += this.SpecEmpAdv(fl);
 					continue;
-				case LetAdminSendSpecEmp: //让admin发送给指定的人员.。
-					msg += "<br>触发了:指定人员按时运行 高级模式.";
-					msg += this.LetAdminSendSpecEmp(fl);
-					continue;
+                case LetAdminSendSpecEmp: //让admin发送给指定的人员.。
+                    msg += "<br>触发了:让admin发送给指定的人员.";
+                    msg += this.LetAdminSendSpecEmp(fl);
+                    continue;
 				default:
 					break;
 			}
 		}
-		if (!Objects.equals(WebUser.getNo(), "admin"))
-		{
-			Emp empadmin = new Emp("admin");
-			WebUser.SignInOfGener(empadmin, "CH", false, false, null, null);
-		}
+        if (!Objects.equals(WebUser.getNo(), "admin"))
+        {
+            // 直接使用接口登录 admin，避免对 Emp 实体的编译依赖
+            Dev2Interface.Port_Login("admin");
+        }
 
 			///#endregion 发送消息
 
@@ -260,18 +333,10 @@ public class AutoRunStratFlows extends Method
 		String RunObj = fl.getRunObj();
 		String fk_emp = RunObj.substring(0, RunObj.indexOf('@'));
 
-		Emp emp = new Emp();
-		emp.setUserID(fk_emp);
-		if (emp.RetrieveFromDBSources() == 0)
-		{
-			Log.DebugWriteError("启动自动启动流程错误：发起人(" + fk_emp + ")不存在。");
-			return;
-		}
-
-		try
-		{
-			//让 userNo 登录.
-			Dev2Interface.Port_Login(emp.getUserID());
+        try
+        {
+            //让 userNo 登录.
+            Dev2Interface.Port_Login(fk_emp);
 
 			//创建空白工作, 发起开始节点.
 			long workID = Dev2Interface.Node_CreateBlankWork(fl.getNo());
@@ -296,7 +361,7 @@ public class AutoRunStratFlows extends Method
 
 
 			///#region 获得人员集合.
-		String[] emps = null;
+		String empsStr = ""; // 用于传递给 Node_SendWork 的人员字符串
 		if (empsExp.toUpperCase().contains("SELECT") == true)
 		{
 			String strs = "";
@@ -306,7 +371,7 @@ public class AutoRunStratFlows extends Method
 			{
 				strs += dr.getValue(0).toString() + ";";
 			}
-			emps = strs.split("[;]", -1);
+			empsStr = strs.length() > 0 && strs.endsWith(";") ? strs.substring(0, strs.length() - 1) : strs;
 		}
 		else
 		{
@@ -314,7 +379,7 @@ public class AutoRunStratFlows extends Method
 			empsExp = empsExp.replace(",", ";");
 			empsExp = empsExp.replace("、", ";");
 			empsExp = empsExp.replace("，", ";");
-			emps = empsExp.split("[;]", -1);
+			empsStr = empsExp;
 		}
 
 			///#endregion 获得人员集合.
@@ -329,14 +394,18 @@ public class AutoRunStratFlows extends Method
 			//创建空白工作, 发起开始节点.
 			long workID = Dev2Interface.Node_CreateBlankWork(fl.getNo());
 
-			Dev2Interface.Node_SendWork(fl.getNo(), workID, 0, empsExp);
+			// 修复：使用处理后的人员字符串 empsStr，而不是原始的 empsExp
+			Dev2Interface.Node_SendWork(fl.getNo(), workID, 0, empsStr);
 
-			String info = "流程:【" + fl.getNo() + fl.getName() + "】的定时任务 \t\n -------------- \t\n 已经启动，待办：" + empsExp + " , " + workID;
+			String info = "流程:【" + fl.getNo() + fl.getName() + "】的定时任务 \t\n -------------- \t\n 已经启动，待办：" + empsStr + " , " + workID;
 			Log.DebugWriteInfo(info);
+			msg = info;
 		}
 		catch (RuntimeException ex)
 		{
-			Log.DebugWriteError("流程:" + fl.getNo() + fl.getName() + "自动发起错误:\t\n -------------- \t\n" + ex.getMessage());
+			String errMsg = "流程:" + fl.getNo() + fl.getName() + "自动发起错误:\t\n -------------- \t\n" + ex.getMessage();
+			Log.DebugWriteError(errMsg);
+			msg = errMsg;
 		}
 		return msg;
 	}
@@ -498,11 +567,10 @@ public class AutoRunStratFlows extends Method
                 }
 
                 if (!Objects.equals(WebUser.getNo(), starter))
-				{
-					WebUser.Exit();
-					Emp empadmin = new Emp(starter);
-					WebUser.SignInOfGener(empadmin);
-				}
+                {
+                    WebUser.Exit();
+                    Dev2Interface.Port_Login(starter);
+                }
 
 				//创建workid.
 				workID = Dev2Interface.Node_CreateBlankWork(fk_flow);
@@ -659,18 +727,16 @@ public class AutoRunStratFlows extends Method
 			}
 
 			String starter = dr.getValue("Starter").toString();
-			if (!Objects.equals(WebUser.getNo(), starter))
-			{
-				WebUser.Exit();
-				Emp emp = new Emp();
-				emp.setUserID(starter);
-				if (emp.RetrieveFromDBSources() == 0)
-				{
-					Log.DebugWriteInfo("@数据驱动方式发起流程(" + fl.getName() + ")设置的发起人员:" + starter + "不存在。");
-					continue;
-				}
-				WebUser.SignInOfGener(emp, "CH", false, false, null, null);
-			}
+            if (!Objects.equals(WebUser.getNo(), starter))
+            {
+                WebUser.Exit();
+                try {
+                    Dev2Interface.Port_Login(starter);
+                } catch (RuntimeException e) {
+                    Log.DebugWriteInfo("@数据驱动方式发起流程(" + fl.getName() + ")设置的发起人员:" + starter + "不存在。");
+                    continue;
+                }
+            }
 
 
 				///#region  给值.

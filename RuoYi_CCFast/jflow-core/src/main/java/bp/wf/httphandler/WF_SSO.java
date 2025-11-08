@@ -112,10 +112,19 @@ public class WF_SSO extends bp.difference.handler.DirectoryPageBase
     ///#endregion 界面方法.
     public final String SSO_Logout() throws Exception {
         WebUser.Exit();
+        return SSO_LogoutAccount();
+    }
+
+    /**
+     * 认证平台-登出账号
+     * @return
+     * @throws Exception
+     */
+    public final String SSO_LogoutAccount() throws Exception {
         //登出sso路径
         String SSOPath = bp.difference.SystemConfig.GetValByKey("SSOPath", "");
         String logoutUrl = SSOPath + "/logout?service=" + bp.difference.SystemConfig.GetValByKey("JumpSSOServicePath",   "");
-        //bp.tools.PubGlo.HttpGet(apiUrl);
+        bp.tools.PubGlo.HttpGet(logoutUrl);
         Hashtable ht = new Hashtable();
         ht.put("code", 200);
         ht.put("LogoutUrl", logoutUrl);

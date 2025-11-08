@@ -3,6 +3,7 @@ package bp.tools;
 import java.text.DecimalFormat;
 import java.util.*;
 import java.io.*;
+import java.util.Map;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
@@ -400,7 +401,9 @@ public class ExportExcelUtil
 		Entity entity = (Entity)ens.get(0);
 		Attrs attrs = entity.getEnMap().getAttrs();
 		FileInputStream stream = null;
-		Attrs selattrs=new Attrs();
+		List<Attr> selattrs= new ArrayList<Attr>();
+		Hashtable<String, Map<String, String>> ht = new Hashtable<String,Map<String, String>>();
+		Attrs toAttrs = new Attrs();
 		try
 		{
 			stream = new FileInputStream(filePath);
@@ -427,9 +430,27 @@ public class ExportExcelUtil
 				if(index== rowSize){
 					for(Cell cell : row){
 						String value = cell.getStringCellValue();
-						Attr attr = attrs.GetAttrByKeyOfEn(value.replace("<","").replace(">",""));
+						//判断当前节点是否存在多个字段
+						List<String> keys = extractKeys(value);
+						if(keys.size() == 0)
+							continue;
+						Attr attr = attrs.GetAttrByKeyOfEn(keys.get(0));
 						if(attr!=null)
-							selattrs.Add(attr);
+							selattrs.add(attr);
+						if(keys.size()>1){
+							Map<String, String> map = new HashMap<>();
+							keys.remove(0);
+							map.put("key",String.join(",",keys));
+							map.put("value",value);
+							ht.put(attr.getKey(),map);
+						}
+						for(String key : keys){
+							if(key.equals(attr.getKey()))
+								continue;
+							attr = attrs.GetAttrByKeyOfEn(key);
+							if(attr!=null)
+								toAttrs.Add(attr);
+						}
 					}
 					xssfSheet.removeRow(row);
 					continue;
@@ -461,7 +482,11 @@ public class ExportExcelUtil
 					Cell cell = row.createCell(celIdx);
 					cell.setCellStyle(style);
 					celIdx++;
-					if(attr.getMyDataType() == DataType.AppInt){
+					if(ht.containsKey(attr.getKey())){
+						cell.setCellValue(GetCellVal(ht,en,attr,toAttrs));
+						continue;
+					}
+					if(attr.getMyDataType() == DataType.AppInt && !attr.getItIsEnum()){
 						cell.setCellValue(en.GetValIntByKey(attr.getKey()));
 						continue;
 					}
@@ -476,7 +501,7 @@ public class ExportExcelUtil
 						continue;
 					}
 					if(attr.getItIsEnum()){
-						cell.setCellValue(en.GetValDoubleByKey(attr.getKey()+"Text"));
+						cell.setCellValue(en.GetValStringByKey(attr.getKey()+"Text"));
 						continue;
 					}
 					String val = en.GetValStringByKey(attr.getKey()+"Text");
@@ -515,6 +540,40 @@ public class ExportExcelUtil
 			str = str.replace("<"+val+">",en.GetValStringByKey(val));
 		}
 		return str;
+	}
+
+	/**
+	 * 一个单元格中有个字段组成
+	 * @param input
+	 * @return
+	 */
+	public static List<String> extractKeys(String input) {
+		List<String> keys = new ArrayList<>();
+		// 正则匹配 <...> 内的内容（忽略嵌套括号）
+		Pattern pattern = Pattern.compile("<([^>]+)>");
+		Matcher matcher = pattern.matcher(input);
+
+		while (matcher.find())  {
+			keys.add(matcher.group(1));  // 提取括号内的内容
+		}
+		return keys;
+	}
+
+	public static String GetCellVal(Hashtable ht,Entity en, Attr attr,Attrs toAttrs){
+		String val = en.GetValStringByKey(attr.getKey());
+		if(attr.getMyDataType() == DataType.AppBoolean){
+			if(val.equals("0")) val = "否";
+			else val = "是";
+		}
+		Map<String,String> map = (Map)ht.get(attr.getKey());
+		String[] keys = map.get("key").split(",");
+		String value = map.get("value");
+		value = value.replace("<"+attr.getKey()+">",val);
+		for(String key : keys){
+			val = en.GetValStringByKey(key);
+			value = value.replace("<"+key+">",val);
+		}
+		return value;
 	}
 }
 

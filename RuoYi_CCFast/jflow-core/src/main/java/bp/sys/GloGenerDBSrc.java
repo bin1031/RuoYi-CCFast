@@ -1,8 +1,10 @@
 package bp.sys;
 
 import bp.da.DBAccess;
+import bp.da.DBType;
 import bp.da.DataTable;
 import bp.da.DataType;
+import bp.difference.SystemConfig;
 import bp.en.Row;
 import bp.tools.Json;
 import bp.web.WebUser;
@@ -64,7 +66,6 @@ public class GloGenerDBSrc {
 
         if (en.getDoWay().equals("EventBase") == true)
         {
-            // throw new Exception("err@未实现,对类的解析:" + en.getDoc());
             //// 获取事件类.
             String evName = en.getDoc();
             bp.sys.base.EventBase ev = null;
@@ -88,7 +89,6 @@ public class GloGenerDBSrc {
             }
             //开始执行.
             ev.setSysPara(myrow);
-            // ev.HisEn = en;
             ev.Do();
             String str = ev.SucessInfo;
             if (str.contains("err@") == true)
@@ -105,9 +105,10 @@ public class GloGenerDBSrc {
             {
                 throw new RuntimeException("err@没有实例化业务单元实体:[" + en.getDoc() + "]请检查，该类是否移除? ");
             }
-            // enBuesss.HisSFDSrc = mysrc;
+            enBuesss.WorkID = paras.get("WorkID")!=null?Long.parseLong(paras.get("WorkID").toString()):0;
+            enBuesss.EventID = paras.get("EventSource")!=null?paras.get("EventSource").toString():"";
             enBuesss.BodyDoc = Json.ToJson(paras);
-            //enBuesss.HeardDoc = headerData;
+
             Object tempVar = enBuesss.DoIt();
             String val2 = tempVar instanceof String ? (String)tempVar : null;
             return val2;
@@ -127,7 +128,7 @@ public class GloGenerDBSrc {
     /// <returns></returns>
     public static DataTable ExecGenerDBSrc_SFTableSearch(GenerDBSrc en, Hashtable paras) throws Exception {
         if (en.getDoWay().equals("None") == true)
-            throw new Exception("err@当前不执行."); //SelfSQL,WebApiGet,WebApiPost,SearchDBSrc,SFTableDBSrc
+            return new DataTable(); // 可能未启用
 
         if (en.getDBModel().equals("SFProc") == true)
             throw new Exception("err@当前是过程，不能返回 DataTable.");
@@ -138,7 +139,11 @@ public class GloGenerDBSrc {
         if (en.getDoWay().equals("SelfSQL") == true)
         {
             String doc = en.getDoc();
-            doc = Glo.DealExp(doc, paras);
+            if (DataType.IsNullOrEmpty(en.getDoc()) == true)
+                throw new Exception("err@没有配置数据源SQL不能加载");
+            if (paras.containsKey("PageIdx")==true && (en.getMarkID().equals("Pop.TableInit") || en.getMarkID().equals("Pop.TablePageNum")))
+                doc = GetTableSearch(en, paras);
+            else doc = Glo.DealExp(doc, paras);
             SFDBSrc dbsrc = new SFDBSrc(en.getDBSrc());
             return dbsrc.RunSQLReturnTable(doc);
         }
@@ -208,7 +213,7 @@ public class GloGenerDBSrc {
         url = src.getConnString() + "/" + url;
         url = url.replace("\\\\", "\\");
         url = url.replace("\\\\", "\\");
-        
+
         if (url.toLowerCase().indexOf("token") == -1) {
             if (url.contains("?")) {
                 url += "&Token=" + WebUser.getToken();
@@ -217,7 +222,7 @@ public class GloGenerDBSrc {
             }
         }
 
-        String data = DataType.ReadURLContext(url);
+        String data = bp.tools.HttpClientUtil.doGet(url);
         if(data.startsWith("err@"))
             throw new RuntimeException(data);
         try{
@@ -226,7 +231,7 @@ public class GloGenerDBSrc {
             obj.code = jsonObject.getInt("code"); // 200=执行成功, 404=配置错误，500=执行错误.
             obj.message = jsonObject.getString("message");
             obj.data =jsonObject.getString("data");
-            if(obj.code == 200)
+            if(obj.code == 200 || obj.code == 0)
                 return obj.data;
             throw new RuntimeException(obj.message+":"+obj.data);
         }catch(Exception ex){
@@ -516,7 +521,7 @@ public class GloGenerDBSrc {
         InitGenerDBSrc(pkVal, dbModel, doWay, markID, dbSrc, doc, "", "");
     }
 
-      public static void InitGenerDBSrc(String pkVal, String dbModel, String doWay, String markID, String dbSrc, String doc, String bodyDoc, String headDoc) throws Exception {
+    public static void InitGenerDBSrc(String pkVal, String dbModel, String doWay, String markID, String dbSrc, String doc, String bodyDoc, String headDoc) throws Exception {
         GenerDBSrc en = GloGenerDBSrc.GenerDBSrc_InitData(markID, dbModel, pkVal);
 
         //属于单个属性的,都可以放入Doc 字段里.
@@ -544,6 +549,105 @@ public class GloGenerDBSrc {
         }
     }
     ///#endregion C.初始化数据
+    //#region 针对Pop弹窗表格模式需要个性化处理一下
+    private static String  GetTableSearch(GenerDBSrc en, Hashtable paras) throws Exception {
+        int pageIdx = paras.get("PageIdx") != null ? Integer.parseInt(paras.get("PageIdx") .toString()) : 10 ;
+        String sql = en.getDoc();
+        int pageSize = paras.get("PageSize") != null ? Integer.parseInt(paras.get("PageSize") .toString()) : 10 ;//默认一页显示十行
+        //如果数据源不包含PageIdx
+        boolean isHavePageIdx = sql.indexOf("PageIdx") == -1 ? false : true;
+        if (sql.toLowerCase().indexOf("where") == -1)
+            sql += " WHERE 1=1";
+        sql = bp.wf.Glo.DealExp(sql,null);
+        //#region 替换参数
+        if (paras!=null)
+        {
+            for(Object item : paras.keySet())
+            {
+                String key = item!=null?item.toString():"";
+                if(DataType.IsNullOrEmpty(key))
+                    continue;
+                if (key.equals("PageSize") || key.equals("PageIdx"))
+                {
+                    sql = sql.replace("@" + key, paras.get(key).toString());
+                    if (key.equals("PageIdx"))
+                        pageIdx = Integer.parseInt(paras.get(key).toString());
+                    if (key.equals("PageSize"))
+                        pageSize = Integer.parseInt(paras.get(key).toString());
+                    continue;
+                }
+                String val = paras.get(key) != null ? paras.get(key).toString() : "";
+                if (key.equals("Key") || key.equals("key") || key.equals("KEY"))
+                {
+                    sql = sql.replace("@Key", val).replace("@key", val).replace("@KEY", val);
+                    continue;
+                }
+                if (key.startsWith("DTFrom_"))
+                {
+                    String key1 = key.replace("DTFrom_", "");
+                    if (DataType.IsNullOrEmpty(val) == true)
+                    {
+                        if (sql.contains("@" + key) == true)
+                        {
+                            sql = sql.replace(key1 + ">='@" + key + "'", "1=1");
+                            sql = sql.replace(key1 + ">'@" + key + "'", "1=1");
+                        }
+                    }
+                    else
+                    {
+                        sql = sql.replace("@" + key, val);
+                    }
+                    continue;
+                }
+                if (key.startsWith("DTTo_"))
+                {
+                    String key1 = key.replace("DTTo_", "");
+                    if (DataType.IsNullOrEmpty(val) == true)
+                    {
+                        if (sql.contains("@" + key) == true)
+                        {
+                            sql = sql.replace(key1 + "<='@" + key + "'", "1=1");
+                            sql = sql.replace(key1 + "<'@" + key + "'", "1=1");
+                        }
+                    }
+                    else
+                    {
+                        sql = sql.replace("@" + key, val);
+                    }
+                    continue;
+                }
+                //下拉框的解析
+                if (val.equals(""))
+                {
+                    sql = sql.replace(key + "=@" + key, "1=1");
+                    sql = sql.replace(key + "='@" + key + "'", "1=1");
+                }
+                sql = sql.replace("@" + key, val);
+            }
+        }
 
+        //#endregion 替换参数
+        if (en.getMarkID().equals("Pop.TablePageNum"))
+            return sql;
+        int fromPage = (pageIdx - 1) * pageSize;
+        if (SystemConfig.getAppCenterDBType() == DBType.MySQL)
+        {
+            sql = "SELECT * From(" + sql + ") A LIMIT " + fromPage + ", " + pageSize;
+        }
+        //不包含分页查询
+        if (isHavePageIdx == false)
+        {
 
+            if (SystemConfig.getAppCenterDBType() == DBType.Oracle || SystemConfig.getAppCenterDBType() == DBType.KingBaseR3
+                    || SystemConfig.getAppCenterDBType() == DBType.KingBaseR6 || SystemConfig.getAppCenterDBType() == DBType.DM
+                    || SystemConfig.getAppCenterDBType() == DBType.GBASE8CByOracle)
+            {
+                int beginIndex = (pageIdx - 1) * pageSize + 1;
+                int endIndex = pageIdx * pageSize;
+                sql = "SELECT * FROM ( SELECT A.*, ROWNUM RN " + "FROM (" + sql + ") A WHERE ROWNUM <= " + endIndex + " ) WHERE RN >=" + beginIndex;
+            }
+        }
+        return sql;
+    }
+    //#endregion 针对Pop弹窗表格模式需要个性化处理一下
 }

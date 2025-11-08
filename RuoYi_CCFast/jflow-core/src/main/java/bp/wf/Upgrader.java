@@ -2336,40 +2336,31 @@ public class Upgrader {
         //遍历.
         for (FrmEvent en : ens.ToJavaList()) {
             String pkval = en.getMyPK();
-            //if (en.NodeID != 0)
-            //{
-            //    pkval = en.NodeID.ToString();
-            //}
-            //else
-            //{
-            //    if (DataType.IsNullOrEmpty(en.FlowNo) == false)
-            //        pkval = en.FlowNo;
-            //}
 
             if (en.GetParaBoolen("IsUp", false) == true)
                 continue;
 
             //数据源模式.
-            if (en.getEventDoType() == "2") {
-                GloGenerDBSrc.InitGenerDBSrc(pkval, "DBProc", "SelfSQL", en.getEventID(), en.getDBSrcNo(), en.getDoDoc(), null, null);
+            if (en.getEventDoType().equals("2")) {
+                GloGenerDBSrc.InitGenerDBSrc(pkval, "SFProc", "SelfSQL", en.getEventID(), en.getDBSrcNo(), en.getDoDoc(), null, null);
             }
 
             //数据源模式. 过程自定义
-            if (en.getEventDoType() == "9") {
+            if (en.getEventDoType().equals("9")) {
                 GloGenerDBSrc.InitGenerDBSrc(pkval, "SFProc", "SFProc", en.getEventID(), en.getDBSrcNo(), en.getDoDoc());
             }
 
             //数据源模式. WebApi
-            if (en.getEventDoType() == "8") {
+            if (en.getEventDoType().equals("8")) {
                 GloGenerDBSrc.InitGenerDBSrc(pkval, "SFProc", "SelfWebApiGet", en.getEventID(), en.getDBSrcNo(), en.getDoDoc(), en.getDoDoc(), "");
             }
 
             //数据源模式. 事件类
-            if (en.getEventDoType() == "6") {
+            if (en.getEventDoType().equals("6")) {
                 GloGenerDBSrc.InitGenerDBSrc(pkval, "SFProc", "EventBase", en.getEventID(), en.getDBSrcNo(), en.getDoDoc(), en.getDoDoc());
             }
             //数据源模式. 业务过程
-            if (en.getEventDoType() == "7") {
+            if (en.getEventDoType().equals("7")) {
                 GloGenerDBSrc.InitGenerDBSrc(pkval, "SFProc", "BuessUnit", en.getHisDoType().toString(), en.getDoDoc(), en.getDoDoc(), en.getDoDoc());
             }
             en.SetPara("IsUp", true);
@@ -2395,6 +2386,17 @@ public class Upgrader {
                     en.Delete();
                     continue;
                 }
+
+                //填充从表
+                if(en.getExtModel().equals("PageLoadFullDtl") == true && en.getDoWay().equals("Self") && en.GetParaBoolen("IsUp") == false)
+                {
+                    GloGenerDBSrc.InitGenerDBSrc_SelfSQL(en.getFrmID(), "PageLoadFullDtl", "Search", en.getDoc());
+                    en.SetPara("IsUp", 1);
+                    en.Update();
+                    continue;
+                }
+
+
 
                 if (en.getExtModel().equals("Pop") == true || en.getExtModel().equals("Cascader") == true) {
                     String pk = en.getFrmID() + "_" + en.getAttrOfOper();
@@ -2422,7 +2424,7 @@ public class Upgrader {
                 }
 
                 if (en.getDoWay().equals("PopTableList") == true && en.GetParaBoolen("IsUp") == false) {
-                    GloGenerDBSrc.InitGenerDBSrc_SFTable(en.getMyPK(), "Pop.Dtl", "Search", en.getDoc());
+                    GloGenerDBSrc.InitGenerDBSrc_SelfSQL(en.getMyPK(), "Pop.Dtl", "Search", en.getDoc());
 
                     if (DataType.IsNullOrEmpty(en.getTag6()) == false) {
                         GloGenerDBSrc.InitGenerDBSrc_SelfSQL(en.getMyPK(), "FullDataBody", "Search", en.getTag6());
@@ -2433,9 +2435,9 @@ public class Upgrader {
                 }
 
                 if (en.getDoWay().equals("PopTableSimple") == true && en.GetParaBoolen("IsUp") == false) {
-                    GloGenerDBSrc.InitGenerDBSrc_SelfSQL(en.getMyPK(), "Pop.TableSearch", "Search", en.getTag1());
-                    GloGenerDBSrc.InitGenerDBSrc_SelfSQL(en.getMyPK(), "Pop.TableInit", "Search", en.getTag2());
-                    GloGenerDBSrc.InitGenerDBSrc_SelfSQL(en.getMyPK(), "Pop.TablePageNum", "Search", en.getTag3());
+                    GloGenerDBSrc.InitGenerDBSrc_SelfSQL(en.getMyPK(), "Pop.TableSearch", "Search", en.getTag2());
+                    if(DataType.IsNullOrEmpty(en.getTag1())==false)
+                        GloGenerDBSrc.InitGenerDBSrc_SelfSQL(en.getMyPK(), "Pop.TableInit", "Search", en.getTag1());
                     en.SetPara("IsUp", 1);
                     en.Update();
                     if (DataType.IsNullOrEmpty(en.getTag6()) == false) {
@@ -2445,9 +2447,10 @@ public class Upgrader {
 
 
                 if (en.getDoWay().equals("PopTable") == true && en.GetParaBoolen("IsUp") == false) {
-                    GloGenerDBSrc.InitGenerDBSrc_SelfSQL(en.getMyPK(), "Pop.TableSearch", "Search", en.getTag1());
+                    //GloGenerDBSrc.InitGenerDBSrc_SelfSQL(en.getMyPK(), "Pop.TableSearch", "Search", en.getTag1());
                     GloGenerDBSrc.InitGenerDBSrc_SelfSQL(en.getMyPK(), "Pop.TableInit", "Search", en.getTag2());
-                    GloGenerDBSrc.InitGenerDBSrc_SelfSQL(en.getMyPK(), "Pop.TablePageNum", "Search", en.getTag3());
+                    if(DataType.IsNullOrEmpty(en.getTag3())==false)
+                        GloGenerDBSrc.InitGenerDBSrc_SelfSQL(en.getMyPK(), "Pop.TablePageNum", "Search", en.getTag3());
                     en.SetPara("IsUp", 1);
                     en.Update();
                     if (DataType.IsNullOrEmpty(en.getTag6()) == false) {

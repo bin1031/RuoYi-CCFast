@@ -196,6 +196,17 @@ public class ExecEvent
 		{
 			atPara += "@FK_Flow=" + wn.getHisNode().getFlowNo();
 		}
+		if(atPara.contains("@FWCView")==false &&  doType.equals(EventListNode.SendSuccess) == true){
+			//判断当前节点是否启用了审核组件并且启用了审核立场
+			if(wn.getHisNode().getFrmWorkCheckSta() == FrmWorkCheckSta.Enable){
+				String fwcView = DBAccess.RunSQLReturnString("SELECT FWCView From WF_Node WHERE NodeID="+wn.getHisNode().getNodeID());
+				if(DataType.IsNullOrEmpty(fwcView)==false){
+					String tag = Dev2Interface.GetCheckTag(wn.getHisNode().getFlowNo(), wn.getWorkID(), wn.getHisNode().getNodeID(), WebUser.getNo());
+					AtPara atPara1 = new AtPara(tag);
+					atPara += "@FWCView=" + atPara1.GetValStrByKey("FWCView");
+				}
+			}
+		}
 
 			///#endregion 增加系统变量.
 
@@ -233,29 +244,44 @@ public class ExecEvent
 
 			///#endregion 2021.5.30.
 
-		//写入消息之前，删除所有的消息.
 		if (bp.wf.Glo.isEnableSysMessage() == true)
 		{
 			try
 			{
-				switch (doType)
-				{
-					case EventListNode.SendWhen:
-						if (wn.getHisNode().getTodolistModel() == TodolistModel.QiangBan)
+				// 添加重试机制，避免死锁
+				int retryCount = 0;
+				boolean success = false;
+				
+				while (retryCount < 3 && !success) {
+					try {
+						switch (doType)
 						{
-							DBAccess.RunSQL("DELETE FROM Sys_SMS WHERE WorkID=" + wn.getHisWork().getOID());
+							case EventListNode.SendWhen:
+								if (wn.getHisNode().getTodolistModel() == TodolistModel.QiangBan)
+								{
+									DBAccess.RunSQL("DELETE FROM Sys_SMS WHERE WorkID=" + wn.getHisWork().getOID());
+								}
+								else
+								{
+									DBAccess.RunSQL("DELETE FROM Sys_SMS WHERE SendTo='" + WebUser.getNo() + "' AND WorkID=" + wn.getHisWork().getOID());
+								}
+								break;
+							case EventListNode.ReturnAfter:
+							case EventListNode.ShitAfter:
+								DBAccess.RunSQL("DELETE FROM Sys_SMS WHERE WorkID=" + wn.getHisWork().getOID());
+								break;
+							default:
+								break;
 						}
-						else
-						{
-							DBAccess.RunSQL("DELETE FROM Sys_SMS WHERE SendTo='" + WebUser.getNo() + "' AND WorkID=" + wn.getHisWork().getOID());
+						success = true;
+					} catch (Exception retryEx) {
+						retryCount++;
+						if (retryCount >= 3) {
+							throw retryEx;
 						}
-						break;
-					case EventListNode.ReturnAfter:
-					case EventListNode.ShitAfter:
-						DBAccess.RunSQL("DELETE FROM Sys_SMS WHERE WorkID=" + wn.getHisWork().getOID());
-						break;
-					default:
-						break;
+						// 等待随机时间后重试，避免同时重试导致再次死锁
+						Thread.sleep((long)(Math.random() * 100));
+					}
 				}
 			}
 			catch (RuntimeException ex)

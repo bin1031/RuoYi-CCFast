@@ -58,7 +58,7 @@ public class DBLoad
 			}
 			return sheetNames;
 		} catch (IOException e) {
-			e.printStackTrace();
+			Log.DebugWriteError(e.getMessage());
 			return null;
 		}
 
@@ -142,7 +142,7 @@ public class DBLoad
 
 		} catch (IOException e)
 		{
-			e.printStackTrace();
+			Log.DebugWriteError(e.getMessage());
 		}
 
 		// 循环工作表Sheet , 目前支持一个
@@ -207,7 +207,7 @@ public class DBLoad
 			wb = WorkbookFactory.create(is);
 		} catch (IOException e)
 		{
-			e.printStackTrace();
+			Log.DebugWriteError(e.getMessage());
 		}
 
 		Sheet xssfSheet = wb.getSheetAt(sheetIndex);
@@ -277,13 +277,13 @@ public class DBLoad
 
 		} catch (Exception e)
 		{
-			e.printStackTrace();
+			Log.DebugWriteError(e.getMessage());
 		}finally{
 			if(stream!=null){
 				try {
 					stream.close();
 				} catch (IOException e) {
-					e.printStackTrace();
+					Log.DebugWriteError(e.getMessage());
 				}
 			}
 		}
@@ -302,13 +302,13 @@ public class DBLoad
 
 		} catch (IOException e)
 		{
-			e.printStackTrace();
+			Log.DebugWriteError(e.getMessage());
 		}finally{
 			if(stream!=null){
 				try {
 					stream.close();
 				} catch (IOException e) {
-					e.printStackTrace();
+					Log.DebugWriteError(e.getMessage());
 				}
 			}
 		}
@@ -477,7 +477,7 @@ public class DBLoad
 				try {
 					stream.close();
 				} catch (IOException e) {
-					e.printStackTrace();
+					Log.DebugWriteError(e.getMessage());
 				}
 			}
 		}

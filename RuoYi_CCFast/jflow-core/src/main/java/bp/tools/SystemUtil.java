@@ -17,28 +17,80 @@ public class SystemUtil {
      */
     public static String GetCityByIp(String addressIp) {
         if (DataType.IsNullOrEmpty(addressIp)) {
-            addressIp = ContextHolderUtils.getRequest().getHeader("X-Forwarded-For");
-            // Log.DebugWriteInfo("请求头：[X-Forwarded-For]=" + addressIp);
+            addressIp = bp.difference.Glo.getRemotIP();
         }
-        if (addressIp == null || addressIp.isEmpty() || "unknown".equalsIgnoreCase(addressIp)) {
-            addressIp = ContextHolderUtils.getRequest().getRemoteAddr();
-            //Log.DebugWriteInfo("远程地址(RemoteAddr)=" + addressIp);
-        }
-        if ("127.0.0.1".equals(addressIp) || "::1".equals(addressIp)) {
+        if ("127.0.0.1".equals(addressIp) || "0:0:0:0:0:0:0:1".equals(addressIp)) {
             try {
                 String rstr = HttpClientUtil.doGet("http://httpbin.org/ip");
                 JSONObject json = JSONObject.fromObject(rstr);
                 addressIp = (String) json.get("origin");
-                // Log.DebugWriteInfo("查询本地源地址(origin)=" + addressIp);
             } catch (Exception e) {
                 e.printStackTrace();
             }
         }
-        String urlString = "http://ip-api.com/json/" + addressIp + "?fields=status,message,country,countryCode,region,regionName,city,lat,lon,timezone,isp,org,as&lang=zh-CN";
-//		String urlString = "http://whois.pconline.com.cn/ipJson.jsp?ip=" + ip + "&json=true";
-        // Log.DebugWriteInfo("查询归属地：" + urlString);
-        return HttpClientUtil.sendGet(urlString, null, "UTF-8");
+        // 3. 依次尝试多个地理位置API
+        String result = null;
+
+        // 尝试1: ip-api.com（国外，免费但有限制）
+        result = tryIpApiCom(addressIp);
+        if (result != null) return result;
+
+        // 尝试2: ip.taobao.com（国内，但已停止服务）
+        // result = tryTaobaoIP(addressIp);
+        // if (result != null) return result;
+
+        // 尝试3: whois.pconline.com.cn（国内可用）
+        result = tryPconlineIP(addressIp);
+        if (result != null) return result;
+        return "";
     }
+    /**
+     * 尝试使用 ip-api.com 查询（修复字段截断问题）
+     */
+    private static String tryIpApiCom(String ip) {
+        try {
+            String url = "http://ip-api.com/json/" + ip + "?fields=status,message,country,countryCode,region,regionName,city,lat,lon,timezone,isp,org,as&lang=zh-CN";
+            String result = HttpClientUtil.sendGet(url, null, "UTF-8"); // 设置5秒超时
+
+            if (result != null && !result.isEmpty()) {
+                JSONObject json = JSONObject.fromObject(result);
+                if ("success".equals(json.getString("status"))) {
+                    return result;
+                }
+            }
+        } catch (Exception e) {
+            Log.DebugWriteError("ip-api.com 查询失败: " + e.getMessage());
+        }
+        return null;
+    }
+
+    /**
+     * 使用太平洋电脑网IP查询（国内可用）
+     */
+    private static String tryPconlineIP(String ip) {
+        try {
+            String url = "http://whois.pconline.com.cn/ipJson.jsp?ip=" + ip + "&json=true";
+            String result = HttpClientUtil.sendGet(url, null, "GBK");
+
+            if (result != null && !result.isEmpty()) {
+                // 返回格式：{"ip":"x.x.x.x","pro":"省份","city":"城市","region":"地区"}
+                JSONObject json = JSONObject.fromObject(result);
+                // 转换为统一格式
+                JSONObject unified = new JSONObject();
+                unified.put("status", "success");
+                unified.put("country", "中国");
+                unified.put("countryCode", "CN");
+                unified.put("regionName", json.optString("pro", ""));
+                unified.put("city", json.optString("city", ""));
+                unified.put("addr", json.optString("addr", ""));
+                return unified.toString();
+            }
+        } catch (Exception e) {
+            Log.DebugWriteError("pconline 查询失败: " + e.getMessage());
+        }
+        return null;
+    }
+
 
     //获取客户端系统
     public static String GetOperatingSystem()

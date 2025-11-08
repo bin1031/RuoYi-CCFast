@@ -411,6 +411,8 @@ public class Track extends bp.en.Entity
 			DBAccess.AlterColumnToBigInt("WF_Track", "MyPK");
 			// 创建主键.
 			DBAccess.CreatePK("WF_Track", "MyPK", SystemConfig.getAppCenterDBType());
+			//删除索引.
+			DBAccess.DropIndex("WF_Track", "WF_Track_WorkID");
 			// 创建索引.
 			DBAccess.CreatIndex("WF_Track", TrackAttr.WorkID);
 		}

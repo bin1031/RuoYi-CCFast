@@ -1,10 +1,13 @@
 package bp.difference.handler;
 
+import bp.da.DBType;
 import bp.da.DataType;
 import bp.da.Log;
 import bp.difference.ContextHolderUtils;
+import bp.difference.SystemConfig;
 import bp.sys.Glo;
 import bp.web.WebUser;
+import org.apache.commons.lang.StringUtils;
 import org.apache.http.protocol.HttpContext;
 
 import javax.servlet.http.HttpServletRequest;
@@ -26,6 +29,7 @@ import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
 public abstract class DirectoryPageBase {
+
 	/**
 	 * 获得Form数据.
 	 *
@@ -91,21 +95,21 @@ public abstract class DirectoryPageBase {
 
 	public float GetValFloatFromFrmByKey(String key) {
 		String str = this.GetValFromFrmByKey(key);
-		if (str == null || str == "")
+		if (DataType.IsNullOrEmpty(str) == true)
 			throw new RuntimeException("@参数:" + key + "没有取到值.");
 		return Float.parseFloat(str);
 	}
 
 	public BigDecimal GetValDecimalFromFrmByKey(String key) {
 		String str = this.GetValFromFrmByKey(key);
-		if (str == null || str == "")
+		if (DataType.IsNullOrEmpty(str) == true)
 			throw new RuntimeException("@参数:" + key + "没有取到值.");
 		return new BigDecimal(str);
 	}
 
 	public int getIndex() {
 		String str = getRequest().getParameter("Index");
-		if (str == null || str == "")
+		if (DataType.IsNullOrEmpty(str) == true)
 			return 1;
 		return Integer.parseInt(str);
 	}
@@ -177,6 +181,8 @@ public abstract class DirectoryPageBase {
 			if(e.getTargetException()!=null && e.getTargetException().getCause()!=null){
 				msg = e.getTargetException().toString();
 				msg += e.getTargetException().getCause().getMessage();
+				if(SystemConfig.isDebug() == false)
+					msg = e.getTargetException().getCause().getMessage();
 			}
 			if (msg==null && e.getCause() != null) {
 				msg = e.getCause().getMessage();
@@ -186,14 +192,18 @@ public abstract class DirectoryPageBase {
 			// 如果有url返回.
 			if (msg != null && (msg.indexOf("url@") == 0 || msg.indexOf("info@") == 0 ||(msg.indexOf("err@")==0)))
 				return msg;
-
 			String myParas = getRequest().getQueryString();
 			String errInfo = "err@页面类[" + myEn.toString() + ",方法[" + methodName + "]执行错误.";
 			errInfo += "\t\n@参数:" + myParas;
 			errInfo += "\t\n@Msg:" + msg;
 			errInfo += "\t\n@后台堆栈信息:" + getLastCausedBy(e);
 			Log.DebugWriteError("bp.wf.HttpHangerBase.DoMethod()" + errInfo);
-			return errInfo;
+			if(SystemConfig.isDebug())
+				return errInfo;
+			if(msg.startsWith("err@")==false) msg="err@"+msg;
+			return msg;
+
+
 		}
 		return (String) ((tempVar instanceof String) ? tempVar : null); // 调用由此
 																		// MethodInfo
@@ -265,38 +275,61 @@ public abstract class DirectoryPageBase {
 	 * param param参数名
 	 * @return
 	 */
-	public final String GetRequestVal(String param) {
-		try{
-			if (ht != null && ht.containsKey(param))
-			{
-				String myval = ht.get(param) instanceof String ? ht.get(param).toString() : null;
-				if(myval == null)
-					return null;
-				try{
-					return URLDecoder.decode(myval, "UTF-8");
-				}catch(Exception e){
-					return myval;
-				}
+    public final String GetRequestVal(String param) {
+        try{
+            if (ht != null && ht.containsKey(param))
+            {
+                String myval = ht.get(param) instanceof String ? ht.get(param).toString() : null;
+                if(myval == null)
+                    return null;
+                try{
+                    return URLDecoder.decode(myval, "UTF-8");
+                }catch(Exception e){
+                    return myval;
+                }
 
-			}
-			String val = getRequest().getParameter(param);
-			if (DataType.IsNullOrEmpty(val)) {
-				val = getRequest().getParameter(param);
-				if(val == null)
-					return null;
-			}
-			try{
-				if(val.contains("＇")){
-					val=val.replaceAll("＇","'");
-				}
-				return URLDecoder.decode(val, "UTF-8");
-			}catch(Exception e){
-				return val;
-			}
-		}catch(Exception e){
-			throw new RuntimeException("获取参数["+param+"]解码异常:"+e.getMessage());
-		}
-	}
+            }
+            String val = getRequest().getParameter(param);
+            if (DataType.IsNullOrEmpty(val)) {
+                // 尝试从请求属性中获取（Controller/Filter可显式注入）
+                try {
+                    Object attr = getRequest().getAttribute(param);
+                    if (attr != null) {
+                        val = String.valueOf(attr);
+                    }
+                } catch (Exception ignore) {}
+            }
+            if (DataType.IsNullOrEmpty(val)) {
+                // 兜底：从 QueryString 手工解析
+                try {
+                    String qs = getRequest().getQueryString();
+                    if (qs != null) {
+                        String[] pairs = qs.split("&");
+                        for (String pair : pairs) {
+                            int i = pair.indexOf('=');
+                            if (i <= 0) continue;
+                            String k = pair.substring(0, i);
+                            if (!param.equals(k)) continue;
+                            String v = pair.substring(i + 1);
+                            val = java.net.URLDecoder.decode(v, "UTF-8");
+                            break;
+                        }
+                    }
+                } catch (Exception ignore) {}
+            }
+            if (DataType.IsNullOrEmpty(val)) return null;
+            try{
+                if(val.contains("＇")){
+                    val=val.replaceAll("＇","'");
+                }
+                return URLDecoder.decode(val, "UTF-8");
+            }catch(Exception e){
+                return val;
+            }
+        }catch(Exception e){
+            throw new RuntimeException("获取参数["+param+"]解码异常:"+e.getMessage());
+        }
+    }
 
 	public Boolean GetRequestValBoolen(String key) {
 		if (this.GetRequestValInt(key) == 0)
@@ -318,7 +351,12 @@ public abstract class DirectoryPageBase {
 			return 0;
 		}
 		try {
-			return Integer.parseInt(str);
+			if(StringUtils.isNumeric(str)){
+				if(Long.parseLong(str)>2147483647)
+					throw new Exception("参数["+param+"],值["+str+"],传值有误");
+				return Integer.parseInt(str);
+			}
+			return 0;
 		} catch (java.lang.Exception e) {
 			return 0;
 		}
@@ -426,10 +464,12 @@ public abstract class DirectoryPageBase {
 	 * 编号
 	 */
 	public final String getNo() {
-		// String str = context.Request.QueryString["No");
 		String str = getRequest().getParameter("No");
 		if (str == null || str.equals("") || str.equals("null")) {
-			return null;
+			str = getRequest().getParameter("PKVal");
+			if (str == null || str.equals("") || str.equals("null")) {
+				return null;
+			}
 		}
 		return str;
 	}
@@ -854,7 +894,6 @@ public abstract class DirectoryPageBase {
 	}
 
 	public final String getRefPKVal() {
-		// String str = this.context.Request.QueryString["RefPKVal");
 		String str = this.getRequest().getParameter("RefPKVal");
 		if (str == null) {
 			str = "0";
@@ -997,6 +1036,8 @@ public abstract class DirectoryPageBase {
 		String str = ContextHolderUtils.getRequest().getParameter("PageSize");
 		if (str == null || str.equals("") || str.equals("null"))
 			return 10;
+		if(str.compareTo("9999")>=0)
+			return 9999;
 		return Integer.parseInt(str);
 
 	}

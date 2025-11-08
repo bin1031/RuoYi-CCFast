@@ -482,4 +482,9 @@ public class BtnAttr
 
 	public static final String TZWorkerEnable = "TZWorkerEnable";
 
+	/// 作废是否启用
+	public static final String CanCelEnable = "CanCelEnable";
+
+	/// 作废标签
+	public static final String CanCelLab = "CanCelLab";
 }

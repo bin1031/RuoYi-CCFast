@@ -169,7 +169,7 @@ public class DataSet {
 			osw.close();
 
 		} catch (IOException e) {
-			e.printStackTrace();
+			Log.DebugWriteError(e.getMessage());
 		}
 	}
 

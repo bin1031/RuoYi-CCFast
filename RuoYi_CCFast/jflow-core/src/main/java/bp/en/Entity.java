@@ -739,7 +739,7 @@ public abstract class Entity extends EnObj implements Serializable
 		{
 			throw new RuntimeException("@在取[" + this.getEnDesc() + "]的明细时出现错误。[" + dtl.getDesc() + "],不在他的集合内。");
 		} catch (Exception e) {
-			e.printStackTrace();
+			Log.DebugWriteError("GetDtlEnsDa查询报错:"+e.getMessage());
 		}
 		return dtl.getEns();
 	}
@@ -1709,12 +1709,12 @@ public abstract class Entity extends EnObj implements Serializable
 						return this.RetrieveFromDBSources();
 
 				} catch (Exception e) {
-					e.printStackTrace();
+					Log.DebugWriteError("Retrieve查询报错:"+e.getMessage());
 				}
 			}
 			throw new RuntimeException(msg + "@在Entity(" + this.toString() + ")查询期间出现错误@" + ex.getStackTrace());
 		} catch (Exception e) {
-			e.printStackTrace();
+			Log.DebugWriteError("Retrieve查询报错:"+e.getMessage());
 		}
 
 		String msg = "";

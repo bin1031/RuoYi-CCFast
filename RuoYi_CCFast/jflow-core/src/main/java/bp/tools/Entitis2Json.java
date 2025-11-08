@@ -396,7 +396,7 @@ public class Entitis2Json {
 			appendMenuSb.append("[");
 			String filer = "";
 
-			if (pId.toString() == "") {
+			if (DataType.IsNullOrEmpty(pId.toString()) == true) {
 				filer = rela + "='' ";
 			} else {
 				filer = rela + "='" + pId + "'";

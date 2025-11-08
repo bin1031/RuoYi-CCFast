@@ -17,7 +17,6 @@ import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
 import java.util.*;
 import java.math.*;
-import java.util.stream.Collectors;
 
 /**
  WF 的摘要说明.
@@ -3670,8 +3669,21 @@ public class WorkNode
 		///#endregion 复制数据.
 
 
-		///#region 处理消息提示
-		String info = bp.wf.Glo.multilingual("@分流节点[{0}]成功启动, 发送给{1}位处理人:{2}.", "WorkNode", "found_node_operator", toNode.getName(), String.valueOf(this.HisRememberMe.getNumOfObjs()), this.HisRememberMe.getEmpsExt());
+		//#region 处理消息提示
+		// 处理人信息去重统计
+        String empsExt = this.HisRememberMe.getEmpsExt();
+        // 处理人信息转换为子线程分配格式
+        String threadInfo = bp.tools.EmpStatisticsUtil.formatEmpsWithThreads(empsExt);
+        // 计算实际创建的子线程数量
+        int threadCount = bp.tools.EmpStatisticsUtil.threadCount(empsExt);
+        // 生成最终提示文字（包含图标标识和优化后的处理人格式）
+        String info = bp.wf.Glo.multilingual(
+                "@📌 分流节点[{0}]成功启动，共创建" + threadCount + "个子线程节点：{1}.",
+                "WorkNode",
+                "found_node_operator",
+                toNode.getName(),
+                threadInfo // 子线程分配明细
+        );
 
 		this.addMsg("FenLiuInfo", info);
 
@@ -4885,46 +4897,6 @@ public class WorkNode
 			{
 				geEn.setPKVal(item.getWorkID()); //子线程的WorkID作为.
 				geEn.SetValByKey("FID", this.getWorkID());
-
-
-				///#region 处理默认变量.
-				//foreach (Attr attr in geEn.getEnMap().getAttrs())
-				//{
-				//    if (attr.getDefaultValOfReal() == "@RDT")
-				//    {
-				//        geEn.SetValByKey(attr.getKey(), DataType.getCurrentDateTime());
-				//        continue;
-				//    }
-
-				//    if (attr.getDefaultValOfReal() == "@WebUser.No")
-				//    {
-				//        geEn.SetValByKey(attr.getKey(), item.FK_Emp);
-				//        continue;
-				//    }
-
-				//    if (attr.getDefaultValOfReal() == "@WebUser.Name")
-				//    {
-				//        geEn.SetValByKey(attr.getKey(), item.EmpNam);
-				//        continue;
-				//    }
-
-				//    if (attr.getDefaultValOfReal() == "@WebUser.getDeptNo()")
-				//    {
-				//        Emp emp = new Emp(item.EmpNo);
-				//        geEn.SetValByKey(attr.getKey(), emp.getDeptNo());
-				//        continue;
-				//    }
-
-				//    if (attr.getDefaultValOfReal() == "@WebUser.getDeptName()")
-				//    {
-				//        Emp emp = new Emp(item.EmpNo);
-				//        geEn.SetValByKey(attr.getKey(), emp.getDeptText());
-				//        continue;
-				//    }
-				//}
-
-				///#endregion 处理默认变量.
-
 				geEn.DirectInsert();
 			}
 		}
@@ -8407,10 +8379,6 @@ public class WorkNode
 
 
 			///#region 处理流程数据与业务表的数据同步.
-//			if (this.getHisFlow().getDTSWay() != DataDTSWay.None)
-//			{
-//				WorkNodePlus.DTSData(this.getHisFlow(), this.getHisGenerWorkFlow(), this.rptGe, this.getHisNode(), this.isStopFlow());
-//			}
 			if (this.getHisFlow().getDTSWay() != DataDTSWay.None)
 			{
 				WorkNodePlus.DTSData(this.getHisFlow(), this.getHisGenerWorkFlow(), this.rptGe, this.getHisNode(), this.isStopFlow());
@@ -9230,6 +9198,7 @@ public class WorkNode
 					gwl.setWhoExeIt(nd.getWhoExeIt());
 					gwl.Insert();
 				}
+
 			}
 			else
 			{
@@ -9257,6 +9226,8 @@ public class WorkNode
 					Emp emp = new Emp(oldSender);
 					this.getHisGenerWorkFlow().setSender(emp.getUserID() + "," + emp.getName() + ";");
 				}
+				//设置当前节点的处理人未审批
+				DBAccess.RunSQL("UPDATE WF_GenerWorkerList SET IsPass=0 WHERE WorkID="+gwf.getWorkID()+" AND FK_Node="+gwf.getNodeID()+" AND FK_Emp='"+WebUser.getNo()+"'");
 				gwf.Update();
 			}
 			//执行发送失败事件，让开发人员回滚相关数据.
@@ -10070,7 +10041,13 @@ public class WorkNode
 			return;
 		}
 
-		this.addMsg(SendReturnMsgFlag.OverCurr, bp.wf.Glo.multilingual("当前工作[{0}]已经完成", "WorkNode", "current_work_completed_para", this.getHisNode().getName()));
+        String msg = bp.wf.Glo.multilingual(
+                "@📌 节点「{0}」工作已完成",
+                "WorkNode",
+                "current_work_completed_para",
+                this.getHisNode().getName()
+        );
+        this.addMsg(SendReturnMsgFlag.OverCurr, msg);
 
 
 		///#region 判断流程条件.
@@ -10937,21 +10914,33 @@ public class WorkNode
 		}
 		catch (Exception ex)
 		{
-			ex.printStackTrace();
 			String str = Glo.multilingual("@判断流程({0})完成条件出现错误:{1}.",
 					"WorkNode",
 					"error_workflow_complete_condition", ex.getMessage(), this.getHisNode().getName());
 			throw new Exception(str);
 		}
 	}
-	/**
-	 得当他的上一步工作
-	 1, 从当前的找到他的上一步工作的节点集合.
-	 如果没有找到转向他的节点,就返回,当前的工作.
 
-	 @return 得当他的上一步工作
+	/**
+	 * 获取上一步的操作(无参)
+	 * @return
+	 * @throws Exception
 	 */
 	public final WorkNode GetPreviousWorkNode() throws Exception {
+		return GetPreviousWorkNode("WorkUnSend");
+	}
+
+	/**
+	 * /**
+	 * 	 1.获取上一步骤的节点ID
+	 * 	 2.协作模式,撤销操作获取的可以是当前节点,退回时不能退回给当前节点的操作,需要再次查找下一节点
+	 * 	 3.增加一个参数判断,是退回的请求还是撤销的请求
+	 * 	 4.如果没有找到转向他的节点,就返回当前的工作.
+	 * @param workSource
+	 * @return
+	 * @throws Exception
+	 */
+	public final WorkNode GetPreviousWorkNode(String workSource) throws Exception {
 		// 如果没有找到转向他的节点,就返回,当前的工作.
 		if (this.getHisNode().getItIsStartNode())
 		{
@@ -10970,29 +10959,35 @@ public class WorkNode
 
 		//首先获取实际发送节点，不存在时再使用from节点.
 		DataTable dt = DBAccess.RunSQLReturnTable(sql);
-		if (dt != null && dt.Rows.size() > 0)
+
+		for(DataRow dr : dt.Rows)
 		{
-			nodeid = Integer.parseInt(dt.Rows.get(0).getValue("NDFrom").toString());
-			if (dt.Rows.get(0).getValue("Tag") != null && dt.Rows.get(0).getValue("Tag").toString().contains("SendNode=") == true)
+			nodeid = Integer.parseInt(dr.getValue("NDFrom").toString());
+			Object item = dr.getValue("Tag");
+			String tag = item==null?"":item.toString();
+			if (!DataType.IsNullOrEmpty(tag) && tag.contains("SendNode="))
 			{
-				String tag = dt.Rows.get(0).getValue("Tag").toString();
 				String[] strs = tag.split("[@]", -1);
 				for (String str : strs)
 				{
-					if (str == null || Objects.equals(str, "") || str.contains("SendNode=") == false)
-					{
+					if (DataType.IsNullOrEmpty(str) || !str.contains("SendNode="))
 						continue;
-					}
 					String[] mystr = str.split("[=]", -1);
 					if (mystr.length == 2)
 					{
 						String sendNode = mystr[1];
-						if (DataType.IsNullOrEmpty(sendNode) == false && sendNode.equals("0") == false)
+						if (!DataType.IsNullOrEmpty(sendNode) && !sendNode.equals("0"))
 						{
 							nodeid = Integer.parseInt(sendNode);
+							break;
 						}
 					}
 				}
+				if(workSource.equals("WorkUnSend"))
+					break;
+				if(nodeid !=  this.getHisNode().getNodeID())
+					break;
+				nodeid = 0;
 			}
 		}
 

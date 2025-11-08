@@ -456,7 +456,10 @@ public class FrmAttachment extends EntityMyPK
 
 		map.AddTBInt(FrmAttachmentAttr.IsIdx, 0, "是否排序", false, false);
 
-
+		//启用水印
+		map.AddBoolean("IsWatermarkEnable", false, "是否启用水印(只有附件类型图片类型的才有效）", false, false);
+		//文本水印
+		map.AddTBString("WatermarkDoc", null, "文本水印", false, false, 0, 500, 20, true, null);
 		// map.AddBoolean(FrmAttachmentAttr.IsIdx, false, "是否排序?", true, true);
 
 

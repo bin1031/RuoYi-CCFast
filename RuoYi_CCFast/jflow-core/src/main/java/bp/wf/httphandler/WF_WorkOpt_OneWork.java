@@ -1,17 +1,18 @@
 package bp.wf.httphandler;
 
-import bp.difference.SystemConfig;
-import bp.en.*;
 import bp.da.*;
+import bp.difference.SystemConfig;
+import bp.en.QueryObject;
 import bp.port.WebUserCopy;
-import bp.sys.*;
-import bp.wf.template.*;
-import bp.web.*;
-import bp.wf.template.sflow.*;
+import bp.sys.MapData;
+import bp.web.WebUser;
 import bp.wf.*;
+import bp.wf.template.*;
+import bp.wf.template.sflow.SubFlows;
 
-import java.text.MessageFormat;
-import java.util.*;
+import java.util.Hashtable;
+import java.util.List;
+import java.util.Objects;
 
 /**
  * 页面功能实体
@@ -46,7 +47,7 @@ public class WF_WorkOpt_OneWork extends bp.difference.handler.DirectoryPageBase 
         DataTable dt = DBAccess.RunSQLReturnTable(sql);
         dt.TableName = "Track";
         //把列名转化成区分大小写.
-        if (bp.difference.SystemConfig.getAppCenterDBFieldCaseModel() == FieldCaseModel.UpperCase) {
+        if (SystemConfig.getAppCenterDBFieldCaseModel() == FieldCaseModel.UpperCase) {
             dt.Columns.get("MYPK").ColumnName = "MyPK";
             dt.Columns.get("ACTIONTYPE").ColumnName = "ActionType";
             dt.Columns.get("ACTIONTYPETEXT").ColumnName = "ActionTypeText";
@@ -68,7 +69,7 @@ public class WF_WorkOpt_OneWork extends bp.difference.handler.DirectoryPageBase 
             dt.Columns.get("TAG").ColumnName = "Tag";
         }
 
-        if (bp.difference.SystemConfig.getAppCenterDBFieldCaseModel() == FieldCaseModel.Lowercase) {
+        if (SystemConfig.getAppCenterDBFieldCaseModel() == FieldCaseModel.Lowercase) {
             dt.Columns.get("mypk").ColumnName = "MyPK";
             dt.Columns.get("actiontype").ColumnName = "ActionType";
             dt.Columns.get("actiontypetext").ColumnName = "ActionTypeText";
@@ -432,7 +433,7 @@ public class WF_WorkOpt_OneWork extends bp.difference.handler.DirectoryPageBase 
 
 
         ///#region 文件打印的权限判断，这里为天业集团做的特殊判断，现实的应用中，都可以打印.
-        if (Objects.equals(bp.difference.SystemConfig.getCustomerNo(), "TianYe") && !Objects.equals(WebUser.getNo(), "admin")) {
+        if (Objects.equals(SystemConfig.getCustomerNo(), "TianYe") && !Objects.equals(WebUser.getNo(), "admin")) {
             CanPackUp = IsCanPrintSpecForTianYe(gwf);
         }
 
@@ -485,7 +486,7 @@ public class WF_WorkOpt_OneWork extends bp.difference.handler.DirectoryPageBase 
                     //}
                 }
 
-                if (Objects.equals(bp.difference.SystemConfig.getCustomerNo(), "TianYe")) {
+                if (Objects.equals(SystemConfig.getCustomerNo(), "TianYe")) {
                     ht.put("CanUnSend", 1);
 
                 } else {
@@ -1229,6 +1230,9 @@ public class WF_WorkOpt_OneWork extends bp.difference.handler.DirectoryPageBase 
         int currNodeID = gwf.getNodeID();
         //获取未来处理人的节点
         Node nd = new Node(currNodeID);
+        GERpt rptGe = nd.getHisFlow().getHisGERpt();
+        rptGe.setOID(this.getWorkID());
+        rptGe.RetrieveFromDBSources();
         if(nd.getItIsStartNode()){
             //String sql="SELECT Count(*) From WF_SelectAccper WHERE WorkID="+this.getWorkID();
             //if(DBAccess.RunSQLReturnValInt(sql)==0){
@@ -1236,16 +1240,13 @@ public class WF_WorkOpt_OneWork extends bp.difference.handler.DirectoryPageBase 
             wk.setOID(this.getWorkID());
             wk.Retrieve();
             WorkNode wn = new WorkNode(wk, nd);
-            wn.rptGe = nd.getHisFlow().getHisGERpt();
-            wn.rptGe.setOID(this.getWorkID());
+            wn.rptGe = rptGe;
             //执行计算未来处理人.
             FullSA fsa = new FullSA();
             fsa.DoIt2023(wn);
             //}
         }
-        GERpt rptGe = nd.getHisFlow().getHisGERpt();
-        rptGe.setOID(this.getWorkID());
-        rptGe.RetrieveFromDBSources();
+
         Node hisNode = nd;
         //获取当前节点的抄送节点
         nodeIDs+=GetFutureCCNodes(nd,rptGe,nodeIDs);
@@ -1540,7 +1541,7 @@ public class WF_WorkOpt_OneWork extends bp.difference.handler.DirectoryPageBase 
      */
     public final String FlowBBS_Check() {
         Paras pss = new Paras();
-        pss.SQL = "SELECT * FROM ND" + Integer.parseInt(this.getFlowNo()) + "Track WHERE ActionType=" + bp.difference.SystemConfig.getAppCenterDBVarStr() + "ActionType AND WorkID=" + bp.difference.SystemConfig.getAppCenterDBVarStr() + "WorkID AND  EMPFROMT='" + this.getUserName() + "'";
+        pss.SQL = "SELECT * FROM ND" + Integer.parseInt(this.getFlowNo()) + "Track WHERE ActionType=" + SystemConfig.getAppCenterDBVarStr() + "ActionType AND WorkID=" + SystemConfig.getAppCenterDBVarStr() + "WorkID AND  EMPFROMT='" + this.getUserName() + "'";
         pss.Add("ActionType", ActionType.FlowBBS.getValue());
         pss.Add("WorkID", this.getWorkID());
 
@@ -1589,7 +1590,7 @@ public class WF_WorkOpt_OneWork extends bp.difference.handler.DirectoryPageBase 
      */
     public final String FlowBBS_Count() {
         Paras ps = new Paras();
-        ps.SQL = "SELECT COUNT(ActionType) FROM ND" + Integer.parseInt(this.getFlowNo()) + "Track WHERE ActionType=" + bp.difference.SystemConfig.getAppCenterDBVarStr() + "ActionType AND WorkID=" + bp.difference.SystemConfig.getAppCenterDBVarStr() + "WorkID";
+        ps.SQL = "SELECT COUNT(ActionType) FROM ND" + Integer.parseInt(this.getFlowNo()) + "Track WHERE ActionType=" + SystemConfig.getAppCenterDBVarStr() + "ActionType AND WorkID=" + SystemConfig.getAppCenterDBVarStr() + "WorkID";
         ps.Add("ActionType", ActionType.FlowBBS.getValue());
         ps.Add("WorkID", this.getWorkID());
         String count = String.valueOf(DBAccess.RunSQLReturnValInt(ps));

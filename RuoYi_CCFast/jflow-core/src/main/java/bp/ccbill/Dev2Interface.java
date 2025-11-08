@@ -576,8 +576,7 @@ public class Dev2Interface
 											//file.delete();
 
 										} catch (Exception e) {
-											e.printStackTrace();
-											Log.DebugWriteError("err@下载附件出现错误");
+											Log.DebugWriteError("err@下载附件出现错误:"+e.getMessage());
 										}
 										return true;
 									}

@@ -26,7 +26,13 @@ public class WF_MyCC extends bp.difference.handler.DirectoryPageBase
 	{
 
 	}
-
+	protected void initMyCC() {
+		this.setNodeID(0);
+		this.setWorkID(0);
+		this.setCurrND(null);
+		this.setCurrFlow(null);
+		this.setHisGenerWorkFlow(null);
+	}
 
 		///#region  运行变量
 	/**
@@ -153,6 +159,9 @@ public class WF_MyCC extends bp.difference.handler.DirectoryPageBase
 		}
 		return _HisGenerWorkFlow;
 	}
+	public final void setHisGenerWorkFlow(GenerWorkFlow value) {
+		_HisGenerWorkFlow = value;
+	}
 	private Node _currNode = null;
 	public final Node getCurrND() throws Exception {
 		if (_currNode == null)
@@ -161,6 +170,9 @@ public class WF_MyCC extends bp.difference.handler.DirectoryPageBase
 		}
 		return _currNode;
 	}
+	public final void setCurrND(Node value) {
+		_currNode = value;
+	}
 	private Flow _currFlow = null;
 	public final Flow getCurrFlow() throws Exception {
 		if (_currFlow == null)
@@ -168,6 +180,9 @@ public class WF_MyCC extends bp.difference.handler.DirectoryPageBase
 			_currFlow = new Flow(this.getFlowNo());
 		}
 		return _currFlow;
+	}
+	public final void setCurrFlow(Flow value) {
+		_currFlow = value;
 	}
 	/**
 	 定义跟路径
@@ -271,6 +286,7 @@ public class WF_MyCC extends bp.difference.handler.DirectoryPageBase
 	 @return
 	*/
 	public final String MyCC_Init() throws Exception {
+		initMyCC();
 		//手动启动子流程的标志 0父子流程 1 同级子流程.
 		String isStartSameLevelFlow = this.GetRequestVal("IsStartSameLevelFlow");
 

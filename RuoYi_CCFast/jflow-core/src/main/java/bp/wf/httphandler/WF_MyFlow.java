@@ -157,6 +157,9 @@ public class WF_MyFlow extends bp.difference.handler.DirectoryPageBase {
         }
         return _HisGenerWorkFlow;
     }
+    public final void setHisGenerWorkFlow(GenerWorkFlow value) {
+        _HisGenerWorkFlow = value;
+    }
 
     private Node _currNode = null;
 
@@ -481,6 +484,7 @@ public class WF_MyFlow extends bp.difference.handler.DirectoryPageBase {
      * @return
      */
     public final String MyFlow_Init() throws Exception {
+        initMyFlow();
         String urlParam = "";
         if (this.getWorkID() == 0 && this.getFID() == 0) {
             String val = MyFlow_Init_NoWorkID();
@@ -983,6 +987,13 @@ public class WF_MyFlow extends bp.difference.handler.DirectoryPageBase {
     public WF_MyFlow() {
 
     }
+    protected void initMyFlow() {
+        this.setNodeID(0);
+        this.setWorkID(0);
+        this.setCurrND(null);
+        this.setCurrFlow(null);
+        this.setHisGenerWorkFlow(null);
+    }
 
     public boolean isMyView = false;
 
@@ -1096,6 +1107,7 @@ public class WF_MyFlow extends bp.difference.handler.DirectoryPageBase {
      * @return
      */
     public final String InitToolBar() throws Exception {
+        initMyFlow();
         DataSet ds = new DataSet();
         // 创建一个DataTable，返回按钮信息
         DataTable dt = new DataTable("ToolBar");
@@ -1398,7 +1410,7 @@ public class WF_MyFlow extends bp.difference.handler.DirectoryPageBase {
             // dt.Rows.add(dr);/*审核*/
             // }
 
-            if (btnLab.getThreadEnable()) {
+            if (btnLab.getThreadEnable() && this.getFID()==0) {
                 /* 如果要查看子线程. */
                 dr = dt.NewRow();
                 dr.setValue("No", "Thread");
@@ -1514,6 +1526,15 @@ public class WF_MyFlow extends bp.difference.handler.DirectoryPageBase {
                 dr = dt.NewRow();
                 dr.setValue("No", "Delete");
                 dr.setValue("Name", btnLab.getDeleteLab());
+                dr.setValue("Oper", "");
+                dt.Rows.add(dr);
+
+            }
+            if (btnLab.GetValBooleanByKey(BtnAttr.CanCelEnable) == true)
+            {
+                dr = dt.NewRow();
+                dr.setValue("No", "CanCelFlow");
+                dr.setValue("Name", btnLab.GetValStringByKey(BtnAttr.CanCelLab));
                 dr.setValue("Oper", "");
                 dt.Rows.add(dr);
 
@@ -2244,7 +2265,7 @@ public class WF_MyFlow extends bp.difference.handler.DirectoryPageBase {
                 return "该流程的工作已删除,请联系管理员.WorkID=" + this.getWorkID();
             }
             if (gwf.getIsOver() == true) {
-                return "该流程工作已经结束,不需要重复发送";
+                return "该流程工作已经结束";
             }
 
             long workid = this.getWorkID();
@@ -3444,8 +3465,7 @@ public class WF_MyFlow extends bp.difference.handler.DirectoryPageBase {
      */
     public final String GenerWorkNode() throws Exception {
         // 先置空防止从缓存中获取
-        this.setNodeID(0);
-        this.setWorkID(0);
+        initMyFlow();
         String json = "";
         DataSet ds = new DataSet();
         long workID = this.getWorkID(); // 表单的主表.

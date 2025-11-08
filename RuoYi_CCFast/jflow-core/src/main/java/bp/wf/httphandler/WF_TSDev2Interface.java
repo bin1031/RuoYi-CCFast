@@ -3,6 +3,7 @@ package bp.wf.httphandler;
 import bp.da.*;
 import bp.difference.handler.CommonFileUtils;
 import bp.sys.*;
+import bp.tools.HttpClientUtil;
 import bp.tools.Json;
 import bp.tools.StringUtils;
 import bp.web.*;
@@ -13,9 +14,11 @@ import bp.wf.template.*;
 import bp.difference.*;
 import bp.*;
 import bp.wf.*;
+import com.alibaba.fastjson.JSON;
 
 import javax.servlet.http.HttpServletRequest;
 import java.io.*;
+import java.util.HashMap;
 
 /** 
  页面功能实体
@@ -116,9 +119,8 @@ public class WF_TSDev2Interface extends bp.difference.handler.DirectoryPageBase
 	/// 删除流程
 	/// </summary>
 	/// <returns></returns>
-	public final String Flow_DeleteFlow()
-	{
-		return Dev2Interface.Flow_DoDeleteFlowByReal(this.getWorkID(), false);
+	public final String Flow_DeleteFlow() throws Exception {
+		 return Dev2Interface.Flow_DoDeleteFlowByReal(this.getWorkID(), false);
 	}
 
 	/** 
@@ -212,5 +214,17 @@ public class WF_TSDev2Interface extends bp.difference.handler.DirectoryPageBase
 			return ex.toString();
 		}
 
+	}
+
+	/**
+	 * 增加日志
+	 * @return
+	 * @throws Exception
+	 */
+	public final String WriteLog() throws Exception {
+		String msg = this.GetRequestVal("Msg");
+		String logType = this.GetRequestVal("LogType");
+		bp.sys.base.Glo.WriteUserLog(msg,logType);
+		return "日志添加完成";
 	}
 }

@@ -434,19 +434,79 @@ public class Glo
 	private static final ExecutorService es = Executors.newFixedThreadPool(Runtime.getRuntime().availableProcessors());
 	public static void WriteEntityLog(String logType) throws Exception {
 		String ClassID = getRequest().getParameter("ClassID");
-		if(ClassID.equals("TS.Sys.UserRegedit") || ClassID.equals("bp.sys.MapData")) return;
+		if(ClassID.equals("TS.Self.UserRegedit") || ClassID.equals("bp.sys.MapData")) return;
+		Entities ens = ClassFactory.GetEns(ClassID);
+		Entity en = ens.getNewEntity();
 		String row = getRequest().getParameter("Row");
 		JSONObject log = new JSONObject();
 		log.put("ClassID", getRequest().getParameter("ClassID"));
+		log.put("Name",en.getEnDesc());
 		log.put("PK", getRequest().getParameter("PK"));
 		log.put("PKVal", getRequest().getParameter("PKVal"));
 		if(StringUtils.isNotEmpty(row)) {
 			log.put("data", URLDecoder.decode(row, "UTF-8"));
 		}
 		if(logType.equals("实体数据删除"))
-			WriteDeleteLog(log.toString());
-		else
+			WriteDeleteLog(log.toString(),logType);
+		else{
+			//权限控制
+			String sufStr = "变更";
+			if(logType.equals("实体数据写入"))
+				sufStr="新增";
+			if(ClassID.equals("TS.CCBill.DBRole")){
+				if(DataType.IsNullOrEmpty(row)==false){
+					com.alibaba.fastjson.JSONObject json = com.alibaba.fastjson.JSONObject.parseObject(URLDecoder.decode(row, "UTF-8"));
+					String dbRole=json.getString("DBRole");
+					if(DataType.IsNullOrEmpty(dbRole) == false){
+						switch(dbRole){
+							case "ShowAttrs":
+								logType = "字段显示权限";
+								break;
+							case "ShowMethod":
+								logType = "方法显示权限";
+								break;
+							case "FlowRptDBList":
+								logType = "流程报表数据权限";
+								break;
+							case "DBList":
+								logType = "数据列表数据权限";
+								break;
+							case "RecNew":
+								logType = "数据新建权限";
+								break;
+							case "RecDelete":
+								logType = "数据删除权限";
+								break;
+							case "SubmitCheck":
+								logType = "提交审核权限";
+								break;
+							case "RecSave":
+								logType = "数据保存权限";
+								break;
+							case "RecFiling":
+								logType = "数据归档权限";
+								break;
+							case "ImpExcel":
+								logType = "数据导入权限";
+								break;
+							case "ExpExcel":
+								logType = "数据导出权限";
+								break;
+							case "RecJuggle":
+								logType = "数据篡改权限";
+								break;
+							default: logType="权限管理";
+						}
+						logType+=sufStr;
+					}else{
+						logType="权限管理"+sufStr;
+					}
+				}else{
+					logType=en.getEnDesc()+sufStr;
+				}
+			}
 			WriteUserLog(log.toString(), logType);
+		}
 	}
 
 	public static void WriteUserLog(String msg) throws Exception {
@@ -469,15 +529,12 @@ public class Glo
 			ul.setDocs(msg);
 			ul.setRDT(DataType.getCurrentDateTime());
 			try {
-				if (SystemConfig.isBSsystem()) {
-					ul.setIP(getRequest().getRemoteAddr());
-					ul.Insert();
-				}
+				ul.Insert();
 			} catch (java.lang.Exception ignored) {}
 		});
 	}
 
-	public static void WriteDeleteLog(String msg){
+	public static void WriteDeleteLog(String msg,String logFlg){
 		RequestAttributes requestAttributes = RequestContextHolder.getRequestAttributes();
 		es.submit(() -> {
 			RequestContextHolder.setRequestAttributes(requestAttributes);
@@ -486,7 +543,7 @@ public class Glo
 			ul.setEmpNo(WebUser.getNo());
 			ul.setEmpName(WebUser.getName());
 
-			ul.setLogFlag("执行删除操作");
+			ul.setLogFlag(logFlg);
 			ul.setDocs(msg);
 			ul.setRDT(DataType.getCurrentDateTime());
 			try {

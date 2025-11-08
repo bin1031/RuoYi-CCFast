@@ -106,20 +106,10 @@ public class FrmEvents extends EntitiesMyPK
 				continue;
 			ht.put(key, ap.GetValStrByKey(key));
 		}
-//		if (ap.getHisHT().containsKey("OID") == false)
-//			ap.getHisHT().put("OID", en.getPKVal().toString());
-//
-//		if (ap.getHisHT().containsKey("WorkID") == false)
-//			ap.getHisHT().put("WorkID", en.getPKVal().toString());
-//
-//		if (DataType.IsNullOrEmpty(nev.getFlowNo()) == false && ap.getHisHT().containsKey("FlowNo") == false)
-//			ap.getHisHT().put("FlowNo", nev.getFlowNo());
-//
-//		if (nev.getNodeID() != 0 && ap.getHisHT().containsKey("NodeID") == false)
-//			ap.getHisHT().put("NodeID", String.valueOf(nev.getNodeID()));
-		// #endregion 处理参数.
-
-
+		if(ht.containsKey("FK_MapData")==false)
+			ht.put("FK_MapData",en.getClassID());
+		if(ht.containsKey("EventSource")==false)
+			ht.put("EventSource",nev.getEventNo());
 
 		// #region 节点事件.
 		if (nev.getNodeID() > 0)

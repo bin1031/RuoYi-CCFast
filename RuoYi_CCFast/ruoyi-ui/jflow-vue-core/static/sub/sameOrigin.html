@@ -9,29 +9,56 @@
     <h3>iframe sameOrigin</h3>
 </body>
 <script type="text/javascript">
+    // 修复：使用大写S的Save，与Vue代码保持一致
     window.Save = ({ action, msgType }) => {
-        console.log('action', action);
+        console.log('iframe Save方法被调用');
+        console.log('action:', action);
+        console.log('msgType:', msgType);
+        
+        let result = false;
         switch (action) {
             case 'Send':
                 result = Send();
                 break;
             case 'Delete':
-                result = Delete(e.data)
+                result = Delete();
                 break;
+            case 'Return':
+                result = Return();
+                break;
+            case 'Save':
+                result = SaveForm();
+                break;
+            default:
+                console.warn('未处理的action:', action);
+                result = true;
         }
-        return true;
+        return result;
     }
-    function Send() {
-        alert('Send');
-        return true;
-    }
+    
+    // 向后兼容，同时支持小写save
+    window.save = window.Save;
 
-    function Save() {
+    function SaveForm() {
+        console.log('执行保存操作');
         alert('Save');
         return true;
     }
 
+    function Return() {
+        console.log('执行退回操作');
+        alert('Return');
+        return true;
+    }
+
+    function Send() {
+        console.log('执行发送操作');
+        alert('Send');
+        return true;
+    }
+
     function Delete() {
+        console.log('执行删除操作');
         alert('Delete');
         return true;
     }

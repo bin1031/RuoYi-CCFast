@@ -1,7 +1,0 @@
-var p=(m,t,r)=>new Promise((a,n)=>{var o=s=>{try{u(r.next(s))}catch(d){n(d)}},i=s=>{try{u(r.throw(s))}catch(d){n(d)}},u=s=>s.done?a(s.value):Promise.resolve(s.value).then(o,i);u((r=r.apply(m,t)).next())});import{p as A,U as l,h as f,O as g}from"./entry/index-CAik1gEW-1761303463927.js";import{CondAttr as e}from"./Cond-D8BkgNY6.js";import"./vue-DTi-L95t.js";import"./antd-COCqnrzr.js";import"./Node-Dx3msk82.js";import"./EntityNodeID-DBMmI5e3.js";class B extends A{constructor(t){super("TS.WF.CondFrmString"),t&&(this.MyPK=t)}get HisUAC(){const t=new l;return t.IsDelete=!0,t.IsUpdate=!0,t.IsInsert=!1,t}get EnMap(){const t=new f("WF_Cond","表单条件");return t.AddMyPK(),t.AddTBString(e.FrmID,"","表单ID",!0,!0,0,200,20,!1),t.AddTBString(e.FrmName,"","表单名称",!0,!0,0,200,20,!1),t.AddTBString(e.FK_Attr,"","字段",!0,!0,0,200,20,!1),t.AddTBString(e.AttrKey,"","字段",!0,!0,0,200,20,!1),t.AddTBString(e.AttrName,"","字段名",!0,!0,0,200,20,!1),t.AddDDLStringEnum(e.FK_Operator,"=","操作符",`@dengyu=等于
-    @budengyu=不等于
-    @like=包含
-    @notlike=不包含
-    @in=在范围内
-    @notin=不在范围内
-    `,!0),t.AddTBString(e.OperatorValue,"","值",!0,!1,0,200,20,!0),t.AddTBAtParas(2e3),t.AddTBString(e.Note,"","备注",!1,!1,0,200,20,!1),this._enMap=t,this._enMap}beforeUpdateInsertAction(){const t=this.FrmName,r=this.FK_Attr,a=g.OperName(this.FK_Operator),n=this.OperatorValue,o=this.AttrName,i=`表单:[${t}]字段: [${r}${o}] [${a}] [${n}] `;return this.Note=i,Promise.resolve(!0)}beforeInsert(){return p(this,null,function*(){return Promise.resolve(!0)})}}export{B as CondFrmString};

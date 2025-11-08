@@ -423,7 +423,7 @@ public class WF_Admin_FoolFormDesigner extends bp.difference.handler.DirectoryPa
             try {
                 // 处理可能的工作流节点情况
                 if (frmID.startsWith("ND")) {
-                    String nodeStr = this.getFrmID().replace("ND", "");
+                    String nodeStr = frmID.replace("ND", "");
                     if (DataType.IsNumStr(nodeStr)) {
                         FrmNodeComponent fnc = new FrmNodeComponent(Integer.parseInt(nodeStr));
                         return fnc.ToDataTableField("WF_Node");

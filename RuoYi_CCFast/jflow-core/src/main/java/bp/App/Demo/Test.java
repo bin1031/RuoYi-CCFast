@@ -5,18 +5,40 @@ import bp.da.DataType;
 import bp.difference.SystemConfig;
 import bp.tools.DateUtils;
 import bp.tools.MD5Utill;
+import bp.tools.PinYinF4jUtils;
 
 import java.time.LocalDate;
 import java.time.LocalDateTime;
+import java.util.regex.Pattern;
 
 public class Test {
 
 
-    public static void main(String[] args) {
+    public static void main(String[] args) throws InterruptedException {
 //        md5log();
 //        encodeSign();
 //        fs();
-        date1();
+        date2();
+
+    }
+    //密码
+    public static void date2() throws InterruptedException {
+        long a=getTimeStamp();
+        System.out.println(a);
+        Thread.sleep(5000);
+        a=getTimeStamp();
+        System.out.println(a);
+        Thread.sleep(5000);
+        a=getTimeStamp();
+        System.out.println(a);
+
+    }
+    private static long getTimeStamp()
+    {
+        long timestamp = System.currentTimeMillis();
+        long seconds = timestamp / 1000;
+        System.out.println("时间戳：" + seconds);
+        return seconds;
     }
     public static void date1() {
         // 获取昨天的日期，然后组合成凌晨时间

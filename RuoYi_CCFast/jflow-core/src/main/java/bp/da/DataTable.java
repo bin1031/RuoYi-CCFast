@@ -198,8 +198,7 @@ public class DataTable implements Cloneable
 			try {
 				bl = dataRowCompute(filterString, currentRow);
 			} catch (Exception e) {
-				System.err.println("语法错误");
-				e.printStackTrace();
+				Log.DebugWriteError(e.getMessage());
 				continue;
 			}
 			if (bl) {
@@ -229,8 +228,7 @@ public class DataTable implements Cloneable
 				if(filterString.split("=").length>1)
 					bl = currentRow.getValue(filterString.split("=")[0].trim()).equals(filterString.split("=")[1].trim());
 			} catch (Exception e) {
-				System.err.println("语法错误");
-				e.printStackTrace();
+				Log.DebugWriteError(e.getMessage());
 				continue;
 			}
 			if (bl) {
@@ -354,8 +352,7 @@ public class DataTable implements Cloneable
 				}
 			}
 		} catch (Exception e) {
-			System.err.println("语法错误");
-			e.printStackTrace();
+			Log.DebugWriteError(e.getMessage());
 		}
 		return orResult;
 	}
@@ -393,8 +390,7 @@ public class DataTable implements Cloneable
 				try {
 					bl = dataRowCompute(string, currentRow);
 				} catch (Exception e) {
-					System.err.println("语法错误");
-					e.printStackTrace();
+					Log.DebugWriteError(e.getMessage());
 					continue;
 				}
 				if (bl) {
@@ -470,7 +466,7 @@ public class DataTable implements Cloneable
 			osw.close();
 
 		} catch (IOException e) {
-			e.printStackTrace();
+			Log.DebugWriteError(e.getMessage());
 		}
 	}
 	/**
@@ -587,7 +583,7 @@ public class DataTable implements Cloneable
 
 			return dt;
 		} catch (Exception e) {
-			e.printStackTrace();
+			Log.DebugWriteError(e.getMessage());
 		}
 		return null;
 	}

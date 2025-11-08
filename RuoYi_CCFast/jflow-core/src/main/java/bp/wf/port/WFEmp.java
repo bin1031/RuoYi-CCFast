@@ -4,6 +4,8 @@ import bp.en.*;
 import bp.en.Map;
 import bp.port.*;
 import bp.sys.CCBPMRunModel;
+import bp.difference.*;
+import javax.servlet.http.HttpServletRequest;
 import java.util.*;
 
 /** 
@@ -159,7 +161,13 @@ public class WFEmp extends EntityNoName
 			}
 			else
 			{
-				this.SetValByKey("No", bp.web.WebUser.getOrgNo() + "_" + userID);
+				// 避免循环依赖：直接从参数或数据库获取组织编号，不通过WebUser
+				String orgNo = getOrgNoFromContext(userID);
+				if (orgNo != null && !orgNo.isEmpty()) {
+					this.SetValByKey("No", orgNo + "_" + userID);
+				} else {
+					this.SetValByKey("No", userID);
+				}
 			}
 		}
 		else
@@ -267,6 +275,48 @@ public class WFEmp extends EntityNoName
 	}
 
 		///#endregion
+
+	/**
+	 * 获取用户组织编号（避免循环依赖）
+	 * @param userID 用户ID
+	 * @return 组织编号，如果无法获取则返回空字符串
+	 */
+	private static String getOrgNoFromContext(String userID) {
+		try {
+			// 1) 尝试从ThreadLocal获取
+			java.util.Map<String, String> ctx = bp.web.UserContextHolder.get();
+			if (ctx != null) {
+				String orgNo = ctx.get("OrgNo");
+				if (orgNo != null && !orgNo.isEmpty()) {
+					return orgNo;
+				}
+			}
+			
+			// 2) 尝试从当前HTTP请求获取
+			Object request = ContextHolderUtils.getRequest();
+			if (request != null) {
+				String orgNo = null;
+				if (request instanceof HttpServletRequest) {
+					HttpServletRequest httpReq = (HttpServletRequest) request;
+					orgNo = httpReq.getAttribute("OrgNo") != null ? String.valueOf(httpReq.getAttribute("OrgNo")) : null;
+				}
+				if (orgNo != null && !orgNo.isEmpty()) {
+					return orgNo;
+				}
+			}
+			
+			// 3) 直接从数据库查询（避免通过WebUser）
+			String sql = "SELECT OrgNo FROM Port_Emp WHERE No = ?";
+			bp.da.Paras paras = new bp.da.Paras();
+			paras.SQL = sql;
+			paras.Add(userID);
+			return bp.da.DBAccess.RunSQLReturnString(paras);
+			
+		} catch (Exception e) {
+			// 异常情况下返回空，避免循环依赖
+			return "";
+		}
+	}
 
 	public final void DoUp() throws Exception {
 		this.DoOrderUp("FK_Dept", this.getDeptNo(), "Idx");

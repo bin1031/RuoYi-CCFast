@@ -130,6 +130,11 @@ public class SQLApp {
 			sql = "select MyPK AS No,TaskID as Name, CASE ShenHeLeiXing WHEN '0' THEN '过程内审' WHEN '1' THEN '体系内审' WHEN '2' THEN '三方审核' WHEN '3' THEN '潜供方审核' WHEN '4' THEN '年度供方审核' WHEN '5' THEN '飞行检查' WHEN '6' THEN '体系审核' ELSE '未知类型' END as 审核类型,CustomerT as 客户,ProTypeT AS 产品型号,AuditOfficerT as 审核负责人,DTFrom as 开始时间 from QMS_Task";
 			return sql;
 		}
+		// 行动项页面获取管理评审
+		if (mark.startsWith("App_QmsGlps") == true) {
+			sql = "SELECT OID AS No,YeWuDanHao AS Name,NianDu as 年度,PingShenHuiYiShiJian as 评审时间,PingShenHuiYiDiDian as 评审地点,pe.Name as 申请人 FROM nd16rpt ,port_emp pe WHERE WFState = 3 and SQR=pe.No  ORDER BY RDT DESC";
+			return sql;
+		}
 		throw new Exception("err@没有判断的SQL标记:" + mark);
 	}
 

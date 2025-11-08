@@ -1626,11 +1626,11 @@ public class WF_CommTS extends bp.difference.handler.DirectoryPageBase
 	 @return
 	*/
 	public final String Entity_Delete() throws Exception {
-		bp.sys.base.Glo.WriteEntityLog("实体数据删除");
 		DBRoles dbRoles = new DBRoles();
 		dbRoles.Retrieve(DBRoleAttr.FrmID, this.getClassID(), DBRoleAttr.DBRole, "RecDelete", DBRoleAttr.IsEnable, 1);
 		if (dbRoles.size()>0 && CheckDBRole(dbRoles) == false)
 			return "err@您没有删除的权限";
+		bp.sys.base.Glo.WriteEntityLog("实体数据删除");
 		if (this.getPK().equals("No"))
 		{
 			TSEntityNoName en = new TSEntityNoName(this.getClassID());

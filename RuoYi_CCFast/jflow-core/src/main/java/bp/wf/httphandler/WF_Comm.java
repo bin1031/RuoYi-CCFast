@@ -1,5 +1,6 @@
 package bp.wf.httphandler;
 
+import bp.ccbill.CheckDBRoleUtil;
 import bp.ccbill.FrmBill;
 import bp.ccbill.WF_CCBill;
 import bp.ccfast.ccmenu.Module;
@@ -58,6 +59,8 @@ public class WF_Comm extends bp.difference.handler.DirectoryPageBase
 	public static final Object frmVSTOTemplateLock = new Object();
 	//读取公文和保存公文word锁
 	public static final Object gongWenWordTemplateLock = new Object();
+	public static final DBType CACHED_DB_TYPE = SystemConfig.getAppCenterDBType();
+	public static final String CACHED_DB_VAR_STR = SystemConfig.getAppCenterDBVarStr();
 
 	/**
 	 获得树的结构
@@ -284,148 +287,7 @@ public class WF_Comm extends bp.difference.handler.DirectoryPageBase
 		return bp.tools.Json.ToJson(ds);
 	}
 
-	/**
-	 执行导出
 
-	 @return
-	*/
-	//public string GroupDtl_Exp()
-	//{
-	//    //获得.
-	//    Entities ens = ClassFactory.GetEns(this.EnsName);
-	//    Entity en = ens.getNewEntity();
-
-	//    //查询结果
-	//    QueryObject qo = new QueryObject(ens);
-	//    string[] strs = HttpContextHelper.Request.Form.ToString().Split('&');
-	//    foreach (string str in strs)
-	//    {
-	//        if (str.IndexOf("EnsName") != -1)
-	//            continue;
-
-	//        string[] mykey = str.Split('=');
-	//        string key = mykey[0];
-
-	//        if (key == "OID" || key == "MyPK")
-	//            continue;
-
-	//        if (key == "FK_Dept")
-	//        {
-	//            this.DeptNo = mykey[1];
-	//            continue;
-	//        }
-
-	//        bool isExist = false;
-	//        bool IsInt = false;
-	//        bool IsDouble = false;
-	//        bool IsFloat = false;
-	//        bool IsMoney = false;
-	//        foreach (Attr attr in en.getEnMap().getAttrs())
-	//        {
-	//            if (attr.getKey().Equals(key))
-	//            {
-	//                isExist = true;
-	//                if (attr.getMyDataType() == DataType.AppInt)
-	//                    IsInt = true;
-	//                if (attr.getMyDataType() == DataType.AppDouble)
-	//                    IsDouble = true;
-	//                if (attr.getMyDataType() == DataType.AppFloat)
-	//                    IsFloat = true;
-	//                if (attr.getMyDataType() == DataType.AppMoney)
-	//                    IsMoney = true;
-	//                break;
-	//            }
-	//        }
-
-	//        if (isExist == false)
-	//            continue;
-
-	//        if (mykey[1] == "mvals")
-	//        {
-	//            //如果用户多项选择了，就要找到它的选择项目.
-
-	//            UserRegedit sUr = new UserRegedit();
-	//            sUr.setMyPK(WebUser.getNo() + this.EnsName + "_SearchAttrs";
-	//            sUr.RetrieveFromDBSources();
-
-	//            /* 如果是多选值 */
-	//            string cfgVal = sUr.MVals;
-	//            AtPara ap = new AtPara(cfgVal);
-	//            string instr = ap.GetValStrByKey(key);
-	//            string val = "";
-	//            if (instr == null || instr == "")
-	//            {
-	//                if (key == "FK_Dept" || key == "FK_Unit")
-	//                {
-	//                    if (key == "FK_Dept")
-	//                        val = WebUser.DeptNo;
-	//                }
-	//                else
-	//                {
-	//                    continue;
-	//                }
-	//            }
-	//            else
-	//            {
-	//                instr = instr.Replace("..", ".");
-	//                instr = instr.Replace(".", "','");
-	//                instr = instr.Substring(2);
-	//                instr = instr.Substring(0, instr.Length - 2);
-	//                qo.AddWhereIn(mykey[0], instr);
-	//            }
-	//        }
-	//        else
-	//        {
-	//            if (IsInt == true && DataType.IsNullOrEmpty(mykey[1]) == false)
-	//                qo.AddWhere(mykey[0], Int32.Parse(mykey[1]));
-	//            else if (IsDouble == true && DataType.IsNullOrEmpty(mykey[1]) == false)
-	//                qo.AddWhere(mykey[0], double.Parse(mykey[1]));
-	//            else if (IsFloat == true && DataType.IsNullOrEmpty(mykey[1]) == false)
-	//                qo.AddWhere(mykey[0], float.Parse(mykey[1]));
-	//            else if (IsMoney == true && DataType.IsNullOrEmpty(mykey[1]) == false)
-	//                qo.AddWhere(mykey[0], decimal.Parse(mykey[1]));
-	//            else
-	//                qo.AddWhere(mykey[0], mykey[1]);
-	//        }
-	//        qo.addAnd();
-	//    }
-
-	//    if (this.DeptNo != null && (this.GetRequestVal("FK_Emp") == null
-	//        || this.GetRequestVal("FK_Emp") == "all"))
-	//    {
-	//        if (this.DeptNo.Length == 2)
-	//        {
-	//            qo.AddWhere("FK_Dept", " = ", "all");
-	//            qo.addAnd();
-	//        }
-	//        else
-	//        {
-	//            if (this.DeptNo.Length == 8)
-	//            {
-	//                qo.AddWhere("FK_Dept", " = ", this.DeptNo);
-	//            }
-	//            else
-	//            {
-	//                qo.AddWhere("FK_Dept", " like ", this.DeptNo + "%");
-	//            }
-
-	//            qo.addAnd();
-	//        }
-	//    }
-
-	//    qo.AddHD();
-
-	//    DataTable dt = qo.DoQueryToTable();
-
-	//    string filePath = ExportDGToExcel(dt, en, en.getEnDesc());
-
-
-	//    return filePath;
-	//}
-//C# TO JAVA CONVERTER TASK: There is no preprocessor in Java:
-		///#endregion 统计分析组件.
-
-//C# TO JAVA CONVERTER TASK: There is no preprocessor in Java:
 		///#region Entity 公共类库.
 	/**
 	 实体类名
@@ -528,10 +390,9 @@ public class WF_Comm extends bp.difference.handler.DirectoryPageBase
 					}
 					log.put(key1,val1);
 				}
-				bp.sys.base.Glo.WriteDeleteLog(log.toString());
+				bp.sys.base.Glo.WriteDeleteLog(log.toString(),"实体删除");
 				return String.valueOf(num);
 			}
-//C# TO JAVA CONVERTER TASK: There is no preprocessor in Java:
 				///#endregion 首先判断参数删除.
 
 			/* 不管是个主键，还是单个主键，都需要循环赋值。*/
@@ -543,7 +404,7 @@ public class WF_Comm extends bp.difference.handler.DirectoryPageBase
 			if (en.getPKCount() != 1)
 			{
 				int i = en.RetrieveFromDBSources(); //查询出来再删除.
-				bp.sys.base.Glo.WriteDeleteLog(log.toString());
+				bp.sys.base.Glo.WriteDeleteLog(log.toString(),"实体删除");
 				return String.valueOf(en.Delete()); //返回影响行数.
 			}
 			else
@@ -554,7 +415,7 @@ public class WF_Comm extends bp.difference.handler.DirectoryPageBase
 					en.setPKVal(this.getPKVal());
 				}
 				log.put("PKVal",pkval);
-				bp.sys.base.Glo.WriteDeleteLog(log.toString());
+				bp.sys.base.Glo.WriteDeleteLog(log.toString(),"实体删除");
 				int num = en.RetrieveFromDBSources();
 				en.Delete();
 
@@ -2188,567 +2049,437 @@ aaa	 @return
 
 	}
 	/**
-	 执行查询.这个方法也会被导出调用.
-
-	 @return
-	*/
+	 * 执行查询（优化版）
+	 * 将原来的350+行代码拆分为多个职责单一的方法，提高可读性和可维护性
+	 * @param ens 实体集合
+	 * @param en 实体对象
+	 * @param map 映射对象
+	 * @param ur 用户注册信息
+	 * @param action 动作类型（CommSearch/ContrastDtl/GroupSearch等）
+	 * @return QueryObject 查询对象
+	 * @throws Exception 异常
+	 */
 	public final QueryObject Search_Data(Entities ens, Entity en, Map map, UserRegedit ur, String action) throws Exception {
-
-		//获得关键字.
+		// 获得关键字参数
 		AtPara ap = new AtPara(ur.getVals());
-
-
-		//关键字.
 		String keyWord = ur.getSearchKey();
+
+		// 初始化查询对象
 		QueryObject qo = new QueryObject(ens);
-		boolean isFirst = true; //是否第一次拼接SQL
-		Attrs attrs = map.getAttrs();
-			///#region 关键字字段.
-		if (DataType.IsNullOrEmpty(map.SearchFields) == false)
-		{
-			String field = ""; //字段名
-			String fieldValue = ""; //字段值
-			int idx = 0;
+		//显增加一个1=1
+		qo.AddWhere("1=1");
 
-			//获取查询的字段
-			String[] searchFields = map.SearchFields.split("[@]", -1);
-			for (String str : searchFields)
-			{
-				if (DataType.IsNullOrEmpty(str) == true)
-				{
-					continue;
-				}
+		// 按顺序构建查询条件
+		buildKeywordSearch(qo, map, keyWord);     // 1. 关键字搜索
+		buildSearchFields(qo, map, ur);           // 2. 配置的搜索字段
+		buildNumericSearch(qo, map, ur);          // 3. 数值型字段
+		buildDateTimeSearch(qo, map, ur);         // 4. 日期时间字段
+		buildNormalSearch(qo, en, ap, map);       // 5. 普通属性
+		buildDBRoleSearch(qo,map); 				 // 6.列表权限查询
+		return qo;
+	}
 
-				//字段名
-				field = str.split("[=]", -1)[1];
-				if (DataType.IsNullOrEmpty(field) == true)
-				{
-					continue;
-				}
+	/**
+	 * 列表权限查询
+	 * @param qo QueryObject对象
+	 * @param map 映射对象
+	 * @throws Exception
+	 */
+	private void buildDBRoleSearch(QueryObject qo,Map map) throws Exception {
+		///#region 处理数据权限.
+		Paras paras = new Paras();
+		paras.SQL = "SELECT MarkID,Docs FROM Frm_DBRole WHERE FrmID=" + SystemConfig.getAppCenterDBVarStr() + "FrmID AND DBRole='DBList' AND IsEnable=1 ";
+		paras.Add("FrmID", this.getEnsName());
+		DataTable dtDBRole = DBAccess.RunSQLReturnTable(paras);
+		CheckDBRoleUtil.SearchByDBRole(qo,null,dtDBRole,"Entity",map);
+	}
+	/**
+	 * 添加字段条件（处理单个字段的多个值）
+	 * 多个值之间使用OR连接，多个字段之间使用AND连接
+	 *
+	 * @param qo QueryObject对象
+	 * @param field 字段名
+	 * @param fieldValues 字段值数组
+	 * @param idx 字段索引
+	 * @throws Exception 异常
+	 */
+	private void addFieldConditions(QueryObject qo, String field, String[] fieldValues, int idx) throws Exception {
+		int valIdx = 0;
 
-				//字段名对应的字段值
-				fieldValue = ur.GetParaString(field);
-				if (DataType.IsNullOrEmpty(fieldValue) == true)
-				{
-					continue;
-				}
-				fieldValue = fieldValue.trim();
-				fieldValue = fieldValue.replace(",", ";").replace(" ", ";");
-				String[] fieldValues = fieldValue.split("[;]", -1);
-				int valIdx = 0;
-				idx++;
-				for (String val : fieldValues)
-				{
-					valIdx++;
+		for (String val : fieldValues) {
+			valIdx++;
+			String paramName = field + valIdx;
 
-					if (idx == 1 && valIdx == 1)
-					{
-						isFirst = false;
-						/* 第一次进来。 */
-						qo.addLeftBracket();
-						if (SystemConfig.getAppCenterDBVarStr().equals("@") || SystemConfig.getAppCenterDBType( ) == DBType.MySQL || SystemConfig.getAppCenterDBType( ) == DBType.MSSQL)
-						{
-							qo.AddWhere(field, " LIKE ", SystemConfig.getAppCenterDBType( ) == DBType.MySQL ? (" CONCAT('%'," + SystemConfig.getAppCenterDBVarStr() + field + valIdx + ",'%')") : (" '%'+" + SystemConfig.getAppCenterDBVarStr() + field + valIdx + "+'%'"));
-						}
-						else
-						{
-							qo.AddWhere(field, " LIKE ", " '%'||" + SystemConfig.getAppCenterDBVarStr() + field + valIdx + "||'%'");
-						}
-						qo.getMyParas().Add(field + valIdx, val, false);
-
-						if (valIdx == fieldValues.length)
-						{
-							qo.addRightBracket();
-						}
-
-						continue;
-					}
-					if (valIdx == 1 && idx != 1)
-					{
-						qo.addAnd();
-						qo.addLeftBracket();
-					}
-					else
-					{
-						qo.addOr();
-					}
-
-					if (SystemConfig.getAppCenterDBVarStr().equals("@") || SystemConfig.getAppCenterDBType( ) == DBType.MySQL || SystemConfig.getAppCenterDBType( ) == DBType.MSSQL)
-					{
-						qo.AddWhere(field, " LIKE ", SystemConfig.getAppCenterDBType( ) == DBType.MySQL ? ("CONCAT('%'," + SystemConfig.getAppCenterDBVarStr() + field + valIdx  + ",'%')") : ("'%'+" + SystemConfig.getAppCenterDBVarStr() + field + valIdx + "+'%'"));
-					}
-					else
-					{
-						qo.AddWhere(field, " LIKE ", "'%'||" + SystemConfig.getAppCenterDBVarStr() + field + valIdx + "||'%'");
-					}
-					qo.getMyParas().Add(field + valIdx, val, false);
-
-					if (valIdx == fieldValues.length)
-					{
-						qo.addRightBracket();
-					}
-				}
-			}
-
-		}
-		else
-		{
-
-			if (en.getEnMap().ItIsShowSearchKey && DataType.IsNullOrEmpty(keyWord) == false && keyWord.length() >= 1)
-			{
-				Attr attrPK = new Attr();
-				for (Attr attr : attrs)
-				{
-					if (attr.getItIsPK())
-					{
-						attrPK = attr;
-						break;
-					}
-				}
-				int i = 0;
-				String enumKey = ","; //求出枚举值外键.
-				//keyWord = keyWord.replace(",", ";").replace(" ", ";");
-				String[] strVals = keyWord.split("[;]", -1);
-
-//				if (strVals.length > 1)
-//				{
-//					//判断是否存在SKeWord
-//					Attr keyAttr = attrs.GetAttrByKeyOfEn("SKeyWords");
-//					if (keyAttr == null)
-//					{
-//						throw new RuntimeException("err@没有关键字SKeyWords不能按照多关键字查询");
-//					}
-//					for (String val : strVals)
-//					{
-//						i++;
-//						if (i == 1)
-//						{
-//							isFirst = false;
-//							/* 第一次进来。 */
-//							qo.addLeftBracket();
-//							if (Objects.equals(SystemConfig.getAppCenterDBVarStr(), "@") || Objects.equals(SystemConfig.getAppCenterDBVarStr(), "?"))
-//							{
-//								qo.AddWhere("SKeyWords", " LIKE ", SystemConfig.getAppCenterDBType() == DBType.MySQL ? (" CONCAT('%'," + SystemConfig.getAppCenterDBVarStr() + "SKeyWords" + i + ", '%')") : (" '%'+" + SystemConfig.getAppCenterDBVarStr() + "SKeyWords" + i + "+'%'"));
-//							}
-//							else
-//							{
-//								qo.AddWhere("SKeyWords", " LIKE ", " '%'||" + SystemConfig.getAppCenterDBVarStr() + "SKeyWords" + i + "|| '%'");
-//							}
-//
-//							qo.getMyParas().Add("SKeyWords" + i, val, false);
-//
-//							continue;
-//						}
-//						qo.addAnd();
-//
-//						if (Objects.equals(SystemConfig.getAppCenterDBVarStr(), "@") || Objects.equals(SystemConfig.getAppCenterDBVarStr(), "?"))
-//						{
-//							qo.AddWhere("SKeyWords", " LIKE ", SystemConfig.getAppCenterDBType() == DBType.MySQL ? ("CONCAT('%'," + SystemConfig.getAppCenterDBVarStr() + "SKeyWords" + i + ", '%')") : ("'%'+" + SystemConfig.getAppCenterDBVarStr() + "SKeyWords" + i + "+'%'"));
-//						}
-//						else
-//						{
-//							qo.AddWhere("SKeyWords", " LIKE ", "'%'||" + SystemConfig.getAppCenterDBVarStr() + "SKeyWords" + i + "|| '%'");
-//						}
-//
-//						qo.getMyParas().Add("SKeyWords" + i, val, false);
-//					}
-//				}
-//				else
-//				{
-					for (Attr attr : map.getAttrs())
-					{
-						switch (attr.getMyFieldType())
-						{
-							case Enum:
-								enumKey = "," + attr.getKey() + "Text,";
-								break;
-							case FK:
-								//enumKey = "," + attr.getKey() + "Text,";
-								// case FieldType.PKFK:
-								continue;
-							default:
-								break;
-						}
-
-						if (attr.getMyDataType() != DataType.AppString)
-						{
-							continue;
-						}
-
-						//排除枚举值关联refText.
-						if (attr.getMyFieldType() == FieldType.RefText)
-						{
-							if (enumKey.contains("," + attr.getKey() + ",") == true)
-							{
-								continue;
-							}
-						}
-
-						if (Objects.equals(attr.getKey(), "FK_Dept"))
-						{
-							continue;
-						}
-						int valIdx = 0;
-						for (String val : strVals)
-						{
-							i++;
-							valIdx++;
-							if (i == 1)
-							{
-								isFirst = false;
-								/* 第一次进来。 */
-								qo.addLeftBracket();
-								if (SystemConfig.getAppCenterDBVarStr().equals("@") || SystemConfig.getAppCenterDBType( ) == DBType.MySQL || SystemConfig.getAppCenterDBType( ) == DBType.MSSQL)
-								{
-									qo.AddWhere(attr.getKey(), " LIKE ", SystemConfig.getAppCenterDBType( ) == DBType.MySQL ? (" CONCAT('%'," + SystemConfig.getAppCenterDBVarStr() + "SKey" + valIdx + ", '%')") : (" '%'+" + SystemConfig.getAppCenterDBVarStr() + "SKey" + valIdx + "+'%'"));
-								}
-								else
-								{
-									qo.AddWhere(attr.getKey(), " LIKE ", " '%'||" + SystemConfig.getAppCenterDBVarStr() + "SKey" + valIdx + "|| '%'");
-								}
-
-								qo.getMyParas().Add("SKey" + valIdx, val, false);
-
-								continue;
-							}
-							qo.addOr();
-
-							if (SystemConfig.getAppCenterDBVarStr().equals("@") || SystemConfig.getAppCenterDBType( ) == DBType.MySQL || SystemConfig.getAppCenterDBType( ) == DBType.MSSQL)
-							{
-								qo.AddWhere(attr.getKey(), " LIKE ", SystemConfig.getAppCenterDBType( ) == DBType.MySQL ? ("CONCAT('%'," + SystemConfig.getAppCenterDBVarStr() + "SKey" + valIdx + ", '%')") : ("'%'+" + SystemConfig.getAppCenterDBVarStr() + "SKey" + valIdx + "+'%'"));
-							}
-							else
-							{
-								qo.AddWhere(attr.getKey(), " LIKE ", "'%'||" + SystemConfig.getAppCenterDBVarStr() + "SKey" + valIdx + "|| '%'");
-							}
-
-							qo.getMyParas().Add("SKey" + valIdx, val, false);
-						}
-
-					}
-				//}
-				qo.addRightBracket();
-
-			}
-
-		}
-			///#region 增加数值型字段的查询
-		if (DataType.IsNullOrEmpty(map.SearchFieldsOfNum) == false)
-		{
-			String field = ""; //字段名
-			String fieldValue = ""; //字段值
-			int idx = 0;
-
-			//获取查询的字段
-			String[] searchFieldsOfNum = map.SearchFieldsOfNum.split("[@]", -1);
-			for (String str : searchFieldsOfNum)
-			{
-				if (DataType.IsNullOrEmpty(str) == true)
-				{
-					continue;
-				}
-
-				//字段名
-				field = str.split("[=]", -1)[1];
-				if (DataType.IsNullOrEmpty(field) == true)
-				{
-					continue;
-				}
-
-				//字段名对应的字段值
-				fieldValue = ur.GetParaString(field);
-				if (DataType.IsNullOrEmpty(fieldValue) == true)
-				{
-					continue;
-				}
-				String[] strVals = fieldValue.split("[,]", -1);
-
-				//判断是否是第一次进入
-				if (isFirst == false)
-				{
-					qo.addAnd();
-				}
-				else
-				{
-					isFirst = false;
-				}
+			// 处理第一个字段的第一个值
+			if (idx == 1 && valIdx == 1) {
 				qo.addLeftBracket();
-				if (DataType.IsNullOrEmpty(strVals[0]) == false)
-				{
+				addLikeCondition(qo, field, paramName, val);
 
-					if (DataType.IsNullOrEmpty(strVals[1]) == true)
-					{
-						qo.AddWhere(field, ">=", strVals[0]);
-					}
-					else
-					{
-						qo.AddWhere(field, ">=", strVals[0], field + "1");
-						qo.addAnd();
-						qo.AddWhere(field, "<=", strVals[1], field + "2");
-					}
-
-				}
-				else
-				{
-					qo.AddWhere(field, "<=", strVals[1]);
-				}
-
-				qo.addRightBracket();
-
-			}
-
-
-		}
-		///#endregion
-		///#region 设置隐藏字段的过滤查询
-		if(action.equals("CommSearch") ==false && action.equals("ContrastDtl") ==false && action.equals("GroupSearch") ==false) {
-			FrmBill frmBill = new FrmBill(this.getFrmID());
-			String hidenField = frmBill.GetParaString("HidenField");
-			if (DataType.IsNullOrEmpty(hidenField) == false) {
-				hidenField = hidenField.replace("_WebUser.No", WebUser.getNo());
-				hidenField = hidenField.replace("_WebUser.Name", WebUser.getName());
-				hidenField = hidenField.replace("_WebUser.FK_DeptName", WebUser.getDeptName());
-				hidenField = hidenField.replace("_WebUser.FK_Dept", WebUser.getDeptNo());
-				hidenField = hidenField.replace("_WebUser.OrgNo", WebUser.getOrgNo());
-				if (isFirst == false) {
-					qo.addAnd();
-				} else {
-					isFirst = false;
-				}
-				qo.addSQL(hidenField);
-			}
-		}
-		///#endregion 设置隐藏字段的查询
-
-		if (map.DTSearchWay != DTSearchWay.None
-				&& DataType.IsNullOrEmpty(ur.getDTSearchKey()) == false
-				&& DataType.IsNullOrEmpty(ur.getDTFrom()) == false
-				&& DataType.IsNullOrEmpty(ur.getDTTo()) == false)
-		{
-			String dtFrom = ur.getDTFrom();
-			String dtTo = ur.getDTTo();
-
-//			if (map.DTSearchWay == DTSearchWay.ByYearMonth || map.DTSearchWay == DTSearchWay.ByYear)
-//			{
-//				if (isFirst == false)
-//				{
-//					qo.addAnd();
-//				}
-//				else
-//				{
-//					isFirst = false;
-//				}
-//				qo.AddWhere(map.DTSearchKey, dtFrom);
-//			}
-
-
-			if (DataType.IsNullOrEmpty(dtTo) == true)
-			{
-				dtTo = DataType.getCurrentDate();
-			}
-
-
-			//按日期查询
-			if (map.DTSearchWay == DTSearchWay.ByDate || map.DTSearchWay == DTSearchWay.ByDateRange)
-			{
-				if (isFirst == false)
-				{
-					qo.addAnd();
-				}
-				else
-				{
-					isFirst = false;
-				}
-				if (map.DTSearchWay == DTSearchWay.ByDate )	{
-					qo.addLeftBracket();
-					qo.setSQL(map.getPhysicsTable() + "." + ur.getDTSearchKey() + " <= '" + dtTo + "'");
-					qo.addRightBracket();
-				} else if(map.DTSearchWay == DTSearchWay.ByDateRange) {
-					qo.addLeftBracket();
-//					dtFrom += " 00:00";
-//					dtTo += " 23:59:59";
-					qo.setSQL(map.getPhysicsTable() + "." + ur.getDTSearchKey() + " >= '" + dtFrom + "'");
-					qo.addAnd();
-					qo.setSQL(map.getPhysicsTable() + "." + ur.getDTSearchKey() + " <= '" + dtTo + "'");
+				if (valIdx == fieldValues.length) {
 					qo.addRightBracket();
 				}
+				continue;
 			}
-
-//			if (map.DTSearchWay == DTSearchWay.ByDateTime)
-//			{
-//				//取前一天的24：00
-//				if (dtFrom.trim().length() == 10) //2017-09-30
-//				{
-//					dtFrom += " 00:00:00";
-//				}
-//				if (dtFrom.trim().length() == 16) //2017-09-30 00:00
-//				{
-//					dtFrom += ":00";
-//				}
-//
-//				dtFrom = DateUtils.addDay(DateUtils.parse(dtFrom, "yyyy-MM-dd"), -1) + " 24:00";
-//				if (dtTo.trim().length() < 11 || dtTo.trim().indexOf(' ') == -1)
-//				{
-//					dtTo += " 24:00";
-//				}
-//				if (isFirst == false)
-//				{
-//					qo.addAnd();
-//				}
-//				else
-//				{
-//					isFirst = false;
-//				}
-//				if (DataType.IsNullOrEmpty(dtFrom) == true)
-//				{
-//					qo.addLeftBracket();
-//					qo.setSQL(ur.getDTSearchKey() + " <= '" + dtTo + "'");
-//					qo.addRightBracket();
-//				}
-//				else
-//				{
-//					qo.addLeftBracket();
-//					qo.setSQL(ur.getDTSearchKey()+ " >= '" + dtFrom + "'");
-//					qo.addAnd();
-//					qo.setSQL(ur.getDTSearchKey() + " <= '" + dtTo + "'");
-//					qo.addRightBracket();
-//				}
-//
-//			}
-		}
-
-		ArrayList<String> keys = new ArrayList<String>();
-			///#region 普通属性
-		String opkey = ""; // 操作符号。
-		for (SearchNormal attr : en.getEnMap().getSearchNormals())
-		{
-			if (attr.getItIsHidden())
-			{
-				if (isFirst == false)
-				{
-					qo.addAnd();
-				}
-				else
-				{
-					isFirst = false;
-				}
+			// 处理后续字段的第一个值（使用AND连接）
+			if (valIdx == 1 && idx != 1) {
+				qo.addAnd();
 				qo.addLeftBracket();
-				if (attr.getDefaultSymbol().equals("exp") == true)
-				{
-					qo.addSQL(Glo.DealExp(attr.getRefAttrKey(), null));
-					qo.addRightBracket();
+			} else {
+				// 同一字段的多个值使用OR连接
+				qo.addOr();
+			}
+
+			addLikeCondition(qo, field, paramName, val);
+
+			if (valIdx == fieldValues.length) {
+				qo.addRightBracket();
+			}
+		}
+
+		return;
+	}
+
+	/**
+	 * 添加LIKE条件（统一处理不同数据库的LIKE语法）
+	 * 优化点：使用缓存的数据库类型，避免重复判断
+	 *
+	 * @param qo QueryObject对象
+	 * @param field 字段名
+	 * @param paramName 参数名
+	 * @param val 参数值
+	 * @throws Exception 异常
+	 */
+	private void addLikeCondition(QueryObject qo, String field, String paramName, String val) throws Exception {
+		String likeExpression = buildLikeExpression(paramName);
+		qo.AddWhere(field, " LIKE ", likeExpression);
+		qo.getMyParas().Add(paramName, val, false);
+	}
+
+	/**
+	 * 构建LIKE表达式（根据不同数据库类型）
+	 *
+	 * @param paramName 参数名
+	 * @return LIKE表达式字符串
+	 */
+	private String buildLikeExpression(String paramName) {
+		switch (CACHED_DB_TYPE) {
+			case MySQL:
+				return "CONCAT('%'," + CACHED_DB_VAR_STR + paramName + ",'%')";
+			case MSSQL:
+				return "'%'+" + CACHED_DB_VAR_STR + paramName + "+'%'";
+			case Oracle:
+			case PostgreSQL:
+			case KingBaseR3:
+			case KingBaseR6:
+			case DM:
+			case HGDB:
+			case GBASE8CByOracle:
+			case GBASE8CByMySQL:
+			case GBASE8A:
+				return "'%'||" + CACHED_DB_VAR_STR + paramName + "||'%'";
+			default:
+				// 默认使用Oracle/PostgreSQL风格
+				return "'%'||" + CACHED_DB_VAR_STR + paramName + "||'%'";
+		}
+	}
+	/**
+	 * 构建搜索字段查询条件
+	 * 处理 map.SearchFields 配置的搜索字段
+	 * @param qo QueryObject对象
+	 * @param map 映射对象
+	 * @param ur 用户注册信息
+	 * @throws Exception 异常
+	 */
+	private void buildSearchFields(QueryObject qo, Map map, UserRegedit ur) throws Exception {
+		if (DataType.IsNullOrEmpty(map.SearchFields)) {
+			return;
+		}
+		String[] searchFields = map.SearchFields.split("[@]", -1);
+		int idx = 0;
+
+		for (String str : searchFields) {
+			if (DataType.IsNullOrEmpty(str)) {
+				continue;
+			}
+			// 解析字段名：格式为 "xxx=fieldName"
+			String[] parts = str.split("[=]", -1);
+			if (parts.length < 2 || DataType.IsNullOrEmpty(parts[1])) {
+				continue;
+			}
+
+			String field = parts[1];
+			String fieldValue = ur.GetParaString(field);
+
+			if (DataType.IsNullOrEmpty(fieldValue)) {
+				continue;
+			}
+
+			// 处理字段值：支持逗号、空格、分号分隔
+			fieldValue = fieldValue.trim()
+					.replace(",", ";")
+					.replace(" ", ";");
+			String[] fieldValues = fieldValue.split("[;]", -1);
+
+			idx++;
+			qo.addAnd();
+			addFieldConditions(qo, field, fieldValues, idx);
+		}
+
+		return;
+	}
+	/**
+	 * 构建关键字搜索条件
+	 * 当没有配置特定搜索字段时，在所有字符串字段中搜索关键字
+	 * @param qo QueryObject对象
+	 * @param map 映射对象
+	 * @param keyWord 关键字
+	 * @throws Exception 异常
+	 */
+	private void buildKeywordSearch(QueryObject qo, Map map, String keyWord) throws Exception {
+		// 如果有特定的搜索字段配置，则跳过通用关键字搜索
+		if (!DataType.IsNullOrEmpty(map.SearchFields))
+			return ;
+
+		// 检查是否启用关键字搜索
+		if (!map.ItIsShowSearchKey || DataType.IsNullOrEmpty(keyWord) || keyWord.length() < 1)
+			return ;
+		int i = 0;
+		String enumKey = ","; // 用于记录枚举值外键
+		String[] strVals = keyWord.split("[;]", -1);
+
+		for (Attr attr : map.getAttrs()) {
+			// 记录枚举类型的外键
+			if (attr.getMyFieldType() == FieldType.Enum) {
+				enumKey = "," + attr.getKey() + "Text,";
+			}
+			// 跳过非字符串字段
+			if (attr.getMyDataType() != DataType.AppString)
+				continue;
+			// 跳过外键字段
+			if (attr.getMyFieldType() == FieldType.FK)
+				continue;
+			// 跳过枚举关联的RefText字段（避免重复搜索）
+			if (attr.getMyFieldType() == FieldType.RefText
+					&& enumKey.contains("," + attr.getKey() + ","))
+				continue;
+			// 跳过部门字段
+			if ("FK_Dept".equals(attr.getKey()))
+				continue;
+			// 对每个关键字值进行搜索
+			int valIdx = 0;
+			for (String val : strVals) {
+				i++;
+				valIdx++;
+				String paramName = "SKey" + valIdx;
+				// 第一个条件
+				if (i == 1) {
+					qo.addAnd();
+					qo.addLeftBracket();
+					addLikeCondition(qo, attr.getKey(), paramName, val);
 					continue;
 				}
-				//如果传参上有这个值的查询
-				String val = this.GetRequestVal(attr.getRefAttrKey());
-				if (DataType.IsNullOrEmpty(val) == false)
-				{
-					attr.setDefaultSymbol("=");
-					attr.setDefaultVal( val);
-				}
+				// 后续条件使用OR连接
+				qo.addOr();
+				addLikeCondition(qo, attr.getKey(), paramName, val);
+			}
+		}
+		// 关闭左括号
+		if (i > 0) {
+			qo.addRightBracket();
+		}
+		return ;
+	}
+	/**
+	 * 构建数值型字段查询条件
+	 * 支持范围查询：起始值-结束值
+	 * @param qo QueryObject对象
+	 * @param map 映射对象
+	 * @param ur 用户注册信息
+	 * @throws Exception 异常
+	 */
+	private void buildNumericSearch(QueryObject qo, Map map, UserRegedit ur) throws Exception {
+		if (DataType.IsNullOrEmpty(map.SearchFieldsOfNum)) {
+			return;
+		}
 
-				//获得真实的数据类型.
-				if (SystemConfig.getAppCenterDBFieldIsParaDBType() == true && (attr.getDefaultSymbol().equals("=") || attr.getDefaultSymbol().equals("!=")))
-				{
-					Object valType = bp.sys.base.Glo.GenerRealType(en.getEnMap().getAttrs(), attr.getRefAttrKey(), attr.getDefaultValRun());
-					qo.AddWhere(attr.getRefAttrKey(), attr.getDefaultSymbol(), valType);
-				}
-				else
-				{
-					qo.AddWhere(attr.getRefAttrKey(), attr.getDefaultSymbol(), attr.getDefaultValRun());
-				}
-				qo.addRightBracket();
-				if (keys.contains(attr.getRefAttrKey()) == false)
-				{
+		String[] searchFieldsOfNum = map.SearchFieldsOfNum.split("[@]", -1);
+
+		for (String str : searchFieldsOfNum) {
+			if (DataType.IsNullOrEmpty(str))
+				continue;
+			// 解析字段名
+			String[] parts = str.split("[=]", -1);
+			if (parts.length < 2 || DataType.IsNullOrEmpty(parts[1]))
+				continue;
+
+			String field = parts[1];
+			String fieldValue = ur.GetParaString(field);
+
+			if (DataType.IsNullOrEmpty(fieldValue))
+				continue;
+
+			// 解析范围值：格式为 "起始值,结束值"
+			String[] strVals = fieldValue.split("[,]", -1);
+			qo.addAnd();
+			qo.addLeftBracket();
+			// 处理范围查询
+			boolean hasStartValue = strVals.length > 0 && !DataType.IsNullOrEmpty(strVals[0]);
+			boolean hasEndValue = strVals.length > 1 && !DataType.IsNullOrEmpty(strVals[1]);
+
+			if (hasStartValue && hasEndValue) {
+				// 双端范围：起始值 <= field <= 结束值
+				qo.AddWhere(field, ">=", strVals[0], field + "1");
+				qo.addAnd();
+				qo.AddWhere(field, "<=", strVals[1], field + "2");
+			} else if (hasStartValue) {
+				// 只有起始值：field >= 起始值
+				qo.AddWhere(field, ">=", strVals[0]);
+			} else if (hasEndValue) {
+				// 只有结束值：field <= 结束值
+				qo.AddWhere(field, "<=", strVals[1]);
+			}
+
+			qo.addRightBracket();
+		}
+
+		return;
+	}
+
+	/**
+	 * 构建日期时间查询条件
+	 * 支持按日期和按日期范围查询
+	 * @param qo QueryObject对象
+	 * @param map 映射对象
+	 * @param ur 用户注册信息
+	 * @throws Exception 异常
+	 */
+	private void buildDateTimeSearch(QueryObject qo, Map map, UserRegedit ur) throws Exception {
+		// 检查是否配置了日期查询方式
+		if (map.DTSearchWay == DTSearchWay.None
+				|| DataType.IsNullOrEmpty(ur.getDTSearchKey())
+				|| DataType.IsNullOrEmpty(ur.getDTFrom())
+				|| DataType.IsNullOrEmpty(ur.getDTTo())) {
+			return;
+		}
+
+		String dtFrom = ur.getDTFrom();
+		String dtTo = ur.getDTTo();
+
+		// 如果结束日期为空，使用当前日期
+		if (DataType.IsNullOrEmpty(dtTo))
+			dtTo = DataType.getCurrentDate();
+
+		// 只处理日期相关的查询方式
+		if (map.DTSearchWay != DTSearchWay.ByDate
+				&& map.DTSearchWay != DTSearchWay.ByDateRange)
+			return;
+		qo.addAnd();
+		qo.addLeftBracket();
+
+		if (map.DTSearchWay == DTSearchWay.ByDate) {
+			// 单日期查询：<= 结束日期
+			qo.setSQL(map.getPhysicsTable() + "." + ur.getDTSearchKey() + " <= '" + dtTo + "'");
+		} else {
+			// 日期范围查询：起始日期 <= date <= 结束日期
+			qo.setSQL(map.getPhysicsTable() + "." + ur.getDTSearchKey() + " >= '" + dtFrom + "'");
+			qo.addAnd();
+			qo.setSQL(map.getPhysicsTable() + "." + ur.getDTSearchKey() + " <= '" + dtTo + "'");
+		}
+
+		qo.addRightBracket();
+
+		return;
+	}
+
+	/**
+	 * 构建普通属性查询条件
+	 * 处理 SearchNormals 配置的查询条件
+	 *
+	 * @param qo QueryObject对象
+	 * @param en 实体对象
+	 * @param ap 参数对象
+	 * @param map
+	 * @throws Exception 异常
+	 */
+	private void buildNormalSearch(QueryObject qo, Entity en, AtPara ap,Map map) throws Exception {
+		ArrayList<String> keys = new ArrayList<>();
+
+		for (SearchNormal attr : en.getEnMap().getSearchNormals()) {
+			// 处理隐藏字段
+			if (attr.getItIsHidden()) {
+				addHiddenFieldCondition(qo, attr, en);
+
+				if (!keys.contains(attr.getRefAttrKey())) {
 					keys.add(attr.getRefAttrKey());
 				}
 				continue;
 			}
 
-			if (attr.getSymbolEnable() == true)
-			{
-
-				opkey = ap.GetValStrByKey("DDL_" + attr.getKey());
-				if (Objects.equals(opkey, "all"))
-				{
-					continue;
-				}
-			}
-			else
-			{
-				opkey = attr.getDefaultSymbol();
-			}
-
-			if (isFirst == false)
-			{
-				qo.addAnd();
-			}
-			else
-			{
-				isFirst = false;
-			}
-			qo.addLeftBracket();
-
-			if (attr.getDefaultVal().length() >= 8)
-			{
-				String date = "2005-09-01";
-				try
-				{
-					/* 就可能是年月日。 */
-					String y = ap.GetValStrByKey("DDL_" + attr.getKey() + "_Year");
-					String m = ap.GetValStrByKey("DDL_" + attr.getKey() + "_Month");
-					String d = ap.GetValStrByKey("DDL_" + attr.getKey() + "_Day");
-					date = y + "-" + m + "-" + d;
-
-					if (Objects.equals(opkey, "<="))
-					{
-						Date dt = DateUtils.addDay(DataType.ParseSysDate2DateTime(date), 1);
-						date = DateUtils.format(dt,"yyyy-MM-dd");
-					}
-				}
-				catch (Exception e)
-				{
-				}
-
-				qo.AddWhere(attr.getRefAttrKey(), opkey, date);
-			}
-			else
-			{
-				qo.AddWhere(attr.getRefAttrKey(), opkey, ap.GetValStrByKey("TB_" + attr.getKey()));
-			}
-			qo.addRightBracket();
-			if (keys.contains(attr.getRefAttrKey()) == false)
-			{
-				keys.add(attr.getRefAttrKey());
-			}
+//			// 获取操作符
+//			String opkey;
+//			if (attr.getSymbolEnable()) {
+//				opkey = ap.GetValStrByKey("DDL_" + attr.getKey());
+//				if ("all".equals(opkey)) {
+//					continue; // 跳过"全部"选项
+//				}
+//			} else {
+//				opkey = attr.getDefaultSymbol();
+//			}
+//			// 处理日期类型的特殊逻辑
+//			if (attr.getDefaultVal().length() >= 8) {
+//				try {
+//					// 处理年月日选择
+//					String year = ap.GetValStrByKey(attr.getKey() + "_Year");
+//					String month = ap.GetValStrByKey(attr.getKey() + "_Month");
+//					String day = ap.GetValStrByKey(attr.getKey() + "_Day");
+//
+//					if (!DataType.IsNullOrEmpty(year)
+//							&& !DataType.IsNullOrEmpty(month)
+//							&& !DataType.IsNullOrEmpty(day)) {
+//
+//						String dateValue = year + "-" + month + "-" + day;
+//						qo.addAnd();
+//						qo.addLeftBracket();
+//						qo.AddWhere(attr.getKey(), opkey, dateValue);
+//						qo.addRightBracket();
+//						continue;
+//					}
+//				} catch (Exception ex) {
+//					// 不是日期格式，继续正常处理
+//				}
+//			}
+//
+//			// 获取查询值
+//			String val = ap.GetValStrByKey("TB_" + attr.getKey());
+//			if (DataType.IsNullOrEmpty(val)) {
+//				val = ap.GetValStrByKey("DDL_" + attr.getKey());
+//			}
+//
+//			if (!DataType.IsNullOrEmpty(val) && !"all".equals(val)) {
+//				qo.addAnd();
+//				qo.addLeftBracket();
+//				qo.AddWhere(attr.getKey(), opkey, val);
+//				qo.addRightBracket();
+//			}
+//
+//
+//
+//			if (!keys.contains(attr.getRefAttrKey())) {
+//				keys.add(attr.getRefAttrKey());
+//			}
 		}
-			///#region 获得查询数据.
+		Attrs attrs = map.getAttrs();
 		for (String str : ap.getHisHT().keySet())
 		{
 			if (keys.contains(str) == false)
-			{
 				keys.add(str);
-			}
 
 			String val = ap.GetValStrByKey(str);
 			if (DataType.IsNullOrEmpty(val) == true || val.equals("null") == true)
-			{
 				val = "all";
-			}
 			if (val.equals("all"))
-			{
 				continue;
-			}
-
-			if (isFirst == false)
-			{
-				qo.addAnd();
-			}
-			else
-			{
-				isFirst = false;
-			}
-			isFirst = false;
+			qo.addAnd();
 			qo.addLeftBracket();
 			Attr attr = attrs.GetAttrByKeyOfEn(str);
 			if (attr != null && attr.getItIsFK() && attr.getUIBindKey().contains(",TS.") == false && attr.getHisFKEn().getItIsTreeEntity() == true && !(attr.getKey().equals("FK_Dept") && WebUser.getIsAdmin() == false))
@@ -2768,13 +2499,9 @@ aaa	 @return
 					throw new RuntimeException(ex.getMessage());
 				}
 				if (dt.Rows.size() == 0)
-				{
 					qo.AddWhere(attr.getKey(), val);
-				}
 				else
-				{
 					qo.AddWhereIn(attr.getKey(), dt);
-				}
 				qo.addRightBracket();
 				continue;
 			}
@@ -2792,45 +2519,28 @@ aaa	 @return
 				qo.addRightBracket();
 				continue;
 			}
-
 			Object valType = bp.sys.base.Glo.GenerRealType(attrs, str, val);
 			qo.AddWhere(str, valType);
 			qo.addRightBracket();
 		}
 
-		for (Attr attr : map.getAttrs())
+		for (Attr attr : attrs)
 		{
 			if(DataType.IsNullOrEmpty(attr.getField()))
 				continue;
 			String val = this.GetRequestVal(attr.getField());
 			if (DataType.IsNullOrEmpty(val))
-			{
 				continue;
-			}
 			if (keys.contains(attr.getField()))
-			{
 				continue;
-			}
 			if (attr.getField().equals("Token"))
-			{
 				continue;
-			}
 			if (attr.getField().equals("No"))
-			{
 				continue;
-			}
-
 			switch (attr.getMyDataType())
 			{
 				case DataType.AppBoolean:
-					if (isFirst == false)
-					{
-						qo.addAnd();
-					}
-					else
-					{
-						isFirst = false;
-					}
+					qo.addAnd();
 					qo.addLeftBracket();
 					qo.AddWhere(attr.getField(), Boolean.getBoolean(val));
 					qo.addRightBracket();
@@ -2838,14 +2548,7 @@ aaa	 @return
 				case DataType.AppDate:
 				case DataType.AppDateTime:
 				case DataType.AppString:
-					if (isFirst == false)
-					{
-						qo.addAnd();
-					}
-					else
-					{
-						isFirst = false;
-					}
+					qo.addAnd();
 					qo.addLeftBracket();
 					qo.AddWhere(attr.getField(), val);
 					qo.addRightBracket();
@@ -2853,14 +2556,7 @@ aaa	 @return
 				case DataType.AppDouble:
 				case DataType.AppFloat:
 				case DataType.AppMoney:
-					if (isFirst == false)
-					{
-						qo.addAnd();
-					}
-					else
-					{
-						isFirst = false;
-					}
+					qo.addAnd();
 					qo.addLeftBracket();
 					qo.AddWhere(attr.getField(), bp.difference.context.XSSSafeDoubleParser.parse(val));
 					qo.addRightBracket();
@@ -2870,15 +2566,7 @@ aaa	 @return
 					{
 						continue;
 					}
-					if (isFirst == false)
-					{
-						qo.addAnd();
-					}
-					else
-					{
-						isFirst = false;
-					}
-					;
+					qo.addAnd();
 					qo.addLeftBracket();
 					qo.AddWhere(attr.getField(), Integer.parseInt(val));
 					qo.addRightBracket();
@@ -2887,14 +2575,55 @@ aaa	 @return
 					break;
 			}
 			if (keys.contains(attr.getField()) == false)
-			{
 				keys.add(attr.getField());
-			}
 		}
 
-		return qo;
 
+		return;
 	}
+
+	/**
+	 * 添加隐藏字段查询条件
+	 * 隐藏字段通常用于固定的过滤条件
+	 *
+	 * @param qo QueryObject对象
+	 * @param attr SearchNormal属性
+	 * @param en 实体对象
+	 * @throws Exception 异常
+	 */
+	private void addHiddenFieldCondition(QueryObject qo, SearchNormal attr, Entity en) throws Exception {
+		qo.addAnd();
+		qo.addLeftBracket();
+
+		// 处理表达式类型
+		if ("exp".equals(attr.getDefaultSymbol())) {
+			qo.addSQL(Glo.DealExp(attr.getRefAttrKey(), null));
+			qo.addRightBracket();
+			return;
+		}
+		// 检查是否有请求参数覆盖默认值
+		String val = this.GetRequestVal(attr.getRefAttrKey());
+		if (DataType.IsNullOrEmpty(val)==false) {
+			attr.setDefaultSymbol("=");
+			attr.setDefaultVal(val);
+		}
+		// 添加WHERE条件
+		if (SystemConfig.getAppCenterDBFieldIsParaDBType()
+				&& ("=".equals(attr.getDefaultSymbol()) || "!=".equals(attr.getDefaultSymbol()))) {
+			// 使用参数化查询
+			Object valType = bp.sys.base.Glo.GenerRealType(
+					en.getEnMap().getAttrs(),
+					attr.getRefAttrKey(),
+					attr.getDefaultValRun()
+			);
+			qo.AddWhere(attr.getRefAttrKey(), attr.getDefaultSymbol(), valType);
+		} else {
+			qo.AddWhere(attr.getRefAttrKey(), attr.getDefaultSymbol(), attr.getDefaultValRun());
+		}
+		qo.addRightBracket();
+		return;
+	}
+
 	private DataTable SearchDtl_Data(Entities ens, Entity en, String workId, String fid) throws Exception {
 		//获得.
 		Map map = en.getEnMapInTime();
@@ -3670,7 +3399,7 @@ aaa	 @return
 			{
 				return "err@实体类的删除，条件不能大于4个";
 			}
-			bp.sys.base.Glo.WriteDeleteLog(log.toString());
+			bp.sys.base.Glo.WriteDeleteLog(log.toString(),"实体集合删除");
 			return "删除成功";
 		}
 		catch (Exception ex)
@@ -5806,30 +5535,30 @@ aaa	 @return
 		}
 		catch (RuntimeException e)
 		{
-			return "";
+			return "err@"+e.getMessage();
 		}
 	}
 	///#region 前台SQL转移处理
-	public final String RunSQL_Init() throws Exception {
-		String sql = GetRequestVal("SQL");
-		sql= AesEncodeUtil.decryptAES(sql, "lCCqkL1BfSwt2M@5");
-		String dbSrc = this.GetRequestVal("DBSrc");
-		DataTable dt = null;
-		if (DataType.IsNullOrEmpty(dbSrc) == false && dbSrc.equals("local") == false)
-		{
-			SFDBSrc sfdb = new SFDBSrc(dbSrc);
-			dt = sfdb.RunSQLReturnTable(sql);
-		}
-		else
-		{
-			dt = DBAccess.RunSQLReturnTable(sql);
-		}
-		if (sql.toUpperCase().contains("PORT_EMP") == true && (dt.Columns.contains("Pass") || dt.Columns.contains("PASS") || dt.Columns.contains("pass") || dt.Columns.contains("PWS")))
-		{
-			return "";
-		}
-		return bp.tools.Json.ToJson(dt);
-	}
+//	public final String RunSQL_Init() throws Exception {
+//		String sql = GetRequestVal("SQL");
+//		sql= AesEncodeUtil.decryptAES(sql, "lCCqkL1BfSwt2M@5");
+//		String dbSrc = this.GetRequestVal("DBSrc");
+//		DataTable dt = null;
+//		if (DataType.IsNullOrEmpty(dbSrc) == false && dbSrc.equals("local") == false)
+//		{
+//			SFDBSrc sfdb = new SFDBSrc(dbSrc);
+//			dt = sfdb.RunSQLReturnTable(sql);
+//		}
+//		else
+//		{
+//			dt = DBAccess.RunSQLReturnTable(sql);
+//		}
+//		if (sql.toUpperCase().contains("PORT_EMP") == true && (dt.Columns.contains("Pass") || dt.Columns.contains("PASS") || dt.Columns.contains("pass") || dt.Columns.contains("PWS")))
+//		{
+//			return "";
+//		}
+//		return bp.tools.Json.ToJson(dt);
+//	}
 	///#endregion
 
 	// 您的应用ID

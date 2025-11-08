@@ -224,7 +224,7 @@ public class SystemConfig {
     /// 1 是.
     /// </summary>
     public static String IsEnableUserLog() {
-        return SystemConfig.GetValByKey("IsEnableUserLog", "0");
+        return SystemConfig.GetValByKey("IsEnableLog", "0");
     }
 
     public static String getUserDefaultPass() {
@@ -406,11 +406,15 @@ public class SystemConfig {
                 return bp.wf.Glo.getHostURL() + "/";
             } else {
                 if (isJarRun() == true)
+                {
                     return "resources/";
+                }
+
 
                 // 获取 META-INF/resources 目录的 URL，DataUser及其他文件夹都在这个目录下
                 URL resourceUrl = SystemConfig.class.getClassLoader()
-                        .getResource("META-INF/resources");
+//                        .getResource("META-INF/resources");
+                        .getResource("");
                 String path="";
                 if (resourceUrl != null) {
                     path= resourceUrl.getPath();
@@ -1466,5 +1470,17 @@ public class SystemConfig {
      */
     public static String getDefaultGustDept() {
         return SystemConfig.GetValByKey("DefaultGustDept", "1099");
+    }
+
+    /**
+     * 是否显示发送成功后的消息提醒
+     * @return
+     */
+    public static Boolean getIsShowSuccessMsg(){
+        return SystemConfig.GetValByKeyBoolen("IsShowSuccessMsg", false);
+    }
+
+    public static String getDefaultAdminer() {
+        return SystemConfig.GetValByKey("DefaultAdminer", "admin");
     }
 }

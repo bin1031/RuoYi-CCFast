@@ -88,7 +88,7 @@ public abstract class EnObj implements Serializable {
         try {
             tempVar = this.getClass().newInstance();
         } catch (Exception e) {
-            e.printStackTrace();
+            Log.DebugWriteError("CreateInstance报错:"+e.getMessage());
         }
         return (Entity) ((tempVar instanceof Entity) ? tempVar : null);
     }

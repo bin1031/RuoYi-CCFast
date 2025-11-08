@@ -724,7 +724,7 @@ public class WorkNodePlus
 			return msg;
 
 		//流程结束时候同步，但是流程没有结束.
-		if (fl.getDTSWay() == DataDTSWay.WhenStopFlow && isStopFlow)
+		if (fl.getDTSWay() == DataDTSWay.WhenStopFlow && isStopFlow == false)
 			return msg;
 
 		//按照指定的节点同步.
@@ -786,7 +786,18 @@ public class WorkNodePlus
 			}
 			mainTable += "\"" + keyOfEn + "\":\"" + bp.tools.Json.ToJsonStr(rpt.GetValStrByKey(keyOfEn)) + "\",";
 		}
-		mainTable += "\"oid\":\"" + workID + "\"";
+		//判断当前节点是否启用了审核组件并且启用了审核立场
+		String val = "-2";
+		if(currNode.getFrmWorkCheckSta() == FrmWorkCheckSta.Enable){
+			String fwcView = DBAccess.RunSQLReturnString("SELECT FWCView From WF_Node WHERE NodeID="+currNode.getNodeID());
+			if(DataType.IsNullOrEmpty(fwcView)==false){
+				String tag = Dev2Interface.GetCheckTag(currNode.getFlowNo(), workID, currNode.getNodeID(), WebUser.getNo());
+				AtPara atPara = new AtPara(tag);
+				val  =  atPara.GetValStrByKey("FWCView");
+			}
+		}
+		mainTable += "\"FWCView\":\"" + val + "\",";
+        mainTable += "\"oid\":\"" + workID + "\"";
 		mainTable += "}";
 
 		//推送的从表数据
@@ -988,6 +999,12 @@ public class WorkNodePlus
 		Entity frmData = null;
 		if (sd.getFrmID().equals(rpt.getClassID()) == true)
 			frmData = rpt;
+		else
+		{
+			frmData = currNode.getHisWork();
+			frmData.SetValByKey("OID", gwf.getWorkID());
+			frmData.RetrieveFromDBSources();
+		}
 
 		sql = "UPDATE " + ptbale + " SET ";
 		for (SyncDataField sf : sfs.ToJavaList())

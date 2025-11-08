@@ -569,21 +569,21 @@ public class DataType {
      * @throws IOException
      */
     public static byte[] ConvertByteByFileFullPath(String fileFullPath) throws Exception {
-      try{
-          File fileInfo = new File(fileFullPath);
-          FileInputStream inputStream  =  new FileInputStream(fileInfo);
-          ByteArrayOutputStream outputStream = new ByteArrayOutputStream();
-          byte[] buffer = new byte[1024];
-          int length;
-          while ((length = inputStream.read(buffer)) > 0) {
-              outputStream.write(buffer, 0, length);
-          }
-          inputStream.close();
-          outputStream.close();
-          return outputStream.toByteArray();
-      }catch (Exception ex){
-          throw  new Exception(ex.getMessage());
-      }
+        try{
+            File fileInfo = new File(fileFullPath);
+            FileInputStream inputStream  =  new FileInputStream(fileInfo);
+            ByteArrayOutputStream outputStream = new ByteArrayOutputStream();
+            byte[] buffer = new byte[1024];
+            int length;
+            while ((length = inputStream.read(buffer)) > 0) {
+                outputStream.write(buffer, 0, length);
+            }
+            inputStream.close();
+            outputStream.close();
+            return outputStream.toByteArray();
+        }catch (Exception ex){
+            throw  new Exception(ex.getMessage());
+        }
     }
 
     /**
@@ -638,7 +638,7 @@ public class DataType {
             fl.createNewFile();
             FileUtils.write(fl, Doc.trim(), "UTF-8");
         } catch (IOException e) {
-            e.printStackTrace();
+            Log.DebugWriteError(e.getMessage());
         }
     }
 
@@ -693,7 +693,7 @@ public class DataType {
             }
             in.close();
         } catch (Exception e) {
-            e.printStackTrace();
+            Log.DebugWriteError(e.getMessage());
         }
         return doc;
     }
@@ -720,7 +720,7 @@ public class DataType {
             }
             in.close();
         } catch (Exception e) {
-            e.printStackTrace();
+            Log.DebugWriteError(e.getMessage());
         }
         return doc;
     }
@@ -758,17 +758,28 @@ public class DataType {
                 || path.indexOf("DataUser/JSLibData/") != -1 || path.indexOf("DataUser/InstancePacketOfData/") != -1) ? false : true;
         try {
             if (SystemConfig.isJarRun() && isRunJar) {
+                // jar包模式：使用ClassLoader读取资源
+                bp.da.Log.DebugWriteInfo("jar包模式读取文件: " + filePath);
                 ClassPathResource classPathResource = new ClassPathResource(filePath);
+                if (!classPathResource.exists()) {
+                    throw new RuntimeException("jar包内资源文件不存在: " + filePath +
+                            "\n请检查该文件是否已正确打包到jar包的resources目录中");
+                }
                 InputStream inputStream = classPathResource.getInputStream();
                 StringBuilder stringBuilder = new StringBuilder();
                 BufferedReader bufferedReader = new BufferedReader(new InputStreamReader(inputStream, codeType));
                 StringBuffer buffer = new StringBuffer();
                 while ((line = bufferedReader.readLine()) != null) {
+                    // 清理不可见字符（包括BOM）
+                    line = cleanString(line);
                     buffer.append(line).append("\n");
                 }
                 bufferedReader.close();
+                bp.da.Log.DebugWriteInfo("jar包模式读取文件成功，内容长度: " + buffer.length());
                 return buffer.toString();
             } else {
+                // 非jar包模式或DataUser目录：使用传统文件IO
+                bp.da.Log.DebugWriteInfo("文件IO模式读取文件: " + filePath);
                 is = new InputStreamReader(new FileInputStream(filePath), codeType);
                 in = new BufferedReader(is);
                 line = in.readLine();
@@ -779,17 +790,24 @@ public class DataType {
                     content.append(line).append("\n");
                     line = in.readLine();
                 }
+                bp.da.Log.DebugWriteInfo("文件IO模式读取成功，内容长度: " + content.length());
                 return content.toString();
             }
         } catch (Exception e) {
-
-            return null;
+            // 改进：不要吞掉异常，而是记录详细错误并抛出
+            String errorMsg = "读取文件失败: " + filePath +
+                    "\njar包模式: " + SystemConfig.isJarRun() +
+                    "\nisRunJar判断: " + isRunJar +
+                    "\n异常信息: " + e.getMessage();
+            bp.da.Log.DebugWriteError(errorMsg);
+            e.printStackTrace();
+            throw new RuntimeException(errorMsg, e);
         } finally {
             if (in != null)
                 try {
                     in.close();
                 } catch (IOException e) {
-                    e.printStackTrace();
+                    Log.DebugWriteError(e.getMessage());
                 }
 
         }
@@ -824,7 +842,7 @@ public class DataType {
             bw.write(doc);
             bw.close();
         } catch (IOException e) {
-            e.printStackTrace();
+            Log.DebugWriteError(e.getMessage());
         }
         return true;
 
@@ -1035,7 +1053,7 @@ public class DataType {
      * @return 是否合法
      */
     public static boolean CheckIsFieldOrTableName(String str) {
-      try
+        try
         {
             String s = str.substring(0, 1);
             if (DataType.IsNumStr(s))
@@ -1800,7 +1818,7 @@ public class DataType {
                             "yyyy.MM.dd HH:mm", "yyyy.MM", "yyyy", "yyyy年MM月dd日", "yyyy年MM月dd日 HH时mm分ss秒",
                             "yyyy年MM月dd日 HH时mm分", "yyyy年MM月"});
         } catch (Exception ex) {
-            ex.printStackTrace();
+            Log.DebugWriteError(ex.getMessage());
             return null;
         }
     }
@@ -1872,7 +1890,7 @@ public class DataType {
     public static String SysDateTimeFormat(Date dt) {
 
         SimpleDateFormat matter = new SimpleDateFormat("yyyy-MM-dd HH:mm");
-         return  matter.format(dt);
+        return  matter.format(dt);
 
     }
 
@@ -2324,7 +2342,7 @@ public class DataType {
         return isJson;
     }
 
-     /**
+    /**
      * JSON符串转Hashtable
      * @param jsonString
      * @return

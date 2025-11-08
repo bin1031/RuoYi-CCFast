@@ -25,6 +25,7 @@ import javax.crypto.Cipher;
 import javax.crypto.spec.IvParameterSpec;
 import javax.crypto.spec.SecretKeySpec;
 
+import bp.da.DataType;
 import org.apache.commons.codec.binary.Base64;
 
 /**
@@ -218,7 +219,7 @@ public class WXBizMsgCrypt {
         String encrypt = encrypt(getRandomStr(), replyMsg);
 
         // 生成安全签名
-        if (timeStamp == "") {
+        if (DataType.IsNullOrEmpty(timeStamp) == true) {
             timeStamp = Long.toString(System.currentTimeMillis());
         }
 

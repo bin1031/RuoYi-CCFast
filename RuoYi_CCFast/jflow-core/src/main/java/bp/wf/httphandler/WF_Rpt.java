@@ -127,7 +127,7 @@ public class WF_Rpt extends bp.difference.handler.DirectoryPageBase {
             attr.SetValByKey(MapAttrAttr.KeyOfEn, NDXRptBaseAttr.BillNo);
             attr.setName("单号");
             attr.setIdx(-97);
-            attr.setUIVisible(true);
+            attr.setUIVisible(false);
             attr.setMyDataType(DataType.AppString);
             attr.setMyPK(attr.getFrmID() + "_" + attr.getKeyOfEn());
             attr.DirectInsert();
@@ -816,6 +816,10 @@ public class WF_Rpt extends bp.difference.handler.DirectoryPageBase {
         String groupBy = " GROUP BY ";
         MapAttrs AttrsOfGroup = new MapAttrs();
 
+        String ptable = ges.getNewEntity().getEnMap().getPhysicsTable();
+        String[] systemFieldArray = new String[] {"Starter","StarterName","FK_Node","NodeName","TodoEmps","Emps","FlowRDT","SendDT","PRI","WFState","FK_Dept"};
+        java.util.Set<String> wfGenerFields = new java.util.HashSet<>(java.util.Arrays.asList(systemFieldArray));
+
         String SelectedGroupKey = this.GetRequestVal("SelectedGroupKey"); // 为保存操作状态的需要。
         MapAttr mapAttr = null;
         if (!DataType.IsNullOrEmpty(SelectedGroupKey)) {
@@ -824,33 +828,36 @@ public class WF_Rpt extends bp.difference.handler.DirectoryPageBase {
                 if (key.contains("=") == true) {
                     continue;
                 }
-                if(key.equals("WFState"))
-                    selectSQL += "WF_GenerWorkFlow."+key + " \"" + key + "\",";
-                else
-                    selectSQL += key + " \"" + key + "\",";
-                selectSQL += key + " \"" + key + "\",";
-                groupBy += key + ",";
+                String columnExpr;
+                if (wfGenerFields.contains(key)) {
+                    columnExpr = "WF_GenerWorkFlow." + key;
+                } else {
+                    columnExpr = ptable + "." + key;
+                }
+                selectSQL += columnExpr + " \"" + key + "\",";
+                groupBy += columnExpr + ",";
                 // 加入组里面。
                 Object tempVar2 = attrs.GetEntityByKey(MapAttrAttr.KeyOfEn, key);
                 mapAttr = tempVar2 instanceof MapAttr ? (MapAttr) tempVar2 : null;
-                AttrsOfGroup.AddEntity(mapAttr);
+                if (mapAttr != null)
+                    AttrsOfGroup.AddEntity(mapAttr);
                 //布尔类型
-                if (mapAttr.getMyDataType() == DataType.AppBoolean)
+                if (mapAttr != null && mapAttr.getMyDataType() == DataType.AppBoolean)
                 {
-                    selectSQL += " CASE " + ges.getNewEntity().getEnMap().getPhysicsTable() + "." + mapAttr.getKeyOfEn();
+                    selectSQL += " CASE " + columnExpr;
                     selectSQL += " WHEN 0 THEN '否'";
                     selectSQL += " WHEN 1 THEN '是'";
                     selectSQL += " END \"" + mapAttr.getKeyOfEn() + "T\",";
                     continue;
                 }
                 //外键，枚举
-                if (mapAttr.getLGType() == FieldTypeS.FK || mapAttr.getLGType() == FieldTypeS.Enum)
+                if (mapAttr != null && (mapAttr.getLGType() == FieldTypeS.FK || mapAttr.getLGType() == FieldTypeS.Enum))
                     continue;
                 //外部数据源
-                if (mapAttr.getUIBindKey().contains(".") == false)
+                if (mapAttr != null && mapAttr.getUIBindKey().contains(".") == false)
                 {
-                    selectSQL += key + "T" + " \"" + key + "T\",";
-                    groupBy += key+"T" + ",";
+                    selectSQL += ptable + "." + key + "T" + " \"" + key + "T\",";
+                    groupBy += ptable + "." + key+"T" + ",";
                 }
             }
         }
@@ -875,10 +882,8 @@ public class WF_Rpt extends bp.difference.handler.DirectoryPageBase {
             }
         }
         String sql = ges.getNewEntity().getSQLCache().Select;
-        String ptable = ges.getNewEntity().getEnMap().getPhysicsTable();
         String systemFields = "Starter,StarterName,FK_Node,NodeName,TodoEmps,Emps,FlowRDT,SendDT,PRI,WFState,FK_Dept";
         //系统字段增加B.
-        String[] systemFieldArray = systemFields.split(",");
         sql = sql.substring(0, sql.toUpperCase().lastIndexOf("WHERE"));
         sql = sql + " ,WF_GenerWorkFlow  WHERE 1=1 AND " + ptable + ".OID=WF_GenerWorkFlow.WorkID ";
         for(String key : systemFieldArray)
@@ -1078,7 +1083,7 @@ public class WF_Rpt extends bp.difference.handler.DirectoryPageBase {
         //#endregion 外键或者枚举的查询
         ///#endregion 关键字..
         //执行查询
-        DataTable dt2 = qo.DoGroupQueryToTable(selectSQL + groupKey, groupBy, orderby);
+        DataTable dt2 = qo.DoGroupQuerySearchToTable(selectSQL + groupKey, groupBy, orderby);
 
         DataTable dt1 = dt2.clone();
 

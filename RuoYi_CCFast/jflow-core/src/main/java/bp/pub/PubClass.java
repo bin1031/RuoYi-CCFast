@@ -79,7 +79,13 @@ public class PubClass
 	public static String getKeyFields() throws Exception {
 		if (_KeyFields == null)
 		{
-			_KeyFields = bp.da.DataType.ReadTextFile(SystemConfig.getPathOfData() + "/Sys/FieldKeys.txt");
+            String filePath = SystemConfig.getPathOfData() + "Sys/FieldKeys.txt";
+            if (SystemConfig.isJarRun()) {
+                filePath = "META-INF/" + filePath;
+                _KeyFields = bp.da.DataType.ReadTextFile(filePath);
+            } else {
+                _KeyFields = bp.da.DataType.ReadTextFile(filePath);
+            }
 		}
 		return _KeyFields;
 	}

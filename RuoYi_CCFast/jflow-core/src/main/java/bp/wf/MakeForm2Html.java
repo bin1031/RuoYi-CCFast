@@ -145,8 +145,11 @@ public class MakeForm2Html
 		}
 
 		//生成表头.
-		String flowName = DBAccess.RunSQLReturnString("select Name from wf_flow where no ='"+flowNo+"'");
+		String flowName = DBAccess.RunSQLReturnString("select Name from wf_flow where no ="+flowNo);
 		String frmName = mapData.getName();
+		if(DataType.IsNullOrEmpty(flowName)){
+			flowName = frmName;
+		}
 //		sb.append(" <table style='width:950px;height:auto;border:1px solid #cacaca;' >");
 		sb.append(" <div class='form-container'>");
 
@@ -406,7 +409,7 @@ public class MakeForm2Html
 							if(attr.getMyDataType() == DataType.AppDouble || attr.getMyDataType() == DataType.AppFloat ||
 									attr.getMyDataType() == DataType.AppMoney){
 									String defval = attr.getDefVal();
-									if(defval ==""||defval==null||defval =="0")
+									if(DataType.IsNullOrEmpty(defval) ||defval.equals("0"))
 										defval="0.00";
 									String[] res = defval.split("[.]", -1);
 									int leg = 0;
@@ -983,7 +986,7 @@ public class MakeForm2Html
 					html += " <td valign=middle class='FContext'>" + dr.getValue("NDFromT") + "</td>";
 
 					String msg = dr.getValue("Msg").toString().replace("@.","");
-					msg = dr.getValue("Msg").toString().replace(".","");
+					//msg = dr.getValue("Msg").toString().replace(".","");
 
 					msg += "<br>";
 					msg += "<br>";
@@ -2343,7 +2346,7 @@ public class MakeForm2Html
 			return resultMsg;
 		}
 
-		ht.put("htm", SystemConfig.GetValByKey("HostURLOfBS", "../../DataUser/") + "InstancePacketOfData/" + frmId + "/" + pkVal + "/" + "index.htm");
+		ht.put("htm", SystemConfig.GetValByKey("HostURLOfBS", "DataUser/") + "InstancePacketOfData/" + frmId + "/" + pkVal + "/" + "index.htm");
 
 		///#region 把所有的文件做成一个zip文件.
 		if (new File(pdfPath).exists()== false)
@@ -2358,7 +2361,7 @@ public class MakeForm2Html
 			Html2Pdf(pdfFileExe, resultMsg, pdfFormFile);
 			if (DataType.IsNullOrEmpty(filePath) == true)
 			{
-				ht.put("pdf", SystemConfig.GetValByKey("HostURLOfBS", "../../DataUser/") + "InstancePacketOfData/" + frmId + "/" + pkVal + "/pdf/" + pdfName + ".pdf");
+				ht.put("pdf", SystemConfig.GetValByKey("HostURLOfBS", "DataUser/") + "InstancePacketOfData/" + frmId + "/" + pkVal + "/pdf/" + pdfName + ".pdf");
 			}
 			else
 			{
@@ -3025,7 +3028,6 @@ public class MakeForm2Html
 		} catch (Exception e) {
 			Log.DebugWriteInfo("Exception："+e.getMessage());
 			result = false;
-			e.printStackTrace();
 		}
 		Log.DebugWriteInfo("linux生成结果："+result);
 		return result;

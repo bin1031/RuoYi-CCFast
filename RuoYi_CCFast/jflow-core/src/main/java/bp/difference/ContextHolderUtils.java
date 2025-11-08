@@ -12,16 +12,13 @@ import bp.difference.rabbitMQ.RabbitUtils;
 import bp.pub.PubClass;
 import bp.web.WebUser;
 import org.redisson.api.RedissonClient;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.beans.BeansException;
 import org.springframework.beans.factory.DisposableBean;
 import org.springframework.context.ApplicationContext;
 import org.springframework.context.ApplicationContextAware;
 import org.springframework.context.support.ClassPathXmlApplicationContext;
-
-import bp.difference.handler.CommonUtils;
-import org.springframework.web.context.request.RequestAttributes;
-import org.springframework.web.context.request.RequestContextHolder;
-import org.springframework.web.context.request.ServletRequestAttributes;
 
 import java.io.*;
 import java.net.SocketException;
@@ -29,8 +26,6 @@ import java.nio.file.Files;
 import java.util.Base64;
 import java.util.HashMap;
 import java.util.Map;
-import java.util.regex.Matcher;
-import java.util.regex.Pattern;
 
 /**
  * JFlow上下文工具类
@@ -40,6 +35,8 @@ public class ContextHolderUtils implements ApplicationContextAware, DisposableBe
 
     private static ContextHolderUtils contextHolder;
     private static ApplicationContext springContext;
+
+    private static final Logger log = LoggerFactory.getLogger(ContextHolderUtils.class);
 
     // 数据源设置
     private DataSource dataSource;
@@ -61,52 +58,62 @@ public class ContextHolderUtils implements ApplicationContextAware, DisposableBe
         return contextHolder;
     }
 
-    /**
-     * SpringMvc下获取request
-     *
-     * @return
-     */
-//	public static HttpServletRequest getRequest() {
-//		HttpServletRequest request = null;
-//		RequestAttributes requestAttributes = RequestContextHolder.getRequestAttributes();
-//		if (requestAttributes != null) {
-//			ServletRequestAttributes servletRequestAttributes = (ServletRequestAttributes) requestAttributes;
-//			request = servletRequestAttributes.getRequest();
-//		}
-//		if (request == null)
-//			request = CommonUtils.getRequest();
-//		return request;
-//	}
+
+    private static final ThreadLocal<HttpServletRequest> REQUEST_HOLDER = new ThreadLocal<>();
+    private static final ThreadLocal<HttpServletResponse> RESPONSE_HOLDER = new ThreadLocal<>();
+
+    // 在Filter中设置(请求开始时)
+    public static void set(HttpServletRequest request, HttpServletResponse response) {
+        REQUEST_HOLDER.set(request);
+        RESPONSE_HOLDER.set(response);
+    }
+
+    // 获取request
     public static HttpServletRequest getRequest() {
-        HttpServletRequest request = null;
-        try {
-            RequestAttributes requestAttributes = RequestContextHolder.getRequestAttributes();
-            if (requestAttributes instanceof ServletRequestAttributes) {
-                ServletRequestAttributes servletRequestAttributes = (ServletRequestAttributes) requestAttributes;
-                request = servletRequestAttributes.getRequest();
-            }
-            // 备用方案获取请求
-            if (request == null) {
-                request = CommonUtils.getRequest();
-            }
-
-            // 验证请求是否有效
-            if (request != null) {
-                try {
-                    // 简单测试请求是否可用
-                    request.getMethod();
-                } catch (Exception e) {
-                    request = null;
-                }
-            }
-        } catch (Exception ignored) {
-        }
-        return request;
+        return REQUEST_HOLDER.get();
     }
 
+    // 获取response
     public static HttpServletResponse getResponse() {
-        return CommonUtils.getResponse();
+        return RESPONSE_HOLDER.get();
     }
+
+    // 在Filter中清理(请求结束时,finally块中)
+    public static void clear() {
+        REQUEST_HOLDER.remove();
+        RESPONSE_HOLDER.remove();
+    }
+
+//    public static HttpServletRequest getRequest() {
+//        HttpServletRequest request = null;
+//        try {
+//            RequestAttributes requestAttributes = RequestContextHolder.getRequestAttributes();
+//            if (requestAttributes instanceof ServletRequestAttributes) {
+//                ServletRequestAttributes servletRequestAttributes = (ServletRequestAttributes) requestAttributes;
+//                request = servletRequestAttributes.getRequest();
+//                log.info("context holder request hash: {}", request.hashCode());
+//            }
+//            // 备用方案获取请求
+//            if (request == null) {
+//                request = CommonUtils.getRequest();
+//            }
+//
+//            // 验证请求是否有效
+//            if (request != null) {
+//                try {
+//                    // 简单测试请求是否可用
+//                    request.getMethod();
+//                } catch (Exception e) {
+//                    request = null;
+//                }
+//            }
+//        } catch (Exception ignored) {
+//        }
+//        return request;
+//    }
+//    public static HttpServletResponse getResponse() {
+//        return CommonUtils.getResponse();
+//    }
 
     /**
      * SpringMvc下获取session
@@ -118,64 +125,46 @@ public class ContextHolderUtils implements ApplicationContextAware, DisposableBe
     }
 
     public static void addCookie(String name, int expiry, String value) {
+        HttpServletResponse resp = getResponse();
+        HttpServletRequest req = getRequest();
+        if (resp == null) return;
+        if (name == null) return;
+        if (value == null) value = "";
+        try {
+            // 中文等场景兼容（与旧实现保持一致）
+            java.util.regex.Pattern p = java.util.regex.Pattern.compile("[\\u4e00-\\u9fa5]");
+            java.util.regex.Matcher m = p.matcher(value);
+            if (m.find()) {
+                value = "base64:" + java.util.Base64.getEncoder().encodeToString(value.getBytes());
+            }
+        } catch (Exception ignore) {}
 
-//        if (getRequest() != null) {
-//            Cookie cookies[] = getRequest().getCookies();
-//            if (cookies == null) {
-//                Cookie cookie = new Cookie(name, value);
-//                cookie.setMaxAge(expiry);
-//                getResponse().addCookie(cookie);
-//                getRequest().setAttribute(name, value);
-//            } else {
-//                for (Cookie cookie : cookies) {
-//                    if (name.equals(cookie.getName())) {
-//                        cookie.setValue(value);
-//                        cookie.setMaxAge(expiry);
-//                        cookie.setPath("/");
-//                        getResponse().addCookie(cookie);
-//                        return;
-//                    }
-//                }
-//                Cookie cookie = new Cookie(name, value);
-//                cookie.setMaxAge(expiry);
-//                cookie.setPath("/");
-//                getResponse().addCookie(cookie);
-//            }
-//        }
+        Cookie cookie = null;
+        try {
+            Cookie[] cookies = req == null ? null : req.getCookies();
+            if (cookies != null) {
+                for (Cookie c : cookies) {
+                    if (c != null && name.equals(c.getName())) { cookie = c; break; }
+                }
+            }
+        } catch (Exception ignore) {}
+
+        if (cookie == null) cookie = new Cookie(name, value);
+        cookie.setValue(value);
+        cookie.setMaxAge(expiry);
+        cookie.setPath("/");
+        // 默认不设置 Secure/Domain，便于本地代理(3000)透传
+        // 可按需设置 HttpOnly 以提高安全性
+        try { cookie.setHttpOnly(true); } catch (Throwable ignore) {}
+        resp.addCookie(cookie);
+
+        // 同步到 request attribute，便于当前请求内读取
+        try { if (req != null) req.setAttribute(name, value); } catch (Exception ignore) {}
     }
 
     public static void addCookie(String name, String value) {
-        //20251011注释
-//        int expiry = 60 * 60 * 24 * 8;
-//        Pattern p = Pattern.compile("[\u4e00-\u9fa5]");
-//        Matcher m = p.matcher(value);
-//        if (m.find()) {
-//            value = "base64:" + Base64.getEncoder().encodeToString(value.getBytes());
-//        }
-//        if (getRequest() != null) {
-//            Cookie[] cookies = getRequest().getCookies();
-//            if (cookies == null) {
-//                Cookie cookie = new Cookie(name, value);
-//                cookie.setPath("/");
-//                cookie.setMaxAge(expiry);
-//                getResponse().addCookie(cookie);
-//                getRequest().setAttribute(name, value);
-//            } else {
-//                for (Cookie cookie : cookies) {
-//                    if (name.equals(cookie.getName())) {
-//                        cookie.setValue(value);
-//                        cookie.setMaxAge(expiry);
-//                        cookie.setPath("/");
-//                        getResponse().addCookie(cookie);
-//                        return;
-//                    }
-//                }
-//                Cookie cookie = new Cookie(name, value);
-//                cookie.setMaxAge(expiry);
-//                cookie.setPath("/");
-//                getResponse().addCookie(cookie);
-//            }
-//        }
+        int expiry = 60 * 60 * 24 * 8; // 默认8天
+        addCookie(name, expiry, value);
     }
 
     //	public static Cookie getCookie(String name) {
@@ -242,12 +231,7 @@ public class ContextHolderUtils implements ApplicationContextAware, DisposableBe
     /**
      * 线程本地存储备用解决方案 - 可以在拦截器中设置
      */
-    private static final ThreadLocal<Map<String, String>> threadLocalCookies = new ThreadLocal<Map<String, String>>() {
-        @Override
-        protected Map<String, String> initialValue() {
-            return new HashMap<>();
-        }
-    };
+    private static final ThreadLocal<Map<String, String>> threadLocalCookies = ThreadLocal.withInitial(HashMap::new);
 
     /**
      * 在过滤器或拦截器中设置cookie到ThreadLocal

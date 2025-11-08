@@ -55,20 +55,20 @@ public abstract class HttpHandlerBase {
             out = response.getWriter();
             out.write(data);
         } catch (Exception ex) {
-            // 构建错误消息
-            String err = "";
-            String paras = ctrl.GetRequestVal("DoMethod");
-
-            if (ex.getCause() != null) {
-                err = "err@在执行类[" + this.getCtrlType().toString() + "]，方法[" + ctrl.getDoType() + "][" + paras + "]错误 \t\n @"
-                        + ex.getCause().getMessage() + " \t\n @技术信息:" + ex.getStackTrace();
-            } else {
-                err = "err@在执行类[" + this.getCtrlType().toString() + "]，方法[" + ctrl.getDoType() + "][" + paras + "]错误 \t\n @"
-                        + ex.getMessage() + " \t\n @技术信息:" + ex.getStackTrace();
+            // 构建可读堆栈
+            String err;
+            String paras = null;
+            try { paras = ctrl.GetRequestVal("DoMethod"); } catch (Exception ignore) {}
+            java.io.StringWriter sw = new java.io.StringWriter();
+            java.io.PrintWriter pw = new java.io.PrintWriter(sw);
+            ex.printStackTrace(pw);
+            String stack = sw.toString();
+            msg = ex.getMessage();
+            if (ex.getCause() != null && (msg == null || msg.isEmpty())) {
+                msg = ex.getCause().getMessage();
             }
-
-            bp.da.Log.DebugWriteError(err);
-
+            err = "err@在执行类[" + this.getCtrlType().toString() + "]，方法[" + ctrl.getDoType() + "][" + paras + "]错误 \t\n @"
+                    + (msg == null ? ex.toString() : msg) + " \t\n @技术信息:\n" + stack;
             try {
                 if (out == null) {
                     response.setContentType("text/html;charset=UTF-8");

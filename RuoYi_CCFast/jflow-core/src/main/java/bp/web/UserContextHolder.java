@@ -1,7 +1,8 @@
 package bp.web;
 
-import java.util.Collections;
-import java.util.HashMap;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+
 import java.util.Map;
 
 /**
@@ -10,6 +11,7 @@ import java.util.Map;
 public final class UserContextHolder {
     private static final ThreadLocal<Map<String, String>> CTX = new ThreadLocal<>();
     private static final ThreadLocal<String> REQ_TOKEN = new ThreadLocal<>();
+    private static final Logger LOG = LoggerFactory.getLogger(UserContextHolder.class);
 
     private UserContextHolder() {}
 
@@ -22,8 +24,7 @@ public final class UserContextHolder {
     }
 
     public static Map<String, String> get() {
-        Map<String, String> map = CTX.get();
-        return map == null ? null : map;
+        return CTX.get();
     }
 
     public static boolean has() {
@@ -31,7 +32,20 @@ public final class UserContextHolder {
     }
 
     public static void clear() {
+        if (LOG.isDebugEnabled()) {
+            StackTraceElement[] stackTrace = Thread.currentThread().getStackTrace();
+            StringBuilder sb = new StringBuilder("当前调用堆栈:\n");
+            for (StackTraceElement element : stackTrace) {
+                sb.append("\t").append(element).append("\n");
+            }
+            LOG.debug(sb.toString());
+        }
         CTX.remove();
+        REQ_TOKEN.remove();
+    }
+
+    public static void clearRequestToken() {
+        LOG.info("Clearing REQ_TOKEN");
         REQ_TOKEN.remove();
     }
 

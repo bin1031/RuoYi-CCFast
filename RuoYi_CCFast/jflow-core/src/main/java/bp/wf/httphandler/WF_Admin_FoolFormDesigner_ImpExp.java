@@ -41,7 +41,9 @@ public class WF_Admin_FoolFormDesigner_ImpExp extends bp.difference.handler.Dire
 	*/
 	public final String Exp_DownFormTemplete() throws Exception {
 		bp.wf.httphandler.WF_Admin_CCBPMDesigner en = new WF_Admin_CCBPMDesigner();
-		return en.DownFormTemplete();
+		String doc = en.DownFormTemplete();
+		bp.sys.base.Glo.WriteUserLog("表单编号:["+this.getFrmID()+"]的导出","表单导出");
+		return doc;
 	}
 
 		///#endregion
@@ -307,6 +309,7 @@ public class WF_Admin_FoolFormDesigner_ImpExp extends bp.difference.handler.Dire
 				{
 					Imp_ExcelFileExt(this.getFrmID(), str, gfID);
 				}
+				bp.sys.base.Glo.WriteUserLog("Excel方式导入,表单编号:["+this.getFrmID()+"]","表单导入");
 				return "执行成功.";
 			}
             ///#endregion 如果模式== 0 ，按照列名导入.
@@ -369,6 +372,7 @@ public class WF_Admin_FoolFormDesigner_ImpExp extends bp.difference.handler.Dire
 			}
 			execWordForData(list,FrmID);
 			exec2rftAfter(FrmID,rtfAddr,fullfileName);
+			bp.sys.base.Glo.WriteUserLog("Word方式导入,表单编号:["+FrmID+"]","表单导入");
 			return "导入成功.";
 		} catch (Exception ex) {
 			ex.printStackTrace();
@@ -575,6 +579,7 @@ public class WF_Admin_FoolFormDesigner_ImpExp extends bp.difference.handler.Dire
 				entity.CheckEnityTypeAttrsFor_EntityNoName();
 			}
 			SystemConfig.DoClearCache();
+			bp.sys.base.Glo.WriteUserLog("XML方式导入,表单编号:["+mymd.getNo()+"]","表单导入");
 			return "执行成功.";
 		}
 		catch (RuntimeException ex)
@@ -688,7 +693,7 @@ public class WF_Admin_FoolFormDesigner_ImpExp extends bp.difference.handler.Dire
 			mapAttr.setFrmID(this.getFrmID());
 			mapAttr.Save();
 		}
-
+		bp.sys.base.Glo.WriteUserLog("实体["+this.getEnsName()+"]方式导入,表单编号:["+this.getFrmID()+"]","表单导入");
 		return this.getEnsName() + "的属性导入[" + this.getFrmID() + "]成功.";
 	}
 
@@ -840,6 +845,7 @@ public class WF_Admin_FoolFormDesigner_ImpExp extends bp.difference.handler.Dire
             ///#endregion 尾部处理.
 
 			SystemConfig.DoClearCache();
+			bp.sys.base.Glo.WriteUserLog("复制表单["+mdFrom.getNo()+"-"+mdFrom.getName()+"方式导入,表单编号:["+toFrmID+"]","表单导入");
 			return "执行成功.";
 
 

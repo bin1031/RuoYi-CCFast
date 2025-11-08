@@ -724,7 +724,7 @@ public class Cache  implements Serializable {
             try {
                 ConvertTools.StreamWriteConvert(Billstr, myfile);
             } catch (Exception e) {
-                e.printStackTrace();
+                bp.da.Log.DebugWriteError(e.getMessage());
             }
         }
         return paras;
@@ -738,9 +738,9 @@ public class Cache  implements Serializable {
             if( getUserLockRedis().containsKey("lock"+userNo))
             {
                 // 如果正被锁定
-                if (getTimeStamp() < (Long)getUserLockRedis().get("lock"+userNo))
+                if (System.currentTimeMillis()/1000< (Long)getUserLockRedis().get("lock"+userNo))
                 {
-                    return (Long)getUserLockRedis().get("lock"+userNo)-getTimeStamp();
+                    return (Long)getUserLockRedis().get("lock"+userNo)-System.currentTimeMillis()/1000;
                 }
                 else
                 {
@@ -755,9 +755,9 @@ public class Cache  implements Serializable {
             if (lockTable.containsKey(userNo))
             {
                 // 如果正被锁定
-                if (getTimeStamp() < (Long)lockTable.get(userNo))
+                if (System.currentTimeMillis()/1000 < (Long)lockTable.get(userNo))
                 {
-                    return (Long)lockTable.get(userNo)-getTimeStamp();
+                    return (Long)lockTable.get(userNo)-System.currentTimeMillis()/1000;
                 }
                 else
                 {
@@ -790,7 +790,7 @@ public class Cache  implements Serializable {
                     getUserLockRedis().put("fail"+userNo, failCount);
                     if (failCount >= 3 && !getUserLockRedis().containsKey("lock"+userNo))
                     {
-                        getUserLockRedis().put("lock"+userNo, getTimeStamp() + Long.parseLong(SystemConfig.getUserLockTimeSeconds()));
+                        getUserLockRedis().put("lock"+userNo, System.currentTimeMillis()/1000 + Long.parseLong(SystemConfig.getUserLockTimeSeconds()));
                     }
                 }
                 catch (java.lang.Exception e)
@@ -814,7 +814,7 @@ public class Cache  implements Serializable {
                     failRecord.put(userNo, failCount);
                     if (failCount >= 3 && !lockTable.containsKey(userNo))
                     {
-                        lockTable.put(userNo, getTimeStamp() + Long.parseLong(SystemConfig.getUserLockTimeSeconds()));
+                        lockTable.put(userNo, (System.currentTimeMillis()/1000 + Long.parseLong(SystemConfig.getUserLockTimeSeconds())));
                     }
                 }
                 catch (java.lang.Exception e)
@@ -834,12 +834,7 @@ public class Cache  implements Serializable {
             failRecord.remove(userNo);
         }
     }
-    private static long getTimeStamp()
-    {
-        long timestamp = System.currentTimeMillis();
-        long seconds = timestamp / 1000;
-        return seconds;
-    }
+
     //记录验证码
     public static void saveVerifycode(String codeSign,String codeValue) throws Exception {
         if (SystemConfig.getRedisIsEnable()) {
@@ -877,5 +872,9 @@ public class Cache  implements Serializable {
         }else {
             verifycode.remove(codeSign);
         }
+    }
+
+    public static void main(String[] args) throws InterruptedException {
+
     }
 }

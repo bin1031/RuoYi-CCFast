@@ -865,7 +865,7 @@ public class MapData extends EntityNoName
         //增加参数字段.
 		map.AddTBAtParas(4000);
 		///#endregion
-		map.AddTBString(MapDataAttr.OrgNo, "", "OrgNo", true, false, 0, 34, 20);
+		map.AddTBString(MapDataAttr.OrgNo, "", "OrgNo", true, false, 0, 50, 20);
 
 		this.set_enMap(map);
 		return this.get_enMap();

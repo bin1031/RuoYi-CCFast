@@ -625,6 +625,7 @@ public class WF_Admin_AttrFlow extends bp.difference.handler.DirectoryPageBase
 		ht.put("FlowName", flow.getName());
 		ht.put("FK_FlowSort", flow.getFlowSortNo());
 		ht.put("Msg", "导入成功,流程编号为:" + flow.getNo() + "名称为:" + flow.getName());
+		bp.sys.base.Glo.WriteUserLog("JSON格式导入,信息:"+bp.tools.Json.ToJson(ht),"流程导入");
 		return bp.tools.Json.ToJson(ht);
 	}
 	private String Imp_DoneBPMNByXML()throws Exception{
@@ -680,6 +681,7 @@ public class WF_Admin_AttrFlow extends bp.difference.handler.DirectoryPageBase
 		ht.put("FlowName", flow.getName());
 		ht.put("FK_FlowSort", flow.getFlowSortNo());
 		ht.put("Msg", "导入成功,流程编号为:" + flow.getNo() + "名称为:" + flow.getName());
+		bp.sys.base.Glo.WriteUserLog("XML格式导入,信息:"+bp.tools.Json.ToJson(ht),"流程导入");
 		return bp.tools.Json.ToJson(ht);
 	}
 	public String DingDing_ImpAths() throws Exception

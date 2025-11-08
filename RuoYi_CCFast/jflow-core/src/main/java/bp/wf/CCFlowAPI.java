@@ -85,7 +85,8 @@ public class CCFlowAPI {
             // 第1.2: 调用,处理用户定义的业务逻辑.
             WorkNode wn = new WorkNode(wk, nd);
             wn.setWorkID(realWorkID);
-            String sendWhen = ExecEvent.DoNode(EventListNode.FrmLoadBefore, wn, null);
+           // String sendWhen = ExecEvent.DoNode(EventListNode.FrmLoadBefore, wn, null);
+            String sendWhen = ExecEvent.DoFrm(md,EventListNode.FrmLoadBefore, wk, null);
 
             if (nd.getHisNodeType() == NodeType.CCNode) {
                 frmID = "ND" + Integer.parseInt(nd.getFlowNo() + "01");

@@ -893,16 +893,14 @@ public class WF_CCForm extends bp.difference.handler.DirectoryPageBase {
             try {
                 CommonFileUtils.upload(request, "file", sFile);
             } catch (Exception e) {
-                e.printStackTrace();
-                return "err@上传图片保存失败";
+                return "err@上传图片保存失败:"+e.getMessage();
             }
         }
         // 复制一份到uFile
         try {
             copyFileUsingFileChannels(sFile, uFile);
         } catch (IOException e) {
-            e.printStackTrace();
-            return "err@复制文件出现异常，保存地址[" + saveToPath + "],上传地址[" + fileUPloadPath + "]";
+            return "err@复制文件出现异常，保存地址[" + saveToPath + "],上传地址[" + fileUPloadPath + "],错误:"+e.getMessage();
         }
         // 获取文件大小;
         long fileSize = uFile.length();
@@ -4617,6 +4615,20 @@ public class WF_CCForm extends bp.difference.handler.DirectoryPageBase {
             dbUpload.SetPara("Latitude", latitude);
             dbUpload.SetPara("Longitude", longitude);
             dbUpload.SetPara("Orientation", direction);
+            //图片文件，并且增加了文本水印
+            if(athDesc.getFileType() == 1 && athDesc.GetValBooleanByKey("IsWatermarkEnable"))
+            {
+                String watermarkDoc = athDesc.GetValStringByKey("WatermarkDoc");
+                if (DataType.IsNullOrEmpty(watermarkDoc) == false)
+                {
+                    String tempFilePath1 = bp.difference.SystemConfig.getPathOfTemp() + guid +"." + exts;
+                    if (DataType.IsNullOrEmpty(watermarkDoc) == false)
+                    {
+                        ImageWatermarkUtil.addTextWatermark(tempFilePath, tempFilePath1, watermarkDoc, "."+exts);
+                        tempFilePath = tempFilePath1;
+                    }
+                }
+            }
             dbUpload.GenerFileUpload(tempFilePath, athDesc,false,item.getContentType(),item);
             uploadFileM += guid + ",";
             UFPaths.add(dbUpload.getFileFullName());
@@ -4974,8 +4986,7 @@ public class WF_CCForm extends bp.difference.handler.DirectoryPageBase {
             try {
                 CommonFileUtils.upload(request, flieName, file);
             } catch (Exception e) {
-                e.printStackTrace();
-                return "err@执行失败";
+                return "err@执行失败:"+e.getMessage();
             }
 
             GEDtls dtls = new GEDtls(this.getFK_MapDtl());

@@ -1,6 +1,7 @@
 package bp.en;
 
 import bp.da.DataType;
+import bp.da.Log;
 
 /**
  NoEntity 的摘要说明。
@@ -69,7 +70,7 @@ public abstract class EntityNo extends Entity
 				throw new RuntimeException("@没有" + this.getEnMap().getPhysicsTable() + ", No = " + getNo() + "的记录。");
 			}
 		} catch (Exception e) {
-			e.printStackTrace();
+			Log.DebugWriteError("EntityNo,值["+_no+"]查询报错:"+e.getMessage());
 		}
 	}
 	@Override

@@ -238,6 +238,22 @@ public class QueryObject
 	*/
 	public final void AddWhereIn(String attr, String vals) throws Exception
 	{
+		if (DataType.IsNullOrEmpty(vals))
+			throw new Exception("AddWhereIn: vals 不能为空");
+
+		String trimmedVals = vals.trim();
+
+		// 检查是否已经有完整的括号包裹
+		boolean hasParentheses = trimmedVals.startsWith("(") && trimmedVals.endsWith(")");
+
+		if (!hasParentheses) {
+			// 如果有部分括号，先去除再添加（避免格式混乱）
+			trimmedVals = trimmedVals.replaceAll("^\\(|\\)$", "");
+			vals = "(" + trimmedVals + ")";
+		} else {
+			vals = trimmedVals;
+		}
+
 		this.AddWhere(attr, " IN ", vals);
 	}
 	/**

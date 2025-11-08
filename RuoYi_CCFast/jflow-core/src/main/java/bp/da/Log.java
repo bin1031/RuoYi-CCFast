@@ -58,7 +58,7 @@ public class Log {
 			e.printStackTrace(pw); // 将异常的栈信息输出到 PrintWriter 中
 			return sw.toString();
 		} catch (Exception ex) {
-			return "发生错误：无法获取堆栈信息";
+			return "发生错误：无法获取堆栈信息:"+ex.getMessage();
 		}
 	}
 

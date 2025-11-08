@@ -907,6 +907,8 @@ public class BtnLab extends Entity
 		map.AddTBString(BtnAttr.FrmDBRemarkLab, "数据批阅", "数据批阅", true, false, 0, 50, 10);
 		map.AddDDLSysEnum(BtnAttr.FrmDBRemarkEnable, 0, "数据批阅", true, true, BtnAttr.FrmDBRemarkEnable, "@0=禁用@1=可编辑@2=不可编辑", false);
 
+		map.AddTBString(BtnAttr.CanCelLab, "作废", "作废标签", true, false, 0, 50, 10);
+		map.AddBoolean(BtnAttr.CanCelEnable, false, "是否启用", true, true);
 
 		//map.AddTBString(BtnAttr.AskforLab, "执行", "加签按钮标签", true, false, 0, 50, 10);
 		//map.AddBoolean(BtnAttr.AskforEnable, false, "是否启用", true, true);

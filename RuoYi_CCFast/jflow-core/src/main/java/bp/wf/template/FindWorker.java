@@ -226,6 +226,10 @@ public class FindWorker
 					{
 						throw new RuntimeException("@没有找到可接受的工作人员,流程设计错误，到达的节点（" + town.getHisNode().getName() + "）在指定的节点中没有数据，无法找到子线程的工作人员。");
 					}
+                    for (int i = 0; i < dt.Rows.size(); i++)
+			        {
+						dt.Rows.get(i).setValue(2, i);
+					}
 					return dt;
 				}
 				catch (RuntimeException ex)
@@ -414,7 +418,7 @@ public class FindWorker
 						if (town.getHisNode().getHisDeliveryWay()  == DeliveryWay.BySelected_2)
 							throw new Exception("url@./WorkOpt/Accepter.htm?FK_Flow=" + toNode.getFlowNo() + "&FK_Node=" + this.currWn.getHisNode().getNodeID() + "&ToNode=" + toNode.getNodeID() + "&WorkID=" + this.WorkID + "&PageName=Accepter&ErrMsg="+errMsg);
 						if (town.getHisNode().getHisDeliveryWay() == DeliveryWay.BySelected_3)
-							throw new Exception("url@./WorkOpt/AccepterByTeam.htm?FK_Flow=" + toNode.getFlowNo() + "&FK_Node=" + this.currWn.getHisNode().getNodeID() + "&ToNode=" + toNode.getNodeID() + "&WorkID=" + this.WorkID + "&PageName=AccepterByTeam&PrjNo="+currWn.getHisGenerWorkFlow().getPrjNo()+"&ErrMsg="+errMsg);
+							throw new Exception("url@./WorkOpt/AccepterByTeam.htm?FK_Flow=" + toNode.getFlowNo() + "&FK_Node=" + this.currWn.getHisNode().getNodeID() + "&ToNode=" + toNode.getNodeID() + "&WorkID=" + this.WorkID + "&PageName=AccepterByTeam&TeamNo="+toNode.getDeliveryParas()+"&ErrMsg="+errMsg);
 						Selector select = new Selector(toNode.getNodeID());
 						if (select.getSelectorModel() == SelectorModel.GenerUserSelecter || town.getHisNode().getHisDeliveryWay() == DeliveryWay.BySelected)
 						{
@@ -1294,10 +1298,12 @@ public class FindWorker
 
 		if (town.getHisNode().getHisDeliveryWay() == DeliveryWay.ByTeamStationOnly)
 		{
-			String prjNo = currWn.getHisGenerWorkFlow().getPrjNo();
-			if (DataType.IsNullOrEmpty(prjNo))
-				throw new Exception("err@使用用户组绑定的岗位计算，错误:当前获取不到组的信息");
-			sql = "SELECT DISTINCT A.EmpNo FROM Port_TeamEmpStation A, WF_NodeStation B WHERE A.StationNo=B.FK_Station AND A.TeamNo='"+prjNo+"' AND B.FK_Node=" + toNode.getNodeID();
+//			String prjNo = currWn.getHisGenerWorkFlow().getPrjNo();
+//			if (DataType.IsNullOrEmpty(prjNo))
+//				throw new Exception("err@使用用户组绑定的岗位计算，错误:当前获取不到组的信息");
+			sql = "SELECT DISTINCT A.EmpNo FROM Port_TeamEmpStation A, WF_NodeStation B WHERE A.StationNo=B.FK_Station  AND B.FK_Node=" + toNode.getNodeID();
+			if(SystemConfig.getCCBPMRunModel() !=CCBPMRunModel.Single)
+				sql+=" AND A.OrgNo='"+WebUser.getOrgNo()+"'";
 			dt = DBAccess.RunSQLReturnTable(sql);
 			if (dt.Rows.size() > 0)
 				return dt;
@@ -2253,7 +2259,7 @@ public class FindWorker
 		Emp emp = new Emp();
 
 		//若人员身份是按部门编号，不能以当前人员账号为empno
-		if(empNo != "" && empNo != null){
+		if(DataType.IsNullOrEmpty(empNo)==false){
 			//假定身份是当前人员.
 			fromUserNo = empNo;
 			emp = new Emp(fromUserNo);
@@ -2283,7 +2289,7 @@ public class FindWorker
 		{
 			for (int i = 0; i < 100; i++)
 			{
-				if(fromUserNo != "" && fromUserNo !=null){
+				if(DataType.IsNullOrEmpty(fromUserNo)==false){
 					emp = new Emp(fromUserNo);
 				}
 				leader = DBAccess.RunSQLReturnString("SELECT Leader FROM Port_Emp WHERE No='" + fromUserNo + "'");
@@ -2456,11 +2462,11 @@ public class FindWorker
 		{
 			for (int i = 0; i <= toNode.GetParaInt("JiBieLevel"); i++)
 			{
-				if(fromUserNo != "" && fromUserNo !=null){
+				if(DataType.IsNullOrEmpty(fromUserNo)==false){
 					emp = new Emp(fromUserNo);
 				}
 				//智能模式计算领导
-				if(toNode.GetParaString("LeaderType") == "0"){
+				if(toNode.GetParaString("LeaderType").equals("0")){
 					leader = DBAccess.RunSQLReturnString("SELECT Leader FROM Port_Emp WHERE No='" + fromUserNo + "'");
 					//没有直属领导就到，部门领导去找.
 					if(DataType.IsNullOrEmpty(emp.getUserID()) == false){
@@ -2492,7 +2498,7 @@ public class FindWorker
 					}
 				}
 				//仅按部门领导
-				if(toNode.GetParaString("LeaderType") == "1"){
+				if(toNode.GetParaString("LeaderType").equals("1")){
 					leader = DBAccess.RunSQLReturnString("SELECT Leader FROM Port_Emp WHERE No='" + fromUserNo + "'");
 					//没有直属领导就到，部门领导去找.
 					if(DataType.IsNullOrEmpty(emp.getUserID()) == false){
@@ -2524,7 +2530,7 @@ public class FindWorker
 					}
 				}
 				//仅按人员领导
-				if(toNode.GetParaString("LeaderType") == "2"){
+				if(toNode.GetParaString("LeaderType").equals("2")){
 					leader = DBAccess.RunSQLReturnString("SELECT Leader FROM Port_Emp WHERE No='" + fromUserNo + "'");
 					//没有直属领导就到，部门领导去找.
 					if(DataType.IsNullOrEmpty(emp.getUserID()) == false){

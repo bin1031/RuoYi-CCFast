@@ -509,8 +509,7 @@ public class SFDBSrc extends EntityNoName
 					//加载MySql的驱动类
 					Class.forName("com.microsoft.sqlserver.jdbc.SQLServerDriver") ;
 				}catch(ClassNotFoundException e){
-					System.out.println("找不到驱动程序类 ，加载驱动失败！");
-					e.printStackTrace() ;
+					Log.DebugWriteError("找不到驱动程序类 ，加载驱动失败！"+e.getMessage());
 				}
 				//使用实例链接
 				if(ip.contains("\\")){
@@ -525,8 +524,7 @@ public class SFDBSrc extends EntityNoName
 					//加载MySql的驱动类
 					Class.forName("oracle.jdbc.driver.OracleDriver") ;
 				}catch(ClassNotFoundException e){
-					System.out.println("找不到驱动程序类 ，加载驱动失败！");
-					e.printStackTrace() ;
+					Log.DebugWriteError("找不到驱动程序类 ，加载驱动失败！"+e.getMessage());
 				}
 				url="jdbc:oracle:thin:@" + ip+":"+port+"/"+dbname;
 				break;
@@ -535,8 +533,7 @@ public class SFDBSrc extends EntityNoName
 					//加载MySql的驱动类
 					Class.forName("com.mysql.jdbc.Driver") ;
 				}catch(ClassNotFoundException e){
-					System.out.println("找不到驱动程序类 ，加载驱动失败！");
-					e.printStackTrace() ;
+					Log.DebugWriteError("找不到驱动程序类 ，加载驱动失败！"+e.getMessage());
 				}
 				url="jdbc:mysql://"+ip+":"+port+"/"+dbname+"?useUnicode=true&characterEncoding=utf-8&useOldAliasMetadataBehavior=true&allowMultiQueries=true";
 				break;
@@ -546,8 +543,7 @@ public class SFDBSrc extends EntityNoName
 					//加载GBASE8C的驱动类
 					Class.forName("org.opengauss.Driver") ;
 				}catch(ClassNotFoundException e){
-					System.out.println("找不到驱动程序类 ，加载驱动失败！");
-					e.printStackTrace() ;
+					Log.DebugWriteError("找不到驱动程序类 ，加载驱动失败！"+e.getMessage());
 				}
 				url="jdbc.opengauss://" + ip+":"+port+"/"+dbname;
 				break;
@@ -556,8 +552,7 @@ public class SFDBSrc extends EntityNoName
 					//加载GBASE8C的驱动类
 					Class.forName("com.gbase.jdbc.Driver") ;
 				}catch(ClassNotFoundException e){
-					System.out.println("找不到驱动程序类 ，加载驱动失败！");
-					e.printStackTrace() ;
+					Log.DebugWriteError("找不到驱动程序类 ，加载驱动失败！"+e.getMessage());
 				}
 				url="jdbc.gbase://" + ip+":"+port+"/"+dbname;
 				break;
@@ -567,8 +562,7 @@ public class SFDBSrc extends EntityNoName
 					//加载MySql的驱动类
 					Class.forName("com.kingbase8.Driver") ;
 				}catch(ClassNotFoundException e){
-					System.out.println("找不到驱动程序类 ，加载驱动失败！");
-					e.printStackTrace() ;
+					Log.DebugWriteError("找不到驱动程序类 ，加载驱动失败！"+e.getMessage());
 				}
 				url="jdbc:kingbase8://"+ip+":"+port+"/"+dbname;
 				break;
@@ -577,8 +571,7 @@ public class SFDBSrc extends EntityNoName
 				try{
 					Class.forName("com.highgo.jdbc.Driver") ;
 				}catch(ClassNotFoundException e){
-					System.out.println("找不到驱动程序类 ，加载驱动失败！");
-					e.printStackTrace() ;
+					Log.DebugWriteError("找不到驱动程序类 ，加载驱动失败！"+e.getMessage());
 				}
 				url="jdbc:highgo://"+ip+":"+port+"/"+dbname;
 				break;
@@ -586,8 +579,7 @@ public class SFDBSrc extends EntityNoName
 				try{
 					Class.forName("org.postgresql.Driver") ;
 				}catch(ClassNotFoundException e){
-					System.out.println("找不到驱动程序类 ，加载驱动失败！");
-					e.printStackTrace() ;
+					Log.DebugWriteError("找不到驱动程序类 ，加载驱动失败！"+e.getMessage());
 				}
 				url="jdbc:postgresql://"+ip+":"+port+"/"+dbname+"?serverTimezone=Asia/Shanghai&useUnicode=true&characterEncoding=utf8&characterSetResults=utf8&useSSL=false&allowMultiQueries=true";
 				break;
@@ -1198,10 +1190,13 @@ public class SFDBSrc extends EntityNoName
 			case Oracle:
 			case KingBaseR3:
 			case KingBaseR6:
-			case DM:
 				sql = "SELECT constraint_name, constraint_type,search_condition, r_constraint_name  from user_constraints WHERE table_name = upper('"
 						+ table + "') AND constraint_type = 'P'";
 				break;
+            case DM:
+                sql = "SELECT constraint_name, constraint_type,search_condition, r_constraint_name  from user_constraints WHERE " +
+                        "owner = '" + SystemConfig.getAppCenterDBDatabase() + "' AND table_name = '" + table.toUpperCase() + "' AND constraint_type = 'P'";
+                break;
 			case MySQL:
 			case GBASE8CByMySQL:
 			case GBASE8A:
@@ -1264,6 +1259,9 @@ public class SFDBSrc extends EntityNoName
 			case PostgreSQL:
 				sql="ALTER TABLE " + tab.toUpperCase() + " ADD  PRIMARY KEY (" + pk.toUpperCase() + ")";
 				break;
+			case DM:
+				sql = "ALTER TABLE " + tab.toUpperCase() + " ADD CONSTRAINT " + tab.toUpperCase() + "_PK PRIMARY KEY(" + pk.toUpperCase() + ")";
+				break;
 			default:
 				sql = "ALTER TABLE " + tab.toUpperCase() + " ADD CONSTRAINT " + tab + "pk PRIMARY KEY(" + pk.toUpperCase() + ")";
 				break;
@@ -1286,8 +1284,13 @@ public class SFDBSrc extends EntityNoName
 		}
 
 		String sql;
-		sql = "ALTER TABLE " + tab.toUpperCase() + " ADD CONSTRAINT " + tab + "pk  PRIMARY KEY(" + pk1.toUpperCase()
-				+ "," + pk2.toUpperCase() + ")";
+		if (db == DM) {
+			sql = "ALTER TABLE " + tab.toUpperCase() + " ADD CONSTRAINT " + tab.toUpperCase() + "_PK  PRIMARY KEY(" + pk1.toUpperCase()
+					+ "," + pk2.toUpperCase() + ")";
+		} else {
+			sql = "ALTER TABLE " + tab.toUpperCase() + " ADD CONSTRAINT " + tab + "pk  PRIMARY KEY(" + pk1.toUpperCase()
+					+ "," + pk2.toUpperCase() + ")";
+		}
 
 		this.RunSQL(sql);
 	}
@@ -1300,8 +1303,13 @@ public class SFDBSrc extends EntityNoName
 
 		String sql;
 
-		sql = "ALTER TABLE " + tab.toUpperCase() + " ADD CONSTRAINT " + tab + "pk PRIMARY KEY(" + pk1.toUpperCase()
-				+ "," + pk2.toUpperCase() + "," + pk3.toUpperCase() + ")";
+		if (db == DM) {
+			sql = "ALTER TABLE " + tab.toUpperCase() + " ADD CONSTRAINT " + tab.toUpperCase() + "_PK PRIMARY KEY(" + pk1.toUpperCase()
+					+ "," + pk2.toUpperCase() + "," + pk3.toUpperCase() + ")";
+		} else {
+			sql = "ALTER TABLE " + tab.toUpperCase() + " ADD CONSTRAINT " + tab + "pk PRIMARY KEY(" + pk1.toUpperCase()
+					+ "," + pk2.toUpperCase() + "," + pk3.toUpperCase() + ")";
+		}
 		this.RunSQL(sql);
 	}
 	public  void CreatIndex(String table, String fields) throws Exception {

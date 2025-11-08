@@ -25,19 +25,16 @@ import bp.wf.*;
 import bp.wf.Glo;
 import bp.wf.httphandler.WF_WorkOpt;
 import bp.wf.template.FrmNode;
-import bp.wf.template.FrmTracks;
 import bp.wf.template.Printer.FrmPrintTemplate;
 import bp.wf.template.Printer.FrmPrintTemplateAttr;
 import bp.wf.template.Printer.FrmPrintTemplates;
 import bp.wf.template.WhoIsPK;
 import bp.wf.template.frm.*;
-import com.alibaba.fastjson2.JSON;
 import com.alibaba.fastjson2.JSONArray;
 import net.sf.json.JSONObject;
 
 import javax.servlet.http.HttpServletRequest;
 import java.io.File;
-import java.net.URLDecoder;
 import java.util.*;
 
 import static bp.web.WebUser.getIsAdmin;
@@ -1050,7 +1047,7 @@ public class WF_CCBill extends bp.difference.handler.DirectoryPageBase {
         if (dictState == 3) {
             NewEnable = 1; //新建.
             SaveEnable = 0; //保存.
-            DeleteEnable = 1; //删除.
+            DeleteEnable = 0; //删除.
             FilingDoneEnable = 0; //归档.
             FilingUnEnable = 1; //撤销归档.
         }
@@ -3197,127 +3194,6 @@ public class WF_CCBill extends bp.difference.handler.DirectoryPageBase {
         return json;
     }
 
-    /**
-     * 权限控制.
-     *
-     * @param dt
-     * @param dbScop All=全部权限,Dept=本部门的权限,Self=自己的权限.
-     * @return
-     */
-    private boolean CheckDB(DataTable dt, String dbScop) {
-        if (dt.Rows.size() == 0) {
-            return true;
-        }
-        //#region 是否是本组织或者下级组织.
-        if (dbScop.equals("POrg") == true || dbScop.equals("OrgOnly") == true) {
-            for (DataRow dr : dt.Rows) {
-                String markID = dr.getValue(0).toString();
-                String strs = "," + dr.getValue(1).toString() + ",";
-                String sql = "";
-                //如果是部门.
-                if (markID.equals("POrg") == true)
-                    return true;
-                if (markID.equals("OrgOnly") == true || markID.equals("POrg") == true)
-                    return true;
-            }
-        }
-        // #endregion 是否是本组织或者下级组织.
-
-        //#region 可以被直线父级组织所看到
-        if (dbScop.equals("NOrg") == true) {
-            for (DataRow dr : dt.Rows) {
-                String markID = dr.getValue(0).toString();
-                String strs = "," + dr.getValue(1).toString() + ",";
-                String sql = "";
-                //如果是部门.
-                if (markID.equals("NOrg") == true)
-                    return true;
-            }
-        }
-        ///#region 判断全部范围.
-        if (dbScop.equals("All") == true) {
-            for (DataRow dr : dt.Rows) {
-                String markID = dr.getValue(0).toString();
-                String strs = "," + dr.getValue(1).toString() + ",";
-                String sql = "";
-                //如果是部门.
-                if (markID.equals("ByDepts") == true) {
-                    sql = "SELECT FK_Dept FROM Port_DeptEmp WHERE FK_Emp='" + WebUser.getNo() + "'";
-                    sql += " UNION ";
-                    sql += "SELECT FK_Dept FROM Port_DeptEmpStation WHERE FK_Emp='" + WebUser.getNo() + "'";
-
-                    DataTable mydt = DBAccess.RunSQLReturnTable(sql);
-                    for (DataRow mydr : mydt.Rows) {
-                        String myNo = mydr.getValue(0).toString();
-                        if (strs.contains("," + myNo + ",") == true) {
-                            return true;
-                        }
-                    }
-                }
-
-                //如果标记是岗位.
-                if (markID.equals("ByStations") == true) {
-                    sql = "SELECT FK_Station FROM Port_DeptEmpStation WHERE FK_Emp='" + WebUser.getNo() + "'";
-                    DataTable mydt = DBAccess.RunSQLReturnTable(sql);
-                    for (DataRow mydr : mydt.Rows) {
-                        String myNo = mydr.getValue(0).toString();
-                        if (strs.contains("," + myNo + ",") == true)
-                            return true;
-                    }
-                }
-
-                //指定的人是否可以查看全部数据?.
-                if (markID.equals("ByEmps") == true) {
-                    if (strs.contains("," + WebUser.getNo() + ",") == true)
-                        return true;
-                }
-                //指定的人是否可以查看全部数据?.
-                if (markID.equals("Adminer") == true && WebUser.getNo().equals("admin") == true) {
-                    return true;
-                }
-                //指定的人是否可以查看全部数据?.
-                if (markID.equals("Admin2") == true && WebUser.getIsAdmin()) {
-                    return true;
-                }
-            }
-            return false;
-        }
-        ///#endregion 判断全部范围.
-
-        ///#region 判断部门范围.
-        if (dbScop.equals("Dept") == true) {
-            for (DataRow dr : dt.Rows) {
-                String markID = dr.getValue("MarkID").toString();
-                String sql = "";
-                //如果是部门, 判断他是否是领导?
-                if (markID.equals("DeptLeader") == true) {
-                    sql = "SELECT No FROM Port_Dept WHERE Leader='" + WebUser.getNo() + "' AND No='" + WebUser.getDeptNo() + "'";
-                    DataTable mydt = DBAccess.RunSQLReturnTable(sql);
-                    if (mydt.Rows.size() == 1) {
-                        return true;
-                    }
-                }
-
-                //是否可以查看同部门的数据..
-                if (markID.equals("DeptOnly") == true) {
-                    return true;
-                }
-            }
-        }
-        ///#endregion 判断全部范围.
-        //#region 判断Exp
-        if (dbScop.equals("Exp") == true) {
-            for (DataRow dr : dt.Rows) {
-                String markID = dr.getValue(0).toString();
-                if (markID.equals("ByExp") == true)
-                    return true;
-            }
-            return false;
-        }
-        // #endregion 判断Exp
-        return false;
-    }
-
     private boolean isNormalDB(SFDBSrc sfdbSrc) {
         return sfdbSrc.getHisDBType() == DBType.MySQL || sfdbSrc.getHisDBType() == DBType.MSSQL;
     }
@@ -3762,71 +3638,7 @@ public class WF_CCBill extends bp.difference.handler.DirectoryPageBase {
             paras.SQL = "SELECT MarkID,Docs FROM Frm_DBRole WHERE FrmID=" + SystemConfig.getAppCenterDBVarStr() + "FrmID AND DBRole='DBList' AND IsEnable=1 ";
             paras.Add("FrmID", this.getFrmID());
             DataTable dtDBRole = DBAccess.RunSQLReturnTable(paras);
-            //首先判断是否有全部的权限。
-            if (this.CheckDB(dtDBRole, "All") == true) {
-                //不处理.
-            } else if (this.CheckDB(dtDBRole, "NOrg") == true) {
-                /*是否可以查看本组织以及下级组织的数据.*/
-                //最后按照人员的权限判断.
-                if (isFirst == false)
-                    qo.addAnd();
-                else
-                    isFirst = false;
-
-                //查看当前人员所有的下级组织.
-                String sql = "SELECT No FROM Port_Org WHERE TreeNos LIKE '%," + WebUser.getOrgNo() + ",%'";
-                qo.AddWhereInSQL("OrgNo", sql);
-            } else if (this.CheckDB(dtDBRole, "POrg") == true) {
-                /*是否可以查看本组织以及下级组织的数据.*/
-                //最后按照人员的权限判断.
-                if (isFirst == false)
-                    qo.addAnd();
-                else
-                    isFirst = false;
-
-                String sql = "SELECT No FROM Port_Dept WHERE No='" + WebUser.getOrgNo() + "' OR ParentNo='" + WebUser.getOrgNo() + "'";
-                qo.AddWhereInSQL("OrgNo", sql);
-            } else if (this.CheckDB(dtDBRole, "OrgOnly") == true) {
-                /*是否可以查看本组织以及下级组织的数据.*/
-                //最后按照人员的权限判断.
-                if (isFirst == false)
-                    qo.addAnd();
-                else
-                    isFirst = false;
-                qo.AddWhereInSQL("OrgNo", "=", WebUser.getOrgNo());
-            } else if (this.CheckDB(dtDBRole, "Exp")) {
-                /*判断是否有表达式，有表达式优先*/
-                paras.SQL = "SELECT Docs FROM Frm_DBRole WHERE FrmID=" + SystemConfig.getAppCenterDBVarStr() + "FrmID AND DBRole='DBList' AND MarkID='ByExp' AND IsEnable=1 ";
-                String exp = DBAccess.RunSQLReturnString(paras);
-                exp = bp.wf.Glo.DealExp(exp, null);
-                if (!isFirst) {
-                    qo.addAnd();
-                } else {
-                    isFirst = false;
-                }
-                qo.addSQL(exp);
-            } else {
-                //检查是否有部门的权限?
-                if (this.CheckDB(dtDBRole, "Dept")) {
-                    if (isFirst == false) {
-                        qo.addAnd();
-                    } else {
-                        isFirst = false;
-                    }
-                    qo.AddWhere("DeptNo", "=", WebUser.getDeptNo());
-                } else {
-                    //最后按照人员的权限判断.
-                    if (isFirst == false) {
-                        qo.addAnd();
-                    } else {
-                        isFirst = false;
-                    }
-                    if (md.getEntityType() == EntityType.FrmEntityNoName)
-                        qo.AddWhere("RecNo", "=", WebUser.getNo());
-                    else
-                        qo.AddWhere("Starter", "=", WebUser.getNo());
-                }
-            }
+            CheckDBRoleUtil.SearchByDBRole(qo,md,dtDBRole,"Bill", null);
             ///#endregion 处理数据权限.
 
             //获得行数.
@@ -4839,44 +4651,7 @@ public class WF_CCBill extends bp.difference.handler.DirectoryPageBase {
         paras.Add("FrmID", this.getFrmID());
         DataTable dtDBRole = DBAccess.RunSQLReturnTable(paras);
         //首先判断是否有全部的权限。
-        if (this.CheckDB(dtDBRole, "All") == true) {
-            //不处理.
-        } else if (this.CheckDB(dtDBRole, "NOrg") == true) {
-            /*是否可以查看本组织以及下级组织的数据.*/
-            //查看当前人员所有的下级组织.
-            String sql = "SELECT No FROM Port_Org WHERE TreeNos LIKE '%," + WebUser.getOrgNo() + ",%'";
-            qo.addAnd();
-            qo.AddWhereInSQL("OrgNo", sql);
-        } else if (this.CheckDB(dtDBRole, "POrg") == true) {
-            /*是否可以查看本组织以及下级组织的数据.*/
-            String sql = "SELECT No FROM Port_Dept WHERE No='" + WebUser.getOrgNo() + "' OR ParentNo='" + WebUser.getOrgNo() + "'";
-            qo.addAnd();
-            qo.AddWhereInSQL("OrgNo", sql);
-        } else if (this.CheckDB(dtDBRole, "OrgOnly") == true) {
-            /*是否可以查看本组织以及下级组织的数据.*/
-            qo.addAnd();
-            qo.AddWhereInSQL("OrgNo", "=", WebUser.getOrgNo());
-        } else if (this.CheckDB(dtDBRole, "Exp") == true) {
-            /*判断是否有表达式，有表达式优先*/
-            paras.SQL = "SELECT Docs FROM Frm_DBRole WHERE FrmID=" + SystemConfig.getAppCenterDBVarStr() + "FrmID AND DBRole='DBList' AND MarkID='ByExp' AND IsEnable=1 ";
-            String exp = DBAccess.RunSQLReturnString(paras);
-            exp = bp.wf.Glo.DealExp(exp, null);
-            qo.addAnd();
-            qo.addSQL(exp);
-        } else {
-            //检查是否有部门的权限?
-            if (this.CheckDB(dtDBRole, "Dept") == true) {
-                qo.addAnd();
-                qo.AddWhere("DeptNo", "=", WebUser.getDeptNo());
-            } else {
-                //最后按照人员的权限判断.
-                qo.addAnd();
-                if (md.getEntityType() == EntityType.FrmEntityNoName)
-                    qo.AddWhere("RecNo", "=", WebUser.getNo());
-                else
-                    qo.AddWhere("Starter", "=", WebUser.getNo());
-            }
-        }
+        CheckDBRoleUtil.SearchByDBRole(qo,md,dtDBRole,"Bill", null);
         return qo;
 
     }
@@ -4930,8 +4705,7 @@ public class WF_CCBill extends bp.difference.handler.DirectoryPageBase {
             try {
                 CommonFileUtils.upload(request, "file", new File(filePath));
             } catch (Exception e1) {
-                e1.printStackTrace();
-                return "err@执行失败";
+                return "err@执行失败:"+e1.getMessage();
             }
         }
 
@@ -4951,8 +4725,7 @@ public class WF_CCBill extends bp.difference.handler.DirectoryPageBase {
             return EntityNoName_ImpData(dt, bill);
         GEEntitys rpts = new GEEntitys(this.getFrmID());
         GEEntity en = new GEEntity(this.getFrmID());
-
-
+        bp.sys.base.Glo.WriteUserLog("表单["+bill.getNo()+"-"+bill.getName()+"]数据导入","单据/实体导入");
         String noColName = ""; //编号(针对实体表单).
         String nameColName = ""; //名称(针对实体表单).
 
@@ -5410,8 +5183,7 @@ public class WF_CCBill extends bp.difference.handler.DirectoryPageBase {
         try {
             CommonFileUtils.upload(request, "File_Upload", new File(filePath));
         } catch (Exception e) {
-            e.printStackTrace();
-            return "err@执行失败";
+            return "err@执行失败:"+e.getMessage();
         }
 
         //从excel里面获得数据表.

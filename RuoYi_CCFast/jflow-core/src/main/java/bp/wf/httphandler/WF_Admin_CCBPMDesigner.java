@@ -327,6 +327,7 @@ public class WF_Admin_CCBPMDesigner extends bp.difference.handler.DirectoryPageB
 		Flow flow = new Flow(this.getFlowNo());
 		String fileXml = flow.GenerFlowXmlTemplete();
 		String docs = DataType.ReadTextFile(fileXml);
+		bp.sys.base.Glo.WriteUserLog("流程["+flow.getNo()+"-"+flow.getName()+"]","流程导出");
 		return docs;
 	}
 

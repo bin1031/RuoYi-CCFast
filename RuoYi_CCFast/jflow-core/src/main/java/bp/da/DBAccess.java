@@ -7,6 +7,7 @@ import java.io.IOException;
 import java.io.InputStream;
 import java.io.OutputStream;
 import java.math.BigDecimal;
+import java.nio.file.Paths;
 import java.sql.*;
 import java.util.*;
 import java.util.Date;
@@ -416,7 +417,7 @@ public class DBAccess {
 				if (conn != null)
 					conn.close();
 			} catch (SQLException ex) {
-				ex.printStackTrace();
+				Log.DebugWriteError(ex.getMessage());
 			}
 		}
 
@@ -454,7 +455,7 @@ public class DBAccess {
 			//执行保存.
 			SaveBytesToDB(bytes, tableName, tablePK, pkVal, saveToFileField);
 		} catch (Exception ex) {
-			ex.printStackTrace();
+			Log.DebugWriteError(ex.getMessage());
 		} finally {
 			if (fs != null) {
 				fs.close();
@@ -528,6 +529,7 @@ public class DBAccess {
 	public static byte[] GetFileFromDB(String fullFileName, String tableName, String tablePK, String pkVal,
 			String fileSaveField) throws IOException {
 
+        fullFileName = Paths.get(fullFileName).normalize().toString();
 		// 清空文件内容
 		File file = new File(fullFileName);
 		if (file.exists()) {
@@ -825,7 +827,7 @@ public class DBAccess {
 				out.close();
 			}
 		} catch (Exception e) {
-			e.printStackTrace();
+			Log.DebugWriteError(e.getMessage());
 		}
 	}
 
@@ -1257,6 +1259,9 @@ public class DBAccess {
 			case MySQL:
 				sql = "ALTER TABLE " + tab + " ADD CONSTRAINT  " + tab + "px PRIMARY KEY(" + pk + ")";
 				break;
+            case DM:
+                sql = "ALTER TABLE " + tab.toUpperCase() + " ADD CONSTRAINT " + tab.toUpperCase() + "_PK PRIMARY KEY(" + pk.toUpperCase() + ")";
+                break;
 			case HGDB:
 				sql="ALTER TABLE " + tab.toUpperCase() + " ADD  PRIMARY KEY (" + pk.toUpperCase() + ")";
 				break;
@@ -1299,6 +1304,25 @@ public class DBAccess {
 		sql = "ALTER TABLE " + tab.toUpperCase() + " ADD CONSTRAINT " + tab + "pk PRIMARY KEY(" + pk1.toUpperCase()
 				+ "," + pk2.toUpperCase() + "," + pk3.toUpperCase() + ")";
 		DBAccess.RunSQL(sql);
+	}
+	public static void DropIndex(String table, String idxName) throws Exception {
+		String sql = "";
+		switch (SystemConfig.getAppCenterDBType())
+		{
+			case HGDB:
+				sql = "DROP INDEX IF EXISTS " + idxName;
+				break;
+			default:
+				break;
+		}
+		try{
+			if(!sql.equals("")){
+				DBAccess.RunSQL(sql);
+			}
+		}catch (Exception ex)
+		{
+
+		}
 	}
 	public static void CreatIndex(String table, String fields) throws Exception {
 		if(DBAccess.IsView(table))
@@ -1600,7 +1624,11 @@ public class DBAccess {
 				i = stmt.executeUpdate(sql);
 			}
 			if(sql.trim().toUpperCase().startsWith("DELETE")){
-				bp.sys.base.Glo.WriteDeleteLog("执行的SQL:"+sql);
+				sql = sql.replaceAll("~","'");
+				if(paras.size() == 0)
+					bp.sys.base.Glo.WriteDeleteLog("SQL:"+sql,"SQL语句删除");
+				else
+					bp.sys.base.Glo.WriteDeleteLog("SQL:"+sql+"参数Param:"+paras.getDebugInfo(),"SQL语句删除");
 			}
 			if (Log.isLoggerDebugEnabled()) {
 				Log.DefaultLogWriteLineDebug("SQL: " + sql);
@@ -1609,12 +1637,7 @@ public class DBAccess {
 
 			return i;
 		} catch (Exception ex) {
-
-			String msg = "@运行更新在(RunSQL_200705_SQL)出错。\n  @SQL: " + sql + "\n  @Param: " + paras.getDebugInfo()
-					+ "\n  @异常信息: " + StringUtils.replace(ex.getMessage(), "\n", " ");
-			Log.DefaultLogWriteLineError(msg);
-
-			throw new RuntimeException(msg, ex);
+			throw DealRunSQLException(ex,sql,paras,"RunSQL_200705_SQL");
 		} finally {
 			try {
 				if (rs != null)
@@ -1626,7 +1649,7 @@ public class DBAccess {
 				if (conn != null)
 					conn.close();
 			} catch (SQLException ex) {
-				ex.printStackTrace();
+				Log.DebugWriteError(ex.getMessage());
 			}
 		}
 	}
@@ -1650,7 +1673,11 @@ public class DBAccess {
 				i = stmt.executeUpdate(sql);
 			}
 			if(sql.trim().toUpperCase().startsWith("DELETE")){
-				bp.sys.base.Glo.WriteDeleteLog("执行的SQL:"+sql);
+				sql = sql.replaceAll("~","'");
+				if(paras.size() == 0)
+					bp.sys.base.Glo.WriteDeleteLog("SQL:"+sql,"SQL语句删除");
+				else
+					bp.sys.base.Glo.WriteDeleteLog("SQL:"+sql+"参数Param:"+paras.getDebugInfo(),"SQL语句删除");
 			}
 			if (Log.isLoggerDebugEnabled()) {
 				Log.DefaultLogWriteLineDebug("SQL: " + sql);
@@ -1658,10 +1685,7 @@ public class DBAccess {
 			}
 			return i;
 		} catch (Exception ex) {
-			String msg = "@运行更新在(RunSQL_200705_Ora)出错。\n  @SQL: " + sql + "\n  @Param: " + paras.getDebugInfo()
-					+ "\n  @异常信息: " + StringUtils.replace(ex.getMessage(), "\n", " ");
-			Log.DefaultLogWriteLineError(msg);
-			throw new RuntimeException(msg, ex);
+			throw DealRunSQLException(ex,sql,paras,"RunSQL_200705_Ora");
 		} finally {
 			try {
 				if (rs != null)
@@ -1713,7 +1737,11 @@ public class DBAccess {
 				i = stmt.executeUpdate(sql);
 			}
 			if(sql.trim().toUpperCase().startsWith("DELETE")){
-				bp.sys.base.Glo.WriteDeleteLog("执行的SQL:"+sql);
+				sql = sql.replaceAll("~","'");
+				if(paras.size() == 0)
+					bp.sys.base.Glo.WriteDeleteLog("SQL:"+sql,"SQL语句删除");
+				else
+					bp.sys.base.Glo.WriteDeleteLog("SQL:"+sql+"参数Param:"+paras.getDebugInfo(),"SQL语句删除");
 			}
 			if (Log.isLoggerDebugEnabled()) {
 				Log.DefaultLogWriteLineDebug("SQL: " + sql);
@@ -1722,10 +1750,7 @@ public class DBAccess {
 			// conn.commit();
 			return i;
 		} catch (Exception ex) {
-			String msg = "@运行更新在(RunSQL_200705_MySQL)出错。\n  @SQL: " + sql + "\n  @Param: " + paras.getDebugInfo()
-					+ "\n  @异常信息: " + StringUtils.replace(ex.getMessage(), "\n", " ");
-			Log.DefaultLogWriteLineError(msg);
-			throw new RuntimeException(msg, ex);
+			throw DealRunSQLException(ex,sql,paras,"RunSQL_200705_MySQL");
 		} finally {
 			try {
 
@@ -1761,7 +1786,11 @@ public class DBAccess {
 				i = stmt.executeUpdate(sql);
 			}
 			if(sql.trim().toUpperCase().startsWith("DELETE")){
-				bp.sys.base.Glo.WriteDeleteLog("执行的SQL:"+sql);
+				sql = sql.replaceAll("~","'");
+				if(paras.size() == 0)
+					bp.sys.base.Glo.WriteDeleteLog("SQL:"+sql,"SQL语句删除");
+				else
+					bp.sys.base.Glo.WriteDeleteLog("SQL:"+sql+"参数Param:"+paras.getDebugInfo(),"SQL语句删除");
 			}
 			if (Log.isLoggerDebugEnabled()) {
 				Log.DefaultLogWriteLineDebug("SQL: " + sql);
@@ -1769,10 +1798,7 @@ public class DBAccess {
 			}
 			return i;
 		} catch (Exception ex) {
-			String msg = "@运行更新在(RunSQL_201902_PSQL)出错。\n  @SQL: " + sql + "\n  @Param: " + paras.getDebugInfo()
-					+ "\n  @异常信息: " + StringUtils.replace(ex.getMessage(), "\n", " ");
-			Log.DefaultLogWriteLineError(msg);
-			throw new RuntimeException(msg, ex);
+			throw DealRunSQLException(ex,sql,paras,"RunSQL_201902_PSQL");
 		} finally {
 			try {
 				if (rs != null)
@@ -1815,7 +1841,11 @@ public class DBAccess {
 				i = stmt.executeUpdate(sql);
 			}
 			if(sql.trim().toUpperCase().startsWith("DELETE")){
-				bp.sys.base.Glo.WriteDeleteLog("执行的SQL:"+sql);
+				sql = sql.replaceAll("~","'");
+				if(paras.size() == 0)
+					bp.sys.base.Glo.WriteDeleteLog("SQL:"+sql,"SQL语句删除");
+				else
+					bp.sys.base.Glo.WriteDeleteLog("SQL:"+sql+"参数Param:"+paras.getDebugInfo(),"SQL语句删除");
 			}
 			if (Log.isLoggerDebugEnabled()) {
 				Log.DefaultLogWriteLineDebug("SQL: " + sql);
@@ -1823,10 +1853,7 @@ public class DBAccess {
 			}
 			return i;
 		} catch (Exception ex) {
-			String msg = "@运行更新在(RunSQL_20191230_DM)出错。\n  @SQL: " + sql + "\n  @Param: " + paras.getDebugInfo()
-					+ "\n  @异常信息: " + StringUtils.replace(ex.getMessage(), "\n", " ");
-			Log.DefaultLogWriteLineError(msg);
-			throw new RuntimeException(msg, ex);
+			throw DealRunSQLException(ex,sql,paras,"RunSQL_20191230_DM");
 		} finally {
 			try {
 				if (rs != null)
@@ -1842,72 +1869,6 @@ public class DBAccess {
 			}
 		}
 	}
-
-	public static int RunSQLReturnResultSet(String sql, Paras paras, Entity en, Attrs attrs) {
-
-		if (DataType.IsNullOrEmpty(sql)) {
-			throw new RuntimeException("要执行的 sql =null ");
-		}
-
-		try {
-			switch (getAppCenterDBType()) {
-			case MSSQL:
-				return RunSQLReturnResultSet_201809_SQL(sql, paras, en, attrs);
-			case Oracle:
-			case KingBaseR3:
-			case KingBaseR6:
-			case GBASE8CByOracle:
-				return RunSQLReturnResultSet_201809_Ora(sql, paras, en, attrs);
-			case MySQL:
-			case GBASE8A:
-			case GBASE8CByMySQL:
-				return RunSQLReturnResultSet_201809_MySQL(sql, paras, en, attrs);
-			case DM:
-				return RunSQLReturnResultSet_201809_DM(sql, paras, en, attrs);
-			case PostgreSQL:
-			case HGDB:
-				 return RunSQLReturnTable_201902_PSQL(sql, paras, en, attrs);
-			default:
-				throw new RuntimeException("@发现未知的数据库连接类型！");
-			}
-		} catch (RuntimeException ex) {
-			throw ex;
-		}
-	}
-
-	public static int RunSQLReturnResultSet(String sql, Paras paras, Entities ens, Attrs attrs) {
-
-		if (DataType.IsNullOrEmpty(sql)) {
-			throw new RuntimeException("要执行的 sql =null ");
-		}
-
-		try {
-			ResultSet rs = null;
-			switch (getAppCenterDBType()) {
-			case MSSQL:
-				return RunSQLReturnResultSet_201809_SQL(sql, paras, ens, attrs);
-			case Oracle:
-			case KingBaseR3:
-			case KingBaseR6:
-			case GBASE8CByOracle:
-				return RunSQLReturnResultSet_201809_Ora(sql, paras, ens, attrs);
-			case MySQL:
-			case GBASE8A:
-			case GBASE8CByMySQL:
-				return RunSQLReturnResultSet_201809_MySQL(sql, paras, ens, attrs);
-			case DM:
-			case HGDB:
-			case PostgreSQL:
-				return RunSQLReturnResultSet_201809_DM(sql, paras, ens, attrs);
-			default:
-				throw new RuntimeException("@发现未知的数据库连接类型！");
-			}
-		} catch (RuntimeException ex) {
-			throw ex;
-		}
-
-	}
-
 	public static DataTable RunSQLReturnTable(String sql, Paras paras) {
 		if (DataType.IsNullOrEmpty(sql)) {
 			throw new RuntimeException("要执行的 sql =null ");
@@ -1945,6 +1906,21 @@ public class DBAccess {
 		}
 	}
 
+	/**
+	 * 处理通用的RunSQL执行抛异常的报错提示
+	 * @param ex 异常
+	 * @param sql SQL语句
+	 * @param paras 参数
+	 * @param methodName 执行SQL的方法名
+	 * @return 返回异常信息
+	 */
+	private static  RuntimeException DealRunSQLException(Exception ex, String sql, Paras paras,String methodName){
+		String msg = String.format("@运行查询在(%s)出错。\n  @SQL: %s \n  @Param: %s \n  @异常信息: %s", methodName,sql,paras.getDebugInfo(),StringUtils.replace(ex.getMessage(), "\n", " "));
+		Log.DefaultLogWriteLineError(msg);
+		if(SystemConfig.isDebug())
+			return new RuntimeException(msg, ex);
+		return new RuntimeException("SQL语句执行错误,请联系管理员查看错误日志");
+	}
 	public static DataTable RunSQLReturnTable_200705_SQL(String sql, Paras paras) {
 		ResultSet rs = null;
 		Connection conn = null;
@@ -2040,10 +2016,7 @@ public class DBAccess {
 			}
 			return oratb;
 		} catch (Exception ex) {
-			String msg = "@运行查询在(RunSQLReturnTable_200705_SQL)出错。\n  @SQL: " + sql + "\n  @Param: "
-					+ paras.getDebugInfo() + "\n  @异常信息: " + StringUtils.replace(ex.getMessage(), "\n", " ");
-			Log.DefaultLogWriteLineError(msg);
-			throw new RuntimeException(msg, ex);
+			throw DealRunSQLException(ex,sql,paras,"RunSQLReturnTable_200705_SQL");
 		} finally {
 			try {
 				if (rs != null)
@@ -2060,142 +2033,6 @@ public class DBAccess {
 		}
 	}
 
-	public static int RunSQLReturnResultSet_201809_SQL(String sql, Paras paras, Entity en, Attrs attrs) {
-		ResultSet rs = null;
-		Connection conn = null;
-		Statement stmt = null;
-		NamedParameterStatement pstmt = null;
-		if (sql.trim().endsWith("WHERE")) {
-			sql = sql.replace("WHERE", "");
-		}
-		try {
-			conn = DBAccess.getGetAppCenterDBConn_MSSQL();
-
-			if (null != paras && paras.size() > 0) {
-				pstmt = new NamedParameterStatement(conn, sql);
-				PrepareCommand(pstmt, paras);
-				rs = pstmt.executeQuery();
-			} else {
-				stmt = conn.createStatement(ResultSet.TYPE_SCROLL_SENSITIVE, ResultSet.CONCUR_UPDATABLE);
-				rs = stmt.executeQuery(sql);
-			}
-			if (rs.next() == false)
-				return 0;
-
-			Hashtable ht = en.getRow();
-
-			for (int idx = 0; idx < attrs.size(); idx++) {
-				Attr attr = attrs.get(idx);
-
-				Object val = rs.getObject(idx + 1);
-
-				if (val == null) {
-					if (attr.getItIsNum() == true)
-						val = "";
-					else
-						val = "";
-				}
-
-				ht.put(attr.getKey(), val);
-
-			}
-			if (Log.isLoggerDebugEnabled()) {
-				Log.DefaultLogWriteLineDebug("SQL: " + sql);
-				Log.DefaultLogWriteLineDebug("Param: " + paras.getDebugInfo() + ", Result: Rows=" + rs.getRow());
-			}
-			return 1;
-		} catch (Exception ex) {
-			String msg = "@运行查询在(RunSQLReturnTable_200705_SQL)出错。\n  @SQL: " + sql + "\n  @Param: "
-					+ paras.getDebugInfo() + "\n  @异常信息: " + StringUtils.replace(ex.getMessage(), "\n", " ");
-			Log.DefaultLogWriteLineError(msg);
-			throw new RuntimeException(msg, ex);
-		} finally {
-			try {
-				if (rs != null)
-					rs.close();
-				if (stmt != null)
-					stmt.close();
-				if (pstmt != null)
-					pstmt.close();
-				if (conn != null)
-					conn.close();
-			} catch (SQLException ex) {
-				ex.printStackTrace();
-			}
-		}
-	}
-
-	private static int RunSQLReturnResultSet_201809_SQL(String sql, Paras paras, Entities ens, Attrs attrs) {
-		ResultSet rs = null;
-		Connection conn = null;
-		Statement stmt = null;
-		NamedParameterStatement pstmt = null;
-		if (sql.trim().endsWith("WHERE")) {
-			sql = sql.replace("WHERE", "");
-		}
-		try {
-			conn = DBAccess.getGetAppCenterDBConn_MSSQL();
-
-			if (null != paras && paras.size() > 0) {
-				pstmt = new NamedParameterStatement(conn, sql);
-				PrepareCommand(pstmt, paras);
-				rs = pstmt.executeQuery();
-			} else {
-				stmt = conn.createStatement(ResultSet.TYPE_SCROLL_SENSITIVE, ResultSet.CONCUR_UPDATABLE);
-				rs = stmt.executeQuery(sql);
-			}
-			Attr attr = null;
-			Entity myen = ens.getNewEntity();
-			SQLCache sqlCache = myen.getSQLCache();
-			bp.en.Map map = myen.getEnMap();
-
-			while (rs.next()) {
-
-				Entity en = ens.getNewEntity();
-				en.setSQLCache(sqlCache);
-				en.set_enMap(map);
-
-				Hashtable ht = en.getRow();
-				for (int idx = 0; idx < attrs.size(); idx++) {
-					attr = attrs.get(idx);
-					Object val = rs.getObject(idx + 1);
-					if (val == null) {
-						/*if (attr.getItIsNum() == true)
-							val = 0;
-						else*/
-							val = "";
-					}
-					ht.put(attr.getKey(), val);
-				}
-				ens.add(en); // 加入里面去.
-			}
-
-			if (Log.isLoggerDebugEnabled()) {
-				Log.DefaultLogWriteLineDebug("SQL: " + sql);
-				Log.DefaultLogWriteLineDebug("Param: " + paras.getDebugInfo() + ", Result: Rows=" + ens.size());
-			}
-			return ens.size();
-
-		} catch (Exception ex) {
-			String msg = "@运行查询在(RunSQLReturnResultSet_201809_SQL)出错。\n  @SQL: " + sql + "\n  @Param: "
-					+ paras.getDebugInfo() + "\n  @异常信息: " + StringUtils.replace(ex.getMessage(), "\n", " ");
-			Log.DefaultLogWriteLineError(msg);
-			throw new RuntimeException(msg, ex);
-		} finally {
-			try {
-				if (rs != null)
-					rs.close();
-				if (stmt != null)
-					stmt.close();
-				if (pstmt != null)
-					pstmt.close();
-				if (conn != null)
-					conn.close();
-			} catch (SQLException ex) {
-				ex.printStackTrace();
-			}
-		}
-	}
 
 	private static DataTable RunSQLReturnTable_200705_Ora(String sql, Paras paras) {
 		ResultSet rs = null;
@@ -2275,10 +2112,7 @@ public class DBAccess {
 			}
 			return oratb;
 		} catch (Exception ex) {
-			String msg = "@运行查询在(RunSQLReturnTable_200705_Ora)出错。\n  @SQL: " + sql + "\n  @Param: "
-					+ paras.getDebugInfo() + "\n  @异常信息: " + StringUtils.replace(ex.getMessage(), "\n", " ");
-			Log.DefaultLogWriteLineError(msg);
-			throw new RuntimeException(msg, ex);
+			throw DealRunSQLException(ex,sql,paras,"RunSQLReturnTable_200705_Ora");
 		} finally {
 			try {
 				if (rs != null)
@@ -2295,344 +2129,6 @@ public class DBAccess {
 		}
 	}
 
-	private static int RunSQLReturnResultSet_201809_Ora(String sql, Paras paras, Entity en, Attrs attrs) {
-		ResultSet rs = null;
-		Connection conn = null;
-		Statement stmt = null;
-		NamedParameterStatement pstmt = null;
-		if (sql.trim().endsWith("WHERE")) {
-			sql = sql.replace("WHERE", "");
-		}
-		try {
-			conn = DBAccess.getGetAppCenterDBConn_Oracle();
-			if (null != paras && paras.size() > 0) {
-				pstmt = new NamedParameterStatement(conn, sql);
-				PrepareCommand(pstmt, paras);
-				rs = pstmt.executeQuery();
-			} else {
-				stmt = conn.createStatement(ResultSet.TYPE_SCROLL_SENSITIVE, ResultSet.CONCUR_UPDATABLE);
-				rs = stmt.executeQuery(sql);
-			}
-			if (rs.next() == false)
-				return 0;
-
-			Hashtable ht = en.getRow();
-
-			for (int idx = 0; idx < attrs.size(); idx++) {
-				Attr attr = attrs.get(idx);
-
-				Object val = rs.getObject(idx + 1);
-
-				if (val == null) {
-					/*if (attr.getItIsNum() == true)
-						val = 0;
-					else*/
-						val = "";
-				}
-				if(SystemConfig.getAppCenterDBType() == DBType.KingBaseR3)
-					ht.put(attr.getKey(), bp.sys.base.Glo.GenerRealType(attrs,attr.getKey(),val));
-				else
-					ht.put(attr.getKey(), val);
-
-			}
-			if (Log.isLoggerDebugEnabled()) {
-				Log.DefaultLogWriteLineDebug("SQL: " + sql);
-				Log.DefaultLogWriteLineDebug("Param: " + paras.getDebugInfo() + ", Result: Rows=" + rs.getRow());
-			}
-			return 1;
-		} catch (Exception ex) {
-			String msg = "@运行查询在(RunSQLReturnTable_200705_Ora)出错。\n  @SQL: " + sql + "\n  @Param: "
-					+ paras.getDebugInfo() + "\n  @异常信息: " + StringUtils.replace(ex.getMessage(), "\n", " ");
-			Log.DefaultLogWriteLineError(msg);
-			throw new RuntimeException(msg, ex);
-		} finally {
-			try {
-				if (rs != null)
-					rs.close();
-				if (stmt != null)
-					stmt.close();
-				if (pstmt != null)
-					pstmt.close();
-				if (conn != null)
-					conn.close();
-			} catch (SQLException ex) {
-				ex.printStackTrace();
-			}
-		}
-	}
-
-	private static int RunSQLReturnResultSet_201809_DM(String sql, Paras paras, Entity en, Attrs attrs) {
-		ResultSet rs = null;
-		Connection conn = null;
-		Statement stmt = null;
-		NamedParameterStatement pstmt = null;
-		if (sql.trim().endsWith("WHERE")) {
-			sql = sql.replace("WHERE", "");
-		}
-		try {
-			conn = DBAccess.getGetAppCenterDBConn_Oracle();
-			if (null != paras && paras.size() > 0) {
-				pstmt = new NamedParameterStatement(conn, sql);
-				PrepareCommand(pstmt, paras);
-				rs = pstmt.executeQuery();
-			} else {
-				stmt = conn.createStatement(ResultSet.TYPE_SCROLL_SENSITIVE, ResultSet.CONCUR_UPDATABLE);
-				rs = stmt.executeQuery(sql);
-			}
-			if (rs.next() == false)
-				return 0;
-
-			Hashtable ht = en.getRow();
-
-			for (int idx = 0; idx < attrs.size(); idx++) {
-				Attr attr = attrs.get(idx);
-
-				Object val = rs.getObject(idx + 1);
-
-				if (val == null) {
-					/*if (attr.getItIsNum() == true)
-						val = 0;
-					else*/
-						val = "";
-				}
-
-				ht.put(attr.getKey(), val);
-
-			}
-			if (Log.isLoggerDebugEnabled()) {
-				Log.DefaultLogWriteLineDebug("SQL: " + sql);
-				Log.DefaultLogWriteLineDebug("Param: " + paras.getDebugInfo() + ", Result: Rows=" + rs.getRow());
-			}
-			return 1;
-		} catch (Exception ex) {
-			String msg = "@运行查询在(RunSQLReturnTable_200705_Ora)出错。\n  @SQL: " + sql + "\n  @Param: "
-					+ paras.getDebugInfo() + "\n  @异常信息: " + StringUtils.replace(ex.getMessage(), "\n", " ");
-			Log.DefaultLogWriteLineError(msg);
-			throw new RuntimeException(msg, ex);
-		} finally {
-			try {
-				if (rs != null)
-					rs.close();
-				if (stmt != null)
-					stmt.close();
-				if (pstmt != null)
-					pstmt.close();
-				if (conn != null)
-					conn.close();
-			} catch (SQLException ex) {
-				ex.printStackTrace();
-			}
-		}
-	}
-
-	private static int RunSQLReturnTable_201902_PSQL(String sql, Paras paras, Entity en, Attrs attrs) {
-		ResultSet rs = null;
-		Connection conn = null;
-		Statement stmt = null;
-		NamedParameterStatement pstmt = null;
-		if (sql.trim().endsWith("WHERE")) {
-			sql = sql.replace("WHERE", "");
-		}
-		try {
-			conn = DBAccess.getGetAppCenterDBConn_Oracle();
-			if (null != paras && paras.size() > 0) {
-				pstmt = new NamedParameterStatement(conn, sql);
-				PrepareCommand(pstmt, paras);
-				rs = pstmt.executeQuery();
-			} else {
-				stmt = conn.createStatement(ResultSet.TYPE_SCROLL_SENSITIVE, ResultSet.CONCUR_UPDATABLE);
-				rs = stmt.executeQuery(sql);
-			}
-			if (rs.next() == false)
-				return 0;
-
-			Hashtable ht = en.getRow();
-
-			for (int idx = 0; idx < attrs.size(); idx++) {
-				Attr attr = attrs.get(idx);
-
-				Object val = rs.getObject(idx + 1);
-
-				if (val == null) {
-					/*if (attr.getItIsNum() == true)
-						val = 0;
-					else*/
-						val = "";
-				}
-
-				ht.put(attr.getKey(), val);
-
-			}
-			if (Log.isLoggerDebugEnabled()) {
-				Log.DefaultLogWriteLineDebug("SQL: " + sql);
-				Log.DefaultLogWriteLineDebug("Param: " + paras.getDebugInfo() + ", Result: Rows=" + rs.getRow());
-			}
-			return 1;
-		} catch (Exception ex) {
-			String msg = "@运行查询在(RunSQLReturnTable_200705_Ora)出错。\n  @SQL: " + sql + "\n  @Param: "
-					+ paras.getDebugInfo() + "\n  @异常信息: " + StringUtils.replace(ex.getMessage(), "\n", " ");
-			Log.DefaultLogWriteLineError(msg);
-			throw new RuntimeException(msg, ex);
-		} finally {
-			try {
-				if (rs != null)
-					rs.close();
-				if (stmt != null)
-					stmt.close();
-				if (pstmt != null)
-					pstmt.close();
-				if (conn != null)
-					conn.close();
-			} catch (SQLException ex) {
-				ex.printStackTrace();
-			}
-		}
-	}
-	private static int RunSQLReturnResultSet_201809_Ora(String sql, Paras paras, Entities ens, Attrs attrs) {
-		ResultSet rs = null;
-		Connection conn = null;
-		Statement stmt = null;
-		NamedParameterStatement pstmt = null;
-		if (sql.trim().endsWith("WHERE")) {
-			sql = sql.replace("WHERE", "");
-		}
-		try {
-			conn = DBAccess.getGetAppCenterDBConn_Oracle();
-			if (null != paras && paras.size() > 0) {
-				pstmt = new NamedParameterStatement(conn, sql);
-				PrepareCommand(pstmt, paras);
-				rs = pstmt.executeQuery();
-			} else {
-				stmt = conn.createStatement(ResultSet.TYPE_SCROLL_SENSITIVE, ResultSet.CONCUR_UPDATABLE);
-				rs = stmt.executeQuery(sql);
-			}
-			Attr attr = null;
-			Entity myen = ens.getNewEntity();
-			SQLCache sqlCache = myen.getSQLCache();
-			bp.en.Map map = myen.getEnMap();
-
-			while (rs.next()) {
-
-				Entity en = ens.getNewEntity();
-				en.setSQLCache(sqlCache);
-				en.set_enMap(map);
-
-				Hashtable ht = en.getRow();
-				for (int idx = 0; idx < attrs.size(); idx++) {
-					attr = attrs.get(idx);
-					Object val = rs.getObject(idx + 1);
-					if (val == null) {
-						/*if (attr.getItIsNum() == true)
-							val = 0;
-						else*/
-							val = "";
-					}
-					if(SystemConfig.getAppCenterDBType() == DBType.KingBaseR3)
-						ht.put(attr.getKey(), bp.sys.base.Glo.GenerRealType(attrs,attr.getKey(),val));
-					else
-						ht.put(attr.getKey(), val);
-				}
-				ens.add(en); // 加入里面去.
-			}
-
-			if (Log.isLoggerDebugEnabled()) {
-				Log.DefaultLogWriteLineDebug("SQL: " + sql);
-				Log.DefaultLogWriteLineDebug("Param: " + paras.getDebugInfo() + ", Result: Rows=" + ens.size());
-			}
-			return ens.size();
-
-		} catch (Exception ex) {
-			String msg = "@运行查询在(RunSQLReturnTable_200705_Ora)出错。\n  @SQL: " + sql + "\n  @Param: "
-					+ paras.getDebugInfo() + "\n  @异常信息: " + StringUtils.replace(ex.getMessage(), "\n", " ");
-			Log.DefaultLogWriteLineError(msg);
-			throw new RuntimeException(msg, ex);
-		} finally {
-			try {
-				if (rs != null)
-					rs.close();
-				if (stmt != null)
-					stmt.close();
-				if (pstmt != null)
-					pstmt.close();
-				if (conn != null)
-					conn.close();
-			} catch (SQLException ex) {
-				ex.printStackTrace();
-			}
-		}
-	}
-
-	private static int RunSQLReturnResultSet_201809_DM(String sql, Paras paras, Entities ens, Attrs attrs) {
-		ResultSet rs = null;
-		Connection conn = null;
-		Statement stmt = null;
-		NamedParameterStatement pstmt = null;
-		if (sql.trim().endsWith("WHERE")) {
-			sql = sql.replace("WHERE", "");
-		}
-		try {
-			conn = DBAccess.getGetAppCenterDBConn_Oracle();
-			if (null != paras && paras.size() > 0) {
-				pstmt = new NamedParameterStatement(conn, sql);
-				PrepareCommand(pstmt, paras);
-				rs = pstmt.executeQuery();
-			} else {
-				stmt = conn.createStatement(ResultSet.TYPE_SCROLL_SENSITIVE, ResultSet.CONCUR_UPDATABLE);
-				rs = stmt.executeQuery(sql);
-			}
-			Attr attr = null;
-			Entity myen = ens.getNewEntity();
-			SQLCache sqlCache = myen.getSQLCache();
-			bp.en.Map map = myen.getEnMap();
-
-			while (rs.next()) {
-
-				Entity en = ens.getNewEntity();
-				en.setSQLCache(sqlCache);
-				en.set_enMap(map);
-				// en.setRow( sqlCache.CreateNewRow() );
-
-				Hashtable ht = en.getRow();
-				for (int idx = 0; idx < attrs.size(); idx++) {
-					attr = attrs.get(idx);
-					Object val = rs.getObject(idx + 1);
-					if (val == null) {
-						/*if (attr.getItIsNum() == true)
-							val = 0;
-						else*/
-							val = "";
-					}
-					ht.put(attr.getKey(), val);
-				}
-				ens.add(en); // 加入里面去.
-			}
-
-			if (Log.isLoggerDebugEnabled()) {
-				Log.DefaultLogWriteLineDebug("SQL: " + sql);
-				Log.DefaultLogWriteLineDebug("Param: " + paras.getDebugInfo() + ", Result: Rows=" + ens.size());
-			}
-			return ens.size();
-
-		} catch (Exception ex) {
-			String msg = "@运行查询在(RunSQLReturnResultSet_201809_DM)出错。\n  @SQL: " + sql + "\n  @Param: "
-					+ paras.getDebugInfo() + "\n  @异常信息: " + StringUtils.replace(ex.getMessage(), "\n", " ");
-			Log.DefaultLogWriteLineError(msg);
-			throw new RuntimeException(msg, ex);
-		} finally {
-			try {
-				if (rs != null)
-					rs.close();
-				if (stmt != null)
-					stmt.close();
-				if (pstmt != null)
-					pstmt.close();
-				if (conn != null)
-					conn.close();
-			} catch (SQLException ex) {
-				ex.printStackTrace();
-			}
-		}
-	}
 
 	/**
 	 * RunSQLReturnTable_200705_MySQL
@@ -2743,10 +2239,7 @@ public class DBAccess {
 			}
 			return oratb;
 		} catch (Exception ex) {
-			String msg = "@运行查询在(RunSQLReturnTable_200705_MySQL)出错。\n  @SQL: " + sql + "\n  @Param: "
-					+ (paras!=null?paras.getDebugInfo():"" ) + "\n  @异常信息: " + StringUtils.replace(ex.getMessage(), "\n", " ");
-			Log.DefaultLogWriteLineError(msg);
-			throw new RuntimeException(msg, ex);
+			throw DealRunSQLException(ex,sql,paras,"RunSQLReturnTable_200705_MySQL");
 		} finally {
 			try {
 				if (rs != null)
@@ -2858,10 +2351,7 @@ public class DBAccess {
 			}
 			return oratb;
 		} catch (Exception ex) {
-			String msg = "@运行查询在(RunSQLReturnTable_200705_DM)出错。\n  @SQL: " + sql + "\n  @Param: "
-					+ paras.getDebugInfo() + "\n  @异常信息: " + StringUtils.replace(ex.getMessage(), "\n", " ");
-			Log.DefaultLogWriteLineError(msg);
-			throw new RuntimeException(msg, ex);
+			throw DealRunSQLException(ex,sql,paras,"RunSQLReturnTable_200705_DM");
 		} finally {
 			try {
 				if (rs != null)
@@ -2985,10 +2475,7 @@ public class DBAccess {
 			}
 			return oratb;
 		} catch (Exception ex) {
-			String msg = "@运行查询在(RunSQLReturnTable_201902_PSQL)出错。\n  @SQL: " + sql + "\n  @Param: "
-					+ paras.getDebugInfo() + "\n  @异常信息: " + StringUtils.replace(ex.getMessage(), "\n", " ");
-			Log.DefaultLogWriteLineError(msg);
-			throw new RuntimeException(msg, ex);
+			throw DealRunSQLException(ex,sql,paras,"RunSQLReturnTable_201902_PSQL");
 		} finally {
 			try {
 				if (rs != null)
@@ -3004,150 +2491,6 @@ public class DBAccess {
 			}
 		}
 	}
-	private static int RunSQLReturnResultSet_201809_MySQL(String sql, Paras paras, Entities ens, Attrs attrs) {
-		ResultSet rs = null;
-		Connection conn = null;
-		Statement stmt = null;
-		NamedParameterStatement pstmt = null;
-
-		try {
-			conn = DBAccess.getGetAppCenterDBConn_MySQL();
-			if (null != paras && paras.size() > 0) {
-				pstmt = new NamedParameterStatement(conn, sql);
-				PrepareCommand(pstmt, paras);
-				rs = pstmt.executeQuery();
-			} else {
-				stmt = conn.createStatement(ResultSet.TYPE_SCROLL_SENSITIVE, ResultSet.CONCUR_UPDATABLE);
-				rs = stmt.executeQuery(sql);
-			}
-
-			Attr attr = null;
-			Entity myen = ens.getNewEntity();
-			SQLCache sqlCache = myen.getSQLCache();
-			bp.en.Map map = myen.getEnMap();
-
-			while (rs.next()) {
-
-				Entity en = ens.getNewEntity();
-				en.setSQLCache(sqlCache);
-				en.set_enMap(map);
-				// en.setRow( sqlCache.CreateNewRow() );
-
-				Hashtable ht = en.getRow();
-				for (int idx = 0; idx < attrs.size(); idx++) {
-					attr = attrs.get(idx);
-					Object val = rs.getObject(idx + 1);
-					if (val == null) {
-						/*if (attr.getItIsNum() == true)
-							val = 0;
-						else*/
-							val = "";
-					}
-					ht.put(attr.getKey(), val);
-				}
-				ens.add(en); // 加入里面去.
-			}
-
-			if (Log.isLoggerDebugEnabled()) {
-				Log.DefaultLogWriteLineDebug("SQL: " + sql);
-				Log.DefaultLogWriteLineDebug("Param: " + paras.getDebugInfo() + ", Result: Rows=" + rs.getRow());
-			}
-			return ens.size();
-
-		} catch (Exception ex) {
-			String msg = "@运行查询在(RunSQLReturnResultSet_201809_MySQL)出错。\n  @SQL: " + sql + "\n  @Param: "
-					+ paras.getDebugInfo() + "\n  @异常信息: " + StringUtils.replace(ex.getMessage(), "\n", " ");
-			Log.DefaultLogWriteLineError(msg);
-			throw new RuntimeException(msg, ex);
-		} finally {
-			try {
-				if (rs != null)
-					rs.close();
-				if (stmt != null)
-					stmt.close();
-				if (pstmt != null)
-					pstmt.close();
-				if (conn != null)
-					conn.close();
-				String msg = "@SQL: " + sql + "\n  @Param: " + (paras == null ? "" : paras.getDebugInfo());
-				Log.DefaultLogWriteLineInfo(msg);
-			} catch (SQLException ex) {
-				ex.printStackTrace();
-			}
-		}
-	}
-
-	private static int RunSQLReturnResultSet_201809_MySQL(String sql, Paras paras, Entity en, Attrs attrs) {
-		ResultSet rs = null;
-		Connection conn = null;
-		Statement stmt = null;
-		NamedParameterStatement pstmt = null;
-
-		try {
-			conn = DBAccess.getGetAppCenterDBConn_MySQL();
-
-			if (null != paras && paras.size() > 0) {
-				pstmt = new NamedParameterStatement(conn, sql);
-				PrepareCommand(pstmt, paras);
-				rs = pstmt.executeQuery();
-			} else {
-				stmt = conn.createStatement(ResultSet.TYPE_SCROLL_SENSITIVE, ResultSet.CONCUR_UPDATABLE);
-				rs = stmt.executeQuery(sql);
-			}
-
-			if (rs.next() == false)
-				return 0;
-
-			Hashtable ht = en.getRow();
-
-			for (int idx = 0; idx < attrs.size(); idx++) {
-				Attr attr = attrs.get(idx);
-
-				Object val = rs.getObject(idx + 1);
-
-				if (val == null) {
-					/*if (attr.getItIsNum() == true)
-						val = 0;
-					else*/
-						val = "";
-				}
-
-				ht.put(attr.getKey(), val);
-
-				// ht.pu
-				// en.ger
-				// en.SetValByKey(attr.getKey(), val);
-			}
-
-			if (Log.isLoggerDebugEnabled()) {
-				Log.DefaultLogWriteLineDebug("SQL: " + sql);
-				Log.DefaultLogWriteLineDebug("Param: " + paras.getDebugInfo() + ", Result: Rows=" + rs.getRow());
-			}
-			return 1;
-
-		} catch (Exception ex) {
-			String msg = "@运行查询在(RunSQLReturnResultSet_201809_MySQL)出错。\n  @SQL: " + sql + "\n  @Param: "
-					+ paras.getDebugInfo() + "\n  @异常信息: " + StringUtils.replace(ex.getMessage(), "\n", " ");
-			Log.DefaultLogWriteLineError(msg);
-			throw new RuntimeException(msg, ex);
-		} finally {
-			try {
-				if (rs != null)
-					rs.close();
-				if (stmt != null)
-					stmt.close();
-				if (pstmt != null)
-					pstmt.close();
-				if (conn != null)
-					conn.close();
-				String msg = "@SQL: " + sql + "\n  @Param: " + (paras == null ? "" : paras.getDebugInfo());
-				Log.DefaultLogWriteLineInfo(msg);
-			} catch (SQLException ex) {
-				ex.printStackTrace();
-			}
-		}
-	}
-
 	private static void PrepareCommand(NamedParameterStatement ps, Paras params) throws Exception {
 		if (null == params || params.size() <= 0) {
 			return;
@@ -4037,10 +3380,13 @@ public class DBAccess {
 		case Oracle:
 		case KingBaseR3:
 		case KingBaseR6:
-		case DM:
-			sql = "SELECT constraint_name, constraint_type,search_condition, r_constraint_name  from user_constraints WHERE table_name = upper('"
-					+ table + "') AND constraint_type = 'P'";
+			sql = "SELECT constraint_name, constraint_type,search_condition, r_constraint_name  from user_constraints WHERE table_name = '"
+					+ table.toUpperCase() + "' AND constraint_type = 'P'";
 			break;
+        case DM:
+            sql = "SELECT constraint_name, constraint_type,search_condition, r_constraint_name  from user_constraints WHERE " +
+                    "owner = '" + SystemConfig.getAppCenterDBDatabase() + "' AND table_name = '" + table.toUpperCase() + "' AND constraint_type = 'P'";
+            break;
 		case MySQL:
 		case GBASE8CByMySQL:
 		case GBASE8A:
@@ -4403,20 +3749,13 @@ public class DBAccess {
 
 	/**
 	 * 通用SqlServer查询分页返回DataTable
-	 *
-	 * param sql
-	 *            SQL语句，不带排序（Order By）语句
-	 * param pageSize
-	 *            每页记录数量
-	 * param pageIdx
-	 *            请求页码
-	 * param key
-	 *            记录主键（不能为空，不能有重复，必须包含在返回字段中）
-	 * param orderKey
-	 *            排序字段（此字段必须包含在返回字段中）
-	 * param orderType
-	 *            排序方式，ASC/DESC
-	 * @return
+	 * @param sql SQL语句，不带排序（Order By）语句
+	 * @param pageSize 每页记录数量
+	 * @param pageIdx 请求页码
+	 * @param key 记录主键（不能为空，不能有重复，必须包含在返回字段中）
+	 * @param orderKey 排序字段（此字段必须包含在返回字段中）
+	 * @param orderType 排序方式，ASC/DESC
+	 * @return DataTable
 	 */
 	private static DataTable RunSQLReturnTable_201612_SQL(String sql, int pageSize, int pageIdx, String key,
 			String orderKey, String orderType) {
@@ -4435,11 +3774,11 @@ public class DBAccess {
 			sqlstr = "SELECT TOP " + pageSize + " * FROM (" + sql + ") T1" + " WHERE T1." + key
 					+ (orderType.equals("ASC") ? " > " : " < ") + "(" + " SELECT "
 					+ (orderType.equals("ASC") ? "MAX(T3." : "MIN(T3.") + key + ") FROM (" + " SELECT TOP ((" + pageIdx
-					+ " - 1) * 10) T2." + key + "FROM (" + sql + ") T2"
+					+ " - 1) * 10) T2." + key + " FROM (" + sql + ") T2"
 					+ (DataType.IsNullOrEmpty(orderKey) ? ""
 							: String.format(" ORDER BY T2.%1$s %2$s", orderKey, orderType))
 					+ " ) T3)" + (DataType.IsNullOrEmpty(orderKey) ? ""
-							: String.format(" ORDER BY T.%1$s %2$s", orderKey, orderType));
+							: String.format(" ORDER BY T1.%1$s %2$s", orderKey, orderType));
 		}
 
 		return RunSQLReturnTable(sqlstr);

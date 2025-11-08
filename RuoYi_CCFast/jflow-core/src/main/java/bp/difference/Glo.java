@@ -3,6 +3,9 @@ package bp.difference;
 import bp.da.AtPara;
 import bp.da.DataType;
 
+import javax.servlet.http.HttpServletRequest;
+import java.net.InetAddress;
+import java.net.UnknownHostException;
 import java.util.Hashtable;
 
 public class Glo {
@@ -29,11 +32,72 @@ public class Glo {
      * @throws Exception
      */
     public static String getIP() {
-        return bp.sys.base.Glo.getRequest().getLocalAddr();
+        HttpServletRequest request = bp.sys.base.Glo.getRequest();
+        if (request == null) {
+            return "unknown";
+        }
+
+        String ip = getRemotIP();
+
+        // 处理本地回环地址
+       if ("127.0.0.1".equals(ip) || "0:0:0:0:0:0:0:1".equals(ip)) {
+            // 根据网卡取本机配置的IP
+            try {
+                InetAddress inetAddress = InetAddress.getLocalHost();
+                ip = inetAddress.getHostAddress();
+            } catch (UnknownHostException e) {
+                // ignore
+            }
+        }
+
+        return ip;
     }
 
     public static String getRemotIP() {
-        return bp.sys.base.Glo.getRequest().getRemoteAddr();
+        HttpServletRequest request = bp.sys.base.Glo.getRequest();
+        if (request == null) {
+            return "unknown";
+        }
+
+        String ip = request.getHeader("X-Forwarded-For");
+        if (ip != null && ip.length() != 0 && !"unknown".equalsIgnoreCase(ip)) {
+            // 多次反向代理后会有多个IP值，第一个才是真实IP
+            int index = ip.indexOf(',');
+            if (index != -1) {
+                return ip.substring(0, index);
+            } else {
+                return ip;
+            }
+        }
+
+        ip = request.getHeader("X-Real-IP");
+        if (ip != null && ip.length() != 0 && !"unknown".equalsIgnoreCase(ip)) {
+            return ip;
+        }
+
+        ip = request.getHeader("Proxy-Client-IP");
+        if (ip != null && ip.length() != 0 && !"unknown".equalsIgnoreCase(ip)) {
+            return ip;
+        }
+
+        ip = request.getHeader("WL-Proxy-Client-IP");
+        if (ip != null && ip.length() != 0 && !"unknown".equalsIgnoreCase(ip)) {
+            return ip;
+        }
+
+        ip = request.getHeader("HTTP_CLIENT_IP");
+        if (ip != null && ip.length() != 0 && !"unknown".equalsIgnoreCase(ip)) {
+            return ip;
+        }
+
+        ip = request.getHeader("HTTP_X_FORWARDED_FOR");
+        if (ip != null && ip.length() != 0 && !"unknown".equalsIgnoreCase(ip)) {
+            return ip;
+        }
+
+        // 如果都没有，最后使用 getRemoteAddr()
+        ip = request.getRemoteAddr();
+        return ip;
     }
     public static String DealExp(String exp, Hashtable ht)
     {

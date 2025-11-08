@@ -260,7 +260,7 @@ public class Track extends EntityMyPK {
         //  map.AddTBInt(TrackAttr.WorkID, 0, "工作ID/OID", true, false);
         map.AddTBString(TrackAttr.WorkID, null, "工作ID/OID", true, false, 0, 100, 100);
 
-        map.AddTBString(TrackAttr.Msg, null, "消息", true, false, 0, 300, 3000);
+        map.AddTBStringDoc(TrackAttr.Msg, null, "消息", true, false);
 
         map.AddTBString(TrackAttr.Rec, null, "记录人", true, false, 0, 200, 100);
         map.AddTBString(TrackAttr.RecName, null, "名称", true, false, 0, 200, 100);

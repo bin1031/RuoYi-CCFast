@@ -164,16 +164,46 @@ public class Emp extends EntityNoName {
         return false;
     }
     /**
-     * 密码强度:0  无    1：8-20位字符,必须包含大小写字母、数字。在密码中不得包含用户名
+     * 密码强度:0:无    1:8-20个字符，必须为大小写字母、数字和符号的组合,不得包含帐户名、实际姓名全拼或缩写,不能出现连续数字（3位及以上）
      */
     public final boolean isCharacterAndNumber(String password) {
         String type=SystemConfig.getPassWordComposeType();
-        //8-20位字符,必须包含大小写字母、数字。在密码中不得包含用户名
         if(type.equals("1")){
+            String userName = getName();
+            //全拼
+            String userNamePinYin = PinYinF4jUtils.getPinYin(userName);
+            //全拼首字母
+            String userNamePinYinHead = PinYinF4jUtils.getPinYinHeadChar(userName);
+            //必须是8-20位，包含大小写字母和数字
             String pattern = "^(?=.*[a-z])(?=.*[A-Z])(?=.*\\d).{8,20}$";
-            if(password.contains(getNo()) || !Pattern.matches(pattern, password)){
+            // 8-20个字符，必须为大小写字母、数字和,不得包含帐户名、实际姓名全拼或缩写 的判断
+            if(password.contains(userNamePinYin) ||password.contains(userNamePinYinHead) ||password.contains(getNo()) || !Pattern.matches(pattern, password)){
                 return  false;
             }
+            //必须包含特殊符号
+            boolean hasSpecialChar = false;
+            String pattern2 = "!@#$%^&*()_+-=[]{};':\\\"|,.<>/?";
+            for (char c : password.toCharArray()) {
+                if (pattern2.contains(String.valueOf(c))) {
+                    hasSpecialChar= true;
+                }
+            }
+            if (!hasSpecialChar) {
+                return false;
+            }
+            //敏感词判断
+            String PassWordComposeTypeSensitiveWords  =SystemConfig.GetValByKey("PassWordComposeTypeSensitiveWords", "");
+            if(!DataType.IsNullOrEmpty(PassWordComposeTypeSensitiveWords)){
+                for(String str:PassWordComposeTypeSensitiveWords.split(",")){
+                    if(password.contains(str)){
+                        return false;
+                    }
+                }
+            }
+//            不能出现连续数字（3位及以上）
+            Pattern CONTINUOUS_NUMBERS = Pattern.compile("\\d{3,}");
+            boolean isContinuousNumbers = !CONTINUOUS_NUMBERS.matcher(password).find();
+            return isContinuousNumbers;
         }
         return true;
     }
@@ -723,7 +753,7 @@ public class Emp extends EntityNoName {
         String key= SystemConfig.getIsEncryptionKey();
         pass1 = AesEncodeUtil.decryptAES(pass1, key);
         if(!isCharacterAndNumber(pass1)){
-            return "err@新密码必须含大小写字母及数字;不得含用户名;长度限制8-20个字符";
+            return "err@新密码必须含大小写字母、数字及特殊符号;不得含用户名、登录账号;长度限制8-20个字符及不能有敏感字符;不能出现连续数字（3位及以上）";
         }
         //BCrypt加密类型
         if(type.equals("2")){

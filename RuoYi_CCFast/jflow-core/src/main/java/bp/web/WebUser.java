@@ -9,32 +9,116 @@ import bp.difference.*;
 import bp.tools.StringUtils;
 import org.redisson.api.RMapCache;
 import org.redisson.api.RedissonClient;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+import org.redisson.api.RBucket;
 
 import javax.servlet.http.Cookie;
 import javax.servlet.http.HttpServletRequest;
 import java.net.URLDecoder;
 import java.util.*;
+import java.util.concurrent.TimeUnit;
 
 /**
  * User 的摘要说明。
  */
 public class WebUser {
 
-    // Track user for non-web fallbacks (legacy). Avoid relying on this in new code.
+    // Track user for non-web fallbacks (legacy). Required for backward compatibility.
     private static String currentUser = "";
+
+    private static final Logger logger = LoggerFactory.getLogger(WebUser.class);
 
     public static void setCurrentUser(String no){
         currentUser = no;
     }
+
+    public static String getCurrentUser(){
+        return currentUser;
+    }
+
     private static RedissonClient redisson = ContextHolderUtils.getRedisson();
 
     public static String redisKey = SystemConfig.getRedisCacheKey("WebUserCache");
-    private static RMapCache<Object,Object> _WebUser_Cache;
-    public static RMapCache getWebUser_Redis() {
+    private static String redisBucketPrefix = SystemConfig.getRedisCacheKey("WebUser:");
+    private static RMapCache<String, Object> _WebUser_Cache;
+    public static RMapCache<String, Object> getWebUser_Redis() {
         if (_WebUser_Cache == null) {
             _WebUser_Cache = redisson.getMapCache(redisKey);
         }
         return _WebUser_Cache;
+    }
+
+    private static String bucketKey(String token) { return redisBucketPrefix + token; }
+    private static RBucket<Map<String, ?>> getBucket(String token) { return redisson.getBucket(bucketKey(token)); }
+    private static void writeSnapshotToRedis(String token, Map<String, ?> snap) {
+        if (DataType.IsNullOrEmpty(token) || snap == null) return;
+        int ttlMin = getTokenActiveMinutesCfg();
+        
+        try { 
+            // 检查key是否已存在，如果存在则先删除再重新设置以确保TTL刷新
+            String webUserKey = "WebUser_" + token;
+            if (getWebUser_Redis().containsKey(webUserKey)) {
+                getWebUser_Redis().remove(webUserKey);
+            }
+            getWebUser_Redis().put(webUserKey, new HashMap<>(snap), ttlMin, TimeUnit.MINUTES); 
+        } catch (Exception ignore) {}
+        
+        try { 
+            // 同样处理bucket key
+            if (getBucket(token).isExists()) {
+                getBucket(token).delete();
+            }
+            getBucket(token).set(new HashMap<>(snap), ttlMin, TimeUnit.MINUTES); 
+        } catch (Exception ignore) {}
+    }
+    private static Map<String, ?> readSnapshotFromRedis(String token) {
+        if (DataType.IsNullOrEmpty(token)) return null;
+        try {
+            Object v = getBucket(token).get();
+            if (v instanceof Map) {
+                @SuppressWarnings("unchecked")
+                Map<String, ?> map = (Map<String, ?>) v;
+                return map;
+            }
+        } catch (Exception ignore) {}
+        try {
+            Object v2 = getWebUser_Redis().get("WebUser_" + token);
+            if (v2 instanceof Map) {
+                @SuppressWarnings("unchecked")
+                Map<String, ?> map = (Map<String, ?>) v2;
+                return map;
+            }
+        } catch (Exception ignore) {}
+        return null;
+    }
+    private static void removeSnapshotFromRedis(String token) {
+        if (DataType.IsNullOrEmpty(token)) return;
+        
+        try { 
+            // 清理WebUserCache中的key
+            String webUserKey = "WebUser_" + token;
+            getWebUser_Redis().remove(webUserKey); 
+            try { bp.da.Log.DebugWriteInfo("WebUser.logout: removed WebUserCache key: " + webUserKey); } catch (Exception ignore) {}
+        } catch (Exception ignore) {}
+        
+        try { 
+            // 清理对应的bucket
+            if (getBucket(token).isExists()) {
+                getBucket(token).delete();
+                try { bp.da.Log.DebugWriteInfo("WebUser.logout: removed bucket: " + bucketKey(token)); } catch (Exception ignore) {}
+            }
+        } catch (Exception ignore) {}
+    }
+
+    // 获取Token有效期（分钟），缺省300，与Port_Token/WF_Emp中NextTime(300)保持一致。
+    private static int getTokenActiveMinutesCfg() {
+        try {
+            String v = SystemConfig.GetValByKey("TokenActiveMinutes", "300");
+            return Integer.parseInt(v);
+        } catch (Exception ignore) {
+            return 300;
+        }
     }
 
     // Centralized, safer retrieval of the current session token from request/cookie/attr.
@@ -42,20 +126,14 @@ public class WebUser {
         // 0) Per-request override if present ensures single-token consistency.
         String forced = UserContextHolder.getRequestToken();
         if (!DataType.IsNullOrEmpty(forced)) return forced;
-        if (ContextHolderUtils.getRequest() == null) {
-            // Non-web context fallback: try currentUser's persisted token.
-            try {
-                if (!DataType.IsNullOrEmpty(currentUser)) {
-                    bp.wf.port.WFEmp emp = new bp.wf.port.WFEmp(currentUser);
-                    return emp.GetParaString("Token_PC");
-                }
-            } catch (Exception e) {
-                // ignore
-            }
+
+        // 1) Require a real web request to read token; never touch DB/WFEmp here.
+        HttpServletRequest request = ContextHolderUtils.getRequest();
+        if (request == null) {
+            // Non-web context: return empty to avoid recursive dependency on WebUser/WFEmp/DB.
             return "";
         }
 
-        HttpServletRequest request = ContextHolderUtils.getRequest();
         String token = null;
         // Prefer per-request attribute (set by controller when token comes via query/header)
         try {
@@ -63,37 +141,56 @@ public class WebUser {
             if (obj != null) token = String.valueOf(obj);
         } catch (Exception ignore) {}
 
-        // Then header
-        if (DataType.IsNullOrEmpty(token)) {
-            try { token = request.getHeader("Token"); } catch (Exception ignore) {}
-        }
-        // Finally cookie (may contain stale token before we overwrite it)
+        // Authorization: Bearer <token> / Token <token>
         if (DataType.IsNullOrEmpty(token)) {
             try {
-                Cookie[] cookies = request.getCookies();
-                if (cookies != null) {
-                    for (Cookie cookie : cookies) {
-                        if ("Token".equals(cookie.getName())) {
-                            token = cookie.getValue();
-                            break;
-                        }
+                String auth = request.getHeader("Authorization");
+                if (DataType.IsNullOrEmpty(auth)) auth = request.getHeader("authorization");
+                if (!DataType.IsNullOrEmpty(auth)) {
+                    String v = auth.trim();
+                    String low = v.toLowerCase(java.util.Locale.ROOT);
+                    if (low.startsWith("bearer ")) {
+                        token = v.substring(7).trim();
+                    } else if (low.startsWith("token ")) {
+                        token = v.substring(6).trim();
                     }
                 }
             } catch (Exception ignore) {}
         }
 
+        // Then header
         if (DataType.IsNullOrEmpty(token)) {
-            // Final fallback to DB by currentUser, if any.
-            try {
-                if (!DataType.IsNullOrEmpty(currentUser)) {
-                    bp.wf.port.WFEmp emp = new bp.wf.port.WFEmp(currentUser);
-                    token = emp.GetParaString("Token_PC");
-                }
-            } catch (Exception e) {
-                // ignore
-            }
+            try { token = request.getHeader("Token"); } catch (Exception ignore) {}
         }
-        return token == null ? "" : token;
+        if (DataType.IsNullOrEmpty(token)) {
+            try { token = request.getHeader("token"); } catch (Exception ignore) {}
+        }
+        // 不支持自定义扩展头，避免扩散复杂度
+        // Then query parameter (?Token=...)
+        if (DataType.IsNullOrEmpty(token)) {
+            try { token = request.getParameter("Token"); } catch (Exception ignore) {}
+        }
+        if (DataType.IsNullOrEmpty(token)) {
+            try { token = request.getParameter("token"); } catch (Exception ignore) {}
+        }
+        // Finally cookie (prefer enhanced to leverage ThreadLocal backup from CookieBackupFilter)
+        if (DataType.IsNullOrEmpty(token)) {
+            try {
+                Cookie cookie = ContextHolderUtils.getEnhancedCookie("Token");
+                if (cookie != null) token = cookie.getValue();
+            } catch (Exception ignore) {}
+        }
+
+        // 注意：不要在此做 DB 兜底（如通过构造 WFEmp 读取 Token_PC），
+        // 该行为会在 Redis 元数据构建期间触发递归：
+        // EnMap -> SysEnums/语言 -> WebUser -> WFEmp -> EnMap ... 最终导致 StackOverflowError。
+        // 无请求上下文或无 Token 时，保持返回空字符串。
+        // 非 Web 场景下如确需 Token，请调用方显式设置 UserContextHolder.setRequestToken(...) 或在登录流程中设置。
+        // 统一清理无效占位
+        if (token == null) return "";
+        String t = token.trim();
+        if ("null".equalsIgnoreCase(t) || "undefined".equalsIgnoreCase(t)) return "";
+        return t;
     }
 
     /**
@@ -264,7 +361,9 @@ public class WebUser {
         if(SystemConfig.getRedisIsEnable()){
             String ip = getSessionToken();
             if (!StringUtils.isBlank(ip)) {
-                getWebUser_Redis().put("WebUser_" + ip,ht);
+                // 在写入新session前，先清理可能存在的旧keys（防止重复累积）
+                cleanupExistingUserKeys(ip, __no);
+                writeSnapshotToRedis(ip, ht);
             }
         }else{
             // 非Redis场景使用批量设置，避免多次会话/写操作分散
@@ -311,10 +410,11 @@ public class WebUser {
      *
      * @return
      */
+    @SuppressWarnings("unchecked")
     public static String GetSessionByKey(String key, String isNullAsVal) {
 
         if (getIsBSMode() && ContextHolderUtils.getInstance() != null
-                && ContextHolderUtils.getInstance().getSession() != null) {
+                && ContextHolderUtils.getSession() != null) {
             String str = (String) ContextHolderUtils.getSession().getAttribute(key);
             if (DataType.IsNullOrEmpty(str)) {
                 str = isNullAsVal;
@@ -373,6 +473,7 @@ public class WebUser {
      * 退出登录统一入口。
      */
     public static void logout() throws Exception {
+        logger.info("logout trigger");
         final String token = getSessionToken();
         final String userNo = getNo();
 
@@ -381,15 +482,51 @@ public class WebUser {
             invalidateToken(token, userNo);
         }
 
-        // 2) 移除Redis中的用户快照
-        evictRedis(token);
+        // 2) 移除Redis中的用户快照（增强清理逻辑，防止key累积）
+        if (SystemConfig.getRedisIsEnable()) {
+            evictRedisEnhanced(token, userNo);
+        }
 
-        // 3) 清理服务端与请求级缓存
+        // 3) 清理服务器状态（非Redis场景）
         clearServerState();
-        clearThreadLocal();
 
-        // 4) 清理客户端Cookie
-        clearClientCookies();
+        // 4) 清理ThreadLocal上下文
+        UserContextHolder.clear();
+
+        // 5) 清理请求级token (如果方法存在则调用)
+        try {
+            UserContextHolder.clearRequestToken();
+        } catch (Exception e) {
+            // 方法不存在时忽略
+        }
+    }
+
+    /**
+     * 获取用户的当前token（从数据库，用于退出登录时的清理）
+     * @param userNo 用户编号
+     * @return token，如果无法获取则返回空字符串
+     */
+    private static String getTokenFromDB(String userNo) {
+        if (DataType.IsNullOrEmpty(userNo)) return "";
+        
+        try {
+            String sql = "SELECT AtPara FROM WF_Emp WHERE No = " + SystemConfig.getAppCenterDBVarStr() + "No";
+            bp.da.Paras paras = new bp.da.Paras();
+            paras.SQL = sql;
+            paras.Add("No",userNo);
+            String atPara = bp.da.DBAccess.RunSQLReturnString(paras);
+            
+            if (DataType.IsNullOrEmpty(atPara)) return "";
+            
+            // 解析AtPara中的@Token_PC
+            bp.da.AtPara ap = new bp.da.AtPara(atPara);
+            String token = ap.GetValStrByKey("Token_PC");
+            return DataType.IsNullOrEmpty(token) ? "" : token;
+            
+        } catch (Exception e) {
+            try { bp.da.Log.DebugWriteInfo("getTokenFromDB failed for user=" + userNo + ": " + e.getMessage()); } catch (Exception ignore) {}
+            return "";
+        }
     }
 
     // 将 WF_Emp.AtPara 中的 @Token_PC=oldToken 替换为新的 guid，避免旧token继续被使用。
@@ -410,12 +547,182 @@ public class WebUser {
         }
     }
 
-    private static void evictRedis(String token) {
+    /**
+     * 增强的Redis清理方法，防止key累积
+     * @param token 当前token（从web context获取）
+     * @param userNo 用户编号
+     */
+    private static void evictRedisEnhanced(String token, String userNo) {
         if (!SystemConfig.getRedisIsEnable()) return;
-        if (DataType.IsNullOrEmpty(token)) return;
+        
         try {
-            getWebUser_Redis().remove("WebUser_" + token);
-        } catch (Exception ignore) {}
+            int cleanedCount = 0;
+            
+            // 1) 如果web context的token为空，尝试从数据库获取
+            if (DataType.IsNullOrEmpty(token) && !DataType.IsNullOrEmpty(userNo)) {
+                token = getTokenFromDB(userNo);
+                logger.info("WebUser.logout: got token from DB: {} for user: {}", token, userNo);
+                if (!DataType.IsNullOrEmpty(token)) {
+                    try { bp.da.Log.DebugWriteInfo("WebUser.logout: got token from DB: " + token + " for user: " + userNo); } catch (Exception ignore) {}
+                }
+            }
+            
+            // 2) 删除当前token相关的keys
+            if (!DataType.IsNullOrEmpty(token)) {
+                removeSnapshotFromRedis(token);
+                cleanedCount++;
+            }
+            
+            // 3) 如果有userNo，清理该用户的所有过期keys（防止累积）
+            if (!DataType.IsNullOrEmpty(userNo)) {
+                cleanedCount += cleanupAllUserKeysFromRedis(userNo);
+            }
+            
+            try { 
+                bp.da.Log.DebugWriteInfo("WebUser.logout: enhanced Redis cleanup completed for user=" + userNo + ", token=" + token + ", cleaned " + cleanedCount + " keys"); 
+            } catch (Exception ignore) {}
+            
+        } catch (Exception e) {
+            try { 
+                bp.da.Log.DebugWriteInfo("WebUser.logout: enhanced Redis cleanup failed: " + e.getMessage()); 
+            } catch (Exception ignore) {}
+        }
+    }
+    
+    /**
+     * 清理指定用户在Redis中的所有相关keys
+     * @param userNo 用户编号
+     * @return 清理的key数量
+     */
+    private static int cleanupAllUserKeysFromRedis(String userNo) {
+        if (DataType.IsNullOrEmpty(userNo)) return 0;
+        
+        int cleanedCount = 0;
+        try {
+            // 1) 清理WebUser_* keys
+            for (Object k : getWebUser_Redis().keySet()) {
+                if (k == null) continue;
+                String ks = String.valueOf(k);
+                if (!ks.startsWith("WebUser_")) continue;
+                
+                try {
+                    Object v = getWebUser_Redis().get(k);
+                    if (v instanceof Map) {
+                        Object no = ((Map<?, ?>) v).get("No");
+                        if (no != null && userNo.equals(String.valueOf(no))) {
+                            getWebUser_Redis().remove(k);
+                            // 同时清理对应的bucket
+                            String tokenGuess = ks.substring("WebUser_".length());
+                            if (getBucket(tokenGuess).isExists()) {
+                                getBucket(tokenGuess).delete();
+                            }
+                            cleanedCount++;
+                            try { bp.da.Log.DebugWriteInfo("WebUser.logout: cleaned user key: " + ks + " for user: " + userNo); } catch (Exception ignore) {}
+                        }
+                    }
+                } catch (Exception ignore) {}
+            }
+            
+            // 2) 清理所有bucket keys（二次扫描确保清理干净）
+            Iterable<String> bucketKeys = redisson.getKeys().getKeysByPattern(redisBucketPrefix + "*");
+            for (String bk : bucketKeys) {
+                try {
+                    if (!bk.startsWith(redisBucketPrefix)) continue;
+                    String tokenGuess = bk.substring(redisBucketPrefix.length());
+                    Object v = getBucket(tokenGuess).get();
+                    if (v instanceof Map) {
+                        Object no = ((Map<?, ?>) v).get("No");
+                        if (no != null && userNo.equals(String.valueOf(no))) {
+                            getBucket(tokenGuess).delete();
+                            // 确保对应的WebUserCache key也被清理
+                            getWebUser_Redis().remove("WebUser_" + tokenGuess);
+                            cleanedCount++;
+                            try { bp.da.Log.DebugWriteInfo("WebUser.logout: cleaned bucket: " + bk + " for user: " + userNo); } catch (Exception ignore) {}
+                        }
+                    }
+                } catch (Exception ignore) {}
+            }
+            
+            // 3) 从数据库获取用户的token并强制清理（兜底方案）
+            String dbToken = getTokenFromDB(userNo);
+            if (!DataType.IsNullOrEmpty(dbToken)) {
+                if (getWebUser_Redis().containsKey("WebUser_" + dbToken)) {
+                    getWebUser_Redis().remove("WebUser_" + dbToken);
+                    cleanedCount++;
+                    try { bp.da.Log.DebugWriteInfo("WebUser.logout: force cleaned DB token key: WebUser_" + dbToken + " for user: " + userNo); } catch (Exception ignore) {}
+                }
+                if (getBucket(dbToken).isExists()) {
+                    getBucket(dbToken).delete();
+                    cleanedCount++;
+                    try { bp.da.Log.DebugWriteInfo("WebUser.logout: force cleaned DB token bucket: " + bucketKey(dbToken) + " for user: " + userNo); } catch (Exception ignore) {}
+                }
+            }
+            
+            try { bp.da.Log.DebugWriteInfo("WebUser.logout: cleanupAllUserKeys completed for user=" + userNo + ", cleaned " + cleanedCount + " keys"); } catch (Exception ignore) {}
+            
+        } catch (Exception e) {
+            // 清理失败不影响主流程
+            try { bp.da.Log.DebugWriteInfo("cleanupAllUserKeysFromRedis failed: " + e.getMessage()); } catch (Exception ignore) {}
+        }
+        
+        return cleanedCount;
+    }
+    
+    /**
+     * 在创建新session前清理已存在的用户keys（防止重复累积）
+     * @param currentToken 当前token
+     * @param userNo 用户编号
+     */
+    private static void cleanupExistingUserKeys(String currentToken, String userNo) {
+        if (!SystemConfig.getRedisIsEnable()) return;
+        if (DataType.IsNullOrEmpty(userNo)) return;
+        
+        try {
+            // 清理该用户的所有旧keys，但保留当前token的key（避免删除正在使用的）
+            for (Object k : getWebUser_Redis().keySet()) {
+                if (k == null) continue;
+                String ks = String.valueOf(k);
+                if (!ks.startsWith("WebUser_")) continue;
+                
+                String tokenGuess = ks.substring("WebUser_".length());
+                // 跳过当前token
+                if (currentToken.equals(tokenGuess)) continue;
+                
+                try {
+                    Object v = getWebUser_Redis().get(k);
+                    if (v instanceof Map) {
+                        Object no = ((Map<?, ?>) v).get("No");
+                        if (no != null && userNo.equals(String.valueOf(no))) {
+                            getWebUser_Redis().remove(k);
+                            getBucket(tokenGuess).delete();
+                        }
+                    }
+                } catch (Exception ignore) {}
+            }
+            
+            // 同样清理bucket中的旧keys
+            Iterable<String> bucketKeys = redisson.getKeys().getKeysByPattern(redisBucketPrefix + "*");
+            for (String bk : bucketKeys) {
+                try {
+                    if (!bk.startsWith(redisBucketPrefix)) continue;
+                    String tokenGuess = bk.substring(redisBucketPrefix.length());
+                    // 跳过当前token
+                    if (currentToken.equals(tokenGuess)) continue;
+                    
+                    Object v = getBucket(tokenGuess).get();
+                    if (v instanceof Map) {
+                        Object no = ((Map<?, ?>) v).get("No");
+                        if (no != null && userNo.equals(String.valueOf(no))) {
+                            getBucket(tokenGuess).delete();
+                        }
+                    }
+                } catch (Exception ignore) {}
+            }
+            
+        } catch (Exception e) {
+            // 清理失败不影响登录流程
+            try { bp.da.Log.DebugWriteInfo("cleanupExistingUserKeys failed: " + e.getMessage()); } catch (Exception ignore) {}
+        }
     }
 
     private static void clearServerState() {
@@ -431,27 +738,6 @@ public class WebUser {
             clears.put("SysLang", "");
             try { setItemValues(clears); } catch (Exception ignore) {}
         }
-    }
-
-    private static void clearThreadLocal() {
-        try { UserContextHolder.clear(); } catch (Exception ignore) {}
-        try { ContextHolderUtils.clearThreadLocalCookies(); } catch (Exception ignore) {}
-    }
-
-    private static void clearClientCookies() {
-        if (!SystemConfig.isBSsystem()) return;
-        try {
-            // 与原逻辑保持一致：将关键cookie置空
-            ContextHolderUtils.addCookie("No", "");
-            ContextHolderUtils.addCookie("Name", "");
-            ContextHolderUtils.addCookie("IsRememberMe", "");
-            ContextHolderUtils.addCookie("FK_Dept", "");
-            ContextHolderUtils.addCookie("FK_DeptName", "");
-            ContextHolderUtils.addCookie("Token", "");
-            ContextHolderUtils.addCookie("SID", "");
-            ContextHolderUtils.addCookie("Lang", "");
-            ContextHolderUtils.addCookie("Auth", "");
-        } catch (Exception ignore) {}
     }
 
     /**
@@ -472,10 +758,10 @@ public class WebUser {
         if(SystemConfig.getRedisIsEnable()){
             String tok = getSessionToken();
             if (DataType.IsNullOrEmpty(tok)) return "";
-            Object obj = getWebUser_Redis().get("WebUser_" + tok);
+            Map<String, ?> obj = (Map<String, ?>) readSnapshotFromRedis(tok);
             if (obj == null) return "";
             if (obj instanceof Map) {
-                Object v = ((Map<?, ?>) obj).get(item);
+                Object v = obj.get(item);
                 if (v != null && !"null".equals(String.valueOf(v))) {
                     return String.valueOf(v);
                 }
@@ -501,7 +787,7 @@ public class WebUser {
             String tok = getSessionToken();
             if (StringUtils.isBlank(tok)) return;
             // 统一按Map处理，避免类型严格为HashMap导致的兼容问题。
-            Object obj = getWebUser_Redis().get("WebUser_" + tok);
+            Object obj = readSnapshotFromRedis(tok);
             Map<String, Object> newMap = new HashMap<>();
             if (obj instanceof Map) {
                 for (Map.Entry<?,?> e : ((Map<?,?>) obj).entrySet()) {
@@ -510,8 +796,8 @@ public class WebUser {
                 }
             }
             newMap.put(item, value);
-            // 回写至Redis
-            getWebUser_Redis().put("WebUser_" + tok, newMap);
+            // 回写至Redis，并刷新TTL
+            writeSnapshotToRedis(tok, newMap);
             return;
         }
 
@@ -539,18 +825,14 @@ public class WebUser {
         if (SystemConfig.getRedisIsEnable()) {
             String tok = getSessionToken();
             if (StringUtils.isBlank(tok)) return;
-            Object obj = getWebUser_Redis().get("WebUser_" + tok);
+            Map<String, ?> obj = readSnapshotFromRedis(tok);
             Map<String, Object> merged = new HashMap<>();
-            if (obj instanceof Map) {
-                for (Map.Entry<?, ?> e : ((Map<?, ?>) obj).entrySet()) {
-                    if (e.getKey() != null && e.getValue() != null)
-                        merged.put(String.valueOf(e.getKey()), e.getValue());
-                }
-            }
+            if (obj != null) { merged.putAll(obj); }
             for (Map.Entry<String, String> e : items.entrySet()) {
                 merged.put(e.getKey(), e.getValue() == null ? "" : e.getValue());
             }
-            getWebUser_Redis().put("WebUser_" + tok, merged);
+            // 回写至Redis，并刷新TTL
+            writeSnapshotToRedis(tok, merged);
             return;
         }
 
@@ -572,12 +854,11 @@ public class WebUser {
         if (SystemConfig.getRedisIsEnable()) {
             String token = getSessionToken();
             if (!DataType.IsNullOrEmpty(token)) {
-                Object obj = getWebUser_Redis().get("WebUser_" + token);
-                if (obj instanceof Map) {
-                    Map<?,?> raw = (Map<?,?>) obj;
-                    for (Map.Entry<?,?> e : raw.entrySet()) {
+                Map<String, ?> raw = readSnapshotFromRedis(token);
+                if (raw != null) {
+                    for (Map.Entry<String, ?> e : raw.entrySet()) {
                         if (e.getKey() != null && e.getValue() != null)
-                            map.put(String.valueOf(e.getKey()), String.valueOf(e.getValue()));
+                            map.put(e.getKey(), String.valueOf(e.getValue()));
                     }
                 }
             }
@@ -665,7 +946,7 @@ public class WebUser {
             }
             if (snap != null && !snap.isEmpty()) {
                 // 直接使用传入的 value 作为 Redis 键，避免依赖 getSessionToken 的时序问题
-                getWebUser_Redis().put("WebUser_" + value, new HashMap<>(snap));
+                writeSnapshotToRedis(value, snap);
             }
         }
     }
@@ -760,7 +1041,7 @@ public class WebUser {
 
         try {
             String val = null;
-            Cookie cookie = ContextHolderUtils.getCookie(valKey);
+            Cookie cookie = ContextHolderUtils.getEnhancedCookie(valKey);
             if (cookie != null) {
                 if (isChinese) {
                     val = URLDecoder.decode(cookie.getValue(), "UTF-8");
@@ -774,7 +1055,7 @@ public class WebUser {
             }
             return val;
         } catch (java.lang.Exception e2) {
-            e2.printStackTrace();
+            Log.DebugWriteError(e2.getMessage());
             return "";
         }
     }
@@ -801,7 +1082,7 @@ public class WebUser {
         if (!SystemConfig.isBSsystem()) {
             return;
         }
-        AtPara ap = new AtPara(keyVals);
+        bp.da.AtPara ap = new bp.da.AtPara(keyVals);
         for (String key : ap.getHisHT().keySet()) {
             ContextHolderUtils.addCookie(key, ap.GetValStrByKey(key));
         }
@@ -1041,7 +1322,7 @@ public class WebUser {
             if (bp.difference.SystemConfig.getCCBPMRunModel() == CCBPMRunModel.SAAS)
                 userNo = WebUser.getOrgNo()+ "_" + userNo;
             val = DBAccess.RunSQLReturnString("SELECT AtPara FROM WF_Emp WHERE No='" + userNo + "'");
-            AtPara atPara = new AtPara(val);
+            bp.da.AtPara atPara = new bp.da.AtPara(val);
             val = atPara.GetValStrByKey("FWCPostion");
             setItemValue("FWCPostion", val);
 
@@ -1139,12 +1420,16 @@ public class WebUser {
      * @return
      */
     // Kept for backward compatibility; delegates to getSessionToken.
-    private static String getIp() { return getSessionToken(); }
-    //第一次登录 0:否  1：是
+
+    /**
+     * 第一次登录 0:否  1：是
+     */
     public static String getIsFirstLogin() {
         return getItemValue("IsFirstLogin");
     }
-    //需要强制改密码 0:否  1：是
+    /**
+     * 需要强制改密码 0:否  1：是
+     */
     public static String getIsPassWordChange()  {
         return  getItemValue("IsPassWordChange");
     }

@@ -2,6 +2,7 @@ package bp.wf;
 
 import bp.da.DBAccess;
 import bp.da.DataType;
+import bp.difference.SystemConfig;
 
 import java.util.ArrayList;
 import java.util.Hashtable;
@@ -362,6 +363,8 @@ public class SendReturnObjs extends ArrayList<SendReturnObj>
 			return this.OutMessageHtml;
 		}
 
+        boolean showSuccessMsg = SystemConfig.getIsShowSuccessMsg();
+
 		String msg = "";
 		for (SendReturnObj item : this)
 		{
@@ -369,6 +372,10 @@ public class SendReturnObjs extends ArrayList<SendReturnObj>
 			{
 				continue;
 			}
+
+            if (!showSuccessMsg && item.MsgFlag.equals("SendSuccessMsg")) {
+                continue;
+            }
 
 			if (item.MsgOfHtml != null)
 			{

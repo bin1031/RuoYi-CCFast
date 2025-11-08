@@ -1272,7 +1272,7 @@ public class Glo
 				return no;
 			case UserIDUserName:
 				// return "(" + no + "," + name + ")";
-				return no + "," + name;
+				return no + "," + name + ";";
 			case UserNameOnly:
 				//return "(" + name + ")";
 				return name;
