@@ -103,6 +103,14 @@
                 <configuration>
                     <resources>
                         <resource>
+                            <directory>src/main/webapp</directory>
+                            <targetPath>META-INF/resources</targetPath>
+                            <filtering>false</filtering>
+                            <includes>
+                                <include>**/**</include>
+                            </includes>
+                        </resource>
+                        <resource>
                             <directory>src/main/resources</directory>
                             <filtering>true</filtering>
                             <!-- 排除静态文件目录，不进行过滤 -->
