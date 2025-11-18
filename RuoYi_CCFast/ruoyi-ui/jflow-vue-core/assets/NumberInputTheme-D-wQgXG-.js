@@ -1,0 +1,1 @@
+import{bt as o}from"./entry/index-DY8n7aG7-1763381859104.js";import"./vue-D0O2LKXO.js";import"./antd-BlWSGu0I.js";const r=o(),t={peers:{Input:{borderFocus:r.primaryColor,caretColor:r.primaryColor,borderHover:r.primaryColor,boxShadowFocus:`inset 0 0 0 1px ${r.primaryColor}, 0 0 0 2px ${r.primaryColorRgba}`}}};export{t as default};

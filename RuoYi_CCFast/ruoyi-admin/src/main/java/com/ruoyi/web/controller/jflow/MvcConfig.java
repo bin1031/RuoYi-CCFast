@@ -14,8 +14,11 @@ public class MvcConfig implements WebMvcConfigurer {
      **/
     @Override
     public void addResourceHandlers(ResourceHandlerRegistry registry) {
-        registry.addResourceHandler("/**") // 你可以自定义路径
-                .addResourceLocations("classpath:/"); // 自定义静态资源目录
+        registry.addResourceHandler("/DataUser/**") // 你可以自定义路径
+                .addResourceLocations("classpath:/META-INF/resources/DataUser/"); // 自定义静态资源目录
+
+        registry.addResourceHandler("/WF/**") // 你可以自定义路径
+                .addResourceLocations("classpath:/META-INF/resources/WF/"); // 自定义静态资源目录
 
         if(SystemConfig.isJarRun()==false)
             return;

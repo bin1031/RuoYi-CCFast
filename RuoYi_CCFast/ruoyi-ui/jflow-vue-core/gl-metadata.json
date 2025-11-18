@@ -1,5 +1,23 @@
 [
   {
+    "classId": "GL_InfoList",
+    "pageTitle": "通知公告",
+    "className": "GL_InfoList",
+    "filePath": "src/App/CCOA/CCInfo/GL_InfoList.ts"
+  },
+  {
+    "classId": "GL_Knowledge",
+    "pageTitle": "知识库",
+    "className": "GL_Knowledge",
+    "filePath": "src/App/CCOA/KnowledgeManagement/GL_Knowledge.ts"
+  },
+  {
+    "classId": "GL_NearOK",
+    "pageTitle": "近期成交",
+    "className": "GL_NearOK",
+    "filePath": "src/App/CRM/GL_NearOK.ts"
+  },
+  {
     "classId": "GL_Kaohe",
     "pageTitle": "考核",
     "className": "GL_Kaohe",
@@ -16,6 +34,84 @@
     "pageTitle": "实体GUIDDemo",
     "className": "GL_TSClassDemo",
     "filePath": "src/App/Demo/GL_TSClassDemo.ts"
+  },
+  {
+    "classId": "GL_CYGuideSelectOneFrm",
+    "pageTitle": "选择采样单",
+    "className": "GL_CYGuideSelectOneFrm",
+    "filePath": "src/App/LIMS/2.CY/GL_CYGuideSelectOneFrm.ts"
+  },
+  {
+    "classId": "GL_RptList",
+    "pageTitle": "报告列表",
+    "className": "GL_RptList",
+    "filePath": "src/App/LIMS/GL_RptList.ts"
+  },
+  {
+    "classId": "GL_SelectOneFXFrm",
+    "pageTitle": "分析表单",
+    "className": "GL_SelectOneFXFrm",
+    "filePath": "src/App/LIMS/HY/GL_SelectOneFXFrm.ts"
+  },
+  {
+    "classId": "GL_SelectYBs",
+    "pageTitle": "选择样本",
+    "className": "GL_SelectYBs",
+    "filePath": "src/App/LIMS/HY/GL_SelectYBs.ts"
+  },
+  {
+    "classId": "GL_StartNBPort",
+    "pageTitle": "发起流程",
+    "className": "GL_StartNBPort",
+    "filePath": "src/App/NBPort/GL_StartNBPort.ts"
+  },
+  {
+    "classId": "GL_SSForm",
+    "pageTitle": "项目送审台账查询",
+    "className": "GL_SSForm",
+    "filePath": "src/App/PrjAdmin/Form/GL_SSForm.ts"
+  },
+  {
+    "classId": "GL_SSGZLForm",
+    "pageTitle": "人员工作量计算",
+    "className": "GL_SSGZLForm",
+    "filePath": "src/App/PrjAdmin/Form/GL_SSGZLForm.ts"
+  },
+  {
+    "classId": "GL_XMJDZJ",
+    "pageTitle": "项目进度总计",
+    "className": "GL_XMJDZJ",
+    "filePath": "src/App/PrjAdmin/Form/GL_XMJDZJ.ts"
+  },
+  {
+    "classId": "GL_ErrCL",
+    "pageTitle": "错误数据处理",
+    "className": "GL_ErrCL",
+    "filePath": "src/App/PrjAdmin/Import/GL_ErrCL.ts"
+  },
+  {
+    "classId": "GL_WorkList",
+    "pageTitle": "工作列表",
+    "className": "GL_WorkList",
+    "filePath": "src/App/PrjAdmin/XiangMu/GL_WorkList.ts"
+  },
+  {
+    "classId": "GL_PlanFlow",
+    "pageTitle": "查看计划审批流",
+    "className": "GL_PlanFlow",
+    "filePath": "src/App/QMS/Plan/GL_PlanFlow.ts"
+  },
+  {
+    "classId": "GL_Repeat",
+    "pageTitle": "重复问题",
+    "className": "GL_Repeat",
+    "filePath": "src/App/QMS/Problem/GL_Repeat.ts"
+  },
+  {
+    "classId": "GL_QIA",
+    "pageTitle": "内审员清单",
+    "className": "GL_QIA",
+    "filePath": "src/App/QMS/QIA/GL_QIA.ts"
   },
   {
     "classId": "GL_TAMyPrjs",

@@ -413,8 +413,8 @@ public class SystemConfig {
 
                 // 获取 META-INF/resources 目录的 URL，DataUser及其他文件夹都在这个目录下
                 URL resourceUrl = SystemConfig.class.getClassLoader()
-//                        .getResource("META-INF/resources");
-                        .getResource("");
+                        .getResource("META-INF/resources");
+//                        .getResource("");
                 String path="";
                 if (resourceUrl != null) {
                     path= resourceUrl.getPath();

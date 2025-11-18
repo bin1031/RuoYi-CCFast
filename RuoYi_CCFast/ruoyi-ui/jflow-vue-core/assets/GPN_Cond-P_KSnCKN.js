@@ -1,0 +1,102 @@
+var I=Object.defineProperty;var A=(B,u,r)=>u in B?I(B,u,{enumerable:!0,configurable:!0,writable:!0,value:r}):B[u]=r;var i=(B,u,r)=>A(B,typeof u!="symbol"?u+"":u,r);var P=(B,u,r)=>new Promise((F,a)=>{var n=p=>{try{y(r.next(p))}catch(h){a(h)}},f=p=>{try{y(r.throw(p))}catch(h){a(h)}},y=p=>p.done?F(p.value):Promise.resolve(p.value).then(n,f);y((r=r.apply(B,u)).next())});import{V as _,O as l,G as m,k as d,bc as E,bj as D,l as K,W as R,t as c}from"./entry/index-DY8n7aG7-1763381859104.js";import{Cond as L}from"./Cond-BZEFyWtN.js";import{Direction as T}from"./Direction-DB-iibqX.js";import{Node as M}from"./Node-C1DQI_xo.js";import{CCRole as x}from"./CCRole--njlhItG.js";import{a as O}from"./SelecterFree-miLUAYCI.js";import{SysEnumMain as G}from"./SysEnumMain-Mj0UY1hH.js";import{SFProc as U}from"./SFProc-CsxmRmUL.js";import V from"./HttpHandler-DQVyOxyJ.js";import{b as S}from"./antd-BlWSGu0I.js";import"./vue-D0O2LKXO.js";import"./EntityNodeID-YbvEcpvC.js";import"./BtnLab-CM_49JbL.js";import"./EnumLab-CLN2gIih.js";import"./FrmNode-Bq35Vx_P.js";import"./MapData-DQ4XLzVf.js";import"./EnumLab-CsLi93T0.js";import"./PageBaseGroupEdit-CLMTjP9h.js";import"./Help-D0bDMZWg.js";import"./FoolTruckFrmNode-Bs8ikzCa.js";import"./GPE_FrmCtrlSln-CIYqkTbQ.js";import"./Flow-DFkrUoN9.js";import"./DeliveryWay-CqYdFXnj.js";import"./AccepterRoleBindStation-DB80AofP.js";import"./GPE_ShenFenModel-C01sS-qm.js";import"./NodeStation-D9N9wqYV.js";import"./AccepterRoleBindEmp-9vjn7Zgt.js";import"./NodeEmp-BN1KFuFI.js";import"./AccepterRoleBindDeptStation-BqmkqkE5.js";import"./NodeDept-B9q08g36.js";import"./AccepterRoleBindDept-Cmw842Vu.js";import"./AccepterRoleBindSFTable-DR1Ky11y.js";import"./ARBindWebApi-DW8IqxY4.js";import"./ARBindStationSpecDept-CmAfbxPn.js";import"./GPE_ARStaModel-C6s2hyED.js";import"./ARStation-D1eDIdJU.js";import"./AR501-B9NjhTZi.js";import"./AccepterRoleMLeader-xPPMwgfk.js";import"./ARWebAPI-BVFaR96W.js";import"./RouteAttr2Emp-BvtyTBKz.js";import"./AccepterRoleMLeader2-By-mEuRa.js";import"./GPE_TurnTo-Bx-2TOvx.js";import"./GPE_TodolistModel-DWJ_0La6.js";import"./GPE_TeamleaderConfirm-Dw7LoB6e.js";import"./GPE_XieZuoOverRole-CkPtBgQ6.js";import"./NodeToolbar-D2qwvJuq.js";import"./EntityOID-CyI5ppN8.js";import"./SubFlow-BpV4T11r.js";import"./GPE_OvertimeRole-Cdw4F-KG.js";import"./FrmNodeExt-D9HS9Uwi.js";import"./GPE_FrmNodeEnableRole-BP8g_d1d.js";import"./FrmNodeBatch-DRzUAduv.js";import"./GPE_FrmTransfer-E2vsmNVU.js";import"./FrmTransferCustom-FdMOLEA7.js";import"./PushMsg-Cg1mrZNo.js";import"./GPE_BlockModel-BAQkMOU0.js";import"./GPE_CCWriteRole-Db6xzYPC.js";import"./SysEvent-DNgdWQr-.js";import"./PageBaseGenerList-Ct8FX4QU.js";import"./GenerDBSrc-CEKu2Zmi.js";import"./SysEnum-C6nCVNMU.js";import"./SFParaSln-55EmOFhO.js";class o{}i(o,"CondByFrm","0"),i(o,"StandAloneFrm","1"),i(o,"CondStation","2"),i(o,"CondDept","3"),i(o,"CondBySQL","4"),i(o,"CondBySQLTemplate","5"),i(o,"CondByPara","6"),i(o,"CondByUrl","7"),i(o,"CondByWebApi","8"),i(o,"CondByWorkCheck","9"),i(o,"CondLeaderOfDept","10"),i(o,"CondEmp","11"),i(o,"CondByProc","12"),i(o,"CondByBuessUnit","13"),i(o,"CondByFrmDtl","14"),i(o,"GenerDBSrc","50"),i(o,"Operator","100");class Xe extends _{constructor(){super("GPN_Cond");i(this,"CondByWorkCheck",`
+  #### 帮助
+  - 审核组件立场.
+  `);i(this,"ByFrm",`
+  #### 帮助
+  - 按照表单的字段值来计算，是常用的一个方向条件，前提是您不是采用sdk模式开发的，是使用ccbpm内置的表单.
+  - 场景: 请假流程的请假天数转向条件，合同审批流程的合同金额，作为转向条件.
+  - 请选择一个表单，点击创建按钮.
+  `);i(this,"ByCond100",`
+  #### 帮助
+  - 条件表达式包括 ( 、) 、AND、OR四个类型.
+  - 用于链接条件，只有正确的配置好条件表达式，条件才可以工作.
+  - 我们提供检查功能，来帮助您检查条件表达式是否正确.
+  - 您可以拖动调整位置.
+  #### 其它
+  - 当有多个条件的时这些才有用.
+  `);i(this,"BySQL",`
+  #### 帮助
+  - 按SQL表达式计算.
+  - 设置一个查询SQL，返回一行一列，获取一个数值，如果大于0，条件=true, 否则=false.
+  - 比如: SELECT count(*) from port_emp WHERE FK_Dept='@WebUser.DeptNo' or xxxx=@MyFieldName
+  - 支持ccbpm表达式，可以获取当前登录人员的信息变量，也可以获取表单字段变量.
+  `);i(this,"sqlTemplate",`
+  #### 帮助
+  - 按照SQL模板计算，与按SQL计算类似，我们把常用的SQL放入sql模板库存储起来.
+  - 这里只是一个引用，不是copy，就是说当sql模板的配置信息变化后，这里跟着变化.
+  - 支持ccbpm表达式，可以获取当前登录人员的信息变量，也可以获取表单字段变量.
+  #### 其它
+  - 请在系统管理里维护SQL模板.
+  `);i(this,"CondByPara",`
+  #### 帮助
+  - 所谓的开发者参数，就是开发人员在执行流程过程中(发送、退回)，向接口传入的参数作为条件.
+  - 比如: 发送方法
+ #### 后端 DEMO
+  //组织参数.
+  Hashtable ht = new Hashtable();
+  ht.Add("PrjNo", "项目编号"); 
+  ht.Add("PrjName", "项目名称"); 
+  ht.Add("JinE", 500000.00); //项目金额, 根据项目金额大小自动转向.
+  //调用发送接口.
+  BP.WF.Dev2Interface.Node_SendWork("001", 1002, ht, null);
+  #### 前端Demo
+  - 调用Toolkit的方法，把参数保存到系统中.
+  -  Flow_SaveParas(100,'@JinE=100000.00')
+  `);i(this,"CondByUrl",`
+  #### 帮助
+  - URL就是通过http协议，运行一个url，返回数据，根据数据内容作为条件的一种方式.
+  - 返回值是 err@开头的字符串，说明系统是有异常。
+  - 返回值 >0 条件 =true，否则为false.
+  #### 配置参数
+  - 配置格式: http://ccflow.org/xxx.jsp
+  - 系统解析格式: http://ccflow.org/xxx.do?WorkID=xxxx&FK_Flow=001&FK_Node=101&UserNo=zhangsan&Token=xxx-xx-xxx
+  - 系统会自动把当前环境已知的参数加里面去，开发人员可以通过 WorkID获取流程的实例的其它数据，可以通过UserNo，Token来校验合法性.
+  `);i(this,"ByBuessUnit",`
+    #### 帮助
+   - 通过调用业务单元，根据业务单元返回的值，来判断方向条件.
+   - 返回true,false或者1,0来决定方向条件是否通过.
+#### 其他
+- ccbpm提供了一个让后台开发人员使用的代码表达业务逻辑实现的方式，业务单元是其中的一种.
+- 定义: 处理一段业务逻辑脚本，我们称为业务单元，比如：付款，出库. 
+- 这个业务模块有通用性，可以被很多流程所调用，我们把它封装为一个业务单元.
+- 这个代码块从一个基类上继承下来（BP.Sys.BuessUnitBase）.按照要求重写方法. 
+- 在配置的时候，ccbpm通过基类的反射功能，放入到下拉框，方便流程设计人员进行选择配置.
+#### DEMO.
+- 定义一个子类，如下图:
+![输入图片说明](./resource/WF/Admin/FrmLogic/MapData/FrmEvent/Img/UnitDemo.png "屏幕截图.png")  
+- 在BP类里定义一个业务单元类，如下图中的：出库信息初始化 BuessUnitFrmND1407，继承自 BP.Sys.BuessUnitBase.
+![输入图片说明](./resource/WF/Admin/FrmLogic/MapData/FrmEvent/Img/BuessUnitBase.Java.png "屏幕截图.png")  
+- 在后台选择这个类配置到表单事件中.
+`);i(this,"Event",`
+#### 帮助
+- 首先要写一个子类，从指定的基类上集成下来.
+- 1. for c# 改基类为：BP.WF.FlowEventBase， 请参考文档尾部的代码模板.
+- 2. for java 改基类为: bp.wf.FlowEventBase ， 请参考文档尾部的代码模板.
+- 3. 在子类里重写这些事件，利用这些事件完成您的业务逻辑.
+`);i(this,"ByProc",`
+  #### 帮助
+   - 该模式的条件是通过数据源的过程返回值来判断方向条件的。
+   - 数据源的过程返回，true,false 或者1,0。来决定方向条件是否通过。
+  #### 数据源概念.
+   - 首先了解数据源概念，请打开=>数据源设计=>帮助。
+  `);i(this,"WebApi",`
+  #### 帮助
+   - 返回值说明，"false"是不通过，"true"是通过。
+   - WebAPI的输入格式：http://demo.ccflow.org/DataUser/GetEmps?id=51184
+   - 接口地址支持固定参数，或者ccbpm内置参数，或者流程表单参数，比如：http://demo.ccflow.org/DataUser/GetEmps?id=@FK_Node
+   #### 其它
+   - 返回值是 err@开头的字符串，说明系统是有异常。
+   - 返回值 >0 条件 =true, 否则为false。
+  `);i(this,"ByStation",`
+  #### 帮助
+   - 按角色计算: 是否属于所选角色. 
+  `);i(this,"ByLeaderOfDept",`
+  #### 帮助
+  - 按部门负责人计算：是否是所选部门的负责人.
+  `);i(this,"ByEmp",`
+  #### 帮助
+  - 按人员计算：是否在所选人员中.
+  `);i(this,"ByDept",`
+  #### 帮助
+  - 按部门计算：是否在所选部门中. 
+  `);this.PageTitle="新建条件/表达式",this.ForEntityClassID="TS.WF.Cond"}Init(){return P(this,null,function*(){this.AddGroup("A","条件表达式"),this.AddBlank("Left","左括号",this.ByCond100),this.AddBlank("Right","右括号",this.ByCond100),this.AddBlank("AND","AND",this.ByCond100),this.AddBlank("OR","OR",this.ByCond100),this.AddGroup("B","内置表单条件");let r=this.RequestVal("FlowNo"),F=Number.parseInt(r+"01");if(this.RefMainEnName.includes("CCRole")==!0){const n=new x;n.MyPK=this.RefPKVal,n.RetrieveFromDBSources(),F=n.NodeID,r=n.FlowNo}else if(this.RefMainEnName.includes("NodeExt")==!0){F=this.RefPKVal;const n=new O(F);yield n.Retrieve(),r=n.FK_Flow}else{const n=new T;n.MyPK=this.RefPKVal,yield n.RetrieveFromDBSources(),F=n.Node,r=n.FK_Flow}const a="ND"+Number(r)+"Rpt";this.SelectItemsByList("CondByFrm","表单字段条件",this.ByFrm,!1,l.SQLOfCondByFrm(F,a)),this.SelectItemsByGroupList("CondByFrm.SelectField","选择字段",this.ByFrm,!1,()=>{const n=this.RequestVal("tb1","CondByFrm");return l.SQLOfCondSelectField(n)},()=>{const n=this.RequestVal("tb1","CondByFrm");return l.SQLOfCondByFrmSelectField(n,"'OID','FID','AtPara','GUID','WFState','WFSta'")}),this.SelectItemsByList("CondByFrmDtl","表单从表字段条件",this.ByFrm,!1,l.SQLOfCondByFrm(F,a)),this.SelectItemsByList("CondByFrmDtl.SelectDtl","选择从表","",!1,()=>{const n=this.RequestVal("tb1","CondByFrmDtl");return l.SQLOfDtls(n)}),this.SelectItemsByGroupList("CondByFrmDtl.SelectDtl.SelectField","选择字段",this.ByFrm,!1,()=>{const n=this.RequestVal("tb1","CondByFrmDtl.SelectDtl");return l.SQLOfCondSelectField(n)},()=>{const n=this.RequestVal("tb1","CondByFrmDtl.SelectDtl");return l.SQLOfCondByFrmSelectField(n,"'OID','AtPara','GUID','WFState','WFSta','RDT','Title','Rec','CDT'")}),this.TextBox1_Name(o.CondByWorkCheck,"审核组件的立场",this.CondByWorkCheck,"输入立场中文名称","同意","在审核组件中的立场配置."),this.AddGroup("C","组织结构条件"),this.SelectItemsByGroupList(o.CondStation,"按角色计算",this.ByStation,!0,l.srcStationTypes,l.srcStations),this.SelectItemsByTree(o.CondDept,"按部门计算",this.ByDept,!0,l.srcDepts,l.srcDeptRoot),this.SelectItemsByTree(o.CondLeaderOfDept,"按部门负责人计算",this.ByLeaderOfDept,!0,l.srcDepts,l.srcDeptRoot),this.SelectItemsByTreeEns(o.CondEmp,"按人员计算",this.ByEmp,!0,l.srcDeptLazily,"0",l.srcEmpLazily,"@No=账号@Name=名称@Tel=电话",!0),this.AddGroup("D","开发接口条件"),this.TextBox1_Name(o.CondByPara,"按开发者参数计算",this.CondByPara,"参数","","请输入表达式,比如:Jine > 1000 "),this.AddIcon("icon-playlist",o.CondByPara),this.AddBlank(o.GenerDBSrc,"通用数据源计算",this.HelpUn)})}GenerBuessUnit(){return P(this,null,function*(){const F=yield new V("BP.WF.HttpHandler.WF_Admin_AttrNode").DoMethodReturnJson("ActionDtl_Init");return JSON.stringify(F)})}Save_TextBox_X(r,F,a,n,f){return P(this,null,function*(){const y=this.RequestVal("RefPKVal");let p="",h=0,w=0;if(this.RefMainEnName.includes("CCRole")==!0){const t=new x(y);yield t.Init(),yield t.Retrieve(),p=t.FlowNo,h=t.NodeID,w=t.NodeID}else if(this.RefMainEnName.includes("NodeExt")==!0){const t=new O(y);yield t.Init(),yield t.Retrieve(),p=t.FK_Flow,h=t.NodeID,w=t.NodeID}else{const t=new T(y);yield t.Init(),yield t.Retrieve();const s=new M(t.Node);yield s.RetrieveFromDBSources(),s.CondModel!=0&&(s.CondModel=0,yield s.Update());const C=new T(y);yield C.Init(),yield C.Retrieve(),p=C.FK_Flow,h=C.Node,w=C.ToNode}if(r=="CondByFrm"||r=="CondByFrmDtl"||r=="CondByFrmDtl.SelectDtl")return;const e=new L;if(yield e.Init(),e.FK_Flow=p,e.FK_Node=h,e.ToNodeID=w,e.CondType=2,this.RefMainEnName.includes("CCRole")==!0&&(e.CondType=4),this.RefMainEnName.includes("NodeExt")==!0&&(e.CondType=1),e.DataFrom=r,e.DataFromText=this.GetPageName(r),e.Idx=100,e.RefPKVal=y,r==="Left"||r==="Right"||r==="AND"||r==="OR")return e.DataFrom=100,e.DataFromText="运算符",e.Note=r,r==="Left"&&(e.Note="("),r==="Right"&&(e.Note=")"),e.FK_Operator=e.Note,e.OperatorValue=e.Note,e.SetPara("EnName","TS.WF.Cond100"),yield e.Insert(),S.info("保存成功!!!"),new m(d.CloseAndReload);if(r==="CondByFrm.SelectField"){const t=new E(a);t.MyPK=a,yield t.Retrieve();let s="TS.WF.CondFrmString";if(e.Tag1=t.UIBindKey,t.LGType==1){s="TS.WF.CondFrmEnum";const N=new G;D.CCBPMRunModel==K.SAAS?N.No=R.OrgNo+"_"+t.UIBindKey:N.No=t.UIBindKey,(yield N.RetrieveFromDBSources())==1&&N.EnumType==1&&(s="TS.WF.CondFrmEnumString")}t.LGType>=2&&(s="TS.WF.CondFrmString"),t.LGType==0&&t.IsNum&&(s="TS.WF.CondFrmNum"),e.Note="",t.FK_MapData.includes("ND")&&t.FK_MapData.includes("Rpt")?e.DataFrom=o.CondByFrm:e.DataFrom=o.StandAloneFrm,e.FK_Attr=a,e.AttrKey=t.KeyOfEn,e.AttrName=n,e.FK_Operator="=",e.FK_OperatorT="等于",e.OperatorValue="0",e.OperatorValueT="未设置",e.Idx=100,e.SetPara("EnName",s),e.FrmID=this.RequestVal("tb1","CondByFrm"),e.FrmID.startsWith("ND")==!1&&(e.DataFrom=o.StandAloneFrm),e.FrmName=this.RequestVal("tb2","CondByFrm"),yield e.Insert();const C=c.UrlEn(s,e.MyPK);return new m(d.GoToUrl,C)}if(r==="CondByFrmDtl.SelectDtl.SelectField"){const t=new E(a);t.MyPK=a,yield t.Retrieve();let s="TS.WF.CondFrmString";if(e.Tag1=t.UIBindKey,t.LGType==1){s="TS.WF.CondFrmEnum";const N=new G;D.CCBPMRunModel==K.SAAS?N.No=R.OrgNo+"_"+t.UIBindKey:N.No=t.UIBindKey,(yield N.RetrieveFromDBSources())==1&&N.EnumType==1&&(s="TS.WF.CondFrmEnumString")}t.LGType>=2&&(s="TS.WF.CondFrmString"),t.LGType==0&&t.IsNum&&(s="TS.WF.CondFrmNum"),e.Note="",e.DataFrom=o.CondByFrmDtl,e.FK_Attr=a,e.AttrKey=t.KeyOfEn,e.AttrName=n,e.FK_Operator="=",e.FK_OperatorT="等于",e.OperatorValue="0",e.OperatorValueT="未设置",e.Idx=100,e.SetPara("EnName",s),e.FrmID=this.RequestVal("tb1","CondByFrmDtl.SelectDtl"),e.FrmName=this.RequestVal("tb2","CondByFrmDtl.SelectDtl"),yield e.Insert();const C=c.UrlEn(s,e.MyPK);return new m(d.GoToUrl,C)}if(r===o.CondByWorkCheck){e.Note="当立场=["+a+"]时.",e.FK_Operator=r,e.OperatorValue=a,e.Idx=100,e.SetPara("EnName","TS.WF.CondWorkCheckSelected"),e.AttrKey="",yield e.Insert(),S.info("保存成功");const t=c.UrlEn(e.GetParaString("EnName"),e.MyPK);return new m(d.GoToUrl,t)}if(r===o.CondBySQL){e.Note=f,e.FK_Operator=r,e.OperatorValue=n,e.Idx=100,e.SetPara("EnName","TS.WF.CondSQL"),e.FK_DBSrc=a,yield e.Insert(),S.info("保存成功");const t=c.UrlEn(e.GetParaString("EnName"),e.MyPK);return new m(d.GoToUrl,t)}if(r===o.CondByProc){e.Note=f,e.FK_Operator=r,e.OperatorValue=a,e.Idx=100,e.SetPara("EnName","TS.WF.CondProc");const t=new U(a);t.No=a,yield t.RetrieveFromDBSources(),e.Note="过程名称:"+n+",数据源编号:"+t.FK_SFDBSrc+","+t.FK_SFDBSrcText,e.FK_SFDBSrc=t.FK_SFDBSrc,yield e.Insert(),S.info("保存成功");const s=c.UrlEn(e.GetParaString("EnName"),e.MyPK);return new m(d.GoToUrl,s)}if(r===o.CondByBuessUnit){e.Note=f,e.FK_Operator=r,e.OperatorValue=a,e.Idx=100,e.SetPara("EnName","TS.WF.CondProc");const t=new U(a);t.No=a,yield t.RetrieveFromDBSources(),e.Note="过程名称:"+n+",数据源编号:"+t.FK_SFDBSrc+","+t.FK_SFDBSrcText,e.FK_SFDBSrc=t.FK_SFDBSrc,yield e.Insert(),S.info("保存成功");const s=c.UrlEn(e.GetParaString("EnName"),e.MyPK);return new m(d.GoToUrl,s)}if(r===o.CondByPara){if(!a){S.error("参数条件不能为空");return}if(a.split(" ").length<3){S.error("请检查设置的条件是否正确,操作符前后必须有空格");return}e.Note=a,e.FK_Operator=r,e.OperatorValue=a,e.Idx=100,e.SetPara("EnName","TS.WF.CondParas"),yield e.Insert(),S.info("保存成功");const t=c.UrlEn(e.GetParaString("EnName"),e.MyPK);return new m(d.GoToUrl,t)}if(r===o.CondByUrl){e.Note=a,e.FK_Operator=r,e.OperatorValue=a,e.Idx=100,e.SetPara("EnName","TS.WF.CondWebApi"),yield e.Insert(),S.info("保存成功");const t=c.UrlEn(e.GetParaString("EnName"),e.MyPK);return new m(d.GoToUrl,t)}if(r===o.CondByWebApi){e.Note=f,e.OperatorValue=a,e.Idx=100,e.SetPara("EnName","TS.WF.CondWebApi"),yield e.Insert();const t=c.UrlEn(e.GetParaString("EnName"),e.MyPK);return new m(d.GoToUrl,t)}if(r===o.CondStation){e.OperatorValue=a,e.OperatorValueT=n,e.Note=n,e.Idx=100,e.SetPara("EnName","TS.WF.CondStation"),yield e.Insert();const t=c.UrlEn(e.GetParaString("EnName"),e.MyPK);return new m(d.GoToUrl,t)}if(r===o.CondDept||r===o.CondLeaderOfDept){e.OperatorValue=a,e.OperatorValueT=n,e.Note=n,e.Idx=100,e.SetPara("EnName","TS.WF.CondDept"),yield e.Insert(),S.info("保存成功");const t=c.UrlEn(e.GetParaString("EnName"),e.MyPK);return new m(d.GoToUrl,t)}if(r===o.CondEmp){e.OperatorValue=a,e.OperatorValueT=n,e.Note=n,e.Idx=100,e.SetPara("EnName","TS.WF.CondEmp"),yield e.Insert();const t=c.UrlEn(e.GetParaString("EnName"),e.MyPK);return new m(d.GoToUrl,t)}if(r==o.GenerDBSrc){const t="TS.WF.CondGenerDBSrc";e.Note="通用数据源条件.",e.SetPara("EnName",t),yield e.Insert();const s=c.UrlEn(t,e.MyPK);return new m(d.GoToUrl,s)}S.error("没有判断的类型:"+e.DataFromText+" pageID:"+r)})}GenerSorts(){return Promise.resolve([])}}export{o as DataFrom,Xe as GPN_Cond};
