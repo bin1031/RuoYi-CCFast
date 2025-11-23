@@ -1,0 +1,1 @@
+import{al as r}from"./entry/index-B6rqEUac-1763899207088.js";import{c as e}from"./vue-D0O2LKXO.js";import"./antd-BlWSGu0I.js";const o=r(),m=e(()=>({"--cus-form-label-text-color":o.globalFormConfig.labelTextColor,"--cus-form-label-background-color":o.globalFormConfig.labelBgColor}));export{m as default};

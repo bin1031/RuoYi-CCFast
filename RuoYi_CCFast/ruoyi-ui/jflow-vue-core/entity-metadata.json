@@ -2344,6 +2344,14 @@
     "baseClass": "EntityOID"
   },
   {
+    "classId": "TS.PM.ND12Rpt",
+    "tableName": "ND12Rpt",
+    "desc": "项目送审",
+    "filePath": "src/App/PrjAdmin/XiangMu/ND12Rpt.ts",
+    "className": "ND12Rpt",
+    "baseClass": "EntityOID"
+  },
+  {
     "classId": "TS.PM.ND1301Dtl1",
     "tableName": "ND1301Dtl1",
     "desc": "轨道工作内容",

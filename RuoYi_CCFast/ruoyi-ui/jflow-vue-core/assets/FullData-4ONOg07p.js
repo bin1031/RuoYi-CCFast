@@ -1,0 +1,20 @@
+var f=Object.defineProperty;var D=(r,e,t)=>e in r?f(r,e,{enumerable:!0,configurable:!0,writable:!0,value:t}):r[e]=t;var p=(r,e,t)=>D(r,typeof e!="symbol"?e+"":e,t);var u=(r,e,t)=>new Promise((d,n)=>{var i=l=>{try{o(t.next(l))}catch(s){n(s)}},A=l=>{try{o(t.throw(l))}catch(s){n(s)}},o=l=>l.done?d(l.value):Promise.resolve(l.value).then(i,A);o((t=t.apply(r,e)).next())});import{p as E,U as m,h as c,o as M}from"./entry/index-B6rqEUac-1763899207088.js";import{a}from"./MapExt-Di_QsW8L.js";import{FullDataDDLs as y}from"./FullDataDDL-1gNNPS-U.js";import{FullDtls as S}from"./FullDtl-BjlTvCwQ.js";import{FullAths as T}from"./FullAth-Cf9S7UBu.js";import{GPE_GenerDBSrcSearch as h}from"./GPE_GenerDBSrcSearch-CvmyIBRW.js";import"./vue-D0O2LKXO.js";import"./antd-BlWSGu0I.js";import"./GenerDBSrc-BVL7ySuv.js";import"./PageBaseGroupEdit-DWljQyYg.js";import"./Help-D0bDMZWg.js";class x extends E{constructor(t){super("TS.MapExt.FullData");p(this,"DescSrc",`
+  #### 定义
+  - 用户对控件进行操作的时候，比如: pop弹窗选择一个值, 是一个单据编号，人员编号，根据这个值获取数据填充其它数据控件的行为，我们称为落值填充.
+  - 数据来源: Pop弹窗返回值、文本框自动完成、下拉框联动.
+  #### 应用场景
+  - 我们做一个档案系统, 在文本框输入一个人员编号,这里可以使用文本框自动完成.
+  - 输入完成后，根据文本框的人员编号，获取该人员的地址，电话，邮件(主表信息), 他拥有的角色(主表下拉框信息) 以及教育经历(从表数据)
+  - 填充到表单中去，完成用户的操作.
+  #### 可填充的数据
+  - 主表数据,比如:电话，邮件，地址.
+  - 从表数据,比如:教育经历.
+  - 下拉框内容,比如:人员拥有的角色集合(用下拉框展现)
+  #### 配置说明
+   - 填一个数据源返回的数据是一行多列，列的名字与主表字段对应，就会实现数据的自动填充.
+   - 数据源必须有 @Key 参数，该值是传递来的数据.
+   - 比如：SELECT Tel as DianHua, Email, Addr FROM Port_Emp WHERE No='@Key'
+   - 如果配置的是url, 配置内容为: http://118.11.1.1/XXX/XX.do    
+   - 系统解析为:http://118.11.1.1/XXX/XX.do?Key=zhangsan
+   - 如果是函数: 请输入函数名称, 比如: GetEmpInfo()
+  `);t&&(this.MyPK=t)}get HisUAC(){const t=new m;return t.IsDelete=!0,t.IsUpdate=!0,t.IsInsert=!0,t}get EnMap(){const t=new c("Sys_MapExt","数据填充");return t.AddGroupAttr("填充主表"),t.AddMyPK(),t.AddTBString(a.FK_MapData,null,"表单ID",!0,!0,0,10,50,!1),t.AddTBString(a.ExtModel,null,"ExtModel",!0,!0,0,10,50,!1),t.AddTBString(a.ExtType,null,"ExtType",!0,!0,0,10,50,!1),t.AddTBString(a.AttrOfOper,null,"AttrOfOper",!0,!0,0,10,50,!1),t.AddTBString(a.AttrOfOper,null,"AttrOfOper",!0,!0,0,10,50,!1),t.AddBoolean("IsLoadFull",!0,"加载页面时是否自动填充",!0,!0),t.AddRM_GPE(new h,"icon-drop","","填充主表","&MarkID=FullDataBody"),t.AddRM_DtlSearch("填充从表",new S,a.RefPKVal,"","","","icon-drop",!1,"&ExtType=FullDataDtl"),t.AddRM_DtlSearch("填充下拉框",new y,a.RefPKVal,"","","","icon-drop",!1,"&ExtType=FullDataDDL"),t.AddRM_DtlSearch("填充附件",new T,a.RefPKVal,"","","","icon-drop",!1,"&ExtType=FullDataAth"),t.AddTBAtParas(4e3),this._enMap=t,this._enMap}beforeInsert(){return u(this,null,function*(){return Promise.resolve(!0)})}}class L extends M{get GetNewEntity(){return new x}constructor(){super()}}export{x as FullData,L as FullDatas};
