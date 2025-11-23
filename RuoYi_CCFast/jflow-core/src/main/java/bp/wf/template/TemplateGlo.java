@@ -293,7 +293,7 @@ public class TemplateGlo
 		}
 
 		///#endregion 处理OID 插入重复的问题。 Sys_GroupField ， Sys_MapAttr.
-
+		String generSrcMyPK=",";
 		int timeKeyIdx = 0;
 		for (DataTable dt : ds.Tables)
 		{
@@ -607,6 +607,7 @@ public class TemplateGlo
 					}
 					break;
 				case "WF_Cond": //Conds.xml。
+					DataTable generSrc = ds.GetTableByName("Sys_GenerDBSrc");
 					for (DataRow dr : dt.Rows)
 					{
 						Cond cd = new Cond();
@@ -652,7 +653,36 @@ public class TemplateGlo
 						if(specOperWay == 10 || specOperWay == 11 ||specOperWay==24){
 							cd.SetValByKey(CondAttr.SpecOperPara,flowID + cd.getSpecOperPara().substring(iOldFlowLength));
 						}
-						cd.setMyPK(DBAccess.GenerGUID(0, null, null));
+						String mypk = DBAccess.GenerGUID(0, null, null);
+						//通用数据源
+						if(cd.getHisDataFrom()== ConnDataFrom.GenerDBSrc){
+							String refPK = cd.getMyPK();
+							List<DataRow> drs = generSrc.select("RefPKVal='"+refPK+"'");
+							if(drs.size()>0){
+								generSrcMyPK +=drs.get(0).getValue("MyPK").toString()+",";
+								GenerDBSrc generDBSrc = new GenerDBSrc();
+								for(DataColumn dcc : generSrc.Columns){
+									String val = drs.get(0).getValue(dcc.ColumnName) == null ? null: drs.get(0).getValue(dcc.ColumnName).toString();
+									if (val == null)
+										continue;
+									switch (dcc.ColumnName.toLowerCase()){
+										case "flowno":
+										case "OperID1":
+											val = fl.getNo();
+											break;
+										case "refpkval":
+											val = refPK;
+											break;
+										default:break;
+									}
+									generDBSrc.SetValByKey(dcc.ColumnName, val);
+								}
+								generDBSrc.setMyPK("Node."+mypk+".main");
+								if(generDBSrc.getIsExits() == false)
+									generDBSrc.DirectInsert();
+							}
+						}
+						cd.setMyPK(mypk);
 						cd.DirectInsert();
 					}
 					break;
@@ -1161,12 +1191,14 @@ public class TemplateGlo
 							}
 							se.SetValByKey(dc.ColumnName, val);
 						}
-						// se.setMyPK(se.EnumKey + "_" + se.Lang + "_" + se.getIntKey();
-
-						//设置orgNo.
-						se.setOrgNo(WebUser.getOrgNo());
-						se.ResetPK();
-
+						if(SystemConfig.getCCBPMRunModel()!=CCBPMRunModel.Single){
+							if(DataType.IsNullOrEmpty(se.getOrgNo())==false){
+								se.setMyPK(se.getMyPK().replace(se.getOrgNo(),WebUser.getOrgNo()));
+								se.SetValByKey("RefPK",se.GetValStringByKey("RefPK").replace(se.getOrgNo(),WebUser.getOrgNo()));
+								se.setOrgNo(WebUser.getOrgNo());
+								se.ResetPK();
+							}
+						}
 						if (se.IsExits())
 						{
 							continue;
@@ -1186,6 +1218,10 @@ public class TemplateGlo
 								continue;
 							}
 							sem.SetValByKey(dc.ColumnName, val);
+						}
+						if(SystemConfig.getCCBPMRunModel()!=CCBPMRunModel.Single){
+							sem.setNo(sem.getNo().replace(sem.getOrgNo(),WebUser.getOrgNo()));
+							sem.setOrgNo(WebUser.getOrgNo());
 						}
 						if (sem.IsExits())
 						{
@@ -1224,6 +1260,63 @@ public class TemplateGlo
 							ma.DirectUpdate();
 						else
 							ma.DirectInsert();
+					}
+					break;
+				case "Sys_GenerDBSrc":
+					GenerDBSrc generDBSrc = null;
+					for (DataRow dr : dt.Rows)
+					{
+						generDBSrc = new GenerDBSrc();
+						for (DataColumn dc : dt.Columns)
+						{
+							if(generSrcMyPK.contains(dr.getValue("MyPK")+","))
+								continue;
+							String val = dr.getValue(dc.ColumnName)==null ? null: dr.getValue(dc.ColumnName).toString();
+							switch (dc.ColumnName.toLowerCase())
+							{
+								case "frmid":
+								case "mypk":
+								case "operid1":
+								case "refpkval":
+									if (val == null)
+										continue;
+									val = val.replace("ND" + oldFlowID, "ND" + flowID);
+									val = val.replace(String.valueOf(oldFlowID),String.valueOf(flowID));
+									break;
+								case "nodeid":
+									if (DataType.IsNullOrEmpty(val) || val.equals("0"))
+										continue;
+									//节点编号长度小于流程编号长度则为异常数据，异常数据不进行处理
+									if (val.length() < iOldFlowLength)
+										throw new RuntimeException("@导入模板名称：" + oldFlowName + "；Sys_GenerDBSrc值错误:" + val);
+									String oldVal = val;
+									val = flowID + val.substring(iOldFlowLength);
+									generDBSrc.setMyPK(generDBSrc.getMyPK().replace(oldVal,val));
+									break;
+								case "flowno":
+									if (DataType.IsNullOrEmpty(val))
+										continue;
+									//节点编号长度小于流程编号长度则为异常数据，异常数据不进行处理
+									if (val.length() < iOldFlowLength)
+										throw new RuntimeException("@导入模板名称：" + oldFlowName + "；Sys_GenerDBSrc值错误:" + val);
+									generDBSrc.setMyPK(generDBSrc.getMyPK().replace(val,fl.getNo()));
+									val = fl.getNo();
+									break;
+								default:
+									break;
+							}
+							generDBSrc.SetValByKey(dc.ColumnName, val);
+						}
+						if(DataType.IsNullOrEmpty(generDBSrc.GetValStringByKey("FlowNo"))==false){
+							generDBSrc.setOperID1(fl.getNo());
+						}
+
+						if(generDBSrc.GetValIntByKey("NodeID") !=0)
+							generDBSrc.setOperID1(String.valueOf(generDBSrc.GetValIntByKey("NodeID")));
+						if (generDBSrc.getIsExits())
+							generDBSrc.DirectUpdate();
+						else
+							generDBSrc.DirectInsert();
 					}
 					break;
 				case "Sys_MapData": //RptEmps.xml。
@@ -1418,6 +1511,17 @@ public class TemplateGlo
 							switch (dc.ColumnName.toLowerCase())
 							{
 								case "refpkval":
+									if(DataType.IsNumStr(val)==true){
+										if (val.length() < iOldFlowLength)
+										{
+											//节点编号长度小于流程编号长度则为异常数据，异常数据不进行处理
+											throw new RuntimeException("@导入模板名称：" + oldFlowName + "；节点Sys_FrmEvent下FK_Node值错误:" + val);
+										}
+										val = flowID + val.substring(iOldFlowLength);
+										break;
+									}
+									val = val.replace(String.valueOf(oldFlowID), String.valueOf(flowID));
+									break;
 								case "fk_node":
 									if (val.equals("0") == false)
 									{
@@ -1439,9 +1543,25 @@ public class TemplateGlo
 
 							en.SetValByKey(dc.ColumnName, val);
 						}
-
-						//解决保存错误问题.
-						en.setMyPK(DBAccess.GenerGUID(0, null, null));
+						String doc = en.getDoDoc();
+						if(DataType.IsNullOrEmpty(doc)==false){
+							if( doc.equals("TS.WF.Template.FlowExt") == true){
+								en.setRefFlowNo(fl.getNo());
+								en.setFlowNo(fl.getNo());
+								en.setMyPK(en.getRefPKVal()+"_"+en.getEventID());
+							}
+							if( doc.equals("TS.WF.Template.NodeExt") == true){
+								en.setRefFlowNo(fl.getNo());
+								en.setFlowNo(fl.getNo());
+								en.setNodeID(Integer.parseInt(en.getRefPKVal()));
+								en.setMyPK(en.getRefPKVal()+"_"+en.getEventID());
+							}
+						}else{
+							//解决保存错误问题.
+							if(en.getMyPK().contains("_"))
+								en.setMyPK(en.getRefPKVal()+"_"+en.getEventID());
+							else en.setMyPK(DBAccess.GenerGUID(0, null, null));
+						}
 						en.Insert();
 					}
 					break;

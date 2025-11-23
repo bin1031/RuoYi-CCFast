@@ -41,4 +41,6 @@ public class DictSrcType
 	 WebApi接口
 	*/
 	public static final String WebApi = "WebApi";
+
+	public static final String EnTable = "EnTable";
 }

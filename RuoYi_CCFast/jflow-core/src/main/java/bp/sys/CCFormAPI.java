@@ -1,11 +1,14 @@
 package bp.sys;
 
 import bp.difference.StringHelper;
+import bp.difference.SystemConfig;
 import bp.en.*;
 import bp.da.*;
 import bp.tools.AsyncTaskHelper;
 import bp.tools.JflowThreadPoolTaskExecutor;
 import bp.tools.Json;
+import bp.web.WebUser;
+import bp.wf.Glo;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.scheduling.concurrent.ThreadPoolTaskExecutor;
@@ -1094,12 +1097,26 @@ public class CCFormAPI
 			mapDtls.AddEntities(dtlOfDtls);
 		DataTable Sys_MapDtl = mapDtls.ToDataTableField("Sys_MapDtl");
 		ds.Tables.add(Sys_MapDtl);
-
+		String sql = "";
 		//加入枚举表.
+		sql = "SELECT MyPK FROM " + bp.sys.base.Glo.SysEnum() + " WHERE EnumKey IN (SELECT UIBindKey FROM Sys_MapAttr WHERE FK_MapData IN (" + frmIDs + "))";
+		if(SystemConfig.getCCBPMRunModel()!=CCBPMRunModel.Single)
+			sql+=" AND (OrgNo='"+ WebUser.getOrgNo()+"' OR OrgNo ='')";
+
 		SysEnums ses = new SysEnums();
-		ses.RetrieveInSQL(SysEnumAttr.EnumKey, "SELECT UIBindKey FROM Sys_MapAttr WHERE FK_MapData IN (" + frmIDs + ") ");
+		ses.RetrieveInSQL("MyPK", sql);
 		DataTable Sys_Menu = ses.ToDataTableField("Sys_Enum");
 		ds.Tables.add(Sys_Menu);
+
+		//加入枚举
+
+		sql = "SELECT  No FROM Sys_EnumMain WHERE EnumKey IN(SELECT UIBindKey FROM Sys_MapAttr WHERE FK_MapData IN (" + frmIDs + ") )";
+		if (bp.difference.SystemConfig.getCCBPMRunModel() != CCBPMRunModel.Single)
+			sql += " AND (OrgNo='" + bp.web.WebUser.getOrgNo() + "' OR OrgNo ='')";
+		SysEnumMains sems = new SysEnumMains();
+		sems.RetrieveInSQL(SysEnumMainAttr.No, sql);
+		DataTable Sys_EnumMain = sems.ToDataTableField("Sys_EnumMain");
+		ds.Tables.add(Sys_EnumMain);
 
 		//加入字段属性.
 		MapAttrs attrs = new MapAttrs();
@@ -1156,6 +1173,19 @@ public class CCFormAPI
 		//FrmImgAths. 上传图片附件.
 		DataTable Sys_FrmImgAth = md.getFrmImgAths().ToDataTableField("Sys_FrmImgAth");
 		ds.Tables.add(Sys_FrmImgAth);
+
+		//GenerDBSrc
+		GenerDBSrcs generDBSrcs = new GenerDBSrcs();
+		generDBSrcs.RetrieveIn("FrmID",frmIDs);
+		DataTable Sys_MapSrc = generDBSrcs.ToDataTableField("Sys_GenerDBSrc");
+		ds.Tables.add(Sys_MapSrc);
+
+		//事件
+		FrmEvents frmEvents = new FrmEvents();
+		frmEvents.RetrieveIn("FrmID", frmIDs);
+		DataTable Sys_FrmEvent = frmEvents.ToDataTableField("Sys_FrmEvent");
+		ds.Tables.add(Sys_FrmEvent);
+
 
 		return ds;
 	}

@@ -2122,9 +2122,9 @@ public class Glo
                 // 2. 避免匹配字符串中的内容
                 // 3. 使用单词边界确保精确匹配
                 sql = sql.replaceAll(
-                        "(?i)(?<!')\\b" + keyword + "\\b(?!')(?!\\s*=)",
-                        "\"" + keyword.toUpperCase() + "\""
-                );
+						"(?i)(?<![:'])\\b" + keyword + "\\b(?!')(?!\\s*=)",
+						"\"" + keyword.toUpperCase() + "\""
+				);
             }
         }
         return sql;

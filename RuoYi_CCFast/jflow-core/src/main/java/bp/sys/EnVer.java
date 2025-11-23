@@ -16,7 +16,7 @@ public class EnVer extends EntityMyPK
 
 	 @return
 	*/
-	public static String NewVer(Entity myen) throws Exception {
+	public static String NewVer(Entity myen,String myNote) throws Exception {
 		String frmID = myen.toString();
 		String frmName = myen.getEnDesc();
 		String pkval = myen.getPKVal().toString();
@@ -36,7 +36,7 @@ public class EnVer extends EntityMyPK
 			}
 			if (oldStr.equals(myen.ToJson()))
 			{
-				return "";
+				return "数据没有发生变更,不需要重新创建数据快照";
 			}
 		}
 		//创建实体.
@@ -47,7 +47,7 @@ public class EnVer extends EntityMyPK
 		ev.setRDT(DataType.getCurrentDateTime());
 		ev.setFrmID(frmID);
 		ev.setEnPKValue(pkval);
-		ev.setMyNote("");
+		ev.setMyNote(myNote);
 		ev.setName(frmName);
 
 

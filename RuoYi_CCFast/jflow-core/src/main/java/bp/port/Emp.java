@@ -433,8 +433,19 @@ public class Emp extends EntityNoName {
         if (DataType.IsNullOrEmpty(pass) == true)
             pass = SystemConfig.getUserDefaultPass();
 
-        if (SystemConfig.getIsEnablePasswordEncryption() == true)
-            pass = bp.tools.MD5Utill.MD5Encode(pass, "UTF8");
+//        if (SystemConfig.getIsEnablePasswordEncryption() == true)
+//            pass = bp.tools.MD5Utill.MD5Encode(pass, "UTF8");
+
+        String type= SystemConfig.getIsPasswordEncryptionType();
+        //BCrypt加密类型
+        if(type.equals("2")){
+            pass = BCryptUtils.hashpw(pass);
+        }
+        //MD5加密类型
+        if(type.equals("1")){
+            pass= MD5Utill.MD5Encode(pass, "UTF8");
+        }
+
         this.setPass(pass); //设置密码.
 
         super.afterInsert();

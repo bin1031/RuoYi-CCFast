@@ -435,7 +435,7 @@ public abstract class FlowEventBase
 
 	 @return
 	*/
-	public String ShiftAfter()
+	public String ShiftAfter() throws Exception
 	{
 		return null;
 	}

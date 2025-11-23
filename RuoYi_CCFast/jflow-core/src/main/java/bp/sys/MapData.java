@@ -1585,6 +1585,60 @@ public class MapData extends EntityNoName
 						endDoSQL += "@UPDATE Sys_MapAttr SET GroupID=" + en.getOID() + " WHERE FK_MapData='" + en.getFrmID() + "' AND GroupID='" + beforeID + "'";
 					}
 					break;
+				case "Sys_GenerDBSrc":
+					GenerDBSrc en = null;
+					for (DataRow dr : dt.Rows)
+					{
+						en = new GenerDBSrc();
+						for (DataColumn dc : dt.Columns)
+						{
+							Object val = dr.getValue(dc.ColumnName) instanceof Object ? (Object)dr.getValue(dc.ColumnName) : null;
+							if (val == null)
+							{
+								continue;
+							}
+							try
+							{
+								en.SetValByKey(dc.ColumnName, val.toString().replace(oldMapID, specFrmID));
+							}
+							catch (java.lang.Exception e4)
+							{
+								throw new RuntimeException("val:" + val.toString() + "oldMapID:" + oldMapID + "fk_mapdata:" + specFrmID);
+							}
+						}
+						if(en.getIsExits()==true)
+							en.DirectUpdate();
+						else
+							en.DirectInsert();
+					}
+					break;
+				case "Sys_FrmEvent":
+					FrmEvent frmEvent = null;
+					for (DataRow dr : dt.Rows)
+					{
+						frmEvent = new FrmEvent();
+						for (DataColumn dc : dt.Columns)
+						{
+							Object val = dr.getValue(dc.ColumnName) instanceof Object ? (Object)dr.getValue(dc.ColumnName) : null;
+							if (val == null)
+							{
+								continue;
+							}
+							try
+							{
+								frmEvent.SetValByKey(dc.ColumnName, val.toString().replace(oldMapID, specFrmID));
+							}
+							catch (java.lang.Exception e4)
+							{
+								throw new RuntimeException("val:" + val.toString() + "oldMapID:" + oldMapID + "fk_mapdata:" + specFrmID);
+							}
+						}
+						if(frmEvent.getIsExits()==true)
+							frmEvent.DirectUpdate();
+						else
+							frmEvent.DirectInsert();
+					}
+					break;
 				case "Sys_Enum":
 				case "Sys_Enums":
 					for (DataRow dr : dt.Rows)
@@ -1608,10 +1662,14 @@ public class MapData extends EntityNoName
 						}
 
 						// 根据不同的模式设置不同的主键
-						if (bp.difference.SystemConfig.getCCBPMRunModel() == CCBPMRunModel.SAAS ||bp.difference.SystemConfig.getCCBPMRunModel() == CCBPMRunModel.GroupInc)
+						if (bp.difference.SystemConfig.getCCBPMRunModel() != CCBPMRunModel.Single)
 						{
-							se.setOrgNo(bp.web.WebUser.getOrgNo());
-							se.setMyPK(baseKey+"_"+se.getOrgNo());
+							if(DataType.IsNullOrEmpty(se.getOrgNo())== false){
+								se.setOrgNo(bp.web.WebUser.getOrgNo());
+								se.setMyPK(baseKey+"_"+se.getOrgNo());
+								se.SetValByKey("RefPK", se.getOrgNo()+"_"+se.getEnumKey());
+							}
+
 						}
 						else
 						{
@@ -1641,10 +1699,13 @@ public class MapData extends EntityNoName
 							sem.SetValByKey(dc.ColumnName, val);
 						}
 
-						if (bp.difference.SystemConfig.getCCBPMRunModel() == CCBPMRunModel.SAAS)
+						if (bp.difference.SystemConfig.getCCBPMRunModel() != CCBPMRunModel.Single)
 						{
-							sem.setOrgNo(WebUser.getOrgNo());
-							sem.setNo(sem.getOrgNo() + "_" + sem.getEnumKey());
+							if(DataType.IsNullOrEmpty(sem.getOrgNo())== false){
+								sem.setOrgNo(WebUser.getOrgNo());
+								sem.setNo(sem.getOrgNo() + "_" + sem.getEnumKey());
+							}
+
 							if (sem.getIsExits())
 							{
 								continue;
@@ -2098,6 +2159,8 @@ public class MapData extends EntityNoName
 		{
 			DBAccess.RunSQL("DELETE FROM Sys_FrmEvent WHERE " + whereFK_MapData);
 		}
+
+		DBAccess.RunSQL("DELETE FROM Sys_GenerDBSrc WHERE "+ whereEnsName);
 		DBAccess.RunSQL("DELETE FROM Sys_MapDtl WHERE " +whereFK_MapData);
 		DBAccess.RunSQL("DELETE FROM Sys_FrmBtn WHERE " + whereFK_MapData);
 		// sql += "@DELETE FROM Sys_FrmLab WHERE " + whereFK_MapData;

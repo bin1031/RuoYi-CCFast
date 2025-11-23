@@ -291,33 +291,10 @@ public abstract class DirectoryPageBase {
             }
             String val = getRequest().getParameter(param);
             if (DataType.IsNullOrEmpty(val)) {
-                // 尝试从请求属性中获取（Controller/Filter可显式注入）
-                try {
-                    Object attr = getRequest().getAttribute(param);
-                    if (attr != null) {
-                        val = String.valueOf(attr);
-                    }
-                } catch (Exception ignore) {}
+                val = getRequest().getParameter(param);
+                if(val == null)
+                    return null;
             }
-            if (DataType.IsNullOrEmpty(val)) {
-                // 兜底：从 QueryString 手工解析
-                try {
-                    String qs = getRequest().getQueryString();
-                    if (qs != null) {
-                        String[] pairs = qs.split("&");
-                        for (String pair : pairs) {
-                            int i = pair.indexOf('=');
-                            if (i <= 0) continue;
-                            String k = pair.substring(0, i);
-                            if (!param.equals(k)) continue;
-                            String v = pair.substring(i + 1);
-                            val = java.net.URLDecoder.decode(v, "UTF-8");
-                            break;
-                        }
-                    }
-                } catch (Exception ignore) {}
-            }
-            if (DataType.IsNullOrEmpty(val)) return null;
             try{
                 if(val.contains("＇")){
                     val=val.replaceAll("＇","'");

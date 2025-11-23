@@ -25,6 +25,7 @@ public class EventDemo  extends EventBase {
         try{
             GenerWorkFlow gwf = new GenerWorkFlow(this.getWorkID());
             this.SucessInfo = "";
+            System.out.println("sssssssssssssssssssssssssssssssssssss:"+this.getEventSource());
             switch (this.getEventSource()) {
                 case EventListNode.SendSuccess://节点发送成功后
 //                    DoEventBaseSendSuccess(gwf);

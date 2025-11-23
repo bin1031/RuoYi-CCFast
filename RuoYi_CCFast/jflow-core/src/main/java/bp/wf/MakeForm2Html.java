@@ -431,19 +431,21 @@ public class MakeForm2Html
 									}
 								}
 
-							}
-							//string类型枚举
-							if (attr.getMyDataType() == DataType.AppString){
-								if(en.GetValStrByKey(attr.getKeyOfEn()).equals("-1"))
-									text = "";
-								else
-									text = en.GetValRefTextByKey(attr.getKeyOfEn());
+							}else{
+								//string类型枚举
+								if (attr.getMyDataType() == DataType.AppString){
+									if(en.GetValStrByKey(attr.getKeyOfEn()).equals("-1"))
+										text = "";
+									else
+										text = en.GetValRefTextByKey(attr.getKeyOfEn());
 
+								}
+								else
+								{
+									text = en.GetValRefTextByKey(attr.getKeyOfEn());
+								}
 							}
-							else
-							{
-								text = en.GetValRefTextByKey(attr.getKeyOfEn());
-							}
+
 							break;
 						case FK:
 							text = en.GetValRefTextByKey(attr.getKeyOfEn());
@@ -1893,7 +1895,7 @@ public class MakeForm2Html
 				return resultMsg;
 			}
 
-			ht.put("htm", SystemConfig.GetValByKey("HostURLOfBS", "../../DataUser") + "/InstancePacketOfData/" + "ND" + node.getNodeID() + "/" + workid + "/index.htm");
+			ht.put("htm", SystemConfig.GetValByKey("HostURLOfBS", "DataUser") + "/InstancePacketOfData/" + "ND" + node.getNodeID() + "/" + workid + "/index.htm");
 			//生成pdf文件
 			String pdfPath = filePath;
 			if (DataType.IsNullOrEmpty(pdfPath) == true)
@@ -1920,7 +1922,7 @@ public class MakeForm2Html
 			{
 				Html2Pdf(pdfFileExe, billUrl, pdfFile);
 				if (DataType.IsNullOrEmpty(filePath) == true)
-					ht.put("pdf", SystemConfig.GetValByKey("HostURLOfBS", "../../DataUser/") + "InstancePacketOfData/" + "ND" + node.getNodeID() + "/" + workid + "/pdf/" + pdfName + ".pdf");
+					ht.put("pdf", SystemConfig.GetValByKey("HostURLOfBS", "DataUser/") + "InstancePacketOfData/" + "ND" + node.getNodeID() + "/" + workid + "/pdf/" + pdfName + ".pdf");
 				else
 					ht.put("pdf", pdfPath + "/" + DataType.PraseStringToUrlFileName(pdfName) + ".pdf");
 			}
@@ -2346,7 +2348,7 @@ public class MakeForm2Html
 			return resultMsg;
 		}
 
-		ht.put("htm", SystemConfig.GetValByKey("HostURLOfBS", "DataUser/") + "InstancePacketOfData/" + frmId + "/" + pkVal + "/" + "index.htm");
+		ht.put("htm", SystemConfig.GetValByKey("HostURLOfBS", "../../DataUser/") + "InstancePacketOfData/" + frmId + "/" + pkVal + "/" + "index.htm");
 
 		///#region 把所有的文件做成一个zip文件.
 		if (new File(pdfPath).exists()== false)
@@ -2361,7 +2363,7 @@ public class MakeForm2Html
 			Html2Pdf(pdfFileExe, resultMsg, pdfFormFile);
 			if (DataType.IsNullOrEmpty(filePath) == true)
 			{
-				ht.put("pdf", SystemConfig.GetValByKey("HostURLOfBS", "DataUser/") + "InstancePacketOfData/" + frmId + "/" + pkVal + "/pdf/" + pdfName + ".pdf");
+				ht.put("pdf", SystemConfig.GetValByKey("HostURLOfBS", "../../DataUser/") + "InstancePacketOfData/" + frmId + "/" + pkVal + "/pdf/" + pdfName + ".pdf");
 			}
 			else
 			{

@@ -32,10 +32,20 @@ public class SQLPort {
         if (mark.equals("Port_EmpSearchKey") == true)
         {
             if (bp.difference.SystemConfig.getCCBPMRunModel() != CCBPMRunModel.SAAS)
-                return " SELECT B.No,B.Name FROM port_deptemp a, Port_Emp B WHERE A.FK_Emp=B.No AND (Name LIKE '%" + key + "%' OR PinYin LIKE '%" + key + "%') Order By B.Idx  ";
+                return " SELECT B.No,B.Name FROM port_deptemp a, Port_Emp B WHERE A.FK_Emp=B.No AND (Name LIKE '%" + key + "%' OR PinYin LIKE '%" + key + "%' OR NO LIKE '%" +  key + "%') Order By B.Idx  ";
             else
                 return "SELECT UserID as No,Name FROM Port_Emp WHERE Name LIKE '%" + key + "%' AND OrgNo='" + WebUser.getOrgNo() + "' Order By Idx ";
         }
+
+        if (mark.equals("Port_EmpStationSearchKey") == true)
+        {
+            if (bp.difference.SystemConfig.getCCBPMRunModel() != CCBPMRunModel.SAAS)
+                return " SELECT B.No,B.Name,B.UserID,A.DeptName ,A.StationNoT AS StationName FROM port_deptemp a, Port_Emp B WHERE A.FK_Emp=B.No AND (Name LIKE '%" + key + "%' OR PinYin LIKE '%" + key + "%' OR NO LIKE '%" +  key + "%') Order By B.Idx  ";
+            else
+                return "SELECT B.UserID as No,B.Name,A.DeptName ,A.StationNoT AS StationName FROM port_deptemp a, Port_Emp B WHERE A.FK_Emp=B.No AND (Name LIKE '%" + key + "%' OR PinYin LIKE '%" + key + "%' OR NO LIKE '%" +  key + "%') AND OrgNo='" + WebUser.getOrgNo() + "' Order By Idx ";
+        }
+
+
         //部门
         if (mark.equals("Port_Depts") == true)
         {

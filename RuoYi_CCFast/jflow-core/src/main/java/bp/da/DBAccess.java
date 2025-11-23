@@ -341,10 +341,7 @@ public class DBAccess {
 			// 数据库字段类型不一致增加判断
 
 			pstmt.setBytes(1, bytes);
-			if(DataType.IsNumStr(pkVal))
-				pstmt.setInt(2, Integer.parseInt(pkVal));
-			else
-				pstmt.setString(2, pkVal);
+			setPrimaryKeyParameter(pstmt, conn, tableName, tablePK, pkVal);
 			pstmt.execute();
 		} catch (Exception ex) {
 			if (SystemConfig.getAppCenterDBType().getValue() == DBType.MSSQL.getValue()){
@@ -1632,7 +1629,7 @@ public class DBAccess {
 			}
 			if (Log.isLoggerDebugEnabled()) {
 				Log.DefaultLogWriteLineDebug("SQL: " + sql);
-				Log.DefaultLogWriteLineDebug("Param: " + paras.getDebugInfo() + ", Result: Rows=" + i);
+				Log.DefaultLogWriteLineDebug("Param: " + (paras==null?"":paras.getDebugInfo()) + ", Result: Rows=" + i);
 			}
 
 			return i;
@@ -1681,7 +1678,7 @@ public class DBAccess {
 			}
 			if (Log.isLoggerDebugEnabled()) {
 				Log.DefaultLogWriteLineDebug("SQL: " + sql);
-				Log.DefaultLogWriteLineDebug("Param: " + paras.getDebugInfo() + ", Result: Rows=" + i);
+				Log.DefaultLogWriteLineDebug("Param: " + (paras==null?"":paras.getDebugInfo()) + ", Result: Rows=" + i);
 			}
 			return i;
 		} catch (Exception ex) {
@@ -1745,7 +1742,7 @@ public class DBAccess {
 			}
 			if (Log.isLoggerDebugEnabled()) {
 				Log.DefaultLogWriteLineDebug("SQL: " + sql);
-				Log.DefaultLogWriteLineDebug("Param: " + paras.getDebugInfo() + ", Result: Rows=" + i);
+				Log.DefaultLogWriteLineDebug("Param: " + (paras==null?"":paras.getDebugInfo()) + ", Result: Rows=" + i);
 			}
 			// conn.commit();
 			return i;
@@ -1794,7 +1791,7 @@ public class DBAccess {
 			}
 			if (Log.isLoggerDebugEnabled()) {
 				Log.DefaultLogWriteLineDebug("SQL: " + sql);
-				Log.DefaultLogWriteLineDebug("Param: " + paras.getDebugInfo() + ", Result: Rows=" + i);
+				Log.DefaultLogWriteLineDebug("Param: " + (paras==null?"":paras.getDebugInfo()) + ", Result: Rows=" + i);
 			}
 			return i;
 		} catch (Exception ex) {
@@ -1849,7 +1846,7 @@ public class DBAccess {
 			}
 			if (Log.isLoggerDebugEnabled()) {
 				Log.DefaultLogWriteLineDebug("SQL: " + sql);
-				Log.DefaultLogWriteLineDebug("Param: " + paras.getDebugInfo() + ", Result: Rows=" + i);
+				Log.DefaultLogWriteLineDebug("Param: " + (paras==null?"":paras.getDebugInfo()) + ", Result: Rows=" + i);
 			}
 			return i;
 		} catch (Exception ex) {
@@ -2012,7 +2009,7 @@ public class DBAccess {
 			}
 			if (Log.isLoggerDebugEnabled()) {
 				Log.DefaultLogWriteLineDebug("SQL: " + sql);
-				Log.DefaultLogWriteLineDebug("Param: " + paras.getDebugInfo() + ", Result: Rows=" + oratb.Rows.size());
+				Log.DefaultLogWriteLineDebug("Param: " + (paras==null?"":paras.getDebugInfo()) + ", Result: Rows=" + oratb.Rows.size());
 			}
 			return oratb;
 		} catch (Exception ex) {
@@ -2108,7 +2105,7 @@ public class DBAccess {
 			}
 			if (Log.isLoggerDebugEnabled()) {
 				Log.DefaultLogWriteLineDebug("SQL: " + sql);
-				Log.DefaultLogWriteLineDebug("Param: " + paras.getDebugInfo() + ", Result: Rows=" + oratb.Rows.size());
+				Log.DefaultLogWriteLineDebug("Param: " + (paras==null?"":paras.getDebugInfo()) + ", Result: Rows=" + oratb.Rows.size());
 			}
 			return oratb;
 		} catch (Exception ex) {
@@ -2347,7 +2344,7 @@ public class DBAccess {
 			}
 			if (Log.isLoggerDebugEnabled()) {
 				Log.DefaultLogWriteLineDebug("SQL: " + sql);
-				Log.DefaultLogWriteLineDebug("Param: " + paras.getDebugInfo() + ", Result: Rows=" + oratb.Rows.size());
+				Log.DefaultLogWriteLineDebug("Param: " + (paras==null?"":paras.getDebugInfo()) + ", Result: Rows=" + oratb.Rows.size());
 			}
 			return oratb;
 		} catch (Exception ex) {
@@ -2471,7 +2468,7 @@ public class DBAccess {
 			}
 			if (Log.isLoggerDebugEnabled()) {
 				Log.DefaultLogWriteLineDebug("SQL: " + sql);
-				Log.DefaultLogWriteLineDebug("Param: " + paras.getDebugInfo() + ", Result: Rows=" + oratb.Rows.size());
+				Log.DefaultLogWriteLineDebug("Param: " + (paras==null?"":paras.getDebugInfo()) + ", Result: Rows=" + oratb.Rows.size());
 			}
 			return oratb;
 		} catch (Exception ex) {
@@ -4146,7 +4143,7 @@ public class DBAccess {
 					// dr.setDataType(i, Para.getDAType(val));
 					if (Log.isLoggerDebugEnabled()) {
 						Log.DefaultLogWriteLineDebug("SQL: " + sql);
-						Log.DefaultLogWriteLineDebug("Param: " + paras.getDebugInfo() + ", Result: Rows=" + i);
+						Log.DefaultLogWriteLineDebug("Param: " + (paras==null?"":paras.getDebugInfo()) + ", Result: Rows=" + i);
 					}
 				}
 
@@ -4346,5 +4343,151 @@ public class DBAccess {
 		DBAccess.RunSQL(sql);
 	}
 
+	private static void setPrimaryKeyParameter(PreparedStatement pstmt, Connection conn, String tableName, String pkColumn, String pkVal) throws SQLException {
+		ColumnTypeInfo typeInfo = resolveColumnType(conn, tableName, pkColumn);
+		if (typeInfo == null) {
+			pstmt.setString(2, pkVal);
+			return;
+		}
 
+		try {
+			switch (typeInfo.jdbcType) {
+				case Types.TINYINT:
+				case Types.SMALLINT:
+				case Types.INTEGER:
+					pstmt.setInt(2, Integer.parseInt(pkVal));
+					return;
+				case Types.BIGINT:
+					pstmt.setLong(2, Long.parseLong(pkVal));
+					return;
+				case Types.DECIMAL:
+				case Types.NUMERIC:
+					pstmt.setBigDecimal(2, new BigDecimal(pkVal));
+					return;
+				case Types.FLOAT:
+				case Types.REAL:
+				case Types.DOUBLE:
+					pstmt.setDouble(2, Double.parseDouble(pkVal));
+					return;
+				default:
+					break;
+			}
+		} catch (NumberFormatException ex) {
+			throw new SQLException("Failed to convert primary key value '" + pkVal + "' for column " + pkColumn + "", ex);
+		}
+
+		pstmt.setString(2, pkVal);
+	}
+
+	private static ColumnTypeInfo resolveColumnType(Connection conn, String tableName, String columnName) throws SQLException {
+		DatabaseMetaData metaData = conn.getMetaData();
+
+		IdentifierParts identifierParts = parseIdentifier(tableName);
+		List<String> tableCandidates = buildIdentifierCandidates(identifierParts.objectName);
+		List<String> columnCandidates = buildIdentifierCandidates(columnName);
+
+		LinkedHashSet<String> schemaCandidates = new LinkedHashSet<>();
+		if (!DataType.IsNullOrEmpty(identifierParts.schemaName)) {
+			schemaCandidates.addAll(buildIdentifierCandidates(identifierParts.schemaName));
+		}
+
+		try {
+			String schema = conn.getSchema();
+			if (!DataType.IsNullOrEmpty(schema)) {
+				schemaCandidates.addAll(buildIdentifierCandidates(schema));
+			}
+		} catch (AbstractMethodError | SQLFeatureNotSupportedException ignored) {
+		}
+
+		String metaUser = metaData.getUserName();
+		if (!DataType.IsNullOrEmpty(metaUser)) {
+			schemaCandidates.addAll(buildIdentifierCandidates(metaUser));
+		}
+		schemaCandidates.add(null);
+
+		LinkedHashSet<String> catalogCandidates = new LinkedHashSet<>();
+		try {
+			String catalog = conn.getCatalog();
+			if (!DataType.IsNullOrEmpty(catalog)) {
+				catalogCandidates.addAll(buildIdentifierCandidates(catalog));
+			}
+		} catch (SQLFeatureNotSupportedException ignored) {
+		}
+		String cfgCatalog = SystemConfig.getAppCenterDBDatabase();
+		if (!DataType.IsNullOrEmpty(cfgCatalog)) {
+			catalogCandidates.addAll(buildIdentifierCandidates(cfgCatalog));
+		}
+		catalogCandidates.add(null);
+
+		for (String catalog : catalogCandidates) {
+			for (String schema : schemaCandidates) {
+				for (String table : tableCandidates) {
+					for (String column : columnCandidates) {
+						try (ResultSet rs = metaData.getColumns(catalog, schema, table, column)) {
+							if (rs.next()) {
+								int jdbcType = rs.getInt("DATA_TYPE");
+								return new ColumnTypeInfo(jdbcType);
+							}
+						}
+					}
+				}
+			}
+		}
+
+		return null;
+	}
+
+	private static List<String> buildIdentifierCandidates(String identifier) {
+		LinkedHashSet<String> values = new LinkedHashSet<>();
+		if (!DataType.IsNullOrEmpty(identifier)) {
+			String normalized = normalizeIdentifier(identifier);
+			values.add(normalized);
+			values.add(normalized.toUpperCase());
+			values.add(normalized.toLowerCase());
+		}
+		return new ArrayList<>(values);
+	}
+
+	private static IdentifierParts parseIdentifier(String identifier) {
+		if (DataType.IsNullOrEmpty(identifier) || !identifier.contains(".")) {
+			return new IdentifierParts(null, normalizeIdentifier(identifier));
+		}
+
+		String[] segments = identifier.split("\\.");
+		if (segments.length != 2) {
+			return new IdentifierParts(null, normalizeIdentifier(identifier));
+		}
+
+		return new IdentifierParts(normalizeIdentifier(segments[0]), normalizeIdentifier(segments[1]));
+	}
+
+	private static String normalizeIdentifier(String identifier) {
+		if (identifier == null) {
+			return null;
+		}
+		String value = identifier.trim();
+		if ((value.startsWith("\"") && value.endsWith("\"")) || (value.startsWith("'") && value.endsWith("'"))
+				|| (value.startsWith("[") && value.endsWith("]")) || (value.startsWith("`") && value.endsWith("`"))) {
+			value = value.substring(1, value.length() - 1);
+		}
+		return value;
+	}
+
+	private static final class IdentifierParts {
+		private final String schemaName;
+		private final String objectName;
+
+		private IdentifierParts(String schemaName, String objectName) {
+			this.schemaName = schemaName;
+			this.objectName = objectName;
+		}
+	}
+
+	private static final class ColumnTypeInfo {
+		private final int jdbcType;
+
+		private ColumnTypeInfo(int jdbcType) {
+			this.jdbcType = jdbcType;
+		}
+	}
 }

@@ -347,7 +347,7 @@ public class WF_Admin extends bp.difference.handler.DirectoryPageBase
 			//判断是不是有.
 			if (DBAccess.IsExitsObject("WF_Flow") == true)
 			{
-				return "err@info数据库已经安装上了，您不必在执行安装. 点击:<a href='/Portal/Standard/Login.htm' >这里直接登录流程设计器</a>";
+				return "warn@数据库已经安装上了，您不必在执行安装。";
 			}
 
 			Hashtable ht = new Hashtable();

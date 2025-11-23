@@ -712,7 +712,7 @@ public class WF_Comm extends bp.difference.handler.DirectoryPageBase
 		java.lang.reflect.Method mp = null;
 		for (java.lang.reflect.Method m : tp.getMethods()) {
 			//找出名称和参数个数相同的方法
-			if (m.getName().equals(methodName)==true) {
+				if (m.getName().equals(methodName)==true) {
 				String[] str =new String[0];
 				if (DataType.IsNullOrEmpty(paras) == false) {
 					//前台传入的参数以 ～  进行分隔，如果以～ 结尾，则必须追加一个空参数（和前端对应）
@@ -844,7 +844,10 @@ public class WF_Comm extends bp.difference.handler.DirectoryPageBase
 	public final String Entities_Init_Ext(Entities ens, Entity en, String paras) throws Exception {
 
 		QueryObject qo = new QueryObject(ens);
-		String[] myparas = this.getParas().split("[@]", -1);
+		 if(DataType.IsNullOrEmpty(paras))
+			 paras="";
+
+		String[] myparas = paras.split("[@]", -1);
 
 		Attrs attrs = en.getEnMap().getAttrs();
 
@@ -4299,7 +4302,7 @@ aaa	 @return
 	}
 	public final String RunUrlCrossReturnString()
 	{
-		String url = this.GetRequestVal("urlExt");
+        String url = this.GetRequestVal("urlExt");
 		String strs = DataType.ReadURLContext(url, 9999);
 		return strs;
 	}

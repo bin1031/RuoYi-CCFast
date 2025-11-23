@@ -5,6 +5,7 @@ import bp.en.Entity;
 import bp.port.Emp;
 import bp.sys.*;
 import bp.tools.HttpClientUtil;
+import bp.tools.JflowThreadPoolTaskExecutor;
 import bp.web.WebUser;
 import bp.wf.template.*;
 import bp.difference.*;
@@ -22,12 +23,14 @@ import com.dingtalk.api.response.OapiMessageCorpconversationAsyncsendV2Response;
 import com.dingtalk.api.response.OapiV2UserGetResponse;
 import net.sf.json.JSONArray;
 import net.sf.json.JSONObject;
+import org.springframework.scheduling.concurrent.ThreadPoolTaskExecutor;
 
 import javax.print.DocFlavor;
 import java.lang.reflect.Method;
 import java.net.URLEncoder;
 import java.text.SimpleDateFormat;
 import java.util.*;
+import java.util.concurrent.Callable;
 import java.util.function.BiPredicate;
 import java.util.stream.Collectors;
 
@@ -594,14 +597,22 @@ public class OverrideEvent {
     }
     public static String UndoneAfter(WorkNode wn, String eventMark) throws Exception {
         if (SystemConfig.getCustomerNo().equals("QMS")) {
-            try {
-                Class<?> myClass = Class.forName("bp.App.Qms.event.QMS_CommT");
-                Object myClassInstance = myClass.getDeclaredConstructor().newInstance();
-                Method greetMethod = myClass.getMethod("UndoneAfter", WorkNode.class, String.class);
-                greetMethod.invoke(myClassInstance, wn,eventMark);
-            } catch (Exception e) {
-                e.printStackTrace();
-            }
+            ThreadPoolTaskExecutor threadPoolTaskExecutor = JflowThreadPoolTaskExecutor.getInstance();
+            threadPoolTaskExecutor.submit(new Callable<Boolean>() {
+                @Override
+                public Boolean call() throws Exception {
+                    try {
+                        Class<?> myClass = Class.forName("bp.App.Qms.event.QMS_CommT");
+                        Object myClassInstance = myClass.getDeclaredConstructor().newInstance();
+                        Method greetMethod = myClass.getMethod("UndoneAfter", WorkNode.class, String.class);
+                        greetMethod.invoke(myClassInstance, wn,eventMark);
+                    } catch (Exception e) {
+                        Log.DebugWriteError("err@操作信息错误:"+e.getMessage());
+                    }
+                    return true;
+                }
+            });
+
         }
 
         return null;
@@ -685,14 +696,24 @@ public class OverrideEvent {
             }
         }
         if (SystemConfig.getCustomerNo().equals("QMS")) {
-            try {
-                Class<?> myClass = Class.forName("bp.App.Qms.event.QMS_CommT");
-                Object myClassInstance = myClass.getDeclaredConstructor().newInstance();
-                Method greetMethod = myClass.getMethod("SendSuccess", WorkNode.class, String.class);
-                greetMethod.invoke(myClassInstance, wn,eventMark);
-            } catch (Exception e) {
-                e.printStackTrace();
-            }
+            ThreadPoolTaskExecutor threadPoolTaskExecutor = JflowThreadPoolTaskExecutor.getInstance();
+            threadPoolTaskExecutor.submit(new Callable<Boolean>() {
+                @Override
+                public Boolean call() throws Exception {
+                    try {
+                            Class<?> myClass = Class.forName("bp.App.Qms.event.QMS_CommT");
+                            Object myClassInstance = myClass.getDeclaredConstructor().newInstance();
+                            Method greetMethod = myClass.getMethod("SendSuccess", WorkNode.class, String.class);
+                            greetMethod.invoke(myClassInstance, wn,eventMark);
+
+                    } catch (Exception e) {
+                        Log.DebugWriteError("err@操作信息错误:"+e.getMessage());
+                    }
+                    return true;
+                }
+            });
+
+
         }
 
 
@@ -712,14 +733,23 @@ public class OverrideEvent {
      */
     public static String NodeHuiQianDelte(WorkNode wn, String eventMark) throws Exception {
         if (SystemConfig.getCustomerNo().equals("QMS")) {
-            try {
-                Class<?> myClass = Class.forName("bp.App.Qms.event.QMS_CommT");
-                Object myClassInstance = myClass.getDeclaredConstructor().newInstance();
-                Method greetMethod = myClass.getMethod("NodeHuiQianDelte", WorkNode.class, String.class);
-                greetMethod.invoke(myClassInstance, wn,eventMark);
-            } catch (Exception e) {
-                e.printStackTrace();
-            }
+            ThreadPoolTaskExecutor threadPoolTaskExecutor = JflowThreadPoolTaskExecutor.getInstance();
+            threadPoolTaskExecutor.submit(new Callable<Boolean>() {
+                @Override
+                public Boolean call() throws Exception {
+                    try {
+                        Class<?> myClass = Class.forName("bp.App.Qms.event.QMS_CommT");
+                        Object myClassInstance = myClass.getDeclaredConstructor().newInstance();
+                        Method greetMethod = myClass.getMethod("NodeHuiQianDelte", WorkNode.class, String.class);
+                        greetMethod.invoke(myClassInstance, wn,eventMark);
+
+                    } catch (Exception e) {
+                        Log.DebugWriteError("err@操作信息错误:"+e.getMessage());
+                    }
+                    return true;
+                }
+            });
+
         }
 
         return null;
@@ -734,14 +764,22 @@ public class OverrideEvent {
      */
     public static String ShitAfter(WorkNode wn, String eventMark) throws Exception {
         if (SystemConfig.getCustomerNo().equals("QMS")) {
-            try {
-                Class<?> myClass = Class.forName("bp.App.Qms.event.QMS_CommT");
-                Object myClassInstance = myClass.getDeclaredConstructor().newInstance();
-                Method greetMethod = myClass.getMethod("ShitAfter", WorkNode.class, String.class);
-                greetMethod.invoke(myClassInstance, wn,eventMark);
-            } catch (Exception e) {
-                e.printStackTrace();
-            }
+            ThreadPoolTaskExecutor threadPoolTaskExecutor = JflowThreadPoolTaskExecutor.getInstance();
+            threadPoolTaskExecutor.submit(new Callable<Boolean>() {
+                @Override
+                public Boolean call() throws Exception {
+                    try {
+                        Class<?> myClass = Class.forName("bp.App.Qms.event.QMS_CommT");
+                        Object myClassInstance = myClass.getDeclaredConstructor().newInstance();
+                        Method greetMethod = myClass.getMethod("ShitAfter", WorkNode.class, String.class);
+                        greetMethod.invoke(myClassInstance, wn,eventMark);
+                    } catch (Exception e) {
+                        Log.DebugWriteError("err@操作信息错误:"+e.getMessage());
+                    }
+                    return true;
+                }
+            });
+
         }
 
         return null;
@@ -756,14 +794,22 @@ public class OverrideEvent {
      */
     public static String NodeHuiQian(WorkNode wn, String eventMark) throws Exception {
         if (SystemConfig.getCustomerNo().equals("QMS")) {
-            try {
-                Class<?> myClass = Class.forName("bp.App.Qms.event.QMS_CommT");
-                Object myClassInstance = myClass.getDeclaredConstructor().newInstance();
-                Method greetMethod = myClass.getMethod("NodeHuiQian", WorkNode.class, String.class);
-                greetMethod.invoke(myClassInstance, wn,eventMark);
-            } catch (Exception e) {
-                e.printStackTrace();
-            }
+            ThreadPoolTaskExecutor threadPoolTaskExecutor = JflowThreadPoolTaskExecutor.getInstance();
+            threadPoolTaskExecutor.submit(new Callable<Boolean>() {
+                @Override
+                public Boolean call() throws Exception {
+                    try {
+                        Class<?> myClass = Class.forName("bp.App.Qms.event.QMS_CommT");
+                        Object myClassInstance = myClass.getDeclaredConstructor().newInstance();
+                        Method greetMethod = myClass.getMethod("NodeHuiQian", WorkNode.class, String.class);
+                        greetMethod.invoke(myClassInstance, wn,eventMark);
+                    } catch (Exception e) {
+                        Log.DebugWriteError("err@操作信息错误:"+e.getMessage());
+                    }
+                    return true;
+                }
+            });
+
         }
 
         return null;
@@ -813,14 +859,22 @@ public class OverrideEvent {
             }
         }
         if (SystemConfig.getCustomerNo().equals("QMS")) {
-            try {
-                Class<?> myClass = Class.forName("bp.App.Qms.event.QMS_CommT");
-                Object myClassInstance = myClass.getDeclaredConstructor().newInstance();
-                Method greetMethod = myClass.getMethod("ReturnAfter", WorkNode.class, int.class , String.class, String.class, String.class);
-                greetMethod.invoke(myClassInstance, wn,  toNodeID,  toEmp,  info,  eventMark);
-            } catch (Exception e) {
-                e.printStackTrace();
-            }
+            ThreadPoolTaskExecutor threadPoolTaskExecutor = JflowThreadPoolTaskExecutor.getInstance();
+            threadPoolTaskExecutor.submit(new Callable<Boolean>() {
+                @Override
+                public Boolean call() throws Exception {
+                    try {
+                        Class<?> myClass = Class.forName("bp.App.Qms.event.QMS_CommT");
+                        Object myClassInstance = myClass.getDeclaredConstructor().newInstance();
+                        Method greetMethod = myClass.getMethod("ReturnAfter", WorkNode.class, int.class , String.class, String.class, String.class);
+                        greetMethod.invoke(myClassInstance, wn,  toNodeID,  toEmp,  info,  eventMark);
+                    } catch (Exception e) {
+                        Log.DebugWriteError("err@操作信息错误:"+e.getMessage());
+                    }
+                    return true;
+                }
+            });
+
         }
 
         return null;

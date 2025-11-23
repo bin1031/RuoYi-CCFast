@@ -411,8 +411,11 @@ public class Dev2Interface
 		if(noGenerModel == 0)
 			rpt.SetValByKey("No", rpt.GenerNewNoByKey("No"));
 		if(noGenerModel == 2 || noGenerModel == 3){
-			rpt.SetValByKey("No", rpt.GenerNewNoByKey("No")); //暂时处理
+			rpt.SetValByKey("No", GenerBillNoForEn(fb.getBillNoFormat(), null, frmID));
 		}
+//		if(noGenerModel == 3){
+//			rpt.SetValByKey("No", rpt.GenerNewNoByKey("No")); //暂时处理
+//		}
 		if(noGenerModel == 4)
 			rpt.SetValByKey("No", DBAccess.GenerGUID());
 		//rpt.SetValByKey("Title", gb.Title);
@@ -3367,6 +3370,156 @@ public class Dev2Interface
 		//数据库中查找符合的单据号集合,NOTE:此处需要注意，在LIKE中带有左广方括号时，要使用一对广播号将其转义
 		sql = "SELECT BillNo FROM Frm_GenerBill WHERE BillNo LIKE '" + supposeBillNo.replace("[", "[[]") + "'" + " AND WorkID <> " + workid + " AND FrmID ='" + frmID + "' " + " ORDER BY BillNo DESC ";
 
+		String maxBillNo = DBAccess.RunSQLReturnString(sql);
+		int ilsh = 0;
+
+		if (DataType.IsNullOrEmpty(maxBillNo))
+		{
+			//没有数据，则所有流水号都从1开始
+			for (java.util.Map.Entry<Integer, Integer> kv : loc)
+			{
+				supposeBillNo = (kv.getKey() == 0 ? "" : supposeBillNo.substring(0, kv.getKey())) + bp.tools.StringHelper.padLeft("1", kv.getValue(), '0') + (kv.getKey() + kv.getValue() < supposeBillNo.length() ? supposeBillNo.substring(kv.getKey() + kv.getValue()) : "");
+			}
+		}
+		else
+		{
+			//有数据，则从右向左开始判断流水号，当右侧的流水号达到最大值，则左侧的流水号自动加1
+			HashMap<Integer, Integer> mlsh = new HashMap<Integer, Integer>();
+			int plus1idx = -1;
+
+			for (int i = loc.size() - 1; i >= 0; i--)
+			{
+				//获取单据号中当前位的流水码数
+				ilsh = Integer.parseInt(bp.tools.StringHelper.substring(maxBillNo, loc.get(i).getKey(), loc.get(i).getValue()));
+
+				if (plus1idx >= 0)
+				{
+					//如果当前码位被置为+1，则+1，同时将标识置为-1
+					ilsh++;
+					plus1idx = -1;
+				}
+				else
+				{
+					mlsh.put(loc.get(i).getKey(), i == loc.size() - 1 ? ilsh + 1 : ilsh);
+					continue;
+				}
+
+				if (ilsh >= Integer.parseInt(bp.tools.StringHelper.padLeft("", loc.get(i).getValue(), '9')))
+				{
+					//右侧已经达到最大值
+					if (i > 0)
+					{
+						//记录前位的码
+						mlsh.put(loc.get(i).getKey(), 1);
+					}
+					else
+					{
+						supposeBillNo = "单据号超出范围";
+						break;
+					}
+
+					//则将前一个流水码位，标记为+1
+					plus1idx = i - 1;
+				}
+				else
+				{
+					mlsh.put(loc.get(i).getKey(), ilsh + 1);
+				}
+			}
+
+			if (supposeBillNo.equals("单据号超出范围"))
+			{
+				return supposeBillNo;
+			}
+
+			//拼接单据号
+			for (Map.Entry<Integer, Integer> kv : loc)
+			{
+				supposeBillNo = (kv.getKey() == 0 ? "" : supposeBillNo.substring(0, kv.getKey())) + StringHelper.padLeft(mlsh.get(kv.getKey()).toString(), kv.getValue(), '0') + (kv.getKey() + kv.getValue() < supposeBillNo.length() ? supposeBillNo.substring(kv.getKey() + kv.getValue()) : "");
+			}
+		}
+
+		billNo = supposeBillNo;
+		return billNo;
+	}
+
+	/**
+	 生成单据编号
+
+	 @param billNo 单据编号规则
+	 @param en 实体类
+	 @param frmID 表单ID
+	 @return 生成的单据编号
+	 */
+	public static String GenerBillNoForEn(String billNo, Entity en, String frmID)
+	{
+		if (DataType.IsNullOrEmpty(billNo))
+		{
+			billNo = "3";
+		}
+
+		if (billNo.contains("@"))
+		{
+			billNo = bp.wf.Glo.DealExp(billNo, en, null);
+		}
+
+		/*如果，Bill 有规则 */
+		billNo = billNo.replace("{YYYY}", DataType.getCurrentDateByFormart("yyyy"));
+		billNo = billNo.replace("{yyyy}", DataType.getCurrentDateByFormart("yyyy"));
+
+		billNo = billNo.replace("{yy}", DataType.getCurrentDateByFormart("yy"));
+		billNo = billNo.replace("{YY}", DataType.getCurrentDateByFormart("yy"));
+
+		billNo = billNo.replace("{MM}", DataType.getCurrentDateByFormart("MM"));
+		billNo = billNo.replace("{mm}", DataType.getCurrentDateByFormart("mm"));
+
+		billNo = billNo.replace("{DD}", DateUtils.format(new Date(), "DD"));
+		billNo = billNo.replace("{dd}", DateUtils.format(new Date(), "dd"));
+		billNo = billNo.replace("{HH}", DateUtils.format(new Date(), "HH"));
+		billNo = billNo.replace("{hh}", DateUtils.format(new Date(), "hh"));
+		billNo = billNo.replace("{ss}", DateUtils.format(new Date(), "ss"));
+		billNo = billNo.replace("{SSS}", DateUtils.format(new Date(), "SSS"));
+
+
+		if (billNo.contains("@WebUser.DeptZi"))
+		{
+			String val = DBAccess.RunSQLReturnStringIsNull("SELECT Zi FROM Port_Dept WHERE No='" + WebUser.getDeptNo() + "'", "");
+			billNo = billNo.replace("@WebUser.DeptZi", val.toString());
+		}
+
+		String sql = "";
+		int num = 0;
+		String supposeBillNo = billNo; //假设单据号，长度与真实单据号一致
+		ArrayList<java.util.Map.Entry<Integer, Integer>> loc = new java.util.ArrayList<java.util.Map.Entry<Integer, Integer>>(); //流水号位置，流水号位数
+		String lsh; //流水号设置码
+		int lshIdx = -1; //流水号设置码所在位置
+		java.util.Map<Integer, Integer>  map = new HashMap<Integer, Integer>();
+		for (int i = 2; i < 9; i++)
+		{
+			lsh = "{LSH" + i + "}";
+
+			if (!supposeBillNo.contains(lsh))
+			{
+				continue;
+			}
+
+			while (supposeBillNo.contains(lsh))
+			{
+				//查找流水号所在位置
+				lshIdx = supposeBillNo.indexOf(lsh);
+				//将找到的流水号码替换成假设的流水号
+				supposeBillNo = (lshIdx == 0 ? "" : supposeBillNo.substring(0, lshIdx)) + bp.tools.StringHelper.padLeft("", i, '_') + (lshIdx + 6 < supposeBillNo.length() ? supposeBillNo.substring(lshIdx + 6) : "");
+				//保存当前流程号所处位置，及流程号长度，以便之后使用替换成正确的流水号
+				map.put(lshIdx, i);
+			}
+		}
+		Iterator<java.util.Map.Entry<Integer, Integer>> iterator = map.entrySet().iterator();
+		while (iterator.hasNext()) {
+			java.util.Map.Entry<Integer, Integer> entry = iterator.next();
+			loc.add(entry);
+		}
+		//数据库中查找符合的单据号集合,NOTE:此处需要注意，在LIKE中带有左广方括号时，要使用一对广播号将其转义
+		sql = "SELECT No FROM " + frmID + " WHERE No LIKE '" + supposeBillNo.replace("[", "[[]") + "'" + "  ORDER BY No DESC ";
 		String maxBillNo = DBAccess.RunSQLReturnString(sql);
 		int ilsh = 0;
 

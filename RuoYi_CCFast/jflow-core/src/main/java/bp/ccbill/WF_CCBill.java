@@ -407,7 +407,7 @@ public class WF_CCBill extends bp.difference.handler.DirectoryPageBase {
                 func.setMsgSuccess("执行成功.");
             }
 
-            bp.ccbill.Dev2Interface.WriteTrack(this.getFrmID(), "", workID, "执行方法", func.getName());
+            bp.ccbill.Dev2Interface.WriteTrack(this.getFrmID(), "", workID, "执行方法","","", func.getMethodID(),func.getName());
 
             return func.getMsgSuccess();
         } catch (RuntimeException ex) {
@@ -3026,31 +3026,6 @@ public class WF_CCBill extends bp.difference.handler.DirectoryPageBase {
         MapAttrs mapattrs = new MapAttrs();
         mapattrs.Retrieve(MapAttrAttr.FK_MapData, this.getFrmID(), MapAttrAttr.Idx);
 
-        //查询列表数据源显示的列
-        if (DataType.IsNullOrEmpty(dblist.getExpList()) == true) {
-            return "err@数据源实体的列表数据源不能为空，请联系设计人员，检查错误原因.";
-        }
-
-        //查询结果集返回的字段列表
-        DataTable listDT = null;
-        String explist = dblist.getExpList();
-        //替换
-        if ((new Integer(dblist.getDBType())).equals("local")) {
-
-            if (explist.toUpperCase().contains("WHERE") == false) {
-                explist += " WHERE 1=2";
-            } else {
-                explist += " AND 1=2";
-            }
-            if (DataType.IsNullOrEmpty(dblist.getDBSrc()) == true) {
-                dblist.setDBSrc("local");
-            }
-            explist = bp.wf.Glo.DealExp(explist, null);
-            SFDBSrc dbSrc = new SFDBSrc(dblist.getDBSrc());
-            listDT = dbSrc.RunSQLReturnTable(explist);
-        }
-
-
         DataRow row = null;
         DataTable dt = new DataTable("Attrs");
         dt.Columns.Add("KeyOfEn", String.class);
@@ -3061,69 +3036,25 @@ public class WF_CCBill extends bp.difference.handler.DirectoryPageBase {
         dt.Columns.Add("MyDataType", Integer.class);
         dt.Columns.Add("UIBindKey", String.class);
         dt.Columns.Add("AtPara", String.class);
-        if (listDT == null) {
-            for (MapAttr attr : mapattrs.ToJavaList()) {
-                String searchVisable = attr.getatPara().GetValStrByKey("SearchVisable");
-                if (Objects.equals(searchVisable, "0")) {
-                    continue;
-                }
-                if (DataType.IsNullOrEmpty(searchVisable) == true && attr.getUIVisible() == false) {
-                    continue;
-                }
-                row = dt.NewRow();
-                row.setValue("KeyOfEn", attr.getKeyOfEn());
-                row.setValue("Name", attr.getName());
-                row.setValue("Width", attr.getUIWidthInt());
-                row.setValue("UIContralType", attr.getUIContralType().getValue());
-                row.setValue("LGType", attr.getLGType().getValue());
-                row.setValue("MyDataType", attr.getMyDataType());
-                row.setValue("UIBindKey", attr.getUIBindKey());
-                row.setValue("AtPara", attr.GetValStringByKey("AtPara"));
-                dt.Rows.add(row);
+        for (MapAttr attr : mapattrs.ToJavaList()) {
+            String searchVisable = attr.getatPara().GetValStrByKey("SearchVisable");
+            if (Objects.equals(searchVisable, "0")) {
+                continue;
             }
-        } else {
-            //设置标题、单据号位于开始位置
-            for (DataColumn col : listDT.Columns) {
-                //获取key
-                String key = col.ColumnName;
-                if (DataType.IsNullOrEmpty(key) == true) {
-                    continue;
-                }
-                Object tempVar = mapattrs.GetEntityByKey(this.getFrmID() + "_" + key);
-                MapAttr attr = tempVar instanceof MapAttr ? (MapAttr) tempVar : null;
-                row = dt.NewRow();
-                if (attr == null) {
-                    row.setValue("KeyOfEn", key);
-                    row.setValue("Name", key);
-                    row.setValue("Width", 120);
-                    row.setValue("UIContralType", UIContralType.TB.getValue());
-                    row.setValue("LGType", FieldTypeS.Normal.getValue());
-                    row.setValue("MyDataType", DataType.AppString);
-                    row.setValue("UIBindKey", "");
-                    row.setValue("AtPara", "");
-                    dt.Rows.add(row);
-                    continue;
-                }
-                String searchVisable = attr.getatPara().GetValStrByKey("SearchVisable");
-                if (Objects.equals(searchVisable, "0")) {
-                    continue;
-                }
-                if (DataType.IsNullOrEmpty(searchVisable) == true && attr.getUIVisible() == false) {
-                    continue;
-                }
-                row.setValue("KeyOfEn", attr.getKeyOfEn());
-                row.setValue("Name", attr.getName());
-                row.setValue("Width", attr.getUIWidthInt());
-                row.setValue("UIContralType", attr.getUIContralType().getValue());
-                row.setValue("LGType", attr.getLGType().getValue());
-                row.setValue("MyDataType", attr.getMyDataType());
-                row.setValue("UIBindKey", attr.getUIBindKey());
-                row.setValue("AtPara", attr.GetValStringByKey("AtPara"));
-                dt.Rows.add(row);
+            if (DataType.IsNullOrEmpty(searchVisable) == true && attr.getUIVisible() == false) {
+                continue;
             }
-
+            row = dt.NewRow();
+            row.setValue("KeyOfEn", attr.getKeyOfEn());
+            row.setValue("Name", attr.getName());
+            row.setValue("Width", attr.getUIWidthInt());
+            row.setValue("UIContralType", attr.getUIContralType().getValue());
+            row.setValue("LGType", attr.getLGType().getValue());
+            row.setValue("MyDataType", attr.getMyDataType());
+            row.setValue("UIBindKey", attr.getUIBindKey());
+            row.setValue("AtPara", attr.GetValStringByKey("AtPara"));
+            dt.Rows.add(row);
         }
-
 
         ///#endregion 查询显示的列
         DataSet ds = new DataSet();
@@ -3700,12 +3631,20 @@ public class WF_CCBill extends bp.difference.handler.DirectoryPageBase {
 
         ///#region 查询语句
         DBList md = new DBList(this.getFrmID());
-        if (DataType.IsNullOrEmpty(md.getExpList()) == true) {
+        GenerDBSrc generDBSrc  = new GenerDBSrc();
+        generDBSrc.setMyPK("Frm."+md.getNo()+".SearchBillView.Main");
+        boolean hasGenerDBSrc = generDBSrc.RetrieveFromDBSources()!=0;
+        if(hasGenerDBSrc && (generDBSrc.getDoWay().equals("None") || DataType.IsNullOrEmpty(generDBSrc.getDoc())))
             return "err@列表数据源和的查询不能为空";
+        if(!hasGenerDBSrc && DataType.IsNullOrEmpty(md.getExpList()) == true)
+            return "err@列表数据源和的查询不能为空";
+
+        String expList = hasGenerDBSrc ? generDBSrc.getDoc() : md.getExpList();
+        expList = bp.wf.Glo.DealExp(expList, null);
+        if (hasGenerDBSrc  && DataType.IsNullOrEmpty(generDBSrc.getDBSrc()) == false) {
+            md.setDBSrc(generDBSrc.getDBSrc());
         }
 
-        String expList = md.getExpList();
-        expList = bp.wf.Glo.DealExp(expList, null);
         //取出来查询条件.
         UserRegedit ur = new UserRegedit(WebUser.getNo(), this.getFrmID() + "_SearchAttrs");
 
@@ -3725,17 +3664,8 @@ public class WF_CCBill extends bp.difference.handler.DirectoryPageBase {
         ///#region 关键字字段.
         String keyWord = ur.getSearchKey();
         Hashtable ht = new Hashtable();
-
         if (DataType.IsNullOrEmpty(md.GetParaString("StringSearchKeys")) == true) {
             if (DataType.IsNullOrEmpty(keyWord) == false) {
-                Attr attrPK = new Attr();
-                for (Attr attr : attrs) {
-                    if (attr.getItIsPK()) {
-                        attrPK = attr;
-                        break;
-                    }
-                }
-                int i = 0;
                 String enumKey = ","; //求出枚举值外键.
                 for (Attr attr : attrs) {
                     if (systemKeys.indexOf(attr.getKey() + ",") != -1) {
@@ -3765,7 +3695,6 @@ public class WF_CCBill extends bp.difference.handler.DirectoryPageBase {
                     if (Objects.equals(attr.getKey(), "FK_Dept") || Objects.equals(attr.getKey(), "DeptNo")) {
                         continue;
                     }
-                    i++;
                     dr = whereDT.NewRow();
                     dr.setValue("Key", attr.getKey());
                     dr.setValue("Oper", "like");
@@ -3824,8 +3753,8 @@ public class WF_CCBill extends bp.difference.handler.DirectoryPageBase {
                 ht.put("DTTo", ur.getDTTo());
 
             } else {
-                String dtFrom = ur.getDTFrom(); // this.GetTBByID("TB_S_From").Text.Trim().replace("/", "-");
-                String dtTo = ur.getDTTo(); // this.GetTBByID("TB_S_To").Text.Trim().replace("/", "-");
+                String dtFrom = ur.getDTFrom();
+                String dtTo = ur.getDTTo();
 
                 //按日期查询
                 if (ur.GetParaInt("DTSearchWay", 0) == DTSearchWay.ByDate.getValue()) {
@@ -3930,6 +3859,35 @@ public class WF_CCBill extends bp.difference.handler.DirectoryPageBase {
             }
 
         }
+
+        if (hasGenerDBSrc) {
+            String doWay = generDBSrc.getDoWay();
+            if (!DataType.IsNullOrEmpty(doWay) && !doWay.equalsIgnoreCase("SelfSQL")) {
+                ht.put("PageSize", this.getPageSize());
+                ht.put("PageIdx", this.getPageIdx());
+                if (!DataType.IsNullOrEmpty(ur.getOrderBy())) {
+                    ht.put("OrderBy", ur.getOrderBy());
+                }
+                DataTable generTable = GloGenerDBSrc.ExecGenerDBSrc_SFTableSearch(generDBSrc, ht);
+                if (generTable == null || generTable.Rows.isEmpty()) {
+                    generTable = new DataTable("DT");
+                    ur.SetPara("RecCount", 0);
+                } else {
+                    Object dataJson = generTable.Rows.get(0).getValue("data");
+                    Object count = generTable.Rows.get(0).getValue("count");
+                    ur.SetPara("RecCount", count == null ?0:Integer.parseInt(count.toString()));
+                    if(dataJson == null )   generTable = new DataTable("DT");
+                    else{
+                        generTable = bp.tools.Json.ToDataTable(dataJson.toString());
+                        generTable.TableName = "DT";
+                    }
+                }
+                ds.Tables.add(generTable);
+                ur.Save();
+                return bp.tools.Json.ToJson(ds);
+            }
+        }
+
         if (DataType.IsNullOrEmpty(md.getDBSrc())) {
             md.setDBSrc("local");
         }
@@ -3947,77 +3905,73 @@ public class WF_CCBill extends bp.difference.handler.DirectoryPageBase {
         if (md.getDBType() == 0) {
 
             String mainTable = "A.";
-            String mainTablePK = md.getMainTablePK();
 
-            String whereSQL = "";
+            StringBuilder whereSqlBuilder = new StringBuilder();
             boolean isFirstSearchKey = true;
             boolean isFirstDateKey = true;
 
             for (DataRow dataRow : whereDT.Rows) {
                 String key = dataRow.getValue("Key").toString();
 
-                if (expList.indexOf("@" + getKey()) != -1) {
+                if (expList.contains("@" + getKey())) {
                     expList = expList.replace("@" + getKey(), dataRow.getValue("Value").toString());
                     continue;
                 }
                 String type = dataRow.getValue("Type").toString();
-                if (type.equals("SearchKey") == true) {
+                if (type.equals("SearchKey")) {
                     if (isFirstSearchKey) {
                         isFirstSearchKey = false;
-                        whereSQL += " AND (" + mainTable + key + " like '%" + dataRow.getValue("Value").toString() + "%' ";
+                        whereSqlBuilder.append(" AND (").append(mainTable).append(key).append(" like '%").append(dataRow.getValue("Value")).append("%' ");
                     } else {
-                        whereSQL += " OR " + mainTable + key + " like '%" + dataRow.getValue("Value").toString() + "%' ";
-                    }
+                        whereSqlBuilder.append(" OR ").append(mainTable).append(key).append(" like '%").append(dataRow.getValue("Value")).append("%' ");                    }
                 }
-                if (isFirstSearchKey == false && type.equals("SearchKey") == false) {
-                    whereSQL += ")";
+                if (!isFirstSearchKey && !type.equals("SearchKey")) {
+                    whereSqlBuilder.append(")");
                     isFirstSearchKey = true;
                 }
 
-                if (type.equals("StringKey") == true) {
-                    whereSQL += " AND " + mainTable + key + " like '%" + dataRow.getValue("Value").toString() + "%' ";
+                if (type.equals("StringKey")) {
+                    whereSqlBuilder.append(" AND ").append(mainTable).append(key).append(" like '%").append(dataRow.getValue("Value")).append("%' ");
                 }
                 //时间解析
-                if (type.equals("Date") == true) {
+                if (type.equals("Date")) {
 
-                    if (isFirstDateKey == true) {
+                    if (isFirstDateKey) {
                         isFirstDateKey = false;
-                        whereSQL += " AND (" + mainTable + key + " " + dataRow.getValue("Oper").toString() + " '" + dataRow.getValue("Value").toString() + "' ";
+                        whereSqlBuilder.append(" AND (").append(mainTable).append(key).append(" ").append(dataRow.getValue("Oper")).append(" '").append(dataRow.getValue("Value")).append("' ");
                         continue;
                     }
-                    if (isFirstDateKey == false) {
-                        whereSQL += " AND " + mainTable + key + " " + dataRow.getValue("Oper").toString() + " '" + dataRow.getValue("Value").toString() + "')";
+                    if (!isFirstDateKey) {
+                        whereSqlBuilder.append(" AND ").append(mainTable).append(key).append(" ").append(dataRow.getValue("Oper")).append(" '").append(dataRow.getValue("Value")).append("')");
                     }
                 }
-                if (type.equals("Select") == true || type.equals("Normal") == true) {
+                if (type.equals("Select") || type.equals("Normal")) {
                     String oper = dataRow.getValue("Oper").toString();
                     String val = dataRow.getValue("Value").toString();
-                    if (oper.equals("IN") == true) {
+                    if (oper.equals("IN")) {
                         ddattr = attrs.GetAttrByKeyOfEn(key);
                         if (ddattr != null) {
                             if (ddattr.getItIsNum()) {
-                                whereSQL += " AND " + mainTable + key + " " + oper + " (" + val + ") ";
+                                whereSqlBuilder.append(" AND ").append(mainTable).append(key).append(" ").append(oper).append(" (").append(val).append(") ");
                             } else {
                                 val = "('" + val.replace(",", "','") + "')";
-                                whereSQL += " AND " + mainTable + key + " " + oper + val;
+                                whereSqlBuilder.append(" AND ").append(mainTable).append(key).append(" ").append(oper).append(val);
                             }
                         }
 
                     } else {
-                        whereSQL += " AND " + mainTable + key + " " + oper + " '" + val + "'";
+                        whereSqlBuilder.append(" AND ").append(mainTable).append(key).append(" ").append(oper).append(" '").append(val).append("'");
                     }
 
                 }
             }
 
-            if (isFirstSearchKey == false) {
-                whereSQL += ")";
+            if (!isFirstSearchKey) {
+                whereSqlBuilder.append(")");
             }
-            //expCount = expCount + whereSQL;
-            //expList = expList + whereSQL;
             String hidenField = md.GetParaString("HidenField");
 
-            if (DataType.IsNullOrEmpty(hidenField) == false) {
+            if (!DataType.IsNullOrEmpty(hidenField)) {
                 hidenField = hidenField.replace("@WebUser.getNo()", WebUser.getNo());
                 hidenField = hidenField.replace("@WebUser.Name", WebUser.getName());
                 hidenField = hidenField.replace("@WebUser.FK_DeptName", WebUser.getDeptName());
@@ -4026,17 +3980,17 @@ public class WF_CCBill extends bp.difference.handler.DirectoryPageBase {
                 hidenField = hidenField.replace("@WebUser.DeptNo", WebUser.getDeptNo());
                 hidenField = hidenField.replace("@WebUser.OrgNo", WebUser.getOrgNo());
 
-                if (hidenField.indexOf("@") != -1) {
+                if (hidenField.contains("@")) {
                     return "err@隐藏条件" + hidenField + "还有未替换的_符号";
                 }
-                whereSQL += " AND (" + hidenField + ")";
+                whereSqlBuilder.append(" AND (").append(hidenField).append(")");
             }
-
+            String whereSQL = whereSqlBuilder.toString();
             expList = "SELECT * From(" + expList + ") AS A WHERE 1=1 " + whereSQL; //查询列数的
             String expCount = "SELECT Count(*) From(" + expList + ") AS A WHERE 1=1 " + whereSQL; //查询总条数的
             String expPageSize = "SELECT A.OID  From(" + expList + ") AS A WHERE 1=1 " + whereSQL; //查询分页使用的SQL语句
 
-            if (DataType.IsNullOrEmpty(md.getDBSrc()) == true) {
+            if (DataType.IsNullOrEmpty(md.getDBSrc())) {
                 md.setDBSrc("local");
             }
 

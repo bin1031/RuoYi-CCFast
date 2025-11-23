@@ -23,6 +23,7 @@ import bp.wf.template.sflow.FrmSubFlow;
 import bp.wf.template.sflow.SubFlowHand;
 
 import java.io.File;
+import java.sql.SQLException;
 import java.text.SimpleDateFormat;
 import java.util.ArrayList;
 import java.util.Date;
@@ -42,13 +43,10 @@ public class Upgrader {
     /// </summary>
     /// <returns></returns>
     public static String UpdataCCFlowVer() throws Exception {
-
-
         //版本记录库是否存在
         if (DBAccess.IsExitsObject("Sys_Serial") == false) {
             return "";
         }
-
         //判断数据库的版本.
         String sql = "SELECT IntVal FROM Sys_Serial WHERE CfgKey='Ver'";
         int currDBVer = DBAccess.RunSQLReturnValInt(sql, 0);
@@ -56,20 +54,42 @@ public class Upgrader {
             return null; //不需要升级.
         }
 
-        //  #region 升级数据源. 2025-09-22
-        // 升级数据源前检查Sys_Rpt表，后续更新程序会用到
+        // 升级数据源前检查Sys_Rpt表，后续更新程序会用到 升级数据源. 2025-09-22
         if (!DBAccess.IsExitsObject("Sys_Rpt")) {
             Rpt3D rd = new Rpt3D();
             rd.CheckPhysicsTable();
         }
+        //升级 track表   2025-11-12
+        updateFlowTrackTables();
+
+
+
+
+
+
+
+
 
         /**
-         * 以后需要升级的放到到这个判断之前，之前的升级太冗余，慢慢梳理
+         * 以后需要升级的以方法的形式放到到这个判断之前，不要直接扔代码，之前的升级太冗余，慢慢梳理
          */
+        if(6>0){
 
-//        if(6>0){
-//            return "";
-//        }
+            sql = "UPDATE Sys_Serial SET IntVal=" + Ver + " WHERE CfgKey='Ver'";
+            if (DBAccess.RunSQL(sql) == 0) {
+                sql = "INSERT INTO Sys_Serial (CfgKey,IntVal) VALUES('Ver'," + Ver + ") ";
+                DBAccess.RunSQL(sql);
+            }
+
+            return "";
+        }
+
+
+
+
+
+
+
 
 
         SFSearch sfSearch = new SFSearch();
@@ -1207,64 +1227,7 @@ public class Upgrader {
 
 
             ///#region 重新生成view WF_EmpWorks,  2013-08-06.
-            if (SystemConfig.getCCBPMRunModel() == CCBPMRunModel.Single) {
-                if (DBAccess.IsExitsObject("WF_EmpWorks") == true) {
-                    DBAccess.RunSQL("DROP VIEW WF_EmpWorks");
-                }
-
-                if (DBAccess.IsExitsObject("V_FlowStarterBPM") == true) {
-                    DBAccess.RunSQL("DROP VIEW V_FlowStarterBPM");
-                }
-
-                if (DBAccess.IsExitsObject("V_TOTALCH") == true) {
-                    DBAccess.RunSQL("DROP VIEW V_TOTALCH");
-                }
-
-                if (DBAccess.IsExitsObject("V_TOTALCHYF") == true) {
-                    DBAccess.RunSQL("DROP VIEW V_TOTALCHYF");
-                }
-
-                if (DBAccess.IsExitsObject("V_TotalCHWeek") == true) {
-                    DBAccess.RunSQL("DROP VIEW V_TotalCHWeek");
-                }
-
-                if (DBAccess.IsExitsObject("V_WF_Delay") == true) {
-                    DBAccess.RunSQL("DROP VIEW V_WF_Delay");
-                }
-                if (DBAccess.IsExitsObject("WF_Todolist") == true) {
-                    DBAccess.RunSQL("DROP VIEW WF_Todolist");
-                }
-
-                String sqlscript = "";
-                //执行必须的sql.
-                switch (SystemConfig.getAppCenterDBType()) {
-                    case Oracle:
-                    case DM:
-                    case KingBaseR3:
-                    case KingBaseR6:
-                    case GBASE8CByOracle:
-                        sqlscript = SystemConfig.getPathOfData() + "Install/SQLScript/InitView_Ora.sql";
-                        break;
-                    case MSSQL:
-                    case Informix:
-                        sqlscript = SystemConfig.getPathOfData() + "Install/SQLScript/InitView_SQL.sql";
-                        break;
-                    case MySQL:
-                    case GBASE8CByMySQL:
-                    case GBASE8A:
-                        sqlscript = SystemConfig.getPathOfData() + "Install/SQLScript/InitView_MySQL.sql";
-                        break;
-                    case PostgreSQL:
-                    case UX:
-                    case HGDB:
-                        sqlscript = SystemConfig.getPathOfData() + "Install/SQLScript/InitView_PostgreSQL.sql";
-                        break;
-                    default:
-                        break;
-                }
-                DBAccess.RunSQLScript(sqlscript);
-            }
-
+            Install.ReCreateView();
             ///#endregion
 
 
@@ -1461,11 +1424,11 @@ public class Upgrader {
             ///#endregion
 
             // 最后更新版本号，然后返回.
-            sql = "UPDATE Sys_Serial SET IntVal=" + Ver + " WHERE CfgKey='Ver'";
-            if (DBAccess.RunSQL(sql) == 0) {
-                sql = "INSERT INTO Sys_Serial (CfgKey,IntVal) VALUES('Ver'," + Ver + ") ";
-                DBAccess.RunSQL(sql);
-            }
+//            sql = "UPDATE Sys_Serial SET IntVal=" + Ver + " WHERE CfgKey='Ver'";
+//            if (DBAccess.RunSQL(sql) == 0) {
+//                sql = "INSERT INTO Sys_Serial (CfgKey,IntVal) VALUES('Ver'," + Ver + ") ";
+//                DBAccess.RunSQL(sql);
+//            }
             // 返回版本号.
             return "旧版本:(" + currDBVer + ")新版本:(" + Ver + ")"; // +"\t\n解决问题:" + updataNote;
         } catch (RuntimeException ex) {
@@ -1477,6 +1440,69 @@ public class Upgrader {
         }
     }
 
+    /**
+     * 升级track表  2025.11.12
+     * @throws Exception
+     */
+    public static void updateFlowTrackTables() throws Exception {
+        DataTable dtFlows = DBAccess.RunSQLReturnTable("SELECT No FROM WF_Flow ");
+        if (SystemConfig.getAppCenterDBType()== DBType.MSSQL)
+        {
+            for (DataRow dr : dtFlows.Rows)
+            {
+                String flowNo = dr.getValue(0).toString();
+                String tableTrack = "ND" + flowNo + "Track";
+                if (DBAccess.IsExitsObject(tableTrack) == false)
+                    continue;
+
+                //设置到达日期.
+                if (DBAccess.IsExitsTableCol(tableTrack, "ToDT") == false)
+                    DBAccess.CreateTableColumn(tableTrack, "ToDT", DataType.AppDateTime, "到达日期", "");
+
+            }
+        }
+        else
+        {
+            for (DataRow dr : dtFlows.Rows)
+            {
+                String flowNo = dr.getValue(0).toString();
+                String tableTrack = "ND" + flowNo + "Track";
+                if (DBAccess.IsExitsObject(tableTrack) == false)
+                    continue;
+
+                //设置到达日期.
+                if (DBAccess.IsExitsTableCol(tableTrack, "ToDT") == false)
+                    DBAccess.CreateTableColumn(tableTrack, "ToDT", DataType.AppDateTime, "到达日期", "");
+
+
+                switch (SystemConfig.getAppCenterDBType())
+                {
+                    case MySQL:
+                    case DM:
+                        DBAccess.RunSQL("ALTER TABLE " + tableTrack + " MODIFY MyPK BIGINT");
+                        break;
+                    case MSSQL:
+                        break;
+                    case PostgreSQL:
+                    case KingBaseR3:
+                    case KingBaseR6:
+                    case KingBaseR8:
+                    case HGDB:
+                        DBAccess.RunSQL("ALTER TABLE " + tableTrack + " ALTER COLUMN MyPK TYPE BIGINT");
+                        break;
+                    case Oracle:
+                        String data_type = DBAccess.RunSQLReturnString("SELECT data_type FROM all_tab_columns WHERE table_name =  '" + tableTrack.toUpperCase() + "' and column_name='MYPK'");
+                        if (data_type != "NUMBER")
+                        {
+                            DBAccess.RunSQL("ALTER TABLE " + tableTrack + " ADD MyPK NUMBER(19) NOT NULL");
+                        }
+                        break;
+                    default:
+                        break;
+                }
+            }
+        }
+     }
     private static void executUpdateDefaultVal(ArrayList arrayList) throws Exception {
 
         for (int i = 0; i < arrayList.size(); i++) {

@@ -159,7 +159,34 @@ public class SFTable extends EntityNoName
 
 		//创建数据源.
 		SFDBSrc src = new SFDBSrc(this.getSFDBSrcNo());
+		//#region 实体类查询
+		if (this.getSrcType().equals(bp.sys.DictSrcType.EnTable))
+		{
+			GEEntityNoNames ens = new GEEntityNoNames(this.getNo());
+			DataTable dt = ens.RetrieveAllToTable();
+			if (dt != null && dt.Rows.size() == 0)
+			{
+				if (this.getCodeStruct()== CodeStruct.NoName)
+				{
 
+					String sqls = "INSERT INTO " + this.getNo() + " (No,Name) VALUES ('001','XXXX');";
+					sqls += " INSERT INTO " + this.getNo() + " (No,Name) VALUES ('002','XXXX') ;";
+					sqls += " INSERT INTO " + this.getNo() + " (No,Name) VALUES ('003','XXXX') ;";
+					DBAccess.RunSQLs(sqls);
+				}
+				//如果是tree.
+				if (this.getCodeStruct()== CodeStruct.Tree)
+				{
+					String sqls = "INSERT INTO " + this.getNo() + "(No,Name,ParentNo) VALUES ('100','根目录','0');";
+					sqls += " INSERT INTO " + this.getNo() + " (No,Name,ParentNo) VALUES ('101','BBB','100') ;";
+					sqls += " INSERT INTO " + this.getNo() + " (No,Name,ParentNo) VALUES ('102','CCC','100') ;";
+					DBAccess.RunSQLs(sqls);
+				}
+				dt = ens.RetrieveAllToTable();
+			}
+			return dt;
+		}
+		//#endregion 实体类查询
 		///#region BP类
 		if (Objects.equals(this.getSrcType(), bp.sys.DictSrcType.BPClass))
 		{
@@ -596,6 +623,8 @@ public class SFTable extends EntityNoName
 			///#endregion
 		throw new RuntimeException("err@没有判断的类型." + this.getSrcTable());
 	}
+
+
 	public String SaveData(String no, String name, String fk_SFTable) throws Exception {
 		return InsertData(no, name, fk_SFTable);
 	}
@@ -659,6 +688,122 @@ public class SFTable extends EntityNoName
 		}
 	}
 
+
+
+
+	public String CheckEnTable() throws Exception {
+
+		String mypk = this.getNo() + "_No";
+		MapAttrs attrs = new MapAttrs(this.getNo());
+		if (attrs.contains(this.getNo() + "_No") == false)
+		{
+			/* 标题 */
+			MapAttr attr = new MapAttr();
+			attr.setFrmID(this.getNo());
+			attr.setEditType(EditType.UnDel);
+			attr.setKeyOfEn("No"); // "FlowEmps";
+			attr.setName("编号"); //   单据模式， ccform的模式.
+			attr.setMyDataType(DataType.AppString);
+			attr.setUIContralType(UIContralType.TB);
+			attr.setLGType(FieldTypeS.Normal);
+			attr.setUIVisible(true);
+			attr.setUIIsEnable(false);
+			attr.setMinLen(0);
+			attr.setMaxLen(400);
+			attr.setIdx(-100);
+			attr.setGroupID(0); //其他字段都有.
+			attr.SetPara("EnName", "TS.FrmUI.MapAttrString");
+			attr.Insert();
+		}
+
+		if (attrs.contains(this.getNo() + "_Name") == false)
+		{
+			/* 标题 */
+			MapAttr attr = new MapAttr();
+			attr.setFrmID(this.getNo());
+			attr.setEditType(EditType.UnDel);
+			attr.setKeyOfEn("Name"); // "FlowEmps";
+			attr.setName("名称"); //   单据模式， ccform的模式.
+			attr.setMyDataType(DataType.AppString);
+			attr.setUIContralType(UIContralType.TB);
+			attr.setLGType(FieldTypeS.Normal);
+			attr.setUIVisible(true);
+			attr.setUIIsEnable(false);
+			attr.setMinLen(0);
+			attr.setMaxLen(400);
+			attr.setIdx(-100);
+			attr.setGroupID(0); //其他字段都有.
+			attr.SetPara("EnName", "TS.FrmUI.MapAttrString");
+			attr.Insert();
+		}
+		if(this.getCodeStruct() == CodeStruct.Tree)
+		{
+			if (attrs.contains(this.getNo() + "_ParentNo") == false)
+			{
+				/* 标题 */
+				MapAttr attr = new MapAttr();
+				attr.setFrmID(this.getNo());
+				attr.setEditType(EditType.UnDel);
+				attr.setKeyOfEn("ParentNo"); // "FlowEmps";
+				attr.setName("父节点"); //   单据模式， ccform的模式.
+				attr.setMyDataType(DataType.AppString);
+				attr.setUIContralType(UIContralType.TB);
+				attr.setLGType(FieldTypeS.Normal);
+				attr.setUIVisible(true);
+				attr.setUIIsEnable(false);
+				attr.setMinLen(0);
+				attr.setMaxLen(400);
+				attr.setIdx(-100);
+				attr.setGroupID(0); //其他字段都有.
+				attr.SetPara("EnName", "TS.FrmUI.MapAttrString");
+				attr.Insert();
+			}
+
+		}
+		MapData mapData = new MapData();
+		mapData.setNo(this.getNo());
+		if(mapData.RetrieveFromDBSources() == 0)
+		{
+			mapData.setPTable(this.getNo());
+			mapData.Insert();
+		}
+		GEEntityNoName en = new GEEntityNoName(this.getNo());
+		en.CheckPhysicsTable();
+		return "检查成功。";
+	}
+	public String SaveEnTableData(String no,String row,String fk_sftable) throws Exception {
+		GEEntityNoName en = new GEEntityNoName(fk_sftable);
+		en.getEnMap().setCodeStruct("3");
+		com.alibaba.fastjson.JSONObject json = com.alibaba.fastjson.JSONObject.parseObject(row);
+		for (Object k : json.keySet())
+		{
+			if(k == null) continue;
+			if (k.toString().toLowerCase().equals("children"))
+				continue;
+			Object v = json.get(k);
+			if (v == null || v.toString().equals("null"))
+				en.SetValByKey(k.toString(), "");
+			else
+				en.SetValByKey(k.toString(), v);
+		}
+		en.Save();
+		return "执行成功";
+
+	}
+
+	public String DeleteEnTableData(String frmID,String no) throws Exception {
+		GEEntityNoName en = new GEEntityNoName(frmID);
+		en.setNo(no);
+		en.Delete();
+		return "删除成功";
+	}
+	public String GetEnTableDataByNo(String frmID, String no) throws Exception {
+		GEEntityNoName en = new GEEntityNoName(frmID);
+		en.setNo(no);
+		en.Retrieve();
+		return en.ToJson();
+	}
+
 	/**
 	 修改了名字.
 
@@ -667,13 +812,15 @@ public class SFTable extends EntityNoName
 	public final String GenerJson() throws Exception {
 		return bp.tools.Json.ToJson(this.GenerHisDataTable());
 	}
-
+	public String GenerSFTableNewNo() throws Exception {
+		return GenerNewNo("BH");
+	}
 	/**
 	 自动生成编号
 
 	 @return
 	*/
-	public final String GenerSFTableNewNo() throws Exception {
+	public final String GenerNewNo(String field) throws Exception {
 		String table = this.getSrcTable();
 		NoGenerModel NoGenerModel = this.getNoGenerModel();
 		if (NoGenerModel == NoGenerModel.ByGUID) //编号按guid生成
@@ -688,11 +835,10 @@ public class SFTable extends EntityNoName
 				try
 				{
 					String sql = null;
-					String field = "BH";
 					switch (this.getEnMap().getEnDBUrl().getDBType())
 					{
 						case MSSQL:
-							sql = "SELECT CONVERT(INT, MAX(CAST(" + field + " as int)) )+1 AS No FROM Sys_SFTableDtl where FK_SFTable='" + table + "'";
+							sql = "SELECT CONVERT(INT, MAX(CAST(" + field + " as int)) )+1 AS No FROM  where FK_SFTable='" + table + "'";
 							break;
 						case PostgreSQL:
 						case UX:
@@ -736,7 +882,6 @@ public class SFTable extends EntityNoName
 			try
 			{
 				String sql = null;
-				String field = "No";
 				switch (this.getEnMap().getEnDBUrl().getDBType())
 				{
 					case MSSQL:

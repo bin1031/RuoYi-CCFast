@@ -772,7 +772,7 @@ public class SFDBSrc extends EntityNoName
 					}
 					if (Log.isLoggerDebugEnabled()) {
 						Log.DefaultLogWriteLineDebug("SQL: " + runObj);
-						Log.DefaultLogWriteLineDebug("Param: " + ps.getDebugInfo() + ", Result: Rows=" + oratb.Rows.size());
+						Log.DefaultLogWriteLineDebug("Param: " + (ps==null?"":ps.getDebugInfo() )+ ", Result: Rows=" + oratb.Rows.size());
 					}
 					return oratb;
 				}catch (Exception ex) {

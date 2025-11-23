@@ -1,7 +1,11 @@
 package bp.tools;
 
+import bp.web.UserContextHolder;
 import org.springframework.scheduling.concurrent.ThreadPoolTaskExecutor;
+import org.springframework.web.context.request.RequestAttributes;
+import org.springframework.web.context.request.RequestContextHolder;
 
+import java.util.Map;
 import java.util.concurrent.ThreadPoolExecutor;
 
 /**
@@ -31,7 +35,26 @@ public class JflowThreadPoolTaskExecutor {
             // 线程名前缀
             executor.setThreadNamePrefix("cc-task-worker-");
             // 使用TaskDecorator管理上下文
-            executor.setTaskDecorator(new ContextCopyingTaskDecorator());
+//            executor.setTaskDecorator(new ContextCopyingTaskDecorator());
+            executor.setTaskDecorator(runnable -> {
+                // 获取主线程中的上下文数据
+                Map<String, String> ctx = UserContextHolder.get();
+                RequestAttributes attributes =RequestContextHolder.getRequestAttributes();
+                return () -> {
+                    try {
+                        // 将数据设置到子线程中
+                        UserContextHolder.set(ctx);
+                        RequestContextHolder.setRequestAttributes(attributes);
+                        // 执行业务逻辑
+                        runnable.run();
+                    } finally {
+                        // 清理线程数据，避免内存泄漏
+                        UserContextHolder.clear();
+                        RequestContextHolder.resetRequestAttributes();
+                    }
+                };
+            });
+
             // 初始化线程池
             executor.initialize();
             return executor;

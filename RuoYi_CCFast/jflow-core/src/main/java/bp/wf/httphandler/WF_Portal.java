@@ -1943,8 +1943,8 @@ public class WF_Portal extends bp.difference.handler.DirectoryPageBase
 		String isVue3 = this.GetRequestVal("isVue3");
 
 		//如果是admin.
-//		if (WebUser.getNo().toLowerCase().equals("admin") == true && this.getItIsMobile() == false)
-//			return Default_Init_Admin_Menums(isVue3);
+		if (WebUser.getNo().toLowerCase().equals("admin") == true && this.getItIsMobile() == false)
+			return Default_Init_Admin_Menums(isVue3);
 
 		if (SystemConfig.getCCBPMRunModel() == CCBPMRunModel.GroupInc)
 			return Default_Init_GroupInc_Menums();
@@ -2013,35 +2013,35 @@ public class WF_Portal extends bp.difference.handler.DirectoryPageBase
 				sqlWhere = " AND OrgNo='" + WebUser.getOrgNo() + "'";
 			}
 
-			DataSet dsAdminMenus = new DataSet();
-			AdminMenus mymenus = new AdminMenus();
-			dsAdminMenus.readXml(mymenus.getFile());
+//			DataSet dsAdminMenus = new DataSet();
+//			AdminMenus mymenus = new AdminMenus();
+//			dsAdminMenus.readXml(mymenus.getFile());
 
 			//增加模块.
-			DataTable dtGroup = dsAdminMenus.GetTableByName("Group");
-			for (DataRow dtRow : dtGroup.Rows)
-			{
-				DataRow drModel = dtModule.NewRow();
-				drModel.setValue("No", dtRow.getValue("No"));
-				drModel.setValue("Name", dtRow.getValue("Name"));
-				drModel.setValue("SystemNo", "System");
-				drModel.setValue("Icon", dtRow.getValue("Icon"));
-				dtModule.Rows.add(drModel);
-			}
+//			DataTable dtGroup = dsAdminMenus.GetTableByName("Group");
+//			for (DataRow dtRow : dtGroup.Rows)
+//			{
+//				DataRow drModel = dtModule.NewRow();
+//				drModel.setValue("No", dtRow.getValue("No"));
+//				drModel.setValue("Name", dtRow.getValue("Name"));
+//				drModel.setValue("SystemNo", "System");
+//				drModel.setValue("Icon", dtRow.getValue("Icon"));
+//				dtModule.Rows.add(drModel);
+//			}
 
 			//增加菜单.
-			DataTable dtItem = dsAdminMenus.GetTableByName("Item");
-			for (DataRow dtRow : dtItem.Rows)
-			{
-				DataRow drMenu = dtMenu.NewRow();
-				drMenu.setValue("No", dtRow.getValue("No"));
-				drMenu.setValue("Name", dtRow.getValue("Name"));
-				drMenu.setValue("ModuleNo", dtRow.getValue("GroupNo"));
-				drMenu.setValue("Url", dtRow.getValue("Url"));
-				drMenu.setValue("Icon", dtRow.getValue("Icon"));
-				drMenu.setValue("SystemNo", "System");
-				dtMenu.Rows.add(drMenu);
-			}
+//			DataTable dtItem = dsAdminMenus.GetTableByName("Item");
+//			for (DataRow dtRow : dtItem.Rows)
+//			{
+//				DataRow drMenu = dtMenu.NewRow();
+//				drMenu.setValue("No", dtRow.getValue("No"));
+//				drMenu.setValue("Name", dtRow.getValue("Name"));
+//				drMenu.setValue("ModuleNo", dtRow.getValue("GroupNo"));
+//				drMenu.setValue("Url", dtRow.getValue("Url"));
+//				drMenu.setValue("Icon", dtRow.getValue("Icon"));
+//				drMenu.setValue("SystemNo", "System");
+//				dtMenu.Rows.add(drMenu);
+//			}
 		}
 		///#endregion 如果是admin.
 

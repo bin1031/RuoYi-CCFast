@@ -1340,6 +1340,13 @@ public class CCFormAPI extends Dev2Interface
 			mapExt.SetValByKey("Tag5", mapExt.getDoWay());
 			dt = mapExt.GetFullDataDataTable(paras, "0");
 		}
+        // 如果没有数据，就跳过数据填充.
+        if(dt.Rows.isEmpty()){
+            String frmID = generDBSrc.GetValStrByKey("FrmID");
+            String message = String.format("表单(%s)配置了数据装载填充，但未查询到任何数据，因此跳过数据填充。请检查数据源配置是否正确。", frmID);
+            Log.DebugWriteWarning(message);
+            return en;
+        }
 
 		if (dt.Rows.size() != 1)
 			throw new Exception("err@数据错误：应该返回一行多列数据，请检查数据源的配置");

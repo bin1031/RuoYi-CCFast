@@ -68,6 +68,21 @@ public class WF_TSDev2Interface extends bp.difference.handler.DirectoryPageBase
 		long workid = Dev2Interface.Node_CreateBlankWork(this.getFlowNo(), ap.getHisHT());
 		return String.valueOf(workid);
 	}
+	/**
+	 创建WorkID然后删除最后再创建返回
+
+	 @return
+	 */
+	public final String Node_CreateBlankThenDelEndCreate() throws Exception {
+		String strs = this.getParas();
+		AtPara ap = new AtPara(strs);
+		long workid = Dev2Interface.Node_CreateBlankWork(this.getFlowNo(), ap.getHisHT());
+		Dev2Interface.Flow_DoDeleteFlowByReal(workid, false);
+		workid = Dev2Interface.Node_CreateBlankWork(this.getFlowNo(), ap.getHisHT());
+		return String.valueOf(workid);
+	}
+
+
 	/// <summary>
 	/// 设置草稿
 	/// </summary>

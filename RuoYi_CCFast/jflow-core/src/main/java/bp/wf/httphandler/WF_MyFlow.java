@@ -1522,7 +1522,8 @@ public class WF_MyFlow extends bp.difference.handler.DirectoryPageBase {
                 dt.Rows.add(dr);
             }
 
-            if (btnLab.getDeleteEnable() != 0) {
+            // 退回时不添加删除按钮
+            if (btnLab.getDeleteEnable() != 0 && gwf.getWFState() != WFState.ReturnSta) {
                 dr = dt.NewRow();
                 dr.setValue("No", "Delete");
                 dr.setValue("Name", btnLab.getDeleteLab());

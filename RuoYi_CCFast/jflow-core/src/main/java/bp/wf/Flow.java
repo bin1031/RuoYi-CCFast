@@ -2062,21 +2062,19 @@ public class Flow extends bp.en.EntityNoName
 
 
 		// Sys_EnumMain
-		sql = "SELECT No FROM Sys_EnumMain WHERE No IN (SELECT UIBindKey from Sys_MapAttr WHERE " + Glo.MapDataLikeKey(this.getNo(), "FK_MapData")+andSQL+")";
+		sql = "SELECT No FROM Sys_EnumMain WHERE EnumKey IN (SELECT UIBindKey from Sys_MapAttr WHERE " + Glo.MapDataLikeKey(this.getNo(), "FK_MapData")+andSQL+")";
+		if(SystemConfig.getCCBPMRunModel()!=CCBPMRunModel.Single)
+			sql+=" AND (OrgNo='"+WebUser.getOrgNo()+"' OR OrgNo ='')";
 		SysEnumMains ses = new SysEnumMains();
 		ses.RetrieveInSQL(SysEnumMainAttr.No, sql);
 		ds.Tables.add(ses.ToDataTableField("Sys_EnumMain"));
 
 
 		// Sys_Enum
-		if (SystemConfig.getCCBPMRunModel() != CCBPMRunModel.SAAS)
-		{
-			sql = "SELECT MyPK FROM " + bp.sys.base.Glo.SysEnum() + " WHERE EnumKey IN ( SELECT No FROM Sys_EnumMain WHERE No IN (SELECT UIBindKey from Sys_MapAttr WHERE " + Glo.MapDataLikeKey(this.getNo(), "FK_MapData")+andSQL + " ) )";
-		}
-		else
-		{
-			sql = "SELECT MyPK FROM " + bp.sys.base.Glo.SysEnum() + " WHERE RefPK IN ( SELECT No FROM Sys_EnumMain WHERE No IN (SELECT UIBindKey from Sys_MapAttr WHERE " + Glo.MapDataLikeKey(this.getNo(), "FK_MapData")+andSQL+ " ) )";
-		}
+		sql = "SELECT MyPK FROM " + bp.sys.base.Glo.SysEnum() + " WHERE EnumKey IN (SELECT UIBindKey from Sys_MapAttr WHERE " + Glo.MapDataLikeKey(this.getNo(), "FK_MapData")+andSQL+")";
+		if(SystemConfig.getCCBPMRunModel()!=CCBPMRunModel.Single)
+			sql+=" AND (OrgNo='"+WebUser.getOrgNo()+"' OR OrgNo ='')";
+
 		SysEnums sesDtl = new SysEnums();
 		sesDtl.RetrieveInSQL("MyPK", sql);
 		ds.Tables.add(sesDtl.ToDataTableField("Sys_Enum"));
@@ -2146,10 +2144,19 @@ public class Flow extends bp.en.EntityNoName
 		ds.Tables.add(frmaths.ToDataTableField("Sys_FrmAttachment"));
 
 		// Sys_FrmEvent.
-		sql = "SELECT MyPK FROM Sys_FrmEvent WHERE RefFlowNo='" + this.getNo() + "'";
+		sql = "SELECT MyPK FROM Sys_FrmEvent WHERE RefFlowNo='" + this.getNo() + "'" +" OR (" + Glo.MapDataLikeKey(this.getNo(), "FrmID")+andSQL.replace("FK_MapData","FrmID")+")";
 		FrmEvents frmevens = new FrmEvents();
 		frmevens.RetrieveInSQL(sql);
 		ds.Tables.add(frmevens.ToDataTableField("Sys_FrmEvent"));
+
+		//增加数据源GenerDBSrc的获取
+		sql="SELECT MyPK From Sys_GenerDBSrc WHERE (" + Glo.MapDataLikeKey(this.getNo(), "FrmID")+andSQL.replace("FK_MapData","FrmID")+")";
+		sql+=" OR(FlowNo='"+this.getNo()+"')";
+		sql+=" OR NodeID IN("+sqlin+")";
+
+		GenerDBSrcs generdbsrcs = new GenerDBSrcs();
+		generdbsrcs.RetrieveInSQL(sql);
+		ds.Tables.add(generdbsrcs.ToDataTableField("Sys_GenerDBSrc"));
 		return ds;
 	}
 	///#endregion 产生数据模板。

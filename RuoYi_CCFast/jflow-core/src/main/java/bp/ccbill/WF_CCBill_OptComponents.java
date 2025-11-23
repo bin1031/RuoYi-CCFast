@@ -289,81 +289,10 @@ public class WF_CCBill_OptComponents extends bp.difference.handler.DirectoryPage
     }
 
     public final String DataVer_NewVer() throws Exception {
-        GEEntity en = new GEEntity(this.getFrmID(), this.getWorkID());
-        EnVer.NewVer(en);
-        bp.ccbill.Dev2Interface.WriteTrack(this.getFrmID(),"", String.valueOf(this.getWorkID()), FrmActionType.DataVerReback, "创建数据版本.");
-        return "创建成功.";
-
-        ////创建实体.
-        //EnVer ev = new EnVer();
-        //ev.setMyPK(DBAccess.GenerGUID());
-        //ev.setRecNo(WebUser.getNo();
-        //ev.RecName = WebUser.getName();
-        //ev.RDT = DataType.getCurrentDateTime()CN;
-        //ev.FrmID = this.FrmID;
-        //ev.EnPKValue = this.WorkID.ToString();
-        //ev.MyNote = this.GetRequestVal("MyNote");
-
-        //MapData md = new MapData(this.FrmID);
-        //ev.setName(md.Name;
-
-        //// 获得最大的版本号.
-        //int maxVer = DBAccess.RunSQLReturnValInt("SELECT MAX(EnVer) as Num FROM Sys_EnVer WHERE  FrmID='" + this.getFrmID() + "' AND EnPKValue='" + this.WorkID + "'", 0);
-
-        //ev.Ver = maxVer + 1; //设置版本号.
-        //ev.Insert(); //执行插入.
-
-        ////创建变更数据.
-        //EnVerDtl dtl = new EnVerDtl();
-
-        ////不需要存储的字段.
-        //String sysFiels = ",AtPara,OID,WorkID,WFState,BillNo,Title,RDT,CDT,OrgNo,Starter,StarterName,BillState,FK_Dept,";
-
-        //MapAttrs mattrs = new MapAttrs(this.FrmID);
-        //foreach (MapAttr attr in mattrs)
-        //{
-        //    //如果是非数据控件.
-        //    if ((int)attr.UIContralType >= 4)
-        //        continue;
-
-        //    if (sysFiels.contains("," + attr.getKeyOfEn() + ",") == true)
-        //        continue;
-
-        //    dtl.setMyPK(DBAccess.GenerGUID());
-        //    dtl.setRefPK(ev.MyPK; //设置关联主键.
-
-        //    dtl.getFrmID() = ev.FrmID;
-        //    dtl.EnPKValue = this.WorkID.ToString(); //设置为主键.
-
-        //    dtl.AttrKey = attr.getKeyOfEn();
-        //    dtl.AttrName = attr.Name;
-
-        //    //逻辑类型.
-        //    dtl.setLGType((int)attr.LGType;
-
-        //    //if (attr.getLGType() == FieldType.Enum)
-        //    //    dtl.setLGType(1;
-        //    //if (attr.getMyFieldType() == FieldType.FK)
-        //    //    dtl.setLGType(2;
-
-        //    //设置外键.
-        //    dtl.BindKey = attr.getUIBindKey();
-        //    if (attr.getLGType() == FieldTypeS.Normal)
-        //    {
-        //        //设置值.
-        //        dtl.MyVal = en.GetValByKey(attr.getKeyOfEn()).ToString();
-        //    }
-        //    else
-        //    {
-        //        //设置值.
-        //        dtl.MyVal = "[" + en.GetValByKey(attr.getKeyOfEn()).ToString() + "][" + en.GetValRefTextByKey(attr.getKeyOfEn()) + "]";
-        //    }
-        //    dtl.Insert();
-        //}
-
-        //BP.CCBill.Dev2Interface.Dict_AddTrack(this.FrmID, this.WorkID.ToString(), FrmActionType.DataVerReback, "创建数据版本.");
-
-        //return "版本创建成功.";
+        GEEntity en = new GEEntity(this.getFrmID(), this.getPKVal());
+        String msg = EnVer.NewVer(en,this.GetRequestVal("MyNote"));
+        bp.ccbill.Dev2Interface.WriteTrack(this.getFrmID(),"", this.getPKVal(), FrmActionType.DataVerReback, "创建数据版本.");
+        return msg;
     }
 
     ///#endregion 数据版本.

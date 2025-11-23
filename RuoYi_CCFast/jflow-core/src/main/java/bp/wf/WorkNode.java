@@ -4138,12 +4138,11 @@ public class WorkNode
 		ps.Add("WorkID", this.getHisWork().getFID());
 		DBAccess.RunSQL(ps);
 
-
-
 		///#endregion 设置父流程状态
-
-		this.addMsg("InfoToHeLiu", bp.wf.Glo.multilingual("@流程已经运行到合流节点[{0}]. @您的工作已经发送给如下人员[{1}]. @您是第{2}个到达此节点的处理人.", "WorkNode", "first_node_person", toNode.getName(), toEmpsStr, (String.valueOf(count))));
-
+		if (SystemConfig.getCustomerNo().equals("QMS"))
+			this.addMsg("InfoToHeLiu", bp.wf.Glo.multilingual("@流程已经运行到合流节点[{0}]. @您的工作已经发送给如下人员[{1}]. ", "WorkNode", "first_node_person", toNode.getName(), toEmpsStr, (String.valueOf(count))));
+		else
+			this.addMsg("InfoToHeLiu", bp.wf.Glo.multilingual("@流程已经运行到合流节点[{0}]. @您的工作已经发送给如下人员[{1}]. @您是第{2}个到达此节点的处理人.", "WorkNode", "first_node_person", toNode.getName(), toEmpsStr, (String.valueOf(count))));
 
 		///#region 处理国机的需求, 把最后一个子线程的主表数据同步到合流节点的Rpt里面去.(不是很合理) 2015.12.30
 		Work towk = town.getHisWork();
@@ -10850,23 +10849,9 @@ public class WorkNode
 			String matched_str = Glo.multilingual("符合流程完成条件", "WorkNode", "match_workflow_completed", new String[0]);
 			if (this.getHisNode().getHisToNodes().stream().count() == 0 && this.getHisNode().getItIsStartNode())
 			{
-				//判断当前节点是否是多人处理
-				Node nd = new Node(this.getHisNode().getNodeID());
-				if (nd.getTodolistModel() == TodolistModel.Order || nd.getTodolistModel() == TodolistModel.Teamup || nd.getTodolistModel() == TodolistModel.TeamupGroupLeader){
-					GenerWorkerLists gwls = new GenerWorkerLists();
-					QueryObject qo = new QueryObject(gwls);
-					qo.AddWhere(GenerWorkerListAttr.IsPass,"!=",1);
-					qo.addAnd();
-					qo.AddWhere(GenerWorkerListAttr.FK_Node,nd.getNodeID());
-					qo.DoQuery();
-					if(gwls.size()>=1)
-						 this.setStopFlow(false);
-
-					return this.isStopFlow();
-				}
+				CC(this.getHisNode());
 				/* 如果流程完成 */
 				String overMsg = this.getHisWorkFlow().DoFlowOver(ActionType.FlowOver, matched_str, this.getHisNode(), this.rptGe);
-				CC(this.getHisNode());
 				if (this.getHisGenerWorkFlow().getTransferCustomType() == TransferCustomType.ByCCBPMDefine)
 					this.setStopFlow(true);
 
@@ -10892,12 +10877,11 @@ public class WorkNode
 					qo.addAnd();
 					qo.AddWhere(GenerWorkerListAttr.FK_Node,nd.getNodeID());
 					qo.DoQuery();
-					if(gwls.size()>=1)
+					if(gwls.size()>1){
 						this.setStopFlow(false);
-
-					return this.isStopFlow();
+						return this.isStopFlow();
+					}
 				}
-
 				/*如果有流程完成条件，并且流程完成条件是通过的。*/
 				String stopMsg = this.getHisNode().getCondsOfFlowComplete().getConditionDesc();
 				/* 如果流程完成 */

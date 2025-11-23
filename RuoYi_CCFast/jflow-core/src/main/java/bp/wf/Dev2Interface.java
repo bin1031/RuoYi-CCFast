@@ -3602,9 +3602,9 @@ public class Dev2Interface {
                 }
 
                 if (nd.getTodolistModel() == TodolistModel.Order) {
-                    sql = "SELECT A.FK_Node as No,a.NodeName as Name, a.FK_Emp as Rec, a.EmpName as RecName, b.IsBackTracking, a.AtPara,a.Rdt FROM WF_GenerWorkerlist a, WF_Node b WHERE a.FK_Node=b.NodeID AND (a.WorkID=" + workid + " AND a.IsEnable=1 AND a.IsPass=1 AND a.FK_Node!=" + gwf.getNodeID() + ") OR (a.FK_Node=" + gwf.getNodeID() + " AND a.IsPass <0)  ORDER BY a.RDT DESC";
+                    sql = "SELECT A.FK_Node as No,a.NodeName as Name, a.FK_Emp as Rec, a.EmpName as RecName, b.IsBackTracking, a.AtPara,a.Rdt FROM WF_GenerWorkerlist a, WF_Node b WHERE a.FK_Node=b.NodeID AND (a.WorkID=" + workid + " AND a.IsEnable=1 AND a.IsPass=1 AND a.FK_Node!=" + gwf.getNodeID() + ") OR (a.FK_Node=" + gwf.getNodeID() + " AND a.IsPass <0)  ORDER BY a.RDT,b.Step DESC";
                 } else {
-                    sql = "SELECT a.FK_Node as No,a.NodeName as Name, a.FK_Emp as Rec, a.EmpName as RecName, b.IsBackTracking, a.AtPara,a.Rdt FROM WF_GenerWorkerlist a,WF_Node b WHERE a.FK_Node=b.NodeID AND a.WorkID=" + workid + " AND a.IsEnable=1 AND a.IsPass=1 AND a.FK_Node NOT IN(" + nodeIDs + ") AND a.AtPara NOT LIKE '%@IsHuiQian=1%' ORDER BY a.RDT DESC";
+                    sql = "SELECT a.FK_Node as No,a.NodeName as Name, a.FK_Emp as Rec, a.EmpName as RecName, b.IsBackTracking, a.AtPara,a.Rdt FROM WF_GenerWorkerlist a,WF_Node b WHERE a.FK_Node=b.NodeID AND a.WorkID=" + workid + " AND a.IsEnable=1 AND a.IsPass=1 AND a.FK_Node NOT IN(" + nodeIDs + ") AND a.AtPara NOT LIKE '%@IsHuiQian=1%' ORDER BY a.RDT,b.Step DESC";
                 }
 
                 dt = DBAccess.RunSQLReturnTable(sql);
@@ -11653,7 +11653,7 @@ public class Dev2Interface {
             Flow fl = new Flow(gwf.getFlowNo());
             //不是开始节点
             String titleRoleNodes = fl.getTitleRoleNodes();
-            if (DataType.IsNullOrEmpty(titleRoleNodes) == false) {
+            if (DataType.IsNullOrEmpty(titleRoleNodes) == false ) {
                 if (titleRoleNodes.contains(String.valueOf(nd.getNodeID())) || titleRoleNodes.equals("*") == true) {
                     //设置标题.
                     String title = bp.wf.WorkFlowBuessRole.GenerTitle(fl, wk);
@@ -15484,4 +15484,8 @@ public class Dev2Interface {
 
     }
 
+    public static DataTable Flow_GetDtlFrmIDs(String frmID) throws Exception {
+        MapDtls mapDtls = new MapDtls(frmID);
+        return  mapDtls.ToDataTableField("Dtls");
+    }
 }

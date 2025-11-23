@@ -21,12 +21,14 @@ import java.util.Map;
 
 public class CustomApplicationProperties implements EnvironmentPostProcessor  {
     private static String env = "";
-    private static String mainEnv = "";
+    private static String mainEnvYml = "";
+    private static String mainEnvPro = "";
     @Override
     public void postProcessEnvironment(ConfigurableEnvironment environment, SpringApplication application) {
         MutablePropertySources propertySources = environment.getPropertySources();
         queryEvn(propertySources);
-        execEnv(propertySources,mainEnv);
+        execEnv(propertySources,mainEnvYml);
+        execEnv(propertySources,mainEnvPro);
         execEnv(propertySources,env);
     }
     //获取主和激活的属性文件
@@ -38,8 +40,11 @@ public class CustomApplicationProperties implements EnvironmentPostProcessor  {
             if(configFileName.contains("application-")){ // spring只会加载当前环境配置
                 env = configFileName;
             }
-            if(configFileName.contains("application.")){ // 主配置文件 格式： applicationConfig: [classpath:/application.properties]
-                mainEnv = configFileName;
+            if(configFileName.contains("application.yml")){ // 主配置文件 格式： applicationConfig: [classpath:/application.properties]
+                mainEnvYml = configFileName;
+            }
+            if(configFileName.contains("application.properties")){ // 主配置文件 格式： applicationConfig: [classpath:/application.properties]
+                mainEnvPro = configFileName;
             }
         }
     }

@@ -15,11 +15,11 @@ import java.util.*;
 
 /**
  条件
-*/
+ */
 public class Cond extends EntityMyPK
 {
 
-		///#region 身份.
+	///#region 身份.
 	private WebUserCopy _webUserCopy = null;
 	public final WebUserCopy getWebUser() throws Exception {
 		if (_webUserCopy == null)
@@ -61,13 +61,13 @@ public class Cond extends EntityMyPK
 		return _node;
 	}
 
-		///#endregion 身份.
+	///#endregion 身份.
 
 
-		///#region 参数属性.
+	///#region 参数属性.
 	/**
 	 指定人员方式
-	*/
+	 */
 	public final SpecOperWay getSpecOperWay() {
 		return SpecOperWay.forValue(this.GetValIntByKey(CondAttr.SpecOperWay, 0));
 	}
@@ -76,7 +76,7 @@ public class Cond extends EntityMyPK
 	}
 	/**
 	 指定人员参数
-	*/
+	 */
 	// Vue3 从Row中读写 @wanglu
 	public final String getSpecOperPara() {
 		return this.GetValStringByKey(CondAttr.SpecOperPara);
@@ -87,7 +87,7 @@ public class Cond extends EntityMyPK
 	// end
 	/**
 	 求指定的人员.
-	*/
+	 */
 	public final String getSpecOper() throws Exception {
 		int specOperWay  = this.GetValIntByKey(CondAttr.SpecOperWay,0);
 		if (specOperWay == 0 || specOperWay == 1 || specOperWay==2)
@@ -149,14 +149,14 @@ public class Cond extends EntityMyPK
 		return "";
 	}
 
-		///#endregion 参数属性.
+	///#endregion 参数属性.
 
 
-		///#region 基本属性.
+	///#region 基本属性.
 	public GERpt en = null;
 	/**
 	 数据来源
-	*/
+	 */
 	public final ConnDataFrom getHisDataFrom() {
 		return ConnDataFrom.forValue(this.GetValIntByKey(CondAttr.DataFrom));
 	}
@@ -228,7 +228,7 @@ public class Cond extends EntityMyPK
 	}
 	/**
 	 流程编号
-	*/
+	 */
 	public final String getFlowNo()  {
 		return this.GetValStringByKey(CondAttr.FK_Flow);
 	}
@@ -237,7 +237,7 @@ public class Cond extends EntityMyPK
 	}
 	/**
 	 隶属流程编号，用于备份删除.
-	*/
+	 */
 	public final String getRefFlowNo()  {
 		return this.GetValStringByKey(CondAttr.RefFlowNo);
 	}
@@ -246,7 +246,7 @@ public class Cond extends EntityMyPK
 	}
 	/**
 	 数据源
-	*/
+	 */
 	public final String getDBSrcNo()  {
 		return this.GetValStringByKey(CondAttr.FK_DBSrc);
 	}
@@ -255,7 +255,7 @@ public class Cond extends EntityMyPK
 	}
 	/**
 	 备注
-	*/
+	 */
 	public final String getNote()  {
 		return this.GetValStringByKey(CondAttr.Note);
 	}
@@ -264,7 +264,7 @@ public class Cond extends EntityMyPK
 	}
 	/**
 	 条件类型(表单条件，角色条件，部门条件，开发者参数)
-	*/
+	 */
 	public final CondType getCondType() {
 		return CondType.forValue(this.GetValIntByKey(CondAttr.CondType));
 	}
@@ -279,7 +279,7 @@ public class Cond extends EntityMyPK
 	}
 	/**
 	 节点ID
-	*/
+	 */
 	public final int getNodeID()  {
 		return this.GetValIntByKey(CondAttr.FK_Node);
 	}
@@ -288,7 +288,7 @@ public class Cond extends EntityMyPK
 	}
 	/**
 	 对方向条件有效
-	*/
+	 */
 	public final int getToNodeID()  {
 		return this.GetValIntByKey(CondAttr.ToNodeID);
 	}
@@ -296,10 +296,10 @@ public class Cond extends EntityMyPK
 		this.SetValByKey(CondAttr.ToNodeID, value);
 	}
 
-		///#endregion
+	///#endregion
 
 
-		///#region 重写.
+	///#region 重写.
 	@Override
 	protected boolean beforeUpdateInsertAction() throws Exception
 	{
@@ -337,7 +337,7 @@ public class Cond extends EntityMyPK
 	}
 	/**
 	 清除数据缓存
-	*/
+	 */
 	@Override
 	protected void afterInsertUpdateAction() throws Exception
 	{
@@ -354,13 +354,13 @@ public class Cond extends EntityMyPK
 		super.afterDelete();
 	}
 
-		///#endregion 重写.
+	///#endregion 重写.
 
 
-		///#region 实现基本的方方法
+	///#region 实现基本的方方法
 	/**
 	 属性
-	*/
+	 */
 	public final String getAttrNo()  {
 		return this.GetValStringByKey(CondAttr.FK_Attr);
 	}
@@ -388,7 +388,7 @@ public class Cond extends EntityMyPK
 	}
 	/**
 	 要运算的实体属性
-	*/
+	 */
 	public final String getAttrKey()  {
 		return this.GetValStringByKey(CondAttr.AttrKey);
 	}
@@ -397,7 +397,7 @@ public class Cond extends EntityMyPK
 	}
 	/**
 	 属性名称
-	*/
+	 */
 	public final String getAttrName()  {
 		return this.GetValStringByKey(CondAttr.AttrName);
 	}
@@ -406,7 +406,7 @@ public class Cond extends EntityMyPK
 	}
 	/**
 	 Idx
-	*/
+	 */
 	public final int getIdx()  {
 		return this.GetValIntByKey(CondAttr.Idx);
 	}
@@ -415,13 +415,13 @@ public class Cond extends EntityMyPK
 	}
 	/**
 	 计算方向
-	*/
+	 */
 	public final boolean getJSFX()  {
 		return this.GetValBooleanByKey(CondAttr.JSFX);
 	}
 	/**
 	 操作的值
-	*/
+	 */
 	public final String getOperatorValueT()  {
 		return this.GetValStringByKey(CondAttr.OperatorValueT);
 	}
@@ -430,7 +430,7 @@ public class Cond extends EntityMyPK
 	}
 	/**
 	 运算符号
-	*/
+	 */
 	public final String getOperatorNo() throws Exception {
 		String s = this.GetValStringByKey(CondAttr.FK_Operator);
 		if (s == null || Objects.equals(s, ""))
@@ -473,7 +473,7 @@ public class Cond extends EntityMyPK
 	}
 	/**
 	 运算值
-	*/
+	 */
 	public final Object getOperatorValue() throws Exception {
 		String s = this.GetValStringByKey(CondAttr.OperatorValue);
 		s = s.replace("~", "'");
@@ -504,7 +504,7 @@ public class Cond extends EntityMyPK
 	}
 	/**
 	 操作值Str
-	*/
+	 */
 	public final String getOperatorValueStr() throws Exception {
 		String sql = this.GetValStringByKey(CondAttr.OperatorValue);
 		sql = sql.replace("~", "'");
@@ -512,13 +512,13 @@ public class Cond extends EntityMyPK
 	}
 	/**
 	 操作值int
-	*/
+	 */
 	public final int getOperatorValueInt()  {
 		return this.GetValIntByKey(CondAttr.OperatorValue);
 	}
 	/**
 	 操作值boolen
-	*/
+	 */
 	public final boolean getOperatorValueBool()  {
 		return this.GetValBooleanByKey(CondAttr.OperatorValue);
 	}
@@ -534,7 +534,7 @@ public class Cond extends EntityMyPK
 
 	/**
 	 workid
-	*/
+	 */
 	private long _WorkID = 0;
 	public final long getWorkID()
 	{
@@ -546,13 +546,13 @@ public class Cond extends EntityMyPK
 	}
 	/**
 	 条件消息
-	*/
+	 */
 	public String MsgOfCond = "";
 	/**
 	 上移
 
 	 @param fk_node 节点ID
-	*/
+	 */
 	public final void DoUp(int fk_node) throws Exception {
 		int condtypeInt = this.getCondType().getValue();
 		this.DoOrderUp(CondAttr.FK_Node, String.valueOf(fk_node), CondAttr.CondType, String.valueOf(condtypeInt), CondAttr.Idx);
@@ -561,14 +561,14 @@ public class Cond extends EntityMyPK
 	 下移
 
 	 @param fk_node 节点ID
-	*/
+	 */
 	public final void DoDown(int fk_node) throws Exception {
 		int condtypeInt = this.getCondType().getValue();
 		this.DoOrderDown(CondAttr.FK_Node, String.valueOf(fk_node), CondAttr.CondType, String.valueOf(condtypeInt), CondAttr.Idx);
 	}
 	/**
 	 方向条件-下移
-	*/
+	 */
 	public final void DoDown2020Cond() throws Exception {
 		if (this.getCondType() == CondType.Dir)
 		{
@@ -592,7 +592,7 @@ public class Cond extends EntityMyPK
 	}
 	/**
 	 方向条件-上移
-	*/
+	 */
 	public final void DoUp2020Cond() throws Exception {
 		if (this.getCondType() == CondType.Dir)
 		{
@@ -615,13 +615,13 @@ public class Cond extends EntityMyPK
 		}
 	}
 
-		///#endregion
+	///#endregion
 
 
-		///#region 构造方法
+	///#region 构造方法
 	/**
 	 条件
-	*/
+	 */
 	public Cond()
 	{
 	}
@@ -629,26 +629,26 @@ public class Cond extends EntityMyPK
 	 条件
 
 	 @param mypk
-	*/
+	 */
 	public Cond(String mypk) throws Exception
 	{
 		this.setMyPK(mypk);
 		this.Retrieve();
 	}
 
-		///#endregion
+	///#endregion
 
 
-		///#region 公共方法
+	///#region 公共方法
 	/**
 	 这个条件能不能通过
-	*/
+	 */
 	public boolean isPassed() throws Exception {
 		Node nd = new Node(this.getNodeID());
 		if (this.en == null)
 		{
 
-				///#region 实体不存在则进行重新初始化
+			///#region 实体不存在则进行重新初始化
 			GERpt en = nd.getHisFlow().getHisGERpt();
 			try
 			{
@@ -664,7 +664,7 @@ public class Cond extends EntityMyPK
 				//throw new Exception("@在取得判断条件实体[" + nd.getEnDesc() + "], 出现错误:" + ex.Message + "@错误原因是定义流程的判断条件出现错误,可能是你选择的判断条件工作类是当前工作节点的下一步工作造成,取不到该实体的实例.");
 			}
 
-				///#endregion
+			///#endregion
 		}
 		if (this.getHisDataFrom()  == ConnDataFrom.CondEmp)
 		{
@@ -690,7 +690,7 @@ public class Cond extends EntityMyPK
 		if (this.getHisDataFrom() == ConnDataFrom.Stas)
 		{
 
-				///#region 按角色控制
+			///#region 按角色控制
 			String strs = "," + this.getOperatorValue().toString() + ",";
 			strs += "," + this.getOperatorValueT().toString() + ",";
 			strs = strs.replace("@", ",");
@@ -729,13 +729,13 @@ public class Cond extends EntityMyPK
 				return true;
 			}
 
-				///#endregion
+			///#endregion
 		}
 
 		if (this.getHisDataFrom() == ConnDataFrom.Depts)
 		{
 
-				///#region 按部门控制
+			///#region 按部门控制
 			String strs = "," + this.getOperatorValue().toString() + ",";
 			strs = strs.replace("@", ",");
 
@@ -788,13 +788,13 @@ public class Cond extends EntityMyPK
 				return true;
 			}
 
-				///#endregion
+			///#endregion
 		}
 
 		if (this.getHisDataFrom() == ConnDataFrom.SQL)
 		{
 
-				///#region 按SQL 计算
+			///#region 按SQL 计算
 			//this.MsgOfCond = "@以表单值判断方向，值 " + en.getEnDesc() + "." + this.AttrKey + " (" + en.GetValStringByKey(this.AttrKey) + ") 操作符:(" + this.OperatorNo + ") 判断值:(" + this.OperatorValue.ToString() + ")";
 			String sql = this.getOperatorValueStr();
 			sql = sql.replace("~", "'");
@@ -850,13 +850,13 @@ public class Cond extends EntityMyPK
 
 			return true;
 
-				///#endregion 按SQL 计算
+			///#endregion 按SQL 计算
 		}
 
 		if (this.getHisDataFrom() == ConnDataFrom.SQLTemplate)
 		{
 
-				///#region 按SQLTemplate 计算
+			///#region 按SQLTemplate 计算
 			//this.MsgOfCond = "@以表单值判断方向，值 " + en.getEnDesc() + "." + this.AttrKey + " (" + en.GetValStringByKey(this.AttrKey) + ") 操作符:(" + this.OperatorNo + ") 判断值:(" + this.OperatorValue.ToString() + ")";
 			String fk_sqlTemplate = this.getOperatorValueStr();
 			SQLTemplate sqltemplate = new SQLTemplate();
@@ -910,7 +910,7 @@ public class Cond extends EntityMyPK
 
 			throw new RuntimeException("@您设置的sql返回值，不符合农芯BPM的要求，必须是0或大于等于1。");
 
-				///#endregion
+			///#endregion
 		}
 		if (this.getHisDataFrom() == ConnDataFrom.CondLeaderOfDept) {
 			//按部门控制
@@ -953,7 +953,7 @@ public class Cond extends EntityMyPK
 		if (this.getHisDataFrom() == ConnDataFrom.Url)
 		{
 
-				///#region URL 参数计算
+			///#region URL 参数计算
 			String url = this.getOperatorValueStr();
 			if (url.contains("?") == false)
 			{
@@ -964,7 +964,7 @@ public class Cond extends EntityMyPK
 			url = bp.wf.Glo.DealExp(url, this.en, "");
 
 
-				///#region 加入必要的参数.
+			///#region 加入必要的参数.
 			if (url.contains("&FlowNo") == false)
 			{
 				url += "&FlowNo=" + this.getFlowNo();
@@ -996,10 +996,10 @@ public class Cond extends EntityMyPK
 
 
 
-				///#endregion 加入必要的参数.
+			///#endregion 加入必要的参数.
 
 
-				///#region 对url进行处理.
+			///#region 对url进行处理.
 			if (SystemConfig.isBSsystem())
 			{
 				/*是bs系统，并且是url参数执行类型.*/
@@ -1070,10 +1070,10 @@ public class Cond extends EntityMyPK
 				}
 			}
 
-				///#endregion 对url进行处理.
+			///#endregion 对url进行处理.
 
 
-				///#region 求url的值
+			///#region 求url的值
 			try
 			{
 				url = url.replace("'", "");
@@ -1119,16 +1119,16 @@ public class Cond extends EntityMyPK
 				throw new RuntimeException("@判断url方向出现错误:" + ex.getMessage() + ",执行url错误:" + url);
 			}
 
-				///#endregion 对url进行处理.
+			///#endregion 对url进行处理.
 
 
-				///#endregion
+			///#endregion
 		}
 
 		if (this.getHisDataFrom() == ConnDataFrom.WebApi)
 		{
 
-				///#region WebApi接口
+			///#region WebApi接口
 			//返回值
 			String postData = "";
 			String apiUrl = this.getOperatorValueStr();
@@ -1171,11 +1171,11 @@ public class Cond extends EntityMyPK
 				}
 			}
 
-				///#endregion WebApi接口
+			///#endregion WebApi接口
 		}
 
 
-			///#region 审核组件的立场
+		///#region 审核组件的立场
 		if (this.getHisDataFrom() == ConnDataFrom.WorkCheck)
 		{
 			//获取当前节点的审核组件信息
@@ -1212,7 +1212,7 @@ public class Cond extends EntityMyPK
 			return false;
 		}
 
-			///#endregion 审核组件的立场
+		///#endregion 审核组件的立场
 
 		if (this.getHisDataFrom() == ConnDataFrom.Paras)
 		{
@@ -1616,6 +1616,10 @@ public class Cond extends EntityMyPK
 
 		try
 		{
+			String val = en.GetValStringByKey(this.getAttrKey());
+			double num = 0;
+			if(attr.getItIsNum() && DataType.IsNullOrEmpty(val)==false)
+				num = Double.parseDouble(val);
 			switch (this.getOperatorNo().trim().toLowerCase())
 			{
 				case "<>":
@@ -1624,12 +1628,12 @@ public class Cond extends EntityMyPK
 				case "budengyu": //不等于.
 					if (attr.getItIsNum() == true)
 					{
-						if (en.GetValDoubleByKey(this.getAttrKey()) != bp.difference.context.XSSSafeDoubleParser.parse(this.getOperatorValue().toString()))
+						if (num != bp.difference.context.XSSSafeDoubleParser.parse(this.getOperatorValue().toString()))
 							return true;
 						else
 							return false;
 					}
-					if (en.GetValStringByKey(this.getAttrKey()).equals(this.getOperatorValue().toString()) == false)
+					if (val.equals(this.getOperatorValue().toString()) == false)
 						return true;
 					else
 						return false;
@@ -1637,7 +1641,7 @@ public class Cond extends EntityMyPK
 				case "dengyu":
 					if (attr.getItIsNum() == true)
 					{
-						if (en.GetValDoubleByKey(this.getAttrKey()) == bp.difference.context.XSSSafeDoubleParser.parse(this.getOperatorValue().toString()))
+						if (num == bp.difference.context.XSSSafeDoubleParser.parse(this.getOperatorValue().toString()))
 							return true;
 						else
 							return false;
@@ -1648,45 +1652,45 @@ public class Cond extends EntityMyPK
 						return false;
 				case ">":
 				case "dayu":
-					if (en.GetValDoubleByKey(this.getAttrKey()) > bp.difference.context.XSSSafeDoubleParser.parse(this.getOperatorValue().toString()))
+					if (num > bp.difference.context.XSSSafeDoubleParser.parse(this.getOperatorValue().toString()))
 						return true;
 					else
 						return false;
 
-				//if (en.GetValDoubleByKey(this.AttrKey) > Double.Parse(this.OperatorValue.ToString()))
-				//    return true;
-				//else
-				//    return false;
+					//if (en.GetValDoubleByKey(this.AttrKey) > Double.Parse(this.OperatorValue.ToString()))
+					//    return true;
+					//else
+					//    return false;
 				case ">=":
 				case "dayudengyu":
-					if (en.GetValDoubleByKey(this.getAttrKey()) >= bp.difference.context.XSSSafeDoubleParser.parse(this.getOperatorValue().toString()))
+					if (num >= bp.difference.context.XSSSafeDoubleParser.parse(this.getOperatorValue().toString()))
 						return true;
 					else
 						return false;
 				case "<":
 				case "xiaoyu":
-					if (en.GetValDoubleByKey(this.getAttrKey()) < bp.difference.context.XSSSafeDoubleParser.parse(this.getOperatorValue().toString()))
+					if (num < bp.difference.context.XSSSafeDoubleParser.parse(this.getOperatorValue().toString()))
 						return true;
 					else
 						return false;
-				//if (en.GetValDoubleByKey(this.AttrKey) < Double.Parse(this.OperatorValue.ToString()))
-				//    return true;
-				//else
-				//    return false;
+					//if (en.GetValDoubleByKey(this.AttrKey) < Double.Parse(this.OperatorValue.ToString()))
+					//    return true;
+					//else
+					//    return false;
 				case "<=":
 				case "xiaoyudengyu":
-					if (en.GetValDoubleByKey(this.getAttrKey()) <= bp.difference.context.XSSSafeDoubleParser.parse(this.getOperatorValue().toString()))
+					if (num <= bp.difference.context.XSSSafeDoubleParser.parse(this.getOperatorValue().toString()))
 						return true;
 					else
 						return false;
 				case "like":
 				case "baohan":
-					if (en.GetValStringByKey(this.getAttrKey()).indexOf(this.getOperatorValue().toString()) == -1)
+					if (val.indexOf(this.getOperatorValue().toString()) == -1)
 						return false;
 					else
 						return true;
 				case "notlike":
-					if (en.GetValStringByKey(this.getAttrKey()).indexOf(this.getOperatorValue().toString()) == -1)
+					if (val.indexOf(this.getOperatorValue().toString()) == -1)
 						return true;
 					else
 						return false;
@@ -1696,8 +1700,8 @@ public class Cond extends EntityMyPK
 						return true;
 					return false;
 				case "notin":
-					String val = "," + this.getOperatorValue() + ",";
-					if (val.contains("," + en.GetValStringByKey(this.getAttrKey()) + ",")==false)
+					String operVal = "," + this.getOperatorValue() + ",";
+					if (operVal.contains("," + val + ",")==false)
 						return true;
 					return false;
 				default:
@@ -1712,7 +1716,7 @@ public class Cond extends EntityMyPK
 	}
 	/**
 	 属性
-	*/
+	 */
 	@Override
 	public Map getEnMap()
 	{
@@ -1776,7 +1780,7 @@ public class Cond extends EntityMyPK
 		return this.get_enMap();
 	}
 
-		///#endregion
+	///#endregion
 
 	private String GenerDeptNosString(String deptNo, String deptNos) throws Exception {
 		Depts ens = new Depts();
@@ -1794,7 +1798,7 @@ public class Cond extends EntityMyPK
 
 	/**
 	 是否递归子部门 - 对部门条件计算有效.
-	*/
+	 */
 	public final boolean getItIsSubDept() throws Exception {
 		String val = this.GetValStringByKey("Tag1");
 		if (DataType.IsNullOrEmpty(val) == true || val.equals("0"))

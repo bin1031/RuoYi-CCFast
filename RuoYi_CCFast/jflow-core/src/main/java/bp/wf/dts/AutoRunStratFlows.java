@@ -2,6 +2,7 @@ package bp.wf.dts;
 
 
 import bp.da.*;
+import bp.difference.SystemConfig;
 import bp.en.*;
 import bp.sys.GEEntity;
 import bp.sys.GloVar;
@@ -615,9 +616,12 @@ public class AutoRunStratFlows extends Method
 					msg = wn.NodeSend(new Node(toNodeID), toEmps).ToMsgOfText();
 				}
 
-				msg = msg.replace("'", "~");
-
-				DBAccess.RunSQL("UPDATE WF_Task SET TaskSta=1,Msg='" + msg + "' WHERE MyPK='" + mypk + "'");
+				msg = msg.replace("'", "~").replace("@","").replace("📌 ","");
+				Paras pa = new Paras();
+				pa.SQL="UPDATE WF_Task SET TaskSta=1,Msg="+ SystemConfig.getAppCenterDBVarStr()+"Msg WHERE MyPK="+SystemConfig.getAppCenterDBVarStr()+"MyPK";
+				pa.Add("Msg",msg);
+				pa.Add("MyPK",mypk);
+				DBAccess.RunSQL(pa);
 			}
 			catch (RuntimeException ex)
 			{
@@ -753,6 +757,13 @@ public class AutoRunStratFlows extends Method
 			{
 				wk.SetValByKey(dc.ColumnName, dr.getValue(dc.ColumnName).toString());
 			}
+
+            // 修复 MainPK 大小写带来的影响
+            wk.getRow().forEach((key,val) -> {
+                if(key.equalsIgnoreCase("mainpk")) {
+                    wk.getRow().SetValByKey(key, dr.getValue("MainPK").toString());
+                }
+            });
 
 			// 获取从表数据.
 			DataSet ds = new DataSet();

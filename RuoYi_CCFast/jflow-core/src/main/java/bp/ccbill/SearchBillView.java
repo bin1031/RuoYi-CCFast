@@ -84,18 +84,27 @@ public class SearchBillView extends EntityNoName {
         {
             String sql = "";
             String exp = this.GetValStrByKey("ExpEn").replace("~", "'");
-            exp = exp.replace("~", "'");
-            exp = exp.replace("~", "'");
-            exp = exp.replace("~", "'");
-            exp = exp.replace("~", "'");
-            exp = exp.replace("~", "'");
-            SFDBSrc dbSrc = new SFDBSrc();
-            dbSrc.setNo(this.GetValStrByKey("DBSrc"));
-            int i = dbSrc.RetrieveFromDBSources();
-            if(i == 0)
-                dbSrc.setNo("local");
-            sql = "SELECT * FROM (" + exp + ") A WHERE 1=2 ";
-            DataTable dt = dbSrc.RunSQLReturnTable(sql);
+            DataTable dt = null;
+            String myPK = "Frm." + this.getNo() + ".SearchBillView.Main";
+            GenerDBSrc src = new GenerDBSrc();
+            src.setMyPK(myPK); //初始化一笔数据.
+            if (src.RetrieveFromDBSources() ==0){
+                exp = exp.replace("~", "'");
+                exp = exp.replace("~", "'");
+                exp = exp.replace("~", "'");
+                exp = exp.replace("~", "'");
+                exp = exp.replace("~", "'");
+                SFDBSrc dbSrc = new SFDBSrc();
+                dbSrc.setNo(this.GetValStrByKey("DBSrc"));
+                int i = dbSrc.RetrieveFromDBSources();
+                if(i == 0)
+                    dbSrc.setNo("local");
+                sql = "SELECT * FROM (" + exp + ") A WHERE 1=2 ";
+                dt = dbSrc.RunSQLReturnTable(sql);
+            }else{
+                dt = GloGenerDBSrc.ExecGenerDBSrc_SFTableSearch(src, null);
+            }
+
             String msg = "";
             String cols = ",OID,Title,DeptNo,BillNo,";
             String[] strs = cols.split("[,]", -1);

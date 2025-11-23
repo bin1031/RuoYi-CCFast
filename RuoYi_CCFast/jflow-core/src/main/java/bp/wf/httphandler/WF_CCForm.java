@@ -3206,10 +3206,10 @@ public class WF_CCForm extends bp.difference.handler.DirectoryPageBase {
                 paras.Add("RefPKVal", String.valueOf(dtl.getOID()), false);
                 paras.Add("OldRefPKVal", this.getRefPKVal() + "_" + idx, false);
                 DBAccess.RunSQL(paras);
-                idx++;
-                continue;
+            }else {
+                dtl.Update();
             }
-            dtl.Update();
+
             //行保存后事件
             if(fes.size()!=0 || mdtl.getFEBD().length() != 0){
                 try{
@@ -3221,11 +3221,11 @@ public class WF_CCForm extends bp.difference.handler.DirectoryPageBase {
                         {
                             febd.HisEn = mainEn;
                             febd.HisEnDtl = dtl;
-                            febd.DoIt(EventListFrm.DtlRowSaveBefore, febd.HisEn, dtl, null);
+                            febd.DoIt(EventListFrm.DtlRowSaveAfter, febd.HisEn, dtl, null);
                         }
                     }
                     if (!fes.isEmpty()){
-                        fes.DoEventNode(EventListFrm.DtlRowSaveBefore, dtl);
+                        fes.DoEventNode(EventListFrm.DtlRowSaveAfter, dtl);
                     }
                 }catch(Exception e){
                     msg+=e.getMessage();
@@ -4592,9 +4592,16 @@ public class WF_CCForm extends bp.difference.handler.DirectoryPageBase {
             if (DataType.IsNullOrEmpty(exts))
                 return "err@上传的文件" + fileName + "没有扩展名";
 
-            //保存到临时文件
+            //保存到临时文件（避免 Servlet Part.write 相对路径问题）
             File info = new File(tempFilePath);
-            item.transferTo(info);
+//            item.transferTo(info);
+            File parentDir = info.getParentFile();
+            if (parentDir != null && parentDir.isDirectory() == false) {
+                parentDir.mkdirs();
+            }
+            try (InputStream in = item.getInputStream()) {
+                Files.copy(in, info.toPath(), StandardCopyOption.REPLACE_EXISTING);
+            }
             FrmAttachmentDB dbUpload = new FrmAttachmentDB();
             dbUpload.setMyPK(guid);
             dbUpload.setRefPKVal(pkVal);

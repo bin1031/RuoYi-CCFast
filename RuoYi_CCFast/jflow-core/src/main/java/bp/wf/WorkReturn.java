@@ -42,6 +42,17 @@ public class WorkReturn
 	 退回原因
 	*/
 	private String Msg = "退回原因未填写.";
+
+	/**
+	 * 退回的中间节点
+	 */
+	private String spanNodes="";
+	public String getSpanNodes(){
+		return spanNodes;
+	}
+	public void setSpanNodes(String value){
+		spanNodes = value;
+	}
 	/**
 	 当前节点
 	*/
@@ -178,6 +189,7 @@ public class WorkReturn
 		/*找到发送到退回的时间点，把从这个时间点以来的数据都要删除掉.*/
 		ps.clear();
 
+
 		ps.SQL = "SELECT RDT,ActionType,NDFrom FROM ND" + Integer.parseInt(this.HisNode.getFlowNo()) + "Track WHERE  NDFrom=" + dbStr + "NDFrom AND WorkID=" + dbStr + "WorkID AND ActionType=" + ActionType.Forward.getValue() + " ORDER BY RDT desc ";
 		ps.Add("NDFrom", this.ReturnToNode.getNodeID());
 		ps.Add("WorkID", this.WorkID);
@@ -187,7 +199,8 @@ public class WorkReturn
 			String rdt = dt.Rows.get(0).getValue(0).toString();
 
 			ps.clear();
-			ps.SQL = "SELECT ActionType,NDFrom FROM ND" + Integer.parseInt(this.HisNode.getFlowNo()) + "Track WHERE   RDT >=" + dbStr + "RDT AND (WorkID=" + dbStr + "WorkID OR FID=" + dbStr + "FID) AND NDFrom NOT IN(SELECT NDFrom FROM ND" + Integer.parseInt(this.HisNode.getFlowNo()) + "Track WHERE   RDT <" + dbStr + "RDT And ActionType IN (" + ActionType.Forward.getValue() + "," + ActionType.ForwardFL.getValue() + "," + ActionType.ForwardHL.getValue() + ") AND (WorkID=" + dbStr + "WorkID OR FID=" + dbStr + "FID)) ORDER BY RDT ";
+			//2025-11-18 现在出现节点跳转时,处理时间和退回节点的时间一致,导致WF_GenerWorkerList数据误删除,处理方式判断是不是有中间节点
+			ps.SQL = "SELECT ActionType,NDFrom,RDT FROM ND" + Integer.parseInt(this.HisNode.getFlowNo()) + "Track WHERE   RDT >=" + dbStr + "RDT AND (WorkID=" + dbStr + "WorkID OR FID=" + dbStr + "FID) AND NDFrom NOT IN(SELECT NDFrom FROM ND" + Integer.parseInt(this.HisNode.getFlowNo()) + "Track WHERE   RDT <" + dbStr + "RDT And ActionType IN (" + ActionType.Forward.getValue() + "," + ActionType.ForwardFL.getValue() + "," + ActionType.ForwardHL.getValue() + ") AND (WorkID=" + dbStr + "WorkID OR FID=" + dbStr + "FID)) ORDER BY RDT ";
 			ps.Add("RDT", rdt, false);
 			ps.Add("WorkID", this.WorkID);
 			ps.Add("FID", this.WorkID);
@@ -198,9 +211,14 @@ public class WorkReturn
 				ActionType at = ActionType.forValue(Integer.parseInt(dr.getValue("ActionType").toString()));
 				int nodeid = Integer.parseInt(dr.getValue("NDFrom").toString());
 				if (nodeid == this.ReturnToNode.getNodeID())
-				{
 					continue;
-				}
+				//退回没有中间节点
+				if(DataType.IsNullOrEmpty(this.getSpanNodes()) && nodeid!=this.ReturnToNode.getNodeID())
+					continue;
+
+				//退回有中间节点,但是不包含当前节点也continue
+				if(DataType.IsNullOrEmpty(this.getSpanNodes())==false && this.getSpanNodes().contains(nodeid+","))
+					continue;
 
 				//删除中间的节点.
 				ps.clear();
@@ -563,6 +581,11 @@ public class WorkReturn
 		gwf.setTodoEmps(todoEmps);
 		gwf.setTodoEmpsNum(gwls.size());
 		gwf.SetPara("IsBackTracking", this.IsBackTrack);
+        //增加参与的人员
+        if (gwf.getEmps().contains("@" + WebUser.getNo() + ",") == false)
+        {
+            gwf.setEmps(gwf.getEmps() + WebUser.getNo() + "," + WebUser.getName() + "@");
+        }
 		gwf.Update();
 
 		//删除子线程的工作.
@@ -646,7 +669,7 @@ public class WorkReturn
 		{
 			if (nd.getNodeID() == this.HisNode.getNodeID())
 			{
-				if(this.HisNode.getHisDeliveryWay()!= DeliveryWay.PreplaceWokerFree && this.HisNode.getHisDeliveryWay()!= DeliveryWay.PreplaceWokerFix) {
+				if(this.HisNode.getHisDeliveryWay()!= DeliveryWay.PreplaceWokerFree && this.HisNode.getHisDeliveryWay()!= DeliveryWay.PreplaceWokerFix && !this.HisNode.getHisFlow().getItIsFullSA()) {
 					sql = "DELETE FROM WF_SelectAccper WHERE FK_Node=" + this.HisNode.getNodeID() + " AND WorkID=" + this.WorkID;
 					DBAccess.RunSQL(sql);
 				}
@@ -660,29 +683,28 @@ public class WorkReturn
 			//获得可以退回的节点，这个节点是有顺序的.
 			DataTable dt = bp.wf.Dev2Interface.DB_GenerWillReturnNodes(this.WorkID);
 			boolean isDelBegin = false;
-			for (DataRow dr : dt.Rows)
+			String nodes="";
+			for(int i=dt.Rows.size()-1;i>0;i--)
 			{
+				DataRow dr = dt.Rows.get(i);
 				int nodeID = Integer.parseInt(dr.getValue("No").toString());
-
 				if (nodeID == this.ReturnToNode.getNodeID())
-				{
 					isDelBegin = true; //如果等于当前的节点，就开始把他们删除掉.
-				}
-
 				if (isDelBegin)
-				{
-					sql = "DELETE FROM WF_SelectAccper WHERE FK_Node=" + nodeID + " AND WorkID=" + this.WorkID +" AND AtPara NOT LIKE '%@IsPreplaceWoker=1%'";
-					DBAccess.RunSQL(sql);
-				}
+					nodes+=nodeID+",";
 			}
-
-			// 删除当前节点信息.
-			if(this.HisNode.getHisDeliveryWay()!= DeliveryWay.PreplaceWokerFree && this.HisNode.getHisDeliveryWay()!= DeliveryWay.PreplaceWokerFix){
-				sql = "DELETE FROM WF_SelectAccper WHERE FK_Node=" + this.HisNode.getNodeID() + " AND WorkID=" + this.WorkID;
+			if(DataType.IsNullOrEmpty(nodes)==false){
+				this.setSpanNodes(nodes);
+				nodes = nodes.substring(0, nodes.length()-1);
+				sql = "DELETE FROM WF_SelectAccper WHERE FK_Node IN("+nodes+") AND WorkID=" + this.WorkID +" AND AtPara NOT LIKE '%@IsPreplaceWoker=1%' OR AtPara NOT LIKE '%@IsFullSA=0%' ";
 				DBAccess.RunSQL(sql);
 			}
 
-
+			// 删除当前节点信息. 预置处理人/计算未来处理人的不能删除
+			if((this.HisNode.getHisDeliveryWay()!= DeliveryWay.PreplaceWokerFree && this.HisNode.getHisDeliveryWay()!= DeliveryWay.PreplaceWokerFix) && !this.HisNode.getHisFlow().getItIsFullSA()){
+				sql = "DELETE FROM WF_SelectAccper WHERE FK_Node=" + this.HisNode.getNodeID() + " AND WorkID=" + this.WorkID;
+				DBAccess.RunSQL(sql);
+			}
 			//删除抄送信息
 			DBAccess.RunSQL("DELETE FROM WF_WorkOpt WHERE NodeID="+this.ReturnToNode.getNodeID()+" AND WorkID="+this.WorkID);
 		}
@@ -1314,6 +1336,11 @@ public class WorkReturn
 		}
 		gwf.setTodoEmpsNum(1);
 		gwf.SetPara("IsBackTracking", this.IsBackTrack);
+        //增加参与的人员
+        if (gwf.getEmps().contains("@" + WebUser.getNo() + ",") == false)
+        {
+            gwf.setEmps(gwf.getEmps() + WebUser.getNo() + "," + WebUser.getName() + "@");
+        }
 		gwf.Update();
 
 		//更新待办状态.

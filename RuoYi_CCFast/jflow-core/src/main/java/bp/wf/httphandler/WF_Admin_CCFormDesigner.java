@@ -222,22 +222,35 @@ public class WF_Admin_CCFormDesigner extends bp.difference.handler.DirectoryPage
         entityDict.InsertToolbarBtns();
 
 
-        ///#region 初始化数据.
-        DBList db = new DBList(md.getNo());
-        db.setMainTable("A");
-        db.setMainTablePK("No");
+//        ///#region 初始化数据.
+//        DBList db = new DBList(md.getNo());
+//        db.setMainTable("A");
+//        db.setMainTablePK("No");
+//
+//        if (bp.difference.SystemConfig.getCCBPMRunModel() == CCBPMRunModel.Single) {
+//            db.setExpEn("SELECT A.No as OID, A.No as BillNo, a.Name AS Title, A.Tel,A.Email , A.FK_Dept as DeptNo, B.Name AS DeptT, A.EmpSta FROM Port_Emp A, Port_Dept B WHERE A.FK_Dept=B.No  ");
+//            db.setExpList("SELECT A.No as OID, A.No as BillNo, a.Name AS Title, A.Tel, A.PinYin,A.Email, B.No as DeptNo, B.Name AS DeptT, A.EmpSta FROM Port_Emp A, Port_Dept B WHERE A.FK_Dept=B.No ");
+//            db.setExpCount("SELECT  count(a.No) as Num FROM Port_Emp A, Port_Dept B WHERE A.FK_Dept=B.No ");
+//        } else {
+//            db.setExpEn("SELECT A.No as OID, A.No as BillNo, a.Name AS Title, A.Tel ,A.Email , A.FK_Dept as DeptNo, B.Name AS DeptT, A.EmpSta FROM Port_Emp A, Port_Dept B WHERE A.FK_Dept=B.No  AND A.OrgNo='@WebUser.OrgNo' ");
+//            db.setExpList("SELECT A.No as OID, A.No as BillNo, a.Name AS Title, A.Tel, A.PinYin,A.Email, B.No as DeptNo, B.Name AS DeptT, A.EmpSta FROM Port_Emp A, Port_Dept B WHERE A.FK_Dept=B.No AND A.OrgNo='@WebUser.OrgNo'  ");
+//            db.setExpCount("SELECT  count(a.No) as Num FROM Port_Emp A, Port_Dept B WHERE A.FK_Dept=B.No AND A.OrgNo='@WebUser.OrgNo'  ");
+//        }
+//
+//        db.Update();
+        GenerDBSrc generDBSrc = new GenerDBSrc();
+        generDBSrc.setMyPK("Frm."+md.getNo()+".SearchBillView.Main");
+        generDBSrc.SetValByKey("FrmID",md.getNo());
+        generDBSrc.setDoWay("SelfSQL");
+        generDBSrc.setObjModel("Frm");
+        generDBSrc.SetValByKey("OpenID1",md.getNo());
+        generDBSrc.setMarkID("SearchBillView.Main");
+        generDBSrc.setDBSrc("local");
+        generDBSrc.setDoc("SELECT A.No as OID, A.No as BillNo, a.Name AS Title, A.Tel, A.PinYin,A.Email, B.No as DeptNo, B.Name AS DeptT, A.EmpSta FROM Port_Emp A, Port_Dept B WHERE A.FK_Dept=B.No AND A.OrgNo='@WebUser.OrgNo'");
 
-        if (bp.difference.SystemConfig.getCCBPMRunModel() == CCBPMRunModel.Single) {
-            db.setExpEn("SELECT A.No as OID, A.No as BillNo, a.Name AS Title, A.Tel,A.Email , A.FK_Dept as DeptNo, B.Name AS DeptT, A.EmpSta FROM Port_Emp A, Port_Dept B WHERE A.FK_Dept=B.No  ");
-            db.setExpList("SELECT A.No as OID, A.No as BillNo, a.Name AS Title, A.Tel, A.PinYin,A.Email, B.No as DeptNo, B.Name AS DeptT, A.EmpSta FROM Port_Emp A, Port_Dept B WHERE A.FK_Dept=B.No ");
-            db.setExpCount("SELECT  count(a.No) as Num FROM Port_Emp A, Port_Dept B WHERE A.FK_Dept=B.No ");
-        } else {
-            db.setExpEn("SELECT A.No as OID, A.No as BillNo, a.Name AS Title, A.Tel ,A.Email , A.FK_Dept as DeptNo, B.Name AS DeptT, A.EmpSta FROM Port_Emp A, Port_Dept B WHERE A.FK_Dept=B.No  AND A.OrgNo='@WebUser.OrgNo' ");
-            db.setExpList("SELECT A.No as OID, A.No as BillNo, a.Name AS Title, A.Tel, A.PinYin,A.Email, B.No as DeptNo, B.Name AS DeptT, A.EmpSta FROM Port_Emp A, Port_Dept B WHERE A.FK_Dept=B.No AND A.OrgNo='@WebUser.OrgNo'  ");
-            db.setExpCount("SELECT  count(a.No) as Num FROM Port_Emp A, Port_Dept B WHERE A.FK_Dept=B.No AND A.OrgNo='@WebUser.OrgNo'  ");
-        }
-
-        db.Update();
+        if(generDBSrc.RetrieveFromDBSources() == 0)
+            generDBSrc.Insert();
+        else generDBSrc.Update();
         SearchBillView billView = new SearchBillView(md.getNo());
         billView.CheckIt();
 

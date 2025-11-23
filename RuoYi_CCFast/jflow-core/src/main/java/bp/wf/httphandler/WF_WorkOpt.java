@@ -4403,10 +4403,17 @@ public class WF_WorkOpt extends bp.difference.handler.DirectoryPageBase
 		}
 
 		String curTrackEmpNos =",";
-		String sql = "SELECT NodeID, SigantureEnabel, FWCAth FROM WF_Node WHERE NodeID IN (" + ids.toString().substring(0,ids.length()-1) + ")";
-		DataTable cfg = DBAccess.RunSQLReturnTable(sql);
+		String sql = "";
 		Map<Integer, Pair<String,String>> nodeCfg = new HashMap<>();
-		for (DataRow r : cfg.Rows) nodeCfg.put((Integer)r.getValue(0), Pair.of(String.valueOf(r.getValue(1)), String.valueOf(r.getValue(2))));
+		if(!DataType.IsNullOrEmpty(ids.toString())){
+			sql = "SELECT NodeID, SigantureEnabel, FWCAth FROM WF_Node WHERE NodeID IN (" + ids.toString().substring(0,ids.length()-1) + ")";
+			DataTable cfg = DBAccess.RunSQLReturnTable(sql);
+			for (DataRow r : cfg.Rows){
+				nodeCfg.put(Integer.parseInt(r.getValue(0).toString()), Pair.of(String.valueOf(r.getValue(1)), String.valueOf(r.getValue(2))));
+			}
+		}
+
+
 		for (Track tk : tracks.ToJavaList())
 		{
 			ActionType actionType = tk.getHisActionType();
