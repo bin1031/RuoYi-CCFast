@@ -53,13 +53,14 @@ export default {
   },
   methods: {
     submit() {
-      this.$refs["form"].validate(valid => {
-        if (valid) {
-          updateUserPwd(this.user.oldPassword, this.user.newPassword).then(response => {
-            this.$modal.msgSuccess("修改成功");
-          });
-        }
-      });
+      this.$modal.msgSuccess("测试环境不允许修改");
+      // this.$refs["form"].validate(valid => {
+      //   if (valid) {
+      //     updateUserPwd(this.user.oldPassword, this.user.newPassword).then(response => {
+      //       this.$modal.msgSuccess("修改成功");
+      //     });
+      //   }
+      // });
     },
     close() {
       this.$tab.closePage();
