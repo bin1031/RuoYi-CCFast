@@ -508,90 +508,6 @@ public class FrmBill extends EntityNoName
 		return this.get_enMap();
 	}
 	public final void InsertToolbarBtns() throws Exception {
-		//删除数据防止错误.
-		DBAccess.RunSQL("DELETE FROM Frm_ToolbarBtn WHERE FrmID='" + this.getNo() + "'");
-		//表单的工具栏权限
-		ToolbarBtn btn = new ToolbarBtn();
-		btn.setFrmID(this.getNo());
-		btn.setBtnID("New");
-		btn.setBtnLab("新建");
-		btn.setMyPK(btn.getFrmID() + "_" + btn.getBtnID());
-		btn.SetValByKey("Idx", 0);
-		btn.Insert();
-
-
-		btn = new ToolbarBtn();
-		btn.setFrmID(this.getNo());
-		btn.setBtnID("Save");
-		btn.setBtnLab("保存");
-		btn.setMyPK(btn.getFrmID() + "_" + btn.getBtnID());
-		btn.SetValByKey("Idx", 1);
-		btn.Insert();
-
-
-		//单据增加提交的功能
-		btn = new ToolbarBtn();
-		btn.setFrmID(this.getNo());
-		btn.setBtnID("Submit");
-		btn.setBtnLab("提交");
-		btn.setMyPK(btn.getFrmID() + "_" + btn.getBtnID());
-		btn.SetValByKey("Idx", 1);
-		btn.Insert();
-
-
-		btn = new ToolbarBtn();
-		btn.setFrmID(this.getNo());
-		btn.setBtnID("Delete");
-		btn.setBtnLab("删除");
-		btn.setMyPK(btn.getFrmID() + "_" + btn.getBtnID());
-		btn.SetValByKey("Idx", 2);
-		btn.Insert();
-
-		btn = new ToolbarBtn();
-		btn.setFrmID(this.getNo());
-		btn.setBtnID("PrintHtml");
-		btn.setBtnLab("打印Html");
-		btn.setMyPK(btn.getFrmID() + "_" + btn.getBtnID());
-		btn.setItIsEnable(false);
-		btn.SetValByKey("Idx", 3);
-		btn.Insert();
-
-		btn = new ToolbarBtn();
-		btn.setFrmID(this.getNo());
-		btn.setBtnID("PrintPDF");
-		btn.setBtnLab("打印PDF");
-		btn.setMyPK(btn.getFrmID() + "_" + btn.getBtnID());
-		btn.setItIsEnable(false);
-		btn.SetValByKey("Idx", 4);
-		btn.Insert();
-
-		btn = new ToolbarBtn();
-		btn.setFrmID(this.getNo());
-		btn.setBtnID("PrintRTF");
-		btn.setBtnLab("打印RTF");
-		btn.setMyPK(btn.getFrmID() + "_" + btn.getBtnID());
-		btn.setItIsEnable(false);
-		btn.SetValByKey("Idx", 5);
-		btn.Insert();
-
-		btn = new ToolbarBtn();
-		btn.setFrmID(this.getNo());
-		btn.setBtnID("PrintCCWord");
-		btn.setBtnLab("打印CCWord");
-		btn.setMyPK(btn.getFrmID() + "_" + btn.getBtnID());
-		btn.setItIsEnable(false);
-		btn.SetValByKey("Idx", 6);
-		btn.Insert();
-
-		btn = new ToolbarBtn();
-		btn.setFrmID(this.getNo());
-		btn.setBtnID("ExpZip");
-		btn.setBtnLab("导出Zip包");
-		btn.setMyPK(btn.getFrmID() + "_" + btn.getBtnID());
-		btn.setItIsEnable(false);
-		btn.SetValByKey("Idx", 7);
-		btn.Insert();
-
 		//删除已经存在的.
 		DBAccess.RunSQL("DELETE FROM Frm_Collection WHERE FrmID='" + this.getNo() + "'");
 		//列表权限
@@ -604,6 +520,7 @@ public class FrmBill extends EntityNoName
 		collection.setMark("Search");
 		collection.setNo(collection.getFrmID() + "_" + collection.getMethodID());
 		collection.SetValByKey("Idx", 0);
+		collection.SetPara("IsDel",0);
 		collection.Insert();
 
 
@@ -616,6 +533,7 @@ public class FrmBill extends EntityNoName
 		collection.setMark("New");
 		collection.setNo(collection.getFrmID() + "_" + collection.getMethodID());
 		collection.SetValByKey("Idx", 1);
+		collection.SetPara("IsDel",0);
 		collection.Insert();
 
 		//删除
@@ -628,6 +546,7 @@ public class FrmBill extends EntityNoName
 		collection.setNo(collection.getFrmID() + "_" + collection.getMethodID());
 		collection.SetValByKey("Idx", 2);
 		collection.SetPara("EnName","TS.CCBill.CollectionDelete");
+		collection.SetPara("IsDel",0);
 		collection.Insert();
 
 		collection = new Collection();
@@ -639,6 +558,7 @@ public class FrmBill extends EntityNoName
 		collection.setNo(collection.getFrmID() + "_" + collection.getMethodID());
 		collection.SetValByKey("Idx", 3);
 		collection.SetValByKey("IsEnable", false);
+		collection.SetPara("IsDel",0);
 		collection.Insert();
 
 		//导出
@@ -650,6 +570,7 @@ public class FrmBill extends EntityNoName
 		collection.setMark("ExpExcel");
 		collection.setNo(collection.getFrmID() + "_" + collection.getMethodID());
 		collection.SetValByKey("Idx", 4);
+		collection.SetPara("IsDel",0);
 		collection.Insert();
 
 		//导入
@@ -661,6 +582,7 @@ public class FrmBill extends EntityNoName
 		collection.setMark("ImpExcel");
 		collection.setNo(collection.getFrmID() + "_" + collection.getMethodID());
 		collection.SetValByKey("Idx", 5);
+		collection.SetPara("IsDel",0);
 		collection.Insert();
 	}
 

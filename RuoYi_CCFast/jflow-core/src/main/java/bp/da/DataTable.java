@@ -31,6 +31,46 @@ public class DataTable implements Cloneable
 	public String TableName;
 	private DataRow[] dataRows;
 
+    private int totalCount;    // 总记录数
+	private int pageIndex;     // 当前页码
+	private int pageSize;      // 每页大小
+	private int totalPages;    // 总页数
+
+	public int getTotalCount() {
+		return totalCount;
+	}
+
+	public void setTotalCount(int totalCount) {
+		this.totalCount = totalCount;
+	}
+
+	public int getPageIndex() {
+		return pageIndex;
+	}
+
+	public void setPageIndex(int pageIndex) {
+		this.pageIndex = pageIndex;
+	}
+
+	public int getPageSize() {
+		return pageSize;
+	}
+
+	public void setPageSize(int pageSize) {
+		this.pageSize = pageSize;
+	}
+
+	public int getTotalPages() {
+		return totalPages;
+	}
+
+	public void setTotalPages(int totalPages) {
+		this.totalPages = totalPages;
+	}
+
+	
+
+
 
 	/**
 	 * @return 复制DataTable的结构

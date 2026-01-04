@@ -151,7 +151,10 @@ public class WF_RptDfine extends bp.difference.handler.DirectoryPageBase
 			/*如果仅仅部门领导可以查看: 检查当前人是否是部门领导人.*/
 			if (DBAccess.IsExitsTableCol("Port_Dept", "Leader") == true)
 			{
-				ps.SQL = "SELECT Leader FROM Port_Dept WHERE No=" + SystemConfig.getAppCenterDBVarStr() + "No";
+				ps.SQL = new StringBuilder("SELECT Leader FROM Port_Dept WHERE No=")
+					.append(SystemConfig.getAppCenterDBVarStr())
+					.append("No")
+					.toString();
 				ps.Add("No", WebUser.getDeptNo(), false);
 				//String sql = "SELECT Leader FROM Port_Dept WHERE No='" + bp.web.WebUser.getDeptNo() + "'";
 				String strs = DBAccess.RunSQLReturnStringIsNull(ps, null);
@@ -562,11 +565,14 @@ public class WF_RptDfine extends bp.difference.handler.DirectoryPageBase
 					qo.addLeftBracket();
 					if (SystemConfig.getAppCenterDBVarStr().equals("@") || SystemConfig.getAppCenterDBType( ) == DBType.MySQL || SystemConfig.getAppCenterDBType( ) == DBType.MSSQL)
 					{
-						qo.AddWhere(attr.getKey(), " LIKE ", SystemConfig.getAppCenterDBType( ) == DBType.MySQL ? (" CONCAT('%'," + SystemConfig.getAppCenterDBVarStr() + "SKey,'%')") : (" '%'+" + SystemConfig.getAppCenterDBVarStr() + "SKey+'%'"));
+						String likeExpr = SystemConfig.getAppCenterDBType( ) == DBType.MySQL 
+							? new StringBuilder(" CONCAT('%',").append(SystemConfig.getAppCenterDBVarStr()).append("SKey,'%')").toString()
+							: new StringBuilder(" '%'+").append(SystemConfig.getAppCenterDBVarStr()).append("SKey+'%'").toString();
+						qo.AddWhere(attr.getKey(), " LIKE ", likeExpr);
 					}
 					else
 					{
-						qo.AddWhere(attr.getKey(), " LIKE ", " '%'||" + SystemConfig.getAppCenterDBVarStr() + "SKey||'%'");
+						qo.AddWhere(attr.getKey(), " LIKE ", new StringBuilder(" '%'||").append(SystemConfig.getAppCenterDBVarStr()).append("SKey||'%'").toString());
 					}
 					continue;
 				}
@@ -621,11 +627,14 @@ public class WF_RptDfine extends bp.difference.handler.DirectoryPageBase
 					qo.addLeftBracket();
 					if (SystemConfig.getAppCenterDBVarStr().equals("@") || SystemConfig.getAppCenterDBType( ) == DBType.MySQL || SystemConfig.getAppCenterDBType( ) == DBType.MSSQL)
 					{
-						qo.AddWhere(field, " LIKE ", SystemConfig.getAppCenterDBType( ) == DBType.MySQL ? (" CONCAT('%'," + SystemConfig.getAppCenterDBVarStr() + field + ",'%')") : (" '%'+" + SystemConfig.getAppCenterDBVarStr() + field + "+'%'"));
+						String likeExpr = SystemConfig.getAppCenterDBType( ) == DBType.MySQL 
+							? new StringBuilder(" CONCAT('%',").append(SystemConfig.getAppCenterDBVarStr()).append(field).append(",'%')").toString()
+							: new StringBuilder(" '%'+").append(SystemConfig.getAppCenterDBVarStr()).append(field).append("+'%'").toString();
+						qo.AddWhere(field, " LIKE ", likeExpr);
 					}
 					else
 					{
-						qo.AddWhere(field, " LIKE ", " '%'||" + SystemConfig.getAppCenterDBVarStr() + field + "||'%'");
+						qo.AddWhere(field, " LIKE ", new StringBuilder(" '%'||").append(SystemConfig.getAppCenterDBVarStr()).append(field).append("||'%'").toString());
 					}
 					qo.getMyParas().Add(field, fieldValue, false);
 					continue;
@@ -2183,11 +2192,14 @@ public class WF_RptDfine extends bp.difference.handler.DirectoryPageBase
 					qo.addLeftBracket();
 					if (SystemConfig.getAppCenterDBVarStr().equals("@") || SystemConfig.getAppCenterDBType( ) == DBType.MySQL || SystemConfig.getAppCenterDBType( ) == DBType.MSSQL)
 					{
-						qo.AddWhere(attr.getKey(), " LIKE ", SystemConfig.getAppCenterDBType( ) == DBType.MySQL ? (" CONCAT('%'," + SystemConfig.getAppCenterDBVarStr() + "SKey,'%')") : (" '%'+" + SystemConfig.getAppCenterDBVarStr() + "SKey+'%'"));
+						String likeExpr = SystemConfig.getAppCenterDBType( ) == DBType.MySQL 
+							? new StringBuilder(" CONCAT('%',").append(SystemConfig.getAppCenterDBVarStr()).append("SKey,'%')").toString()
+							: new StringBuilder(" '%'+").append(SystemConfig.getAppCenterDBVarStr()).append("SKey+'%'").toString();
+						qo.AddWhere(attr.getKey(), " LIKE ", likeExpr);
 					}
 					else
 					{
-						qo.AddWhere(attr.getKey(), " LIKE ", " '%'||" + SystemConfig.getAppCenterDBVarStr() + "SKey||'%'");
+						qo.AddWhere(attr.getKey(), " LIKE ", new StringBuilder(" '%'||").append(SystemConfig.getAppCenterDBVarStr()).append("SKey||'%'").toString());
 					}
 					continue;
 				}
@@ -2243,11 +2255,14 @@ public class WF_RptDfine extends bp.difference.handler.DirectoryPageBase
 					qo.addLeftBracket();
 					if (SystemConfig.getAppCenterDBVarStr().equals("@") || SystemConfig.getAppCenterDBType( ) == DBType.MySQL || SystemConfig.getAppCenterDBType( ) == DBType.MSSQL)
 					{
-						qo.AddWhere(field, " LIKE ", SystemConfig.getAppCenterDBType( ) == DBType.MySQL ? (" CONCAT('%'," + SystemConfig.getAppCenterDBVarStr() + field + ",'%')") : (" '%'+" + SystemConfig.getAppCenterDBVarStr() + field + "+'%'"));
+						String likeExpr = SystemConfig.getAppCenterDBType( ) == DBType.MySQL 
+							? new StringBuilder(" CONCAT('%',").append(SystemConfig.getAppCenterDBVarStr()).append(field).append(",'%')").toString()
+							: new StringBuilder(" '%'+").append(SystemConfig.getAppCenterDBVarStr()).append(field).append("+'%'").toString();
+						qo.AddWhere(field, " LIKE ", likeExpr);
 					}
 					else
 					{
-						qo.AddWhere(field, " LIKE ", " '%'||" + SystemConfig.getAppCenterDBVarStr() + field + "||'%'");
+						qo.AddWhere(field, " LIKE ", new StringBuilder(" '%'||").append(SystemConfig.getAppCenterDBVarStr()).append(field).append("||'%'").toString());
 					}
 					qo.getMyParas().Add(field, fieldValue, false);
 					continue;

@@ -407,7 +407,7 @@ public class SystemConfig {
             } else {
                 if (isJarRun() == true)
                 {
-                    return "resources/";
+                    return "META-INF/resources/";
                 }
 
 
@@ -904,6 +904,9 @@ public class SystemConfig {
 
     public static boolean getMessageIsEnableEmail() {
         return GetValByKeyBoolen("MessageIsEnableEmail", false);
+    }
+    public static boolean getMessageIsEnableSMS() {
+        return GetValByKeyBoolen("MessageIsEnableSMS", false);
     }
 
     public static boolean getMessageIsEnableMobile() {

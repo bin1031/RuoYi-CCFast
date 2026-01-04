@@ -458,7 +458,14 @@ public class WorkUnSend
 			//2. 检查是否原路返回? 如果有，撤销后改变为 退回状态. for:北科大.
 			/* 检查该退回是否是原路返回 ? */
 			Paras ps = new Paras();
-			ps.SQL = "SELECT NDFrom,EmpFrom,EmpFromT,ActionType FROM "+ table + " WHERE ActionType IN(2,201) AND WorkID=" + dbStr + "WorkID  AND NDTo=" +  nodeID + "   ORDER BY RDT DESC";
+			ps.SQL = new StringBuilder("SELECT NDFrom,EmpFrom,EmpFromT,ActionType FROM ")
+				.append(table)
+				.append(" WHERE ActionType IN(2,201) AND WorkID=")
+				.append(dbStr)
+				.append("WorkID  AND NDTo=")
+				.append(nodeID)
+				.append("   ORDER BY RDT DESC")
+				.toString();
 			ps.Add(TrackAttr.WorkID, this.WorkID);
 			DataTable mydt = DBAccess.RunSQLReturnTable(ps);
 			if (mydt.Rows.size() != 0) {
@@ -1379,13 +1386,23 @@ public class WorkUnSend
 		{
 			// 删除其子线程流程.
 			ps.clear();
-			ps.SQL = "DELETE FROM WF_GenerWorkFlow WHERE FID=" + dbStr + "FID ";
+			ps.SQL = new StringBuilder("DELETE FROM WF_GenerWorkFlow WHERE FID=")
+				.append(dbStr)
+				.append("FID ")
+				.toString();
 			ps.Add("FID", this.WorkID);
 			DBAccess.RunSQL(ps);
 
 			/*如果撤销到了开始的节点，就删除出开始节点以外的数据，不要删除节点表单数据，这样会导致流程轨迹打不开.*/
 			ps.clear();
-			ps.SQL = "DELETE FROM WF_GenerWorkerlist WHERE FK_Node!=" + dbStr + "FK_Node AND (WorkID=" + dbStr + "WorkID1 OR FID=" + dbStr + "WorkID2)";
+			ps.SQL = new StringBuilder("DELETE FROM WF_GenerWorkerlist WHERE FK_Node!=")
+				.append(dbStr)
+				.append("FK_Node AND (WorkID=")
+				.append(dbStr)
+				.append("WorkID1 OR FID=")
+				.append(dbStr)
+				.append("WorkID2)")
+				.toString();
 			ps.Add(GenerWorkerListAttr.FK_Node, unSendNode.getNodeID());
 			ps.Add("WorkID1", this.WorkID);
 			ps.Add("WorkID2", this.WorkID);
@@ -1395,7 +1412,16 @@ public class WorkUnSend
 
 		/*找到撤销到的节点，把从这个时间点以来的数据都要删除掉.*/
 		ps.clear();
-		ps.SQL = "SELECT RDT,ActionType,NDFrom FROM ND" + Integer.parseInt(gwf.getFlowNo()) + "Track WHERE  NDFrom=" + dbStr + "NDFrom AND WorkID=" + dbStr + "WorkID AND ActionType=" + ActionType.Forward.getValue() + " ORDER BY RDT desc ";
+		ps.SQL = new StringBuilder("SELECT RDT,ActionType,NDFrom FROM ND")
+			.append(Integer.parseInt(gwf.getFlowNo()))
+			.append("Track WHERE  NDFrom=")
+			.append(dbStr)
+			.append("NDFrom AND WorkID=")
+			.append(dbStr)
+			.append("WorkID AND ActionType=")
+			.append(ActionType.Forward.getValue())
+			.append(" ORDER BY RDT desc ")
+			.toString();
 		ps.Add("NDFrom", unSendNode.getNodeID());
 		ps.Add("WorkID", this.WorkID);
 		DataTable dt = DBAccess.RunSQLReturnTable(ps);

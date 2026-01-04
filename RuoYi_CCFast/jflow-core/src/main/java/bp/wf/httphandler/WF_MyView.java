@@ -143,7 +143,10 @@ public class WF_MyView extends bp.difference.handler.DirectoryPageBase
 			if (this.getWorkID() != 0)
 			{
 				Paras ps = new Paras();
-				ps.SQL = "SELECT FK_Node FROM WF_GenerWorkFlow WHERE WorkID=" + SystemConfig.getAppCenterDBVarStr() + "WorkID";
+				ps.SQL = new StringBuilder("SELECT FK_Node FROM WF_GenerWorkFlow WHERE WorkID=")
+					.append(SystemConfig.getAppCenterDBVarStr())
+					.append("WorkID")
+					.toString();
 				ps.Add("WorkID", this.getWorkID());
 				_FK_Node = DBAccess.RunSQLReturnValInt(ps, 0);
 			}
@@ -318,10 +321,108 @@ public class WF_MyView extends bp.difference.handler.DirectoryPageBase
 
 
 					/*撤销发送*/
-					sql = "SELECT WorkID,FK_Emp,FK_Node,WhoExeIt From WF_GenerWorkerlist WHERE FK_Emp='" + WebUser.getNo() + "' AND ((IsPass=0 AND WhoExeIt=1) OR IsPass=1) AND IsEnable=1 AND WorkID=" + this.getWorkID();
-					DataTable dtt = DBAccess.RunSQLReturnTable(sql);
-
-					if (btnLab.getCancelRole() != 1 && (dtt.Rows.size() > 0 || powers.contains("FlowDataUnSend") == true)) {
+					// 按照当前流程停留节点的撤销规则来判断是否显示撤销按钮
+					Node currStayNode = nd; // 当前流程停留的节点
+					CancelRole cancelRole = currStayNode.getHisCancelRole();
+					
+					boolean canShowUnSendBtn = false;
+					
+					// 如果节点不允许撤销，直接不显示
+					if (cancelRole == CancelRole.None) {
+						canShowUnSendBtn = false;
+					}
+					// 如果是开始节点，不应该显示撤销按钮
+					else if (currStayNode.getItIsStartNode()) {
+						canShowUnSendBtn = false;
+					}
+					// 仅上一步可以撤销
+					else if (cancelRole == CancelRole.OnlyNextStep) {
+						// 从轨迹表查询上一步节点（NDFrom）
+						String trackTable = "ND" + Integer.parseInt(gwf.getFlowNo()) + "Track";
+						sql = "SELECT NDFrom FROM " + trackTable + " WHERE WorkID=" + this.getWorkID() 
+							+ " AND NDTo=" + gwf.getNodeID() 
+							+ " AND (ActionType=1 OR ActionType=" + ActionType.Skip.getValue() 
+							+ " OR ActionType=" + ActionType.ForwardFL.getValue() 
+							+ " OR ActionType=" + ActionType.ForwardHL.getValue() 
+							+ " OR ActionType=" + ActionType.ForwardAskfor.getValue() + ")"
+							+ " ORDER BY RDT DESC";
+						int prevNodeID = DBAccess.RunSQLReturnValInt(sql, 0);
+						
+						if (prevNodeID > 0) {
+							// 检查当前用户是否在上一步节点处理过
+							sql = "SELECT COUNT(*) FROM WF_GenerWorkerlist WHERE FK_Emp='" + WebUser.getNo() 
+								+ "' AND FK_Node=" + prevNodeID 
+								+ " AND WorkID=" + this.getWorkID() 
+								+ " AND IsPass=1 AND IsEnable=1";
+							int count = DBAccess.RunSQLReturnValInt(sql, 0);
+							if (count > 0 || powers.contains("FlowDataUnSend") == true) {
+								canShowUnSendBtn = true;
+							}
+						}
+					}
+					// 上一步与开始节点可以撤销
+					else if (cancelRole == CancelRole.NextStepAndStartNode) {
+						// 查询上一步节点
+						String trackTable = "ND" + Integer.parseInt(gwf.getFlowNo()) + "Track";
+						sql = "SELECT NDFrom FROM " + trackTable + " WHERE WorkID=" + this.getWorkID() 
+							+ " AND NDTo=" + gwf.getNodeID() 
+							+ " AND (ActionType=1 OR ActionType=" + ActionType.Skip.getValue() 
+							+ " OR ActionType=" + ActionType.ForwardFL.getValue() 
+							+ " OR ActionType=" + ActionType.ForwardHL.getValue() 
+							+ " OR ActionType=" + ActionType.ForwardAskfor.getValue() + ")"
+							+ " ORDER BY RDT DESC";
+						int prevNodeID = DBAccess.RunSQLReturnValInt(sql, 0);
+						
+						// 检查用户是否在上一步节点处理过，或者是流程发起人（开始节点）
+						boolean hasPrevNodePermission = false;
+						if (prevNodeID > 0) {
+							sql = "SELECT COUNT(*) FROM WF_GenerWorkerlist WHERE FK_Emp='" + WebUser.getNo() 
+								+ "' AND FK_Node=" + prevNodeID 
+								+ " AND WorkID=" + this.getWorkID() 
+								+ " AND IsPass=1 AND IsEnable=1";
+							hasPrevNodePermission = DBAccess.RunSQLReturnValInt(sql, 0) > 0;
+						}
+						
+						// 检查是否是流程发起人
+						boolean isStarter = gwf.getStarter().equals(WebUser.getNo());
+						
+						if (hasPrevNodePermission || isStarter || powers.contains("FlowDataUnSend") == true) {
+							canShowUnSendBtn = true;
+						}
+					}
+					// 指定的节点可以撤销
+					else if (cancelRole == CancelRole.SpecNodes) {
+						// 查询用户处理过的节点
+						sql = "SELECT FK_Node FROM WF_GenerWorkerlist WHERE FK_Emp='" + WebUser.getNo() 
+							+ "' AND IsPass=1 AND IsEnable=1 AND WorkID=" + this.getWorkID() 
+							+ " ORDER BY CDT DESC";
+						int userProcessedNodeID = DBAccess.RunSQLReturnValInt(sql, 0);
+						
+						if (userProcessedNodeID > 0) {
+							// 检查该节点是否在指定的可撤销节点列表中
+							NodeCancels ncs = new NodeCancels();
+							ncs.Retrieve(NodeCancelAttr.FK_Node, gwf.getNodeID(), null);
+							String cancelNodes = currStayNode.GetParaString("CancelNodes");
+							
+							boolean isInSpecNodes = false;
+							if (ncs.size() > 0) {
+								isInSpecNodes = ncs.contains(NodeCancelAttr.CancelTo, userProcessedNodeID);
+							}
+							if (!isInSpecNodes && !DataType.IsNullOrEmpty(cancelNodes)) {
+								isInSpecNodes = (cancelNodes + ",").contains(userProcessedNodeID + ",");
+							}
+							
+							if (isInSpecNodes || powers.contains("FlowDataUnSend") == true) {
+								canShowUnSendBtn = true;
+							}
+						}
+					}
+					
+					// 如果满足条件，添加撤销按钮
+					if (canShowUnSendBtn) {
+						sql = "SELECT WorkID,FK_Emp,FK_Node,WhoExeIt From WF_GenerWorkerlist WHERE FK_Emp='" + WebUser.getNo() + "' AND ((IsPass=0 AND WhoExeIt=1) OR IsPass=1) AND IsEnable=1 AND WorkID=" + this.getWorkID();
+						DataTable dtt = DBAccess.RunSQLReturnTable(sql);
+						
 						dr = dt.NewRow();
 						dr.setValue("No", "UnSend");
 						dr.setValue("Name", "撤销发送");
@@ -771,7 +872,12 @@ public class WF_MyView extends bp.difference.handler.DirectoryPageBase
 		//权限中心.
 		PowerCenters pcs = new PowerCenters();
 		pcs.Retrieve("CtrlObj", "MyView", "CtrlPKVal", gwf.getFlowNo());
-
+		if (pcs.size() == 0)
+		{
+			String mainFlowNo = this.GetRequestVal("MainFlowNo");
+			if(DataType.IsNullOrEmpty(mainFlowNo)==false && mainFlowNo.equals(gwf.getFlowNo()) == false)
+				pcs.Retrieve("CtrlObj", "MyView", "CtrlPKVal", mainFlowNo);
+		}
 		if(pcs.size() == 0)
 			return false;
 		//求出来当前登录人员的身份信息.

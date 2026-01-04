@@ -119,6 +119,10 @@ public class SearchNormal implements Serializable {
                 return _DefaultVal.replace("@WebUser.FK_DeptName", WebUser.getDeptName());
             }
 
+            if (_DefaultVal.contains("@WebUser.DeptName")) {
+                return _DefaultVal.replace("@WebUser.DeptName", WebUser.getDeptName());
+            }
+
             if (_DefaultVal.contains("@WebUser.OrgNo")) {
                 return _DefaultVal.replace("@WebUser.OrgNo", WebUser.getOrgNo());
             }

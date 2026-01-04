@@ -273,9 +273,13 @@ public class CheckDBRoleUtil {
         try {
             // 使用参数化查询避免SQL注入
             Paras ps = new Paras();
-            ps.SQL = "SELECT FK_Dept FROM Port_DeptEmp WHERE FK_Emp="+CACHED_DB_VAR_STR+"FK_Emp " +
-                    "UNION " +
-                    "SELECT FK_Dept FROM Port_DeptEmpStation WHERE FK_Emp="+CACHED_DB_VAR_STR+"FK_Emp";
+            StringBuilder sqlBuilder = new StringBuilder();
+            sqlBuilder.append("SELECT FK_Dept FROM Port_DeptEmp WHERE FK_Emp=")
+                    .append(CACHED_DB_VAR_STR)
+                    .append("FK_Emp UNION SELECT FK_Dept FROM Port_DeptEmpStation WHERE FK_Emp=")
+                    .append(CACHED_DB_VAR_STR)
+                    .append("FK_Emp");
+            ps.SQL = sqlBuilder.toString();
             ps.Add("FK_Emp", WebUser.getNo());
 
             DataTable mydt = DBAccess.RunSQLReturnTable(ps);
@@ -302,6 +306,11 @@ public class CheckDBRoleUtil {
         try {
             // 使用参数化查询避免SQL注入
             Paras ps = new Paras();
+            StringBuilder sqlBuilder = new StringBuilder();
+            sqlBuilder.append("SELECT FK_Station FROM Port_DeptEmpStation WHERE FK_Emp=")
+                    .append(CACHED_DB_VAR_STR)
+                    .append("FK_Emp");
+            ps.SQL = sqlBuilder.toString();
             ps.SQL = "SELECT FK_Station FROM Port_DeptEmpStation WHERE FK_Emp="+CACHED_DB_VAR_STR+"FK_Emp";
             ps.Add("FK_Emp", WebUser.getNo());
             DataTable mydt = DBAccess.RunSQLReturnTable(ps);

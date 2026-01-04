@@ -438,8 +438,8 @@ public class WF_Admin_CCBPMDesigner2018 extends bp.difference.handler.DirectoryP
 			int num = labNotes.Retrieve(LabNoteAttr.FK_Flow, this.getFlowNo(), null);
 
 			String Name = this.GetValFromFrmByKey("LabName");
-			int x = Integer.parseInt(this.GetValFromFrmByKey("X"));
-			int y = Integer.parseInt(this.GetValFromFrmByKey("Y"));
+			String x = this.GetValFromFrmByKey("X");
+			String y = this.GetValFromFrmByKey("Y");
 
 			lb.setMyPK(this.getFlowNo() + "_" + x + "_" + y + "_" + (num + 1));
 			lb.setName(Name);

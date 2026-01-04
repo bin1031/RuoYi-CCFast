@@ -439,7 +439,10 @@ public class WF_Portal extends bp.difference.handler.DirectoryPageBase
 			{
 				/*如果包含昵称列,就检查昵称是否存在.*/
 				Paras ps = new Paras();
-				ps.SQL = "SELECT No FROM Port_Emp WHERE NikeName=" + SystemConfig.getAppCenterDBVarStr() + "NikeName";
+				ps.SQL = new StringBuilder("SELECT No FROM Port_Emp WHERE NikeName=")
+					.append(SystemConfig.getAppCenterDBVarStr())
+					.append("NikeName")
+					.toString();
 				ps.Add("NikeName", userNo, false);
 				String no = DBAccess.RunSQLReturnStringIsNull(ps, null);
 				if (DataType.IsNullOrEmpty(no) == false)
@@ -455,7 +458,10 @@ public class WF_Portal extends bp.difference.handler.DirectoryPageBase
 			{
 				/*如果包含Name列,就检查Name是否存在.*/
 				Paras ps = new Paras();
-				ps.SQL = "SELECT No FROM Port_Emp WHERE Tel=" + SystemConfig.getAppCenterDBVarStr() + "Tel";
+				ps.SQL = new StringBuilder("SELECT No FROM Port_Emp WHERE Tel=")
+					.append(SystemConfig.getAppCenterDBVarStr())
+					.append("Tel")
+					.toString();
 				ps.Add("Tel", userNo, false);
 				String no = DBAccess.RunSQLReturnStringIsNull(ps, null);
 				if (DataType.IsNullOrEmpty(no) == false)
@@ -471,7 +477,10 @@ public class WF_Portal extends bp.difference.handler.DirectoryPageBase
 			{
 				/*如果包含Name列,就检查Name是否存在.*/
 				Paras ps = new Paras();
-				ps.SQL = "SELECT No FROM Port_Emp WHERE Email=" + SystemConfig.getAppCenterDBVarStr() + "Email";
+				ps.SQL = new StringBuilder("SELECT No FROM Port_Emp WHERE Email=")
+					.append(SystemConfig.getAppCenterDBVarStr())
+					.append("Email")
+					.toString();
 				ps.Add("Email", userNo, false);
 				String no = DBAccess.RunSQLReturnStringIsNull(ps, null);
 				if (DataType.IsNullOrEmpty(no) == false)
@@ -1169,8 +1178,20 @@ public class WF_Portal extends bp.difference.handler.DirectoryPageBase
 	*/
 	public final String Message_Init() throws Exception {
 		//获得消息.
-		String sql = "SELECT a.MyPK, a.EmailTitle,a.EmailDoc,a.EmailSta, a.RDT,a.Sender,B.Name as SenderName, a.AtPara,a.MsgType,a.IsRead,b.Name,a.WorkID,c.FlowName FROM Sys_SMS a, port_emp b,WF_GenerWorkFlow c WHERE SendTo='" + WebUser.getNo()  + "' and a.WorkID = c.WorkID and a.sender = b.No ORDER BY IsRead ";
-		DataTable infos = DBAccess.RunSQLReturnTable(sql);
+        String msgType = this.GetRequestVal("MsgType");  //@hongyan. 下面的sql
+        Paras ps = new Paras();
+        String dbstr = SystemConfig.getAppCenterDBVarStr();
+
+        if (DataType.IsNullOrEmpty(msgType) == true || msgType.equals("Info") == true) {
+            ps.SQL = "SELECT a.MyPK, a.EmailTitle,a.EmailDoc,a.EmailSta, a.RDT,a.Sender,B.Name as SenderName, a.AtPara,a.MsgType,a.IsRead,b.Name,a.WorkID,A.SendTo FROM Sys_SMS a, Port_Emp b WHERE a.SendTo=" + dbstr + "SendTo and a.Sender = b.No ORDER BY IsRead ";
+        } else {
+            ps.SQL = "SELECT a.MyPK, a.EmailTitle,a.EmailDoc,a.EmailSta, a.RDT,a.Sender,B.Name as SenderName, a.AtPara,a.MsgType,a.IsRead,b.Name,a.WorkID,A.SendTo FROM Sys_SMS a, Port_Emp b WHERE a.SendTo=" + dbstr + "SendTo AND A.MsgType=" + dbstr + "MsgType  AND a.Sender = b.No ORDER BY IsRead ";
+            ps.Add("MsgType", msgType);
+        }
+
+        ps.Add("SendTo", WebUser.getNo());
+
+        DataTable infos = DBAccess.RunSQLReturnTable(ps);
 		infos.TableName = "Messages";
 		if (SystemConfig.getAppCenterDBFieldCaseModel() == FieldCaseModel.Lowercase) {
 			infos.Columns.get("mypk").ColumnName = "MyPK";
@@ -1185,7 +1206,7 @@ public class WF_Portal extends bp.difference.handler.DirectoryPageBase
 			infos.Columns.get("isread").ColumnName = "IsRead";
 			infos.Columns.get("name").ColumnName = "Name";
 			infos.Columns.get("workid").ColumnName = "WorkID";
-			infos.Columns.get("flowname").ColumnName = "FlowName";
+			infos.Columns.get("sendto").ColumnName = "SendTo";
 		}
 		// 更新
 		if (SystemConfig.getAppCenterDBFieldCaseModel()  == FieldCaseModel.UpperCase)
@@ -1202,7 +1223,7 @@ public class WF_Portal extends bp.difference.handler.DirectoryPageBase
 			infos.Columns.get("ISREAD").ColumnName = "IsRead";
 			infos.Columns.get("NAME").ColumnName = "Name";
 			infos.Columns.get("WORKID").ColumnName = "WorkID";
-			infos.Columns.get("FLOWNAME").ColumnName = "FlowName";
+			infos.Columns.get("SENDTO").ColumnName = "SendTo";
 		}
 		//返回信息.
 		return Json.ToJson(infos);

@@ -81,6 +81,9 @@ public class SyncData extends EntityMyPK
 	public final String getSyncType()  {
 		return this.GetValStringByKey(SyncDataAttr.SyncType);
 	}
+	public final String getOperaType()  {
+		return this.GetValStringByKey(SyncDataAttr.OperaType);
+	}
 	public final void setSyncType(String value){
 		this.SetValByKey(SyncDataAttr.SyncType, value);
 	}
@@ -92,7 +95,18 @@ public class SyncData extends EntityMyPK
 		this.SetValByKey(SyncDataAttr.FrmID, value);
 	}
 
-
+	/**
+	 同步方式
+	 */
+	public final DataDTSWay getPDTSWay() {
+		return DataDTSWay.forValue(this.GetValIntByKey(SyncDataAttr.PDTSWay));
+	}
+	/**
+	 要同步的节点s
+	 */
+	public final String getDTSSpecNodes() {
+		return this.GetValStringByKey(SyncDataAttr.DTSSpecNodes);
+	}
 		///#endregion
 
 
@@ -118,6 +132,9 @@ public class SyncData extends EntityMyPK
 		map.AddTBString(SyncDataAttr.FlowNo, null, "流程编号", false, false, 0, 10, 50, true);
 		String val = "@DBSrc=按数据源同步@API=按API同步";
 		map.AddDDLStringEnum(SyncDataAttr.SyncType, "DBSrc", "同步类型", val, true, "", false);
+		map.AddDDLSysEnum(SyncDataAttr.OperaType, 0, "操作类型", true, true, SyncDataAttr.OperaType, "@0=新增@1=修改@2=删除");
+		map.AddTBInt("Idx", 0, "执行顺序", true, false);
+
 		map.AddTBStringDoc(SyncDataAttr.Note, null, "备注/说明", true, true, true, 10);
 
 		map.AddTBString(SyncDataAttr.APIUrl, null, "API链接URL", false, false, 0, 300, 50, true);
@@ -132,6 +149,11 @@ public class SyncData extends EntityMyPK
 
 		map.AddTBString(SyncDataAttr.FrmID, null, "源表单ID", true, true, 0, 300, 50);
 		map.AddTBString(SyncDataAttr.FrmName, null, "名称", true, true, 0, 300, 50);
+
+		map.AddTBStringDoc("WhereSql", null, "where条件", true, false, true);
+		//DTSWay同步数据
+		map.AddDDLSysEnum("PDTSWay", 0, "同步规则", true, false, "PDTSWay", "@0=不同步@1=任何节点发送后都执行同步@2=流程结束时@3=指定的节点发送后");
+		map.AddTBString("DTSSpecNodes", null, "指定节点", true, true, 0, 150, 10, true);
 
 		//map.AddTBString(SyncDataAttr.SQLTables, null, "查询表的集合SQL", false, false, 0, 100, 50);
 		//map.AddTBString(SyncDataAttr.SQLFields, null, "查询表字段的SQL", false, false, 0, 100, 50);

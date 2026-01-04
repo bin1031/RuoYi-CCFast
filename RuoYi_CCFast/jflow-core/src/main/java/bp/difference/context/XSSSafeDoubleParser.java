@@ -14,7 +14,7 @@ public class XSSSafeDoubleParser {
      * 安全解析Double值，防止XSS攻击
      */
     public static double parse(String input) {
-        return parse(input, null);
+        return parse(input, 0.0);
     }
 
     /**

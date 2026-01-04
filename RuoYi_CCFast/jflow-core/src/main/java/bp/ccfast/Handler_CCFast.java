@@ -112,6 +112,7 @@ public class Handler_CCFast extends DirectoryPageBase {
         String dbModel = this.GetRequestVal("DBModel");
         String pkVal = this.GetRequestVal("PKVal");
         String doc = this.GetRequestVal("Doc");
+        String projectID = this.GetRequestVal("ProjectID");
 
         String doWay = this.GetRequestVal("DoWay");
         if (DataType.IsNullOrEmpty(doWay))
@@ -126,7 +127,7 @@ public class Handler_CCFast extends DirectoryPageBase {
         }
         String objModel = this.GetRequestVal("ObjModel");
 
-        GenerDBSrc en = GloGenerDBSrc.GenerDBSrc_InitData(markID, dbModel, pkVal);
+        GenerDBSrc en = GloGenerDBSrc.GenerDBSrc_InitData(markID, dbModel, pkVal, projectID);
 
         //属于单个属性的,都可以放入Doc 字段里.
         if (doWay.equals("SelfSQL") || doWay.equals("SFProc") || doWay.equals("BuessUnit") || doWay.equals("EventBase") || doWay.equals("StaticData") || doWay.equals("SearchDBSrc"))

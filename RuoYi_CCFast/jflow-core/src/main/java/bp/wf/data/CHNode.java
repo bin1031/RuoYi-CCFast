@@ -26,10 +26,10 @@ public class CHNode extends EntityMyPK
 	 节点ID
 	 */
 	public final int getNodeID() {
-		return this.GetValIntByKey(CHAttr.FK_Node);
+		return this.GetValIntByKey(CHNodeAttr.FK_Node);
 	}
 	public final void setNodeID(int value)  {
-		this.SetValByKey(CHAttr.FK_Node, value);
+		this.SetValByKey(CHNodeAttr.FK_Node, value);
 	}
 	/**
 	 节点名称

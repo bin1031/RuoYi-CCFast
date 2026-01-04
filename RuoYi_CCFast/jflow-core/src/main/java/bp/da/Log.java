@@ -5,8 +5,6 @@ import bp.difference.SystemConfig;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.slf4j.spi.LocationAwareLogger;
-import sun.misc.JavaLangAccess;
-import sun.misc.SharedSecrets;
 
 import java.io.PrintWriter;
 import java.io.StringWriter;
@@ -29,10 +27,21 @@ public class Log {
 	 */
 	private static LocationAwareLogger getLocationAwareLogger(final int stackDepth) {
 		/**通过堆栈信息获取调用当前方法的类名和方法名*/
-		JavaLangAccess access = SharedSecrets.getJavaLangAccess();
-		Throwable throwable = new Throwable();
-		StackTraceElement frame = access.getStackTraceElement(throwable, stackDepth);
-		return (LocationAwareLogger) LoggerFactory.getLogger(frame.getClassName());
+		// 使用标准API替代JDK内部API，兼容Java 9+
+		// Thread.currentThread().getStackTrace() 的索引：
+		// 0: Thread.getStackTrace()
+		// 1: getLocationAwareLogger()
+		// 2: 调用getLocationAwareLogger的方法（如DefaultLogWriteLine）
+		// 3: 真正的调用者
+		// 原代码中stackDepth=2对应真正的调用者，所以需要+2
+		StackTraceElement[] stackTrace = Thread.currentThread().getStackTrace();
+		int actualIndex = stackDepth + 2;
+		if (actualIndex < stackTrace.length) {
+			StackTraceElement frame = stackTrace[actualIndex];
+			return (LocationAwareLogger) LoggerFactory.getLogger(frame.getClassName());
+		}
+		// 如果无法获取堆栈信息，返回默认logger
+		return (LocationAwareLogger) logger;
 	}
 
 

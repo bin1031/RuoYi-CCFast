@@ -134,7 +134,7 @@ public class TSEntityNoName extends EntityNoName
 			}
 			//MD5加密类型
 			if (type != null && type.equals("1")) {
-				pass = bp.tools.MD5Utill.MD5Encode(pass, "UTF8");
+				pass = bp.tools.MD5Utill.HmacMd5Encode(pass);
 			}
 
 			em.setPass(pass); //设置密码.

@@ -2091,7 +2091,10 @@ aaa	 @return
 	private void buildDBRoleSearch(QueryObject qo,Map map) throws Exception {
 		///#region 处理数据权限.
 		Paras paras = new Paras();
-		paras.SQL = "SELECT MarkID,Docs FROM Frm_DBRole WHERE FrmID=" + SystemConfig.getAppCenterDBVarStr() + "FrmID AND DBRole='DBList' AND IsEnable=1 ";
+		paras.SQL = new StringBuilder("SELECT MarkID,Docs FROM Frm_DBRole WHERE FrmID=")
+			.append(SystemConfig.getAppCenterDBVarStr())
+			.append("FrmID AND DBRole='DBList' AND IsEnable=1 ")
+			.toString();
 		paras.Add("FrmID", this.getEnsName());
 		DataTable dtDBRole = DBAccess.RunSQLReturnTable(paras);
 		CheckDBRoleUtil.SearchByDBRole(qo,null,dtDBRole,"Entity",map);
@@ -2639,73 +2642,6 @@ aaa	 @return
 		return qo.DoQueryToTable();
 	}
 
-	public final String Search_GenerPageIdx() throws Exception {
-
-		UserRegedit ur = new UserRegedit();
-		ur.setMyPK(WebUser.getNo() + "_" + this.getEnsName() + "_SearchAttrs");
-		ur.RetrieveFromDBSources();
-
-		String url = "?EnsName=" + this.getEnsName();
-		int pageSpan = 10;
-		int recNum = ur.GetParaInt("RecCount", 0); //获得查询数量.
-		int pageSize = 12;
-		if (recNum <= pageSize)
-		{
-			return "1";
-		}
-
-		String html = "";
-		html += "<ul class='pagination'>";
-
-		String appPath = ""; // this.Request.ApplicationPath;
-		int myidx = 0;
-		if (getPageIdx() <= 1)
-		{
-			html += "<li><img style='vertical-align:middle' src='" + Glo.getCCFlowAppPath() + "WF/Img/Arr/LeftEnd.png' border=0/><img style='vertical-align:middle' src='" + Glo.getCCFlowAppPath() + "WF/Img/Arr/Left.png' border=0/></li>";
-		}
-		else
-		{
-			myidx = getPageIdx() - 1;
-			//this.Add("<a href='" + url + "&PageIdx=1' >《-</a> <a href='" + url + "&PageIdx=" + myidx + "'>《-</a>");
-			html += "<li><a href='" + url + "&PageIdx=1' ><img style='vertical-align:middle' src='" + Glo.getCCFlowAppPath() + "WF/Img/Arr/LeftEnd.png' border=0/></a><a href='" + url + "&PageIdx=" + myidx + "'><img style='vertical-align:middle' src='" + Glo.getCCFlowAppPath() + "WF/Img/Arr/Left.png' border=0/></a></li>";
-		}
-
-
-		//分页采用java默认方式分页，采用bigdecimal分页报错
-		int pageNum = (recNum + pageSize - 1) / pageSize;// 页面个数。
-
-		int from = getPageIdx() < 1 ? 0 : (getPageIdx() - 1) * pageSize + 1;// 从
-
-		int to = getPageIdx() < 1 ? pageSize : getPageIdx() * pageSize;// 到
-
-		for (int i = 1; i <= pageNum; i++)
-		{
-			if (i >= from && i <= to)
-			{
-				if (getPageIdx() == i)
-				{
-					html += "<li class='active' ><a href='#'><b>" + i + "</b></a></li>";
-				}
-				else
-				{
-					html += "<li><a href='" + url + "&PageIdx=" + i + "'>" + i + "</a></li>";
-				}
-			}
-		}
-
-		if (getPageIdx() != pageNum)
-		{
-			myidx = getPageIdx() + 1;
-			html += "<li><a href='" + url + "&PageIdx=" + myidx + "'><img style='vertical-align:middle' src='" + Glo.getCCFlowAppPath() + "WF/Img/Arr/Right.png' border=0/></a>&nbsp;<a href='" + url + "&PageIdx=" + pageNum + "'><img style='vertical-align:middle' src='" + Glo.getCCFlowAppPath() + "WF/Img/Arr/RightEnd.png' border=0/></a> &nbsp;&nbsp;页数:" + getPageIdx() + "/" + pageNum + "&nbsp;&nbsp;总数:" + recNum + "</li>";
-		}
-		else
-		{
-			html += "<li><img style='vertical-align:middle' src='" + Glo.getCCFlowAppPath() + "WF/Img/Arr/Right.png' border=0/></li>";
-			html += "<li><img style='vertical-align:middle' src='" + Glo.getCCFlowAppPath() + "WF/Img/Arr/RightEnd.png' border=0/>&nbsp;&nbsp;页数:" + getPageIdx() + "/" + pageNum + "&nbsp;&nbsp;总数:" + recNum + "</li>";
-		}
-		html += "</ul>";
-		return html;
-	}
 	/**
 	 执行导出
 
@@ -3012,7 +2948,7 @@ aaa	 @return
 				{
 					mydrMain.setValue(item.getKeyOfEn(), WebUser.getNo());
 				}
-				else if (v.equals("@WebUser.getName()"))
+				else if (v.equals("@WebUser.Name"))
 				{
 					mydrMain.setValue(item.getKeyOfEn(), WebUser.getName());
 				}
@@ -3020,7 +2956,7 @@ aaa	 @return
 				{
 					mydrMain.setValue(item.getKeyOfEn(), WebUser.getDeptNo());
 				}
-				else if (v.equals("@WebUser.FK_DeptName"))
+				else if (v.equals("@WebUser.FK_DeptName") || v.equals("@WebUser.DeptName"))
 				{
 					mydrMain.setValue(item.getKeyOfEn(), WebUser.getDeptName());
 				}
@@ -4502,6 +4438,7 @@ aaa	 @return
 		ht.put("CustomerNo", SystemConfig.getCustomerNo());
 		ht.put("CustomerName", SystemConfig.getCustomerName());
 		ht.put("IsAdmin", WebUser.getIsAdmin() ? 1 : 0);
+		ht.put("IsAdmin2", WebUser.getIsAdmin2() ? 1 : 0);
 		ht.put("Token", WebUser.getToken());
 		ht.put("Tel", WebUser.getTel());
 		ht.put("OrgNo", WebUser.getOrgNo());
@@ -5540,6 +5477,26 @@ aaa	 @return
 		{
 			return "err@"+e.getMessage();
 		}
+	}
+	public String GetEns()
+	{
+		ConcurrentHashMap<String, Object> ht = ClassFactory.Htable_Ens;
+		if (ht == null || ht.size() == 0)
+		{
+			String cl = "bp.en.Entities";
+			ArrayList al = ClassFactory.GetObjects(cl);
+
+			ClassFactory.Htable_Ens.clear();
+			for (Object en : al) {
+				try {
+					ClassFactory.Htable_Ens.putIfAbsent(en.getClass().getName(), en);
+				} catch (java.lang.Exception e) {
+				}
+			}
+			ht = ClassFactory.Htable_Ens;
+		}
+		return bp.tools.Json.ToJson(ht);
+
 	}
 	///#region 前台SQL转移处理
 //	public final String RunSQL_Init() throws Exception {

@@ -132,7 +132,7 @@ public class Portal_SaaSOption extends bp.difference.handler.DirectoryPageBase
 			String pass = this.GetRequestVal("TB_PassWord2");
 			//MD5
 			if (SystemConfig.getIsPasswordEncryptionType().equals("1")){
-				pass = bp.tools.MD5Utill.MD5Encode(pass, "UTF8");
+				pass = bp.tools.MD5Utill.HmacMd5Encode(pass);
 			}if (SystemConfig.getIsPasswordEncryptionType().equals("2")){ //BCrypt加密类型
 		 	    pass =  BCryptUtils.hashpw(pass);
 		    }

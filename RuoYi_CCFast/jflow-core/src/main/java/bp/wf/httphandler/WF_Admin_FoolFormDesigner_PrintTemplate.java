@@ -78,18 +78,25 @@ public class WF_Admin_FoolFormDesigner_PrintTemplate extends bp.difference.handl
 	}
 	public final String PrintTemplate_Save() throws Exception {
 		FrmPrintTemplate bt = new FrmPrintTemplate();
+		bt.setMyPK(this.getMyPK());
+		bt.RetrieveFromDBSources();
 		HttpServletRequest request = getRequest();
 		// 上传附件
 		MultipartHttpServletRequest mrequest = CommonFileUtils.getMultipartHttpServletRequest(request);
 		MultipartFile item = mrequest.getFile("file");
 		String fileName = item.getOriginalFilename();
-		String filepath = SystemConfig.getPathOfTemp() + fileName;
+		String filepath =SystemConfig.getPathOfTemp() ;
+		if(bt.getTemplateFileModel() == TemplateFileModel.Label){
+			filepath = SystemConfig.GetValByKey("LabelPath",SystemConfig.getPathOfDataUser()+"/CyclostyleFile/");
+			filepath += fileName;
+			bt.setTempFilePath(filepath);
+		}else{
+			filepath += fileName;
+		}
 		filepath = filepath.replace("\\", "/");
 		File tempFile = new File(filepath);
 		MultipartFile multipartFile = mrequest.getFile("File");
 		CommonFileUtils.upload(request,"file",tempFile);
-		bt.setMyPK(this.getMyPK());
-		bt.RetrieveFromDBSources();
 		bt.SetPara("FileName",fileName.substring(0,fileName.lastIndexOf(".")));
 		bt.Update();
 		bt.SaveFileToDB("DBFile", filepath); //把文件保存到数据库里.

@@ -184,6 +184,17 @@ public class SFTable extends EntityNoName
 				}
 				dt = ens.RetrieveAllToTable();
 			}
+
+            if(SystemConfig.getAppCenterDBFieldCaseModel() != FieldCaseModel.None)
+            {
+                dt.Columns.get(0).ColumnName = "No";
+                dt.Columns.get(1).ColumnName = "Name";
+                if (dt.Columns.size()== 3)
+                {
+                    dt.Columns.get(2).ColumnName = "ParentNo";
+                }
+            }
+
 			return dt;
 		}
 		//#endregion 实体类查询
@@ -231,6 +242,10 @@ public class SFTable extends EntityNoName
 					if (pa[1].contains("@WebUser.FK_DeptName"))
 					{
 						pa[1] = pa[1].replace("@WebUser.FK_DeptName", WebUser.getDeptName());
+					}
+					if (pa[1].contains("@WebUser.DeptName"))
+					{
+						pa[1] = pa[1].replace("@WebUser.DeptName", WebUser.getDeptName());
 					}
 					if (pa[1].contains("@WebUser.FK_Dept"))
 					{

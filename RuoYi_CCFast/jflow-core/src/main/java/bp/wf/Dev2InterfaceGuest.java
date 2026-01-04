@@ -133,7 +133,16 @@ public class Dev2InterfaceGuest
 		if (DataType.IsNullOrEmpty(title) == false)
 		{
 			ps = new Paras();
-			ps.SQL = "UPDATE " + fl.getPTable() + " SET WFState=" + dbstr + "WFState,Title=" + dbstr + "Title WHERE OID=" + dbstr + "OID";
+			ps.SQL = new StringBuilder("UPDATE ")
+				.append(fl.getPTable())
+				.append(" SET WFState=")
+				.append(dbstr)
+				.append("WFState,Title=")
+				.append(dbstr)
+				.append("Title WHERE OID=")
+				.append(dbstr)
+				.append("OID")
+				.toString();
 			ps.Add(GERptAttr.WFState, WFState.Blank.getValue());
 			ps.Add(GERptAttr.Title, title, false);
 			ps.Add(GERptAttr.OID, wk.getOID());
@@ -142,7 +151,18 @@ public class Dev2InterfaceGuest
 		else
 		{
 			ps = new Paras();
-			ps.SQL = "UPDATE " + fl.getPTable() + " SET WFState=" + dbstr + "WFState,FK_Dept=" + dbstr + "FK_Dept,Title=" + dbstr + "Title WHERE OID=" + dbstr + "OID";
+			ps.SQL = new StringBuilder("UPDATE ")
+				.append(fl.getPTable())
+				.append(" SET WFState=")
+				.append(dbstr)
+				.append("WFState,FK_Dept=")
+				.append(dbstr)
+				.append("FK_Dept,Title=")
+				.append(dbstr)
+				.append("Title WHERE OID=")
+				.append(dbstr)
+				.append("OID")
+				.toString();
 			ps.Add(GERptAttr.WFState, WFState.Blank.getValue());
 			ps.Add(GERptAttr.FK_Dept, empStarter.getDeptNo(), false);
 			ps.Add(GERptAttr.Title, WorkFlowBuessRole.GenerTitle(fl, wk), false);
@@ -152,13 +172,23 @@ public class Dev2InterfaceGuest
 
 		// 删除有可能产生的垃圾数据,比如上一次没有发送成功，导致数据没有清除.
 		ps = new Paras();
-		ps.SQL = "DELETE FROM WF_GenerWorkFlow  WHERE WorkID=" + dbstr + "WorkID1 OR FID=" + dbstr + "WorkID2";
+		ps.SQL = new StringBuilder("DELETE FROM WF_GenerWorkFlow  WHERE WorkID=")
+			.append(dbstr)
+			.append("WorkID1 OR FID=")
+			.append(dbstr)
+			.append("WorkID2")
+			.toString();
 		ps.Add("WorkID1", wk.getOID());
 		ps.Add("WorkID2", wk.getOID());
 		DBAccess.RunSQL(ps);
 
 		ps = new Paras();
-		ps.SQL = "DELETE FROM WF_GenerWorkerlist  WHERE WorkID=" + dbstr + "WorkID1 OR FID=" + dbstr + "WorkID2";
+		ps.SQL = new StringBuilder("DELETE FROM WF_GenerWorkerlist  WHERE WorkID=")
+			.append(dbstr)
+			.append("WorkID1 OR FID=")
+			.append(dbstr)
+			.append("WorkID2")
+			.toString();
 		ps.Add("WorkID1", wk.getOID());
 		ps.Add("WorkID2", wk.getOID());
 		DBAccess.RunSQL(ps);
@@ -324,12 +354,20 @@ public class Dev2InterfaceGuest
 		/*不是授权状态*/
 		if (DataType.IsNullOrEmpty(fk_flow))
 		{
-			ps.SQL = "SELECT * FROM WF_EmpWorks WHERE GuestNo=" + dbstr + "GuestNo ORDER BY FK_Flow,ADT DESC ";
+			ps.SQL = new StringBuilder("SELECT * FROM WF_EmpWorks WHERE GuestNo=")
+				.append(dbstr)
+				.append("GuestNo ORDER BY FK_Flow,ADT DESC ")
+				.toString();
 			ps.Add("GuestNo", guestNo, false);
 		}
 		else
 		{
-			ps.SQL = "SELECT * FROM WF_EmpWorks WHERE GuestNo=" + dbstr + "GuestNo  AND FK_Flow=" + dbstr + "FK_Flow ORDER BY  ADT DESC ";
+			ps.SQL = new StringBuilder("SELECT * FROM WF_EmpWorks WHERE GuestNo=")
+				.append(dbstr)
+				.append("GuestNo  AND FK_Flow=")
+				.append(dbstr)
+				.append("FK_Flow ORDER BY  ADT DESC ")
+				.toString();
 			ps.Add("FK_Flow", fk_flow, false);
 			ps.Add("GuestNo", guestNo, false);
 		}
@@ -389,7 +427,14 @@ public class Dev2InterfaceGuest
 	public static void SetGuestInfo(String flowNo, long workID, String guestNo, String guestName) throws Exception {
 		String dbstr = bp.difference.SystemConfig.getAppCenterDBVarStr();
 		Paras ps = new Paras();
-		ps.SQL = "UPDATE WF_GenerWorkFlow SET GuestNo=" + dbstr + "GuestNo, GuestName=" + dbstr + "GuestName WHERE WorkID=" + dbstr + "WorkID";
+		ps.SQL = new StringBuilder("UPDATE WF_GenerWorkFlow SET GuestNo=")
+			.append(dbstr)
+			.append("GuestNo, GuestName=")
+			.append(dbstr)
+			.append("GuestName WHERE WorkID=")
+			.append(dbstr)
+			.append("WorkID")
+			.toString();
 		ps.Add("GuestNo", guestNo, false);
 		ps.Add("GuestName", guestName, false);
 		ps.Add("WorkID", workID);
@@ -397,7 +442,16 @@ public class Dev2InterfaceGuest
 
 		Flow fl = new Flow(flowNo);
 		ps = new Paras();
-		ps.SQL = "UPDATE " + fl.getPTable() + " SET GuestNo=" + dbstr + "GuestNo, GuestName=" + dbstr + "GuestName WHERE OID=" + dbstr + "OID";
+		ps.SQL = new StringBuilder("UPDATE ")
+			.append(fl.getPTable())
+			.append(" SET GuestNo=")
+			.append(dbstr)
+			.append("GuestNo, GuestName=")
+			.append(dbstr)
+			.append("GuestName WHERE OID=")
+			.append(dbstr)
+			.append("OID")
+			.toString();
 		ps.Add("GuestNo", guestNo, false);
 		ps.Add("GuestName", guestName, false);
 		ps.Add("OID", workID);
@@ -423,7 +477,14 @@ public class Dev2InterfaceGuest
 
 		String dbstr = bp.difference.SystemConfig.getAppCenterDBVarStr();
 		Paras ps = new Paras();
-		ps.SQL = "UPDATE WF_GenerWorkerlist SET GuestNo=" + dbstr + "GuestNo, GuestName=" + dbstr + "GuestName WHERE WorkID=" + dbstr + "WorkID AND IsPass=0";
+		ps.SQL = new StringBuilder("UPDATE WF_GenerWorkerlist SET GuestNo=")
+			.append(dbstr)
+			.append("GuestNo, GuestName=")
+			.append(dbstr)
+			.append("GuestName WHERE WorkID=")
+			.append(dbstr)
+			.append("WorkID AND IsPass=0")
+			.toString();
 		ps.Add("GuestNo", guestNo, false);
 		ps.Add("GuestName", guestName, false);
 		ps.Add("WorkID", workID);

@@ -28,7 +28,10 @@ public class WF_RptSearch extends bp.difference.handler.DirectoryPageBase
 
 		//我发起的流程.
 		Paras ps = new Paras();
-		ps.SQL = "select FK_Flow, FlowName,Count(WorkID) as Num FROM WF_GenerWorkFlow  WHERE WFState >1 And Starter=" + SystemConfig.getAppCenterDBVarStr() + "Starter GROUP BY FK_Flow, FlowName ";
+		ps.SQL = new StringBuilder("select FK_Flow, FlowName,Count(WorkID) as Num FROM WF_GenerWorkFlow  WHERE WFState >1 And Starter=")
+			.append(SystemConfig.getAppCenterDBVarStr())
+			.append("Starter GROUP BY FK_Flow, FlowName ")
+			.toString();
 		ps.Add("Starter", WebUser.getNo(), false);
 
 		//String sql = "";
@@ -45,7 +48,10 @@ public class WF_RptSearch extends bp.difference.handler.DirectoryPageBase
 
 		//待办.
 		ps = new Paras();
-		ps.SQL = "select FK_Flow, FlowName,Count(WorkID) as Num FROM wf_empworks  WHERE FK_Emp=" + SystemConfig.getAppCenterDBVarStr() + "FK_Emp GROUP BY FK_Flow, FlowName ";
+		ps.SQL = new StringBuilder("select FK_Flow, FlowName,Count(WorkID) as Num FROM wf_empworks  WHERE FK_Emp=")
+			.append(SystemConfig.getAppCenterDBVarStr())
+			.append("FK_Emp GROUP BY FK_Flow, FlowName ")
+			.toString();
 		ps.Add("FK_Emp", WebUser.getNo(), false);
 		//sql = "select FK_Flow, FlowName,Count(WorkID) as Num FROM wf_empworks  WHERE FK_Emp='" + bp.web.WebUser.getNo() + "' GROUP BY FK_Flow, FlowName ";
 		DataTable dtTodolist = DBAccess.RunSQLReturnTable(ps);

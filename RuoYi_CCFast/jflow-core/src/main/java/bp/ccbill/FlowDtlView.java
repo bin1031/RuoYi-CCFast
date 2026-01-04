@@ -2,6 +2,8 @@ package bp.ccbill;
 
 import bp.da.DBAccess;
 import bp.da.DataType;
+import bp.da.Paras;
+import bp.difference.SystemConfig;
 import bp.en.*;
 import bp.sys.*;
 
@@ -89,7 +91,12 @@ public class FlowDtlView extends EntityNoName
             MapAttrs attrs = new MapAttrs(this.getNo());
 
             String select = "SELECT B.OID,B.OID BillNo, A.Title, A.FlowStarter as Starter,'' StarterName, A.FK_Dept, A.FK_Dept OrgNo,A.FlowStartRDT as RDT, A.WFState as BillState,A.AtPara,A.FID ";
-            String from = " FROM " + md.getPTable() + " A, " + dtl.getPTable() + " B ";
+            String from = new StringBuilder(" FROM ")
+				.append(md.getPTable())
+				.append(" A, ")
+				.append(dtl.getPTable())
+				.append(" B ")
+				.toString();
             String where = " WHERE A.OID=B.RefPK AND A.WFState >1 ";
             //#endregion 0.变量定义.
 
@@ -130,7 +137,7 @@ public class FlowDtlView extends EntityNoName
             //#endregion 1. 处理公共字段.
 
             //#region 2. 主表字段..
-            String mainTable = "";
+            StringBuilder mainTableBuilder = new StringBuilder();
             strs = this.GetValStringByKey("ExpEn").split(","); //从表ID.
             for(String str : strs)
             {
@@ -168,19 +175,32 @@ public class FlowDtlView extends EntityNoName
                     }
                 }
                 //增加到查询里.
-                mainTable += ",A." + str;
+                mainTableBuilder.append(",A.").append(str);
 
                 //判单是否是外键字段.
                 if (DataType.IsNullOrEmpty(mdattr.getUIBindKey()) == false && mdattr.getUIContralType() == UIContralType.DDL && mdattr.getMyDataType() == DataType.AppString)
                 {
-                    where += " AND " + bp.difference.SystemConfig.getAppCenterDBLengthStr() + "(A." + str + ") >=1 ";
-                    where += " AND " + bp.difference.SystemConfig.getAppCenterDBLengthStr() + "(A." + str + "T) >=1 ";
+                    where = new StringBuilder(where)
+						.append(" AND ")
+						.append(bp.difference.SystemConfig.getAppCenterDBLengthStr())
+						.append("(A.")
+						.append(str)
+						.append(") >=1 ")
+						.toString();
+                    where = new StringBuilder(where)
+						.append(" AND ")
+						.append(bp.difference.SystemConfig.getAppCenterDBLengthStr())
+						.append("(A.")
+						.append(str)
+						.append("T) >=1 ")
+						.toString();
                 }
             }
+            String mainTable = mainTableBuilder.toString();
             //#endregion 2. 主表字段.
 
             // #region 3. 从表字段.
-            String dtlTable = "";
+            StringBuilder dtlTableBuilder = new StringBuilder();
             strs = this.GetValStringByKey("DtlFields").split(","); //从表ID.
             for(String str : strs)
             {
@@ -217,14 +237,27 @@ public class FlowDtlView extends EntityNoName
                         mdattr.DirectInsert();
                     }
                 }
-                dtlTable += ",B." + str;
+                dtlTableBuilder.append(",B.").append(str);
                 //判单是否是外键字段.
                 if (DataType.IsNullOrEmpty(mdattr.getUIBindKey()) == false && mdattr.getUIContralType() == UIContralType.DDL && mdattr.getMyDataType() == DataType.AppString && mdattr.getLGType() != FieldTypeS.Enum)
                 {
-                    where += " AND " + bp.difference.SystemConfig.getAppCenterDBLengthStr() + "(B." + str + ") >=1 ";
-                    where += " AND " + bp.difference.SystemConfig.getAppCenterDBLengthStr() + "(B." + str + "T) >=1 ";
+                    where = new StringBuilder(where)
+						.append(" AND ")
+						.append(bp.difference.SystemConfig.getAppCenterDBLengthStr())
+						.append("(B.")
+						.append(str)
+						.append(") >=1 ")
+						.toString();
+                    where = new StringBuilder(where)
+						.append(" AND ")
+						.append(bp.difference.SystemConfig.getAppCenterDBLengthStr())
+						.append("(B.")
+						.append(str)
+						.append("T) >=1 ")
+						.toString();
                 }
             }
+            String dtlTable = dtlTableBuilder.toString();
             //#endregion 2. 主表字段..
 
             //#region 4.重新创建视图.
@@ -243,20 +276,31 @@ public class FlowDtlView extends EntityNoName
             //增加影子字段.
             attrs = new MapAttrs();
             attrs.Retrieve("FK_MapData", this.getNo());
-            String tFields = "";
+            StringBuilder tFieldsBuilder = new StringBuilder();
             for(MapAttr attr : attrs.ToJavaList())
             {
                 //如果是外键，外部数据源字段.
                 if (attr.getMyDataType()== DataType.AppString && attr.getUIContralType()== UIContralType.DDL && DataType.IsNullOrEmpty(attr.getUIBindKey()) == false && attr.getLGType() != FieldTypeS.Enum)
                 {
-                    tFields += "," + attr.getKeyOfEn() + "T";
+                    tFieldsBuilder.append(",").append(attr.getKeyOfEn()).append("T");
                 }
             }
+            String tFields = tFieldsBuilder.toString();
 
-            String exp = select + mainTable + dtlTable + tFields + from + where; //查询表达式.
+            String exp = new StringBuilder(select)
+				.append(mainTable)
+				.append(dtlTable)
+				.append(tFields)
+				.append(from)
+				.append(where)
+				.toString(); //查询表达式.
             try
             {
-                String sql = "CREATE VIEW " + this.getNo() + " AS " + exp;
+                String sql = new StringBuilder("CREATE VIEW ")
+					.append(this.getNo())
+					.append(" AS ")
+					.append(exp)
+					.toString();
                 DBAccess.RunSQL(sql);
             }
             catch (Exception ex)
@@ -269,7 +313,13 @@ public class FlowDtlView extends EntityNoName
             attrs = new MapAttrs();
             attrs.Retrieve("FK_MapData", this.getNo());
 
-            String allFields = "," + pubs + this.GetValStringByKey("ExpEn") + "," + this.GetValStringByKey("DtlFields") + ",";
+            String allFields = new StringBuilder(",")
+				.append(pubs)
+				.append(this.GetValStringByKey("ExpEn"))
+				.append(",")
+				.append(this.GetValStringByKey("DtlFields"))
+				.append(",")
+				.toString();
             for(MapAttr attr : attrs.ToJavaList())
             {
                 if (allFields.contains("," + attr.getKeyOfEn() + ",") == true)
@@ -292,8 +342,13 @@ public class FlowDtlView extends EntityNoName
 
             //#region 6.创建数据源
             this.SetValByKey("DBSrc", "local");
-            this.SetValByKey("ExpEn", "SELECT * From " + this.getNo() + " WHERE OID='@Key'");
-            this.SetValByKey("ExpList", "SELECT * From " + this.getNo());
+            this.SetValByKey("ExpEn", new StringBuilder("SELECT * From ")
+				.append(this.getNo())
+				.append(" WHERE OID='@Key'")
+				.toString());
+            this.SetValByKey("ExpList", new StringBuilder("SELECT * From ")
+				.append(this.getNo())
+				.toString());
             this.Update();
             //#endregion 6.创建数据源
 
@@ -338,7 +393,13 @@ public class FlowDtlView extends EntityNoName
             MapAttrs attrs = new MapAttrs();
             attrs.Delete("FK_MapData", this.getNo());
 
-            long grouID = DBAccess.RunSQLReturnValInt("SELECT OID FROM Sys_GroupField WHERE FrmID='" + this.getNo() + "' AND CtrlType='' ", 0);
+            Paras ps = new Paras();
+            ps.SQL = new StringBuilder("SELECT OID FROM Sys_GroupField WHERE FrmID=")
+				.append(SystemConfig.getAppCenterDBVarStr())
+				.append("FrmID AND CtrlType=''")
+				.toString();
+            ps.Add("FrmID", this.getNo());
+            long grouID = DBAccess.RunSQLReturnValInt(ps, 0);
             if (grouID == 0)
             {
                 GroupField gf = new GroupField();
@@ -348,7 +409,12 @@ public class FlowDtlView extends EntityNoName
                 grouID = gf.getOID();
             }
             String select = "SELECT B.OID, A.No as BillNo,A.Name as Title,A.RecName as StarterName,A.RecNo AS Starter,A.DeptNo,A.OrgNo,A.RDT,A.EntityState as BillState,A.AtPara, 0 as FID";
-            String from = " FROM " + md.getPTable() + " A, " + dtl.getPTable() + " B ";
+            String from = new StringBuilder(" FROM ")
+				.append(md.getPTable())
+				.append(" A, ")
+				.append(dtl.getPTable())
+				.append(" B ")
+				.toString();
             String where = " WHERE A.No=B.RefPK AND A.EntityState >=1  ";
             String pubs = ",No,Name,StarterName,Starter,DeptNo,OrgNo,RDT,EntityState,AtPara,";
 
@@ -419,7 +485,7 @@ public class FlowDtlView extends EntityNoName
             ///#endregion 1. 处理公共字段.
 
             ///#region 2. 主表字段..
-            String mainTable = "";
+            StringBuilder mainTableBuilder = new StringBuilder();
             strs = this.GetValStringByKey("FrmFields").split("[,]", -1); //从表ID.
             for (String str : strs)
             {
@@ -464,18 +530,31 @@ public class FlowDtlView extends EntityNoName
                     }
                 }
                 //增加到查询里.
-                mainTable += ",A." + str;
+                mainTableBuilder.append(",A.").append(str);
                 //判单是否是外键字段.
                 if (DataType.IsNullOrEmpty(mdattr.getUIBindKey()) == false && mdattr.getUIContralType() == UIContralType.DDL && mdattr.getMyDataType() == DataType.AppString)
                 {
-                    where += " AND " + bp.difference.SystemConfig.getAppCenterDBLengthStr() + "(A." + str + ") >=1 ";
-                    where += " AND " + bp.difference.SystemConfig.getAppCenterDBLengthStr() + "(A." + str + "T) >=1 ";
+                    where = new StringBuilder(where)
+						.append(" AND ")
+						.append(bp.difference.SystemConfig.getAppCenterDBLengthStr())
+						.append("(A.")
+						.append(str)
+						.append(") >=1 ")
+						.toString();
+                    where = new StringBuilder(where)
+						.append(" AND ")
+						.append(bp.difference.SystemConfig.getAppCenterDBLengthStr())
+						.append("(A.")
+						.append(str)
+						.append("T) >=1 ")
+						.toString();
                 }
             }
+            String mainTable = mainTableBuilder.toString();
             ///#endregion 2. 主表字段.
 
             ///#region 3. 从表字段.
-            String dtlTable = "";
+            StringBuilder dtlTableBuilder = new StringBuilder();
             strs = this.GetValStringByKey("DtlFields").split("[,]", -1); //从表ID.
             for (String str : strs)
             {
@@ -520,14 +599,27 @@ public class FlowDtlView extends EntityNoName
                         mdattr.DirectInsert();
                     }
                 }
-                dtlTable += ",B." + str;
+                dtlTableBuilder.append(",B.").append(str);
                 //判单是否是外键字段.
                 if (DataType.IsNullOrEmpty(mdattr.getUIBindKey()) == false && mdattr.getUIContralType() == UIContralType.DDL && mdattr.getMyDataType() == DataType.AppString)
                 {
-                    where += " AND " + bp.difference.SystemConfig.getAppCenterDBLengthStr() + "(B." + str + ") >=1 ";
-                    where += " AND " + bp.difference.SystemConfig.getAppCenterDBLengthStr() + "(B." + str + "T) >=1 ";
+                    where = new StringBuilder(where)
+						.append(" AND ")
+						.append(bp.difference.SystemConfig.getAppCenterDBLengthStr())
+						.append("(B.")
+						.append(str)
+						.append(") >=1 ")
+						.toString();
+                    where = new StringBuilder(where)
+						.append(" AND ")
+						.append(bp.difference.SystemConfig.getAppCenterDBLengthStr())
+						.append("(B.")
+						.append(str)
+						.append("T) >=1 ")
+						.toString();
                 }
             }
+            String dtlTable = dtlTableBuilder.toString();
             ///#endregion 2. 主表字段..
 
             ///#region 4.重新创建视图.
@@ -546,20 +638,31 @@ public class FlowDtlView extends EntityNoName
             //增加影子字段.
             attrs = new MapAttrs();
             attrs.Retrieve("FK_MapData", this.getNo());
-            String tFields = "";
+            StringBuilder tFieldsBuilder = new StringBuilder();
             for (MapAttr attr : attrs.ToJavaList())
             {
                 //如果是外键，外部数据源字段.
                 if (attr.getMyDataType() == DataType.AppString && attr.getUIContralType() == UIContralType.DDL && DataType.IsNullOrEmpty(attr.getUIBindKey()) == false)
                 {
-                    tFields += "," + attr.getKeyOfEn() + "T";
+                    tFieldsBuilder.append(",").append(attr.getKeyOfEn()).append("T");
                 }
             }
+            String tFields = tFieldsBuilder.toString();
 
-            String exp = select + mainTable + dtlTable + tFields + from + where; //查询表达式.
+            String exp = new StringBuilder(select)
+				.append(mainTable)
+				.append(dtlTable)
+				.append(tFields)
+				.append(from)
+				.append(where)
+				.toString(); //查询表达式.
             try
             {
-                String sql = "CREATE VIEW " + this.getNo() + " AS " + exp;
+                String sql = new StringBuilder("CREATE VIEW ")
+					.append(this.getNo())
+					.append(" AS ")
+					.append(exp)
+					.toString();
                 DBAccess.RunSQL(sql);
             }
             catch (RuntimeException ex)
@@ -570,7 +673,13 @@ public class FlowDtlView extends EntityNoName
 
             ///#region 5.删除没有的字段.
 
-            String allFields = "," + pubs + this.GetValStringByKey("FrmFields") + "," + this.GetValStringByKey("DtlFields") + ",";
+            String allFields = new StringBuilder(",")
+				.append(pubs)
+				.append(this.GetValStringByKey("FrmFields"))
+				.append(",")
+				.append(this.GetValStringByKey("DtlFields"))
+				.append(",")
+				.toString();
             for (MapAttr attr : attrs.ToJavaList())
             {
                 if (allFields.contains("," + attr.getKeyOfEn() + ",") == true)
@@ -596,8 +705,13 @@ public class FlowDtlView extends EntityNoName
 
             ///#region 6.创建数据源
             this.SetValByKey("DBSrc", "local");
-            this.SetValByKey("ExpEn", "SELECT * From " + this.getNo() + " WHERE OID='@Key'");
-            this.SetValByKey("ExpList", "SELECT * From " + this.getNo());
+            this.SetValByKey("ExpEn", new StringBuilder("SELECT * From ")
+				.append(this.getNo())
+				.append(" WHERE OID='@Key'")
+				.toString());
+            this.SetValByKey("ExpList", new StringBuilder("SELECT * From ")
+				.append(this.getNo())
+				.toString());
             this.Update();
             ///#endregion 6.创建数据源
             return "检查成功";
@@ -635,7 +749,13 @@ public class FlowDtlView extends EntityNoName
             MapAttrs attrs = new MapAttrs();
             attrs.Delete("FK_MapData", this.getNo());
 
-            long grouID = DBAccess.RunSQLReturnValInt("SELECT OID FROM Sys_GroupField WHERE FrmID='" + this.getNo() + "' AND CtrlType='' ", 0);
+            Paras ps = new Paras();
+            ps.SQL = new StringBuilder("SELECT OID FROM Sys_GroupField WHERE FrmID=")
+				.append(SystemConfig.getAppCenterDBVarStr())
+				.append("FrmID AND CtrlType=''")
+				.toString();
+            ps.Add("FrmID", this.getNo());
+            long grouID = DBAccess.RunSQLReturnValInt(ps, 0);
             if (grouID == 0)
             {
                 GroupField gf = new GroupField();
@@ -645,7 +765,12 @@ public class FlowDtlView extends EntityNoName
                 grouID = gf.getOID();
             }
             String select = "SELECT B.OID,A.Title,A.StarterName,A.Starter,A.DeptNo,A.OrgNo,A.RDT,A.BillState,A.BillNo,A.AtPara,A.FID";
-            String from = " FROM " + md.getPTable() + " A, " + dtl.getPTable() + " B ";
+            String from = new StringBuilder(" FROM ")
+				.append(md.getPTable())
+				.append(" A, ")
+				.append(dtl.getPTable())
+				.append(" B ")
+				.toString();
             String where = " WHERE A.OID=B.RefPK AND A.BillState >=1  ";
 
             ///#region 1. 处理公共字段.
@@ -678,7 +803,7 @@ public class FlowDtlView extends EntityNoName
             }
             ///#endregion 1. 处理公共字段.
             ///#region 2. 主表字段..
-            String mainTable = "";
+            StringBuilder mainTableBuilder = new StringBuilder();
             strs = this.GetValStringByKey("FrmFields").split("[,]", -1); //从表ID.
             for (String str : strs)
             {
@@ -723,18 +848,31 @@ public class FlowDtlView extends EntityNoName
                     }
                 }
                 //增加到查询里.
-                mainTable += ",A." + str;
+                mainTableBuilder.append(",A.").append(str);
                 //判单是否是外键字段.
                 if (DataType.IsNullOrEmpty(mdattr.getUIBindKey()) == false && mdattr.getUIContralType() == UIContralType.DDL && mdattr.getMyDataType() == DataType.AppString)
                 {
-                    where += " AND " + bp.difference.SystemConfig.getAppCenterDBLengthStr() + "(A." + str + ") >=1 ";
-                    where += " AND " + bp.difference.SystemConfig.getAppCenterDBLengthStr() + "(A." + str + "T) >=1 ";
+                    where = new StringBuilder(where)
+						.append(" AND ")
+						.append(bp.difference.SystemConfig.getAppCenterDBLengthStr())
+						.append("(A.")
+						.append(str)
+						.append(") >=1 ")
+						.toString();
+                    where = new StringBuilder(where)
+						.append(" AND ")
+						.append(bp.difference.SystemConfig.getAppCenterDBLengthStr())
+						.append("(A.")
+						.append(str)
+						.append("T) >=1 ")
+						.toString();
                 }
             }
+            String mainTable = mainTableBuilder.toString();
             ///#endregion 2. 主表字段.
 
             ///#region 3. 从表字段.
-            String dtlTable = "";
+            StringBuilder dtlTableBuilder = new StringBuilder();
             strs = this.GetValStringByKey("DtlFields").split("[,]", -1); //从表ID.
             for (String str : strs)
             {
@@ -779,14 +917,27 @@ public class FlowDtlView extends EntityNoName
                         mdattr.DirectInsert();
                     }
                 }
-                dtlTable += ",B." + str;
+                dtlTableBuilder.append(",B.").append(str);
                 //判单是否是外键字段.
                 if (DataType.IsNullOrEmpty(mdattr.getUIBindKey()) == false && mdattr.getUIContralType() == UIContralType.DDL && mdattr.getMyDataType() == DataType.AppString)
                 {
-                    where += " AND " + bp.difference.SystemConfig.getAppCenterDBLengthStr() + "(B." + str + ") >=1 ";
-                    where += " AND " + bp.difference.SystemConfig.getAppCenterDBLengthStr() + "(B." + str + "T) >=1 ";
+                    where = new StringBuilder(where)
+						.append(" AND ")
+						.append(bp.difference.SystemConfig.getAppCenterDBLengthStr())
+						.append("(B.")
+						.append(str)
+						.append(") >=1 ")
+						.toString();
+                    where = new StringBuilder(where)
+						.append(" AND ")
+						.append(bp.difference.SystemConfig.getAppCenterDBLengthStr())
+						.append("(B.")
+						.append(str)
+						.append("T) >=1 ")
+						.toString();
                 }
             }
+            String dtlTable = dtlTableBuilder.toString();
             ///#endregion 2. 主表字段..
 
             ///#region 4.重新创建视图.
@@ -805,20 +956,31 @@ public class FlowDtlView extends EntityNoName
             //增加影子字段.
             attrs = new MapAttrs();
             attrs.Retrieve("FK_MapData", this.getNo());
-            String tFields = "";
+            StringBuilder tFieldsBuilder = new StringBuilder();
             for (MapAttr attr : attrs.ToJavaList())
             {
                 //如果是外键，外部数据源字段.
                 if (attr.getMyDataType() == DataType.AppString && attr.getUIContralType() == UIContralType.DDL && DataType.IsNullOrEmpty(attr.getUIBindKey()) == false)
                 {
-                    tFields += "," + attr.getKeyOfEn() + "T";
+                    tFieldsBuilder.append(",").append(attr.getKeyOfEn()).append("T");
                 }
             }
+            String tFields = tFieldsBuilder.toString();
 
-            String exp = select + mainTable + dtlTable + tFields + from + where; //查询表达式.
+            String exp = new StringBuilder(select)
+				.append(mainTable)
+				.append(dtlTable)
+				.append(tFields)
+				.append(from)
+				.append(where)
+				.toString(); //查询表达式.
             try
             {
-                String sql = "CREATE VIEW " + this.getNo() + " AS " + exp;
+                String sql = new StringBuilder("CREATE VIEW ")
+					.append(this.getNo())
+					.append(" AS ")
+					.append(exp)
+					.toString();
                 DBAccess.RunSQL(sql);
             }
             catch (RuntimeException ex)
@@ -829,7 +991,13 @@ public class FlowDtlView extends EntityNoName
 
             ///#region 5.删除没有的字段.
 
-            String allFields = "," + pubs + this.GetValStringByKey("FrmFields") + "," + this.GetValStringByKey("DtlFields") + ",";
+            String allFields = new StringBuilder(",")
+				.append(pubs)
+				.append(this.GetValStringByKey("FrmFields"))
+				.append(",")
+				.append(this.GetValStringByKey("DtlFields"))
+				.append(",")
+				.toString();
             for (MapAttr attr : attrs.ToJavaList())
             {
                 if (allFields.contains("," + attr.getKeyOfEn() + ",") == true)
@@ -855,8 +1023,13 @@ public class FlowDtlView extends EntityNoName
 
             ///#region 6.创建数据源
             this.SetValByKey("DBSrc", "local");
-            this.SetValByKey("ExpEn", "SELECT * From "+this.getNo()+" WHERE OID='@Key'");
-            this.SetValByKey("ExpList", "SELECT * From " + this.getNo());
+            this.SetValByKey("ExpEn", new StringBuilder("SELECT * From ")
+				.append(this.getNo())
+				.append(" WHERE OID='@Key'")
+				.toString());
+            this.SetValByKey("ExpList", new StringBuilder("SELECT * From ")
+				.append(this.getNo())
+				.toString());
             this.Update();
             ///#endregion 6.创建数据源
 

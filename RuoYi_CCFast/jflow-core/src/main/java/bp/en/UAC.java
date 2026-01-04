@@ -70,7 +70,12 @@ public class UAC
 
 		boolean bl;
 
-		bl = DBAccess.IsExits("SELECT FK_Emp FROM Port_DeptEmpStation WHERE FK_Emp=" + SystemConfig.getAppCenterDBVarStr() + "FK_Emp AND FK_Station=" + SystemConfig.getAppCenterDBVarStr() + "st", ps);
+		bl = DBAccess.IsExits(new StringBuilder("SELECT FK_Emp FROM Port_DeptEmpStation WHERE FK_Emp=")
+			.append(SystemConfig.getAppCenterDBVarStr())
+			.append("FK_Emp AND FK_Station=")
+			.append(SystemConfig.getAppCenterDBVarStr())
+			.append("st")
+			.toString(), ps);
 
 		if (bl)
 		{

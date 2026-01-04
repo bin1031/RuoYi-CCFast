@@ -1419,7 +1419,9 @@ public class TemplateGlo
 						}
 
 						//调整他的PK.
-						//md.InitPK();
+						if(md.getMyPK().contains("_")==false)
+							md.setMyPK("");
+						md.InitPK();
 						md.Save(); //执行保存.
 						if (md.getExtType().equals("HtmlText") == true && DataType.IsNullOrEmpty(text) == false)
 						{

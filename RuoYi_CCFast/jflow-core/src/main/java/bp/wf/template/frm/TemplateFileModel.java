@@ -24,7 +24,8 @@ public enum TemplateFileModel
 	/** 
 	 WPS模板格式(只适应于专业版)
 	*/
-	WPS;
+	WPS,
+	Label;
 
 	public static final int SIZE = java.lang.Integer.SIZE;
 

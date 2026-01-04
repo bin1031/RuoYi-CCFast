@@ -10,6 +10,10 @@ public class EventListFlow
 	 流程回滚前
 	*/
 	public static final String FlowRollBackBefore = "FlowRollBackBefore";
+	/**
+	 * 回滚后事件
+	 */
+	public static final String FlowRollBackAfter = "FlowRollBackAfter";
 	/** 
 	 当创建workid的时候.
 	*/
@@ -30,7 +34,7 @@ public class EventListFlow
 	 流程删除后
 	*/
 	public static final String AfterFlowDel = "AfterFlowDel";
-	public static String FlowRollBackAfter;
+
 
 	///#endregion 流程事件
 }

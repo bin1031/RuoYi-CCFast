@@ -1,0 +1,1 @@
+import{W as n}from"./entry/index-BxABNOAN-1767487484436.js";import"./vue-3QyFLXOr.js";import"./antd-D6ttgieH.js";function s(o){if(o.startsWith("/src/")){const t="&Token="+n.Token,i=o.replace("/src/","#/").replace(".vue","");return location.origin+location.pathname+i+t}return o.startsWith("/")?location.origin+o:location.origin+location.pathname+o}export{s as isComPage};

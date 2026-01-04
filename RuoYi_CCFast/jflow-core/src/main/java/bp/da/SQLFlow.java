@@ -91,17 +91,17 @@ public class SQLFlow {
         switch (mark)
         {
             case "Flow_DataV_OneFlowAdmin_Todo": //待办.
-                return "SELECT count(*) as Num FROM WF_GenerWorkerList WHERE IsPass=0 AND FK_Flow=" + key;
+                return "SELECT count(*) AS Num FROM WF_GenerWorkerList WHERE IsPass=0 AND FK_Flow=" + key;
             case "Flow_DataV_OneFlowAdmin_Return": //退回.
-                return "SELECT count(*) as Num FROM WF_GenerWorkFlow WHERE WFState=5 AND FK_Flow=" + key;
+                return "SELECT count(*) AS Num FROM WF_GenerWorkFlow WHERE WFState=5 AND FK_Flow=" + key;
             case "Flow_DataV_OneFlowAdmin_Runing": //未完成.
-                return "SELECT count(*) as Num FROM WF_GenerWorkFlow WHERE  WFState In (2,4,5,6,7,8,9,10,11) AND FK_Flow=" + key;
+                return "SELECT count(*) AS Num FROM WF_GenerWorkFlow WHERE  WFState IN (2,4,5,6,7,8,9,10,11) AND FK_Flow=" + key;
             case "Flow_DataV_OneFlowAdmin_Complete": //已完成.
-                return "SELECT count(*) as Num FROM WF_GenerWorkFlow WHERE  WFState=3 AND FK_Flow=" + key;
+                return "SELECT count(*) AS Num FROM WF_GenerWorkFlow WHERE  WFState=3 AND FK_Flow=" + key;
             case "Flow_DataV_OneFlowAdmin_TodoFlow": //待办流程发布.
-                return "SELECT NodeName, Count(*) as Num FROM WF_GenerWorkerList WHERE IsPass=0 AND FK_Flow='" + key + "'group by NodeName";
+                return "SELECT NodeName, Count(*) AS Num FROM WF_GenerWorkerList WHERE IsPass=0 AND FK_Flow='" + key + "'GROUP BY NodeName";
             case "Flow_DataV_OneFlowAdmin_Average": //节点平均工作时长(H).
-                return "SELECT NodeIDT, Count(*) as Num FROM WF_CH WHERE FlowNo='" + key + "' Group by NodeIDT ";
+                return "SELECT NodeIDT, Count(*) AS Num FROM WF_CH WHERE FlowNo='" + key + "' GROUP BY NodeIDT ";
             default:
                 break;
         }

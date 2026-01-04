@@ -958,14 +958,17 @@ public class CCFlowAPI {
         dtPree.Columns.Add("Msg", String.class);
 
         DataRow drMsg = null;
-        String sqlPress = "SELECT MobileInfo FROM Sys_SMS WHERE SendTo='" + WebUser.getNo() + "' AND MsgType='DoPress' AND WorkID=" + gwf.getWorkID() + "  AND IsAlert=0 Order By RDT DESC";
-        DataTable dtPress = DBAccess.RunSQLReturnTable(sqlPress);
-        if (dtPress.Rows.size() > 0) {
+        String sql = "SELECT EmpNo,EmpName,RDT,PressReason From WF_PressWork WHERE WorkID="+gwf.getWorkID()+" AND ToEmpNo='"+WebUser.getNo()+"' AND NodeID="+gwf.getNodeID();
+        DataTable dtPress = DBAccess.RunSQLReturnTable(sql);
+        for(DataRow dr :dtPress.Rows){
             drMsg = dtPree.NewRow();
             drMsg.setValue("Title", "催办信息");
-            drMsg.setValue("Msg", dtPress.Rows.get(0).getValue(0).toString());
+            String empName = dr.getValue(1).toString();
+            String rdt = dr.getValue(2).toString();
+            String reason = dr.getValue(3).toString();
+            String content= "<span>催办人: "+empName+"<br/>催办时间: "+rdt+"<br/>催办原因: "+reason+"</span>";
+            drMsg.setValue("Msg", content);
             dtPree.Rows.add(drMsg);
-            DBAccess.RunSQL("UPDATE Sys_SMS SET IsAlert=1  WHERE SendTo='" + WebUser.getNo() + "' AND MsgType='DoPress' AND WorkID=" + gwf.getWorkID() + "  AND IsAlert=0");
         }
 
         return dtPree;
@@ -1358,7 +1361,12 @@ public class CCFlowAPI {
 
                     //sql = "SELECT Starter, RDT FROM WF_GenerWorkFlow WHERE PWorkID=" + pworkid + " AND FK_Flow='" + flow.getNo() + "'";
                     Paras paras = new Paras();
-                    paras.SQL = "SELECT Starter, RDT FROM WF_GenerWorkFlow WHERE PWorkID=" + SystemConfig.getAppCenterDBVarStr() + "PWorkID AND FK_Flow=" + SystemConfig.getAppCenterDBVarStr() + "FK_Flow";
+                    paras.SQL = new StringBuilder("SELECT Starter, RDT FROM WF_GenerWorkFlow WHERE PWorkID=")
+						.append(SystemConfig.getAppCenterDBVarStr())
+						.append("PWorkID AND FK_Flow=")
+						.append(SystemConfig.getAppCenterDBVarStr())
+						.append("FK_Flow")
+						.toString();
                     paras.Add("PWorkID", pworkid);
                     paras.Add("FK_Flow", flow.getNo());
                     DataTable dt = DBAccess.RunSQLReturnTable(paras);

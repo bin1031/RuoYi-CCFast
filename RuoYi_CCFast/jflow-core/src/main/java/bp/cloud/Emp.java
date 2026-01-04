@@ -339,7 +339,7 @@ public class Emp extends EntityNoName
 		}
 
 		if (SystemConfig.getIsEnablePasswordEncryption() == true)
-			pass = bp.tools.MD5Utill.MD5Encode(pass, "UTF8");
+			pass = bp.tools.MD5Utill.HmacMd5Encode(pass);
 		this.setPass(pass); //设置密码.
 
 		super.afterInsert();

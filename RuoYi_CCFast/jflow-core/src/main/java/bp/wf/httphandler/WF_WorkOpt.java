@@ -1022,11 +1022,25 @@ public class WF_WorkOpt extends bp.difference.handler.DirectoryPageBase
 				}
 				if (isHaveWriteDB == true)
 				{
-					ps.SQL = "SELECT MyPK,NDFrom,ActionType,EmpFrom,EmpFromT,RDT,Msg,WriteDB FROM " + trackTable + " WHERE ActionType=" + SystemConfig.getAppCenterDBVarStr() + "ActionType AND WorkID=" + SystemConfig.getAppCenterDBVarStr() + "WorkID";
+					ps.SQL = new StringBuilder("SELECT MyPK,NDFrom,ActionType,EmpFrom,EmpFromT,RDT,Msg,WriteDB FROM ")
+						.append(trackTable)
+						.append(" WHERE ActionType=")
+						.append(SystemConfig.getAppCenterDBVarStr())
+						.append("ActionType AND WorkID=")
+						.append(SystemConfig.getAppCenterDBVarStr())
+						.append("WorkID")
+						.toString();
 				}
 				else
 				{
-					ps.SQL = "SELECT MyPK,NDFrom,ActionType,EmpFrom,EmpFromT,RDT,Msg FROM " + trackTable + " WHERE ActionType=" + SystemConfig.getAppCenterDBVarStr() + "ActionType AND WorkID=" + SystemConfig.getAppCenterDBVarStr() + "WorkID";
+					ps.SQL = new StringBuilder("SELECT MyPK,NDFrom,ActionType,EmpFrom,EmpFromT,RDT,Msg FROM ")
+						.append(trackTable)
+						.append(" WHERE ActionType=")
+						.append(SystemConfig.getAppCenterDBVarStr())
+						.append("ActionType AND WorkID=")
+						.append(SystemConfig.getAppCenterDBVarStr())
+						.append("WorkID")
+						.toString();
 				}
 				ps.Add(TrackAttr.ActionType, ActionType.WorkCheck.getValue());
 				ps.Add(TrackAttr.WorkID, newWorkID);
@@ -1058,7 +1072,10 @@ public class WF_WorkOpt extends bp.difference.handler.DirectoryPageBase
 
 				//获取启用审核组件的节点
 				ps = new Paras();
-				ps.SQL = "SELECT NodeID FROM WF_Node WHERE FWCSta=1 AND FK_Flow=" + SystemConfig.getAppCenterDBVarStr() + "FK_Flow";
+				ps.SQL = new StringBuilder("SELECT NodeID FROM WF_Node WHERE FWCSta=1 AND FK_Flow=")
+					.append(SystemConfig.getAppCenterDBVarStr())
+					.append("FK_Flow")
+					.toString();
 				ps.Add(NodeAttr.FK_Flow, nd.getFlowNo());
 				rtf.wks = DBAccess.RunSQLReturnTable(ps);
 			}
@@ -1265,11 +1282,25 @@ public class WF_WorkOpt extends bp.difference.handler.DirectoryPageBase
 					}
 					if (isHaveWriteDB == true)
 					{
-						ps.SQL = "SELECT MyPK,NDFrom,ActionType,EmpFrom,EmpFromT,RDT,Msg,WriteDB FROM " + trackTable + " WHERE ActionType=" + SystemConfig.getAppCenterDBVarStr() + "ActionType AND WorkID=" + SystemConfig.getAppCenterDBVarStr() + "WorkID";
+						ps.SQL = new StringBuilder("SELECT MyPK,NDFrom,ActionType,EmpFrom,EmpFromT,RDT,Msg,WriteDB FROM ")
+							.append(trackTable)
+							.append(" WHERE ActionType=")
+							.append(SystemConfig.getAppCenterDBVarStr())
+							.append("ActionType AND WorkID=")
+							.append(SystemConfig.getAppCenterDBVarStr())
+							.append("WorkID")
+							.toString();
 					}
 					else
 					{
-						ps.SQL = "SELECT MyPK,NDFrom,ActionType,EmpFrom,EmpFromT,RDT,Msg FROM " + trackTable + " WHERE ActionType=" + SystemConfig.getAppCenterDBVarStr() + "ActionType AND WorkID=" + SystemConfig.getAppCenterDBVarStr() + "WorkID";
+						ps.SQL = new StringBuilder("SELECT MyPK,NDFrom,ActionType,EmpFrom,EmpFromT,RDT,Msg FROM ")
+							.append(trackTable)
+							.append(" WHERE ActionType=")
+							.append(SystemConfig.getAppCenterDBVarStr())
+							.append("ActionType AND WorkID=")
+							.append(SystemConfig.getAppCenterDBVarStr())
+							.append("WorkID")
+							.toString();
 					}
 					ps.Add(TrackAttr.ActionType, ActionType.WorkCheck.getValue());
 					ps.Add(TrackAttr.WorkID, workID);
@@ -1301,7 +1332,10 @@ public class WF_WorkOpt extends bp.difference.handler.DirectoryPageBase
 
 					//获取启用审核组件的节点
 					ps = new Paras();
-					ps.SQL = "SELECT NodeID FROM WF_Node WHERE FWCSta=1 AND FK_Flow=" + SystemConfig.getAppCenterDBVarStr() + "FK_Flow";
+					ps.SQL = new StringBuilder("SELECT NodeID FROM WF_Node WHERE FWCSta=1 AND FK_Flow=")
+						.append(SystemConfig.getAppCenterDBVarStr())
+						.append("FK_Flow")
+						.toString();
 					ps.Add(NodeAttr.FK_Flow, nd.getFlowNo());
 					rtf.wks = DBAccess.RunSQLReturnTable(ps);
 				}
@@ -1635,11 +1669,25 @@ public class WF_WorkOpt extends bp.difference.handler.DirectoryPageBase
 					}
 					if (isHaveWriteDB == true)
 					{
-						ps.SQL = "SELECT MyPK,NDFrom,ActionType,EmpFrom,EmpFromT,RDT,Msg,WriteDB FROM " + trackTable + " WHERE ActionType=" + SystemConfig.getAppCenterDBVarStr() + "ActionType AND WorkID=" + SystemConfig.getAppCenterDBVarStr() + "WorkID";
+						ps.SQL = new StringBuilder("SELECT MyPK,NDFrom,ActionType,EmpFrom,EmpFromT,RDT,Msg,WriteDB FROM ")
+							.append(trackTable)
+							.append(" WHERE ActionType=")
+							.append(SystemConfig.getAppCenterDBVarStr())
+							.append("ActionType AND WorkID=")
+							.append(SystemConfig.getAppCenterDBVarStr())
+							.append("WorkID")
+							.toString();
 					}
 					else
 					{
-						ps.SQL = "SELECT MyPK,NDFrom,ActionType,EmpFrom,EmpFromT,RDT,Msg FROM " + trackTable + " WHERE ActionType=" + SystemConfig.getAppCenterDBVarStr() + "ActionType AND WorkID=" + SystemConfig.getAppCenterDBVarStr() + "WorkID";
+						ps.SQL = new StringBuilder("SELECT MyPK,NDFrom,ActionType,EmpFrom,EmpFromT,RDT,Msg FROM ")
+							.append(trackTable)
+							.append(" WHERE ActionType=")
+							.append(SystemConfig.getAppCenterDBVarStr())
+							.append("ActionType AND WorkID=")
+							.append(SystemConfig.getAppCenterDBVarStr())
+							.append("WorkID")
+							.toString();
 					}
 					ps.Add(TrackAttr.ActionType, ActionType.WorkCheck.getValue());
 					ps.Add(TrackAttr.WorkID, workID);
@@ -1671,7 +1719,10 @@ public class WF_WorkOpt extends bp.difference.handler.DirectoryPageBase
 
 					//获取启用审核组件的节点
 					ps = new Paras();
-					ps.SQL = "SELECT NodeID FROM WF_Node WHERE FWCSta=1 AND FK_Flow=" + SystemConfig.getAppCenterDBVarStr() + "FK_Flow";
+					ps.SQL = new StringBuilder("SELECT NodeID FROM WF_Node WHERE FWCSta=1 AND FK_Flow=")
+						.append(SystemConfig.getAppCenterDBVarStr())
+						.append("FK_Flow")
+						.toString();
 					ps.Add(NodeAttr.FK_Flow, nd.getFlowNo());
 					rtf.wks = DBAccess.RunSQLReturnTable(ps);
 				}
@@ -1842,7 +1893,14 @@ public class WF_WorkOpt extends bp.difference.handler.DirectoryPageBase
 			{
 				//把审核日志表加入里面去.
 				Paras ps = new Paras();
-				ps.SQL = "SELECT * FROM ND" + Integer.parseInt(nd.getFlowNo()) + "Track WHERE ActionType=" + SystemConfig.getAppCenterDBVarStr() + "ActionType AND WorkID=" + SystemConfig.getAppCenterDBVarStr() + "WorkID";
+				ps.SQL = new StringBuilder("SELECT * FROM ND")
+					.append(Integer.parseInt(nd.getFlowNo()))
+					.append("Track WHERE ActionType=")
+					.append(SystemConfig.getAppCenterDBVarStr())
+					.append("ActionType AND WorkID=")
+					.append(SystemConfig.getAppCenterDBVarStr())
+					.append("WorkID")
+					.toString();
 				ps.Add(TrackAttr.ActionType, ActionType.WorkCheck.getValue());
 				ps.Add(TrackAttr.WorkID, workID);
 
@@ -2310,20 +2368,47 @@ public class WF_WorkOpt extends bp.difference.handler.DirectoryPageBase
 			Paras ps = new Paras();
 			if (SystemConfig.getAppCenterDBType() == DBType.MSSQL)
 			{
-				ps.SQL = "SELECT TOP 1 Tag,EmpTo FROM " + trackTable + " WHERE NDTo=" + SystemConfig.getAppCenterDBVarStr() + "NDTo AND (ActionType=0 OR ActionType=1) AND EmpFrom=" + SystemConfig.getAppCenterDBVarStr() + "EmpFrom ORDER BY WorkID desc  ";
+				ps.SQL = new StringBuilder("SELECT TOP 1 Tag,EmpTo FROM ")
+					.append(trackTable)
+					.append(" WHERE NDTo=")
+					.append(SystemConfig.getAppCenterDBVarStr())
+					.append("NDTo AND (ActionType=0 OR ActionType=1) AND EmpFrom=")
+					.append(SystemConfig.getAppCenterDBVarStr())
+					.append("EmpFrom ORDER BY WorkID desc  ")
+					.toString();
 				ps.Add("NDTo", toNodeID);
 				ps.Add("EmpFrom", WebUser.getNo(), false);
 			}
 			else if (SystemConfig.getAppCenterDBType() == DBType.DM || SystemConfig.getAppCenterDBType() == DBType.Oracle || SystemConfig.getAppCenterDBType() == DBType.KingBaseR3 || SystemConfig.getAppCenterDBType() == DBType.KingBaseR6 || SystemConfig.getAppCenterDBType() == DBType.GBASE8CByOracle)
 			{
-				ps.SQL = "SELECT * FROM (SELECT  Tag,EmpTo,WorkID FROM " + trackTable + " A WHERE A.EmpFrom=" + SystemConfig.getAppCenterDBVarStr() + "EmpFrom AND A.NDFrom=" + SystemConfig.getAppCenterDBVarStr() + "NDFrom AND A.NDTo=" + SystemConfig.getAppCenterDBVarStr() + "NDTo AND (ActionType=0 OR ActionType=1) AND EmpFrom=" + SystemConfig.getAppCenterDBVarStr() + "EmpFrom ORDER BY WorkID DESC ) WHERE ROWNUM =1";
+				ps.SQL = new StringBuilder("SELECT * FROM (SELECT  Tag,EmpTo,WorkID FROM ")
+					.append(trackTable)
+					.append(" A WHERE A.EmpFrom=")
+					.append(SystemConfig.getAppCenterDBVarStr())
+					.append("EmpFrom AND A.NDFrom=")
+					.append(SystemConfig.getAppCenterDBVarStr())
+					.append("NDFrom AND A.NDTo=")
+					.append(SystemConfig.getAppCenterDBVarStr())
+					.append("NDTo AND (ActionType=0 OR ActionType=1) AND EmpFrom=")
+					.append(SystemConfig.getAppCenterDBVarStr())
+					.append("EmpFrom ORDER BY WorkID DESC ) WHERE ROWNUM =1")
+					.toString();
 				ps.Add("EmpFrom", WebUser.getNo(), false);
 				ps.Add("NDFrom", this.getNodeID());
 				ps.Add("NDTo", toNodeID);
 			}
 			else if (SystemConfig.getAppCenterDBType() == DBType.MySQL || SystemConfig.getAppCenterDBType() == DBType.GBASE8CByMySQL || SystemConfig.getAppCenterDBType() == DBType.GBASE8A)
 			{
-				ps.SQL = "SELECT Tag,EmpTo FROM " + trackTable + " A WHERE A.NDFrom=" + SystemConfig.getAppCenterDBVarStr() + "NDFrom AND A.NDTo=" + SystemConfig.getAppCenterDBVarStr() + "NDTo AND (ActionType=0 OR ActionType=1) AND EmpFrom=" + SystemConfig.getAppCenterDBVarStr() + "EmpFrom ORDER BY WorkID  DESC limit 1,1 ";
+				ps.SQL = new StringBuilder("SELECT Tag,EmpTo FROM ")
+					.append(trackTable)
+					.append(" A WHERE A.NDFrom=")
+					.append(SystemConfig.getAppCenterDBVarStr())
+					.append("NDFrom AND A.NDTo=")
+					.append(SystemConfig.getAppCenterDBVarStr())
+					.append("NDTo AND (ActionType=0 OR ActionType=1) AND EmpFrom=")
+					.append(SystemConfig.getAppCenterDBVarStr())
+					.append("EmpFrom ORDER BY WorkID  DESC limit 1,1 ")
+					.toString();
 				ps.Add("NDFrom", this.getNodeID());
 				ps.Add("NDTo", toNodeID);
 				ps.Add("EmpFrom", WebUser.getNo(), false);
@@ -2480,7 +2565,12 @@ public class WF_WorkOpt extends bp.difference.handler.DirectoryPageBase
 				{
 					/* 仅仅设置一个,检查压入的人员个数.*/
 					Paras ps = new Paras();
-					ps.SQL = "SELECT count(WorkID) as Num FROM WF_SelectAccper WHERE FK_Node=" + SystemConfig.getAppCenterDBVarStr() + "FK_Node AND WorkID=" + SystemConfig.getAppCenterDBVarStr() + "WorkID AND AccType=0";
+					ps.SQL = new StringBuilder("SELECT count(WorkID) as Num FROM WF_SelectAccper WHERE FK_Node=")
+						.append(SystemConfig.getAppCenterDBVarStr())
+						.append("FK_Node AND WorkID=")
+						.append(SystemConfig.getAppCenterDBVarStr())
+						.append("WorkID AND AccType=0")
+						.toString();
 					ps.Add("FK_Node", toNodeID);
 					ps.Add("WorkID", this.getWorkID());
 					int num = DBAccess.RunSQLReturnValInt(ps, 0);
@@ -3001,7 +3091,12 @@ public class WF_WorkOpt extends bp.difference.handler.DirectoryPageBase
 		if (gwf.getIsOver()==false)
 		{
 			Paras ps = new Paras();
-			ps.SQL = "SELECT FK_Emp FROM WF_GenerWorkerlist WHERE WorkID=" + SystemConfig.getAppCenterDBVarStr() + "WorkID AND IsPass=1 AND FK_Node=" + SystemConfig.getAppCenterDBVarStr() + "FK_Node Order By RDT,CDT";
+			ps.SQL = new StringBuilder("SELECT FK_Emp FROM WF_GenerWorkerlist WHERE WorkID=")
+				.append(SystemConfig.getAppCenterDBVarStr())
+				.append("WorkID AND IsPass=1 AND FK_Node=")
+				.append(SystemConfig.getAppCenterDBVarStr())
+				.append("FK_Node Order By RDT,CDT")
+				.toString();
 			ps.Add("WorkID", this.getWorkID());
 			ps.Add("FK_Node", this.getNodeID());
 			DataTable checkerPassedDt = DBAccess.RunSQLReturnTable(ps);
@@ -3360,7 +3455,7 @@ public class WF_WorkOpt extends bp.difference.handler.DirectoryPageBase
 				{
 					row = tkDt.NewRow();
 					row.setValue("NodeID", this.getNodeID());
-					row.setValue("NodeName", nd.getFWCNodeName());
+					row.setValue("NodeName", nd!=null?nd.getFWCNodeName():"");
 					row.setValue("IsDoc", true);
 					row.setValue("ParentNode", 0);
 					row.setValue("RDT", Dev2Interface.GetCheckRDT(this.getFlowNo(), this.getWorkID(), this.getNodeID(), WebUser.getNo()));
@@ -3378,7 +3473,7 @@ public class WF_WorkOpt extends bp.difference.handler.DirectoryPageBase
 			{
 				row = tkDt.NewRow();
 				row.setValue("NodeID", this.getNodeID());
-				row.setValue("NodeName", nd.getFWCNodeName());
+				row.setValue("NodeName", nd!=null?nd.getFWCNodeName():"");
 				row.setValue("IsDoc", true);
 				row.setValue("ParentNode", 0);
 				row.setValue("RDT", Dev2Interface.GetCheckRDT(this.getFlowNo(), this.getWorkID(), this.getNodeID(), WebUser.getNo()));
@@ -3819,6 +3914,7 @@ public class WF_WorkOpt extends bp.difference.handler.DirectoryPageBase
 					case FlowOver:
 					case Skip:
 					case Order:
+					case Press: //催办信息
 						row = tkDt.NewRow();
 						row.setValue("MyPK", tk.getMyPK());
 						row.setValue("NodeID", tk.getNDFrom());
@@ -4290,7 +4386,12 @@ public class WF_WorkOpt extends bp.difference.handler.DirectoryPageBase
 		if (gwf.getIsOver()==false)
 		{
 			Paras ps = new Paras();
-			ps.SQL = "SELECT FK_Emp FROM WF_GenerWorkerlist WHERE WorkID=" + SystemConfig.getAppCenterDBVarStr() + "WorkID AND IsPass=1 AND FK_Node=" + SystemConfig.getAppCenterDBVarStr() + "FK_Node Order By RDT,CDT";
+			ps.SQL = new StringBuilder("SELECT FK_Emp FROM WF_GenerWorkerlist WHERE WorkID=")
+				.append(SystemConfig.getAppCenterDBVarStr())
+				.append("WorkID AND IsPass=1 AND FK_Node=")
+				.append(SystemConfig.getAppCenterDBVarStr())
+				.append("FK_Node Order By RDT,CDT")
+				.toString();
 			ps.Add("WorkID", this.getWorkID());
 			ps.Add("FK_Node", this.getNodeID());
 			DataTable checkerPassedDt = DBAccess.RunSQLReturnTable(ps);
@@ -5279,7 +5380,12 @@ public class WF_WorkOpt extends bp.difference.handler.DirectoryPageBase
 
 		//计算出来曾经抄送过的人.
 		Paras ps = new Paras();
-		ps.SQL = "SELECT CCToName FROM WF_CCList WHERE FK_Node=" + SystemConfig.getAppCenterDBVarStr() + "FK_Node AND WorkID=" + SystemConfig.getAppCenterDBVarStr() + "WorkID";
+		ps.SQL = new StringBuilder("SELECT CCToName FROM WF_CCList WHERE FK_Node=")
+			.append(SystemConfig.getAppCenterDBVarStr())
+			.append("FK_Node AND WorkID=")
+			.append(SystemConfig.getAppCenterDBVarStr())
+			.append("WorkID")
+			.toString();
 		ps.Add("FK_Node", this.getNodeID());
 		ps.Add("WorkID", this.getWorkID());
 		DataTable mydt = DBAccess.RunSQLReturnTable(ps);
@@ -5467,7 +5573,10 @@ public class WF_WorkOpt extends bp.difference.handler.DirectoryPageBase
 		if (this.getNodeID() != 0)
 		{
 			Paras ps = new Paras();
-			ps.SQL = "SELECT wn.DelEnable FROM WF_Node wn WHERE wn.NodeID = " + SystemConfig.getAppCenterDBVarStr() + "NodeID";
+			ps.SQL = new StringBuilder("SELECT wn.DelEnable FROM WF_Node wn WHERE wn.NodeID = ")
+				.append(SystemConfig.getAppCenterDBVarStr())
+				.append("NodeID")
+				.toString();
 			ps.Add("NodeID", this.getNodeID());
 			return DBAccess.RunSQLReturnValInt(ps) + "";
 		}
@@ -6372,7 +6481,12 @@ public class WF_WorkOpt extends bp.difference.handler.DirectoryPageBase
 
 		//获取模版.
 		Paras ps = new Paras();
-		ps.SQL = "SELECT WorkID,Title,AtPara FROM WF_GenerWorkFlow WHERE FK_Flow=" + SystemConfig.getAppCenterDBVarStr() + "FK_Flow AND WFState=3 AND Starter=" + SystemConfig.getAppCenterDBVarStr() + "Starter AND ATPARA LIKE '%@DBTemplate=1%'";
+		ps.SQL = new StringBuilder("SELECT WorkID,Title,AtPara FROM WF_GenerWorkFlow WHERE FK_Flow=")
+			.append(SystemConfig.getAppCenterDBVarStr())
+			.append("FK_Flow AND WFState=3 AND Starter=")
+			.append(SystemConfig.getAppCenterDBVarStr())
+			.append("Starter AND ATPARA LIKE '%@DBTemplate=1%'")
+			.toString();
 		ps.Add("FK_Flow", this.getFlowNo(), false);
 		ps.Add("Starter", WebUser.getNo(), false);
 		DataTable dtTemplate = DBAccess.RunSQLReturnTable(ps);
@@ -6401,19 +6515,34 @@ public class WF_WorkOpt extends bp.difference.handler.DirectoryPageBase
 		ps = new Paras();
 		if (SystemConfig.getAppCenterDBType() == DBType.MSSQL)
 		{
-			ps.SQL = "SELECT TOP 30 WorkID,Title FROM WF_GenerWorkFlow WHERE FK_Flow=" + SystemConfig.getAppCenterDBVarStr() + "FK_Flow AND WFState=3 AND Starter=" + SystemConfig.getAppCenterDBVarStr() + "Starter AND ATPARA NOT LIKE '%@DBTemplate=1%' ORDER BY RDT ";
+			ps.SQL = new StringBuilder("SELECT TOP 30 WorkID,Title FROM WF_GenerWorkFlow WHERE FK_Flow=")
+				.append(SystemConfig.getAppCenterDBVarStr())
+				.append("FK_Flow AND WFState=3 AND Starter=")
+				.append(SystemConfig.getAppCenterDBVarStr())
+				.append("Starter AND ATPARA NOT LIKE '%@DBTemplate=1%' ORDER BY RDT ")
+				.toString();
 			ps.Add("FK_Flow", this.getFlowNo(), false);
 			ps.Add("Starter", WebUser.getNo(), false);
 		}
 		if (SystemConfig.getAppCenterDBType() == DBType.DM || SystemConfig.getAppCenterDBType() == DBType.Oracle || SystemConfig.getAppCenterDBType() == DBType.KingBaseR3 || SystemConfig.getAppCenterDBType() == DBType.KingBaseR6 || SystemConfig.getAppCenterDBType() == DBType.GBASE8CByOracle)
 		{
-			ps.SQL = "SELECT WorkID,Title FROM WF_GenerWorkFlow WHERE FK_Flow=" + SystemConfig.getAppCenterDBVarStr() + "FK_Flow AND WFState=3 AND Starter=" + SystemConfig.getAppCenterDBVarStr() + "Starter AND ATPARA NOT LIKE '%@DBTemplate=1%' AND rownum<=30 ORDER BY RDT ";
+			ps.SQL = new StringBuilder("SELECT WorkID,Title FROM WF_GenerWorkFlow WHERE FK_Flow=")
+				.append(SystemConfig.getAppCenterDBVarStr())
+				.append("FK_Flow AND WFState=3 AND Starter=")
+				.append(SystemConfig.getAppCenterDBVarStr())
+				.append("Starter AND ATPARA NOT LIKE '%@DBTemplate=1%' AND rownum<=30 ORDER BY RDT ")
+				.toString();
 			ps.Add("FK_Flow", this.getFlowNo(), false);
 			ps.Add("Starter", WebUser.getNo(), false);
 		}
 		if (SystemConfig.getAppCenterDBType() == DBType.MySQL || SystemConfig.getAppCenterDBType() == DBType.PostgreSQL || SystemConfig.getAppCenterDBType() == DBType.HGDB || SystemConfig.getAppCenterDBType() == DBType.UX || SystemConfig.getAppCenterDBType() == DBType.GBASE8CByMySQL || SystemConfig.getAppCenterDBType() == DBType.GBASE8A)
 		{
-			ps.SQL = "SELECT WorkID,Title FROM WF_GenerWorkFlow WHERE FK_Flow=" + SystemConfig.getAppCenterDBVarStr() + "FK_Flow AND WFState=3 AND Starter=" + SystemConfig.getAppCenterDBVarStr() + "Starter AND ATPARA NOT LIKE '%@DBTemplate=1%' ORDER BY RDT LIMIT 30";
+			ps.SQL = new StringBuilder("SELECT WorkID,Title FROM WF_GenerWorkFlow WHERE FK_Flow=")
+				.append(SystemConfig.getAppCenterDBVarStr())
+				.append("FK_Flow AND WFState=3 AND Starter=")
+				.append(SystemConfig.getAppCenterDBVarStr())
+				.append("Starter AND ATPARA NOT LIKE '%@DBTemplate=1%' ORDER BY RDT LIMIT 30")
+				.toString();
 			ps.Add("FK_Flow", this.getFlowNo(), false);
 			ps.Add("Starter", WebUser.getNo(), false);
 		}
@@ -7253,7 +7382,14 @@ public class WF_WorkOpt extends bp.difference.handler.DirectoryPageBase
 		String tableTrack= "ND" + flowNo + "Track";
 
 		Paras ps = new Paras();
-		ps.SQL = "SELECT MyPK,NDFrom,NDFromT,Msg,EmpFrom,EmpFromT,RDT,Msg FROM  "+tableTrack+" WHERE ActionType=" + SystemConfig.getAppCenterDBVarStr() + "ActionType AND WorkID=" + SystemConfig.getAppCenterDBVarStr() + "WorkID ORDER BY RDT ";
+		ps.SQL = new StringBuilder("SELECT MyPK,NDFrom,NDFromT,Msg,EmpFrom,EmpFromT,RDT,Msg FROM  ")
+			.append(tableTrack)
+			.append(" WHERE ActionType=")
+			.append(SystemConfig.getAppCenterDBVarStr())
+			.append("ActionType AND WorkID=")
+			.append(SystemConfig.getAppCenterDBVarStr())
+			.append("WorkID ORDER BY RDT ")
+			.toString();
 		ps.Add("ActionType", ActionType.GovDoc.getValue());
 		ps.Add("WorkID", workID);
 

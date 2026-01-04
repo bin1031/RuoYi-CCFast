@@ -105,7 +105,7 @@ public class FrmTemplate extends EntityNoName
 		String str = this.GetValStrByKey(FrmTemplateAttr.TitleRole);
 		if (DataType.IsNullOrEmpty(str) == true)
 		{
-			str = "@WebUser.FK_DeptName @WebUser.Name @RDT";
+			str = "@WebUser.DeptName @WebUser.Name @RDT";
 		}
 		return str;
 	}

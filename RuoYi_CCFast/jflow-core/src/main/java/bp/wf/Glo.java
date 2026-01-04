@@ -886,12 +886,14 @@ public class Glo
 		exp = exp.replace("@WebUser.No;", WebUser.getNo());
 		exp = exp.replace("@WebUser.Name;", WebUser.getName());
 		exp = exp.replace("@WebUser.FK_DeptName;", WebUser.getDeptName());
+		exp = exp.replace("@WebUser.DeptName;", WebUser.getDeptName());
 		exp = exp.replace("@WebUser.FK_Dept;", WebUser.getDeptNo());
 		exp = exp.replace("@WebUser.DeptNo;", WebUser.getDeptNo());
 		// 替换没有 ; 的 .
 		exp = exp.replace("@WebUser.No", WebUser.getNo());
 		exp = exp.replace("@WebUser.Name", WebUser.getName());
 		exp = exp.replace("@WebUser.FK_DeptName", WebUser.getDeptName());
+		exp = exp.replace("@WebUser.DeptName", WebUser.getDeptName());
 		exp = exp.replace("@WebUser.FK_Dept", WebUser.getDeptNo());
 		exp = exp.replace("@WebUser.DeptNo", WebUser.getDeptNo());
 		exp = exp.replace("@WebUser.OrgNo", WebUser.getOrgNo());
@@ -924,32 +926,27 @@ public class Glo
 
 			boolean isHaveFenHao = exp.contains(";");
 
+			String result = exp;
+			boolean isHaveAt = true;
+			while (isHaveAt) {
+				isHaveAt = false;
+				for (String key : row.keySet()) {
+					if (row.get(key) == null)
+						continue;
 
-			for (String key : row.keySet())
-			{
-				//值为空或者null不替换
-				if (row.get(key) == null)
-				{
-					continue;
-				}
-				if (exp.contains("@" + key + ";"))
-				{
-					//先替换有单引号的.
-					exp = exp.replace("'@" + key + ";'", "'" + row.get(key).toString() + "'");
-					//在更新没有单引号的.
-					exp = exp.replace("@" + key + ";", row.get(key).toString());
-				}
-				if (exp.contains("@" + key))
-				{
-					//先替换有单引号的.
-					exp = exp.replace("'@" + key + "'", "'" + row.get(key).toString() + "'");
-					//在更新没有单引号的.
-					exp = exp.replace("@" + key, row.get(key).toString());
-				}
-				//不包含@则返回SQL语句
-				if (exp.contains("@") == false)
-				{
-					return exp;
+					String pattern1 = "@" + key + ";";
+					String pattern2 = "@" + key;
+					String value = row.get(key).toString();
+
+					if (result.contains("@")) {
+						isHaveAt = true;
+						result = result.replace("'" + pattern1 + "'", "'" + value + "'")
+								.replace(pattern1, value)
+								.replace("'" + pattern2 + "'", "'" + value + "'")
+								.replace(pattern2, value);
+					} else {
+						return result;
+					}
 				}
 			}
 		}
@@ -1716,11 +1713,11 @@ public class Glo
 
 		ch.setSDT(sdt); //应该完成时间.
 
-		ch.setFK_Flow(nd.getFlowNo()); //流程信息.
-		ch.setFK_FlowT(nd.getFlowName());
+		ch.setFlowNo(nd.getFlowNo()); //流程信息.
+		ch.setFlowNoT(nd.getFlowName());
 
 		ch.setNodeID(nd.getNodeID()); //节点.
-		ch.setFK_NodeT(nd.getName());
+		ch.setNodeIDT(nd.getName());
 
 		ch.setFK_Dept(WebUser.getDeptNo()); //部门.
 		ch.setFK_DeptT(WebUser.getDeptName());

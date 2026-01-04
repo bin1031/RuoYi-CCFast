@@ -1767,7 +1767,7 @@ public class GPMPage extends bp.difference.handler.DirectoryPageBase
 				emp.setPass(SystemConfig.getUserDefaultPass());
 				if(SystemConfig.getIsEnablePasswordEncryption())
 				{
-					String pass = bp.tools.MD5Utill.MD5Encode(SystemConfig.getUserDefaultPass(),"UTF8");
+					String pass = bp.tools.MD5Utill.HmacMd5Encode(SystemConfig.getUserDefaultPass());
 					emp.setPass(pass);
 				}
 

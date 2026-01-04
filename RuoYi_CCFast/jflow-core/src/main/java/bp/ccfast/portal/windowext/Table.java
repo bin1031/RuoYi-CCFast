@@ -91,7 +91,8 @@ public class Table extends EntityNoName
 		map.AddDDLEntities(WindowTemplateAttr.DBSrc, null, "数据源", new bp.sys.SFDBSrcs(), true);
 
 		map.AddTBStringDoc(WindowTemplateAttr.Docs, null, "SQL内容表达式", true, false, true, 10);
-
+		map.AddTBString(WindowTemplateAttr.PageID, null, "PageID", false, false, 0, 100, 20, true);
+		map.AddTBString("WinDocModel", null, "WinDocModel", false, false, 0, 100, 20, true);
 			///#endregion 数据源.
 
 		this.set_enMap(map);

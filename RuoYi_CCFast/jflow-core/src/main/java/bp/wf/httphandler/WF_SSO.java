@@ -199,12 +199,31 @@ public class WF_SSO extends bp.difference.handler.DirectoryPageBase
     }
 
     public static void main(String[] args) {
-        Long timesNow = System.currentTimeMillis();
-        System.out.println(timesNow);
-        String localKey = "DiGuaDiGua,IamCCBPM";
-        String signStr = "admin" + "_" + timesNow;
-        String signMD5 = MD5Utill.HmacMd5Encode(signStr, localKey);
-        System.out.println(signMD5);
+        String User = "admin";
+        Long timestamp = 1765188601962l;
+        String sign = "+NK7jKAtR+kIxli7kf8bww==";
+        try {
+            //加密key,双方定义好
+            String localKey = "DiGuaDiGua,IamCCBPM";
+            //签名
+            Long timesNow = System.currentTimeMillis();
+            //获取当前分钟数
+            Long mins = (timesNow - timestamp) / (1000 * 60);
+            //设置永久有效
+//            if (mins > 100) {
+//                return false;
+//            }
+            String signStr = User + "_" + timestamp;
+            String signMD5 = MD5Utill.HmacMd5Encode(signStr, localKey);
+            System.out.println(signMD5);
+            //签名判断
+            if (!signMD5.equals(sign)) {
+                System.out.println("签名错误");
+            }
+            System.out.println("签名正确");
+        }catch (Exception e){
+            e.printStackTrace();
+        }
     }
 }
 

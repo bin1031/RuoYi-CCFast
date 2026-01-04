@@ -454,6 +454,7 @@ public class FlowCheckError
 						sql = sql.replace("@WebUser.No", "'ss'");
 						sql = sql.replace("@WebUser.Name", "'ss'");
 						sql = sql.replace("@WebUser.FK_DeptName", "'ss'");
+						sql = sql.replace("@WebUser.DeptName", "'ss'");
 						sql = sql.replace("@WebUser.FK_Dept", "'ss'");
                         sql = sql.replace("@WebUser.DeptNo", "'ss'");
 

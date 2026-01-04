@@ -1251,6 +1251,57 @@ public class WF_WorkOpt_OneWork extends bp.difference.handler.DirectoryPageBase 
         nodeIDs+=GetFutureCCNodes(nd,rptGe,nodeIDs);
         while (nd.getItIsEndNode()==false)
         {
+            //参考FullSA.java中图片1代码然后结合上下文获取到分流点到合流点运行的到的节点集合
+            if(nd.getHisRunModel() == RunModel.FL || nd.getHisRunModel() == RunModel.FHL){
+                //如果是分流或分合流节点，获取所有下一个节点
+                Nodes toNodes = Func_GenerNextStepNodes(nd, rptGe, this.getWebUser());
+                if (toNodes != null && toNodes.size() > 0) {
+                    //遍历所有下一个节点，收集节点ID
+                    Node nextNode = null;
+                    Node subThreadNode = null;
+                    for(Node node : toNodes.ToJavaList()){
+                        if(node.getItIsSubThread()){
+                            //如果是子线程节点，先收集子线程节点ID
+                            if(!nodeIDs.contains(node.getNodeID()+",")){
+                                nodeIDs += node.getNodeID()+",";
+                                nodeIDs += GetFutureCCNodes(node, rptGe, nodeIDs);
+                            }
+                            subThreadNode = node;
+                            //递归找到合流点或普通节点
+                            nextNode = GetNormalOrHLNode(node, rptGe, hisNode);
+                            if(nextNode != null){
+                                //收集从子线程节点到合流点之间的所有节点ID
+                                String subNodeIDs = CollectNodesFromTo(node, nextNode, rptGe, hisNode);
+                                nodeIDs += subNodeIDs;
+                                continue;
+                            }
+                        } else {
+                            //如果不是子线程节点，直接使用
+                            if(!nodeIDs.contains(node.getNodeID()+",")){
+                                nodeIDs += node.getNodeID()+",";
+                                nodeIDs += GetFutureCCNodes(node, rptGe, nodeIDs);
+                            }
+                            nextNode = node;
+                            break;
+                        }
+                    }
+                    
+                    //如果找到了下一个节点，更新nd并继续循环
+                    if(nextNode != null){
+                        //如果下一个节点是UserNode，更新hisNode
+                        if (nextNode.getHisNodeType() == NodeType.UserNode) {
+                            hisNode = nextNode;
+                        }
+                        nd = nextNode;
+                        if(!nodeIDs.contains(nd.getNodeID()+",")){
+                            nodeIDs += nd.getNodeID()+",";
+                            nodeIDs += GetFutureCCNodes(nd, rptGe, nodeIDs);
+                        }
+                        //继续循环，处理后续节点
+                        continue;
+                    }
+                }
+            }
             nd = NodeSend_GenerNextStepNode_Ext(nd, rptGe, this.getWebUser(), hisNode);
             if (nd == null)
                 break;
@@ -1351,6 +1402,15 @@ public class WF_WorkOpt_OneWork extends bp.difference.handler.DirectoryPageBase 
         return bp.tools.Json.ToJson(ds);
     }
 
+    /**
+     * 获取普通节点的下一个节点
+     * @param currNode
+     * @param rptGe
+     * @param webUser
+     * @param hisNode
+     * @return
+     * @throws Exception
+     */
     private Node NodeSend_GenerNextStepNode_Ext(Node currNode,GERpt rptGe,WebUserCopy webUser,Node hisNode) throws Exception {
         Nodes nds = currNode.getHisToNodes();
         if (nds.size() == 1)
@@ -1404,6 +1464,148 @@ public class WF_WorkOpt_OneWork extends bp.difference.handler.DirectoryPageBase 
         int toNodeID = dirs0Cond.get(0).GetValIntByKey(DirectionAttr.ToNode);
         nd = new Node(toNodeID);
         return nd;
+    }
+
+    /**
+     * 获取分流/分合流处理的子线程
+     * @param currNode
+     * @param rptGe
+     * @param webUser
+     * @return
+     * @throws Exception
+     */
+    public final Nodes Func_GenerNextStepNodes(Node currNode,GERpt rptGe,WebUserCopy webUser) throws Exception {
+        Nodes toNodes = currNode.getHisToNodes();
+        if (toNodes.size()== 1)
+            return currNode.getHisToNodes();
+
+        ///#region 如果使用户选择的.
+        if (currNode.getCondModel() == DirCondModel.ByDDLSelected || currNode.getCondModel() == DirCondModel.ByPopSelect || currNode.getCondModel() == DirCondModel.ByButtonSelected)
+            return null;
+        ///#endregion 如果使用户选择的.
+
+        ///#region 获取能够通过的节点集合，如果没有设置方向条件就默认通过.
+        Nodes myNodes = new Nodes();
+        for (Node nd : toNodes.ToJavaList())
+        {
+            Conds dcs = new Conds();
+            dcs.Retrieve(CondAttr.FK_Node, currNode.getNodeID(), CondAttr.ToNodeID, nd.getNodeID(), CondAttr.CondType, CondType.Dir.getValue(), CondAttr.Idx);
+            if (dcs.isEmpty())
+            {
+                myNodes.AddEntity(nd);
+                continue;
+            }
+            if (dcs.GenerResult(rptGe, webUser, currNode))
+            {
+                myNodes.AddEntity(nd);
+                continue;
+            }
+        }
+
+        if (myNodes.size() == 0)
+        {
+            String[] para = new String[3];
+            para[0] = webUser.getName();
+            para[1] = String.valueOf(currNode.getNodeID());
+            para[2] = currNode.getName();
+            throw new RuntimeException(bp.wf.Glo.multilingual("@当前用户({0})定义节点的方向条件错误:从节点({1}-{2})到其它所有节点的转向条件都不成立.", "WorkNode", "error_node_jump_condition", para));
+        }
+
+        return myNodes;
+    }
+
+    /**
+     * 递归获取合流点或普通节点（跳过子线程节点）
+     * 参考FullSA.java中的GetNomarlORHLNode方法
+     * @param currNode 当前节点
+     * @param rptGe 报表对象
+     * @param hisNode 历史节点
+     * @return 合流点或普通节点
+     * @throws Exception
+     */
+    private final Node GetNormalOrHLNode(Node currNode, GERpt rptGe, Node hisNode) throws Exception {
+        Node toNode = NodeSend_GenerNextStepNode_Ext(currNode, rptGe, this.getWebUser(), hisNode);
+        if (toNode == null) {
+            return null;
+        }
+        if (toNode.getItIsSubThread()) {
+            //如果是子线程节点，继续递归查找合流点或普通节点
+            return GetNormalOrHLNode(toNode, rptGe, hisNode);
+        }
+        return toNode;
+    }
+
+    /**
+     * 收集从起始节点到目标节点之间的所有节点ID（包括抄送节点）
+     * 注意：不包括起始节点本身（因为已经在外部添加），但包括目标节点
+     * @param fromNode 起始节点（通常是子线程节点）
+     * @param toNode 目标节点（通常是合流点）
+     * @param rptGe 报表对象
+     * @param hisNode 历史节点
+     * @return 节点ID字符串
+     * @throws Exception
+     */
+    private final String CollectNodesFromTo(Node fromNode, Node toNode, GERpt rptGe, Node hisNode) throws Exception {
+        String nodeIDs = "";
+        if (fromNode == null || toNode == null) {
+            return nodeIDs;
+        }
+        
+        //如果起始节点就是目标节点，直接返回（不重复添加）
+        if (fromNode.getNodeID() == toNode.getNodeID()) {
+            return nodeIDs;
+        }
+        
+        //从起始节点的下一个节点开始收集
+        Node current = NodeSend_GenerNextStepNode_Ext(fromNode, rptGe, this.getWebUser(), hisNode);
+        Node currentHisNode = (fromNode.getHisNodeType() == NodeType.UserNode) ? fromNode : hisNode;
+        
+        //用于防止死循环
+        java.util.Set<Integer> visitedNodes = new java.util.HashSet<>();
+        visitedNodes.add(fromNode.getNodeID()); //将起始节点加入已访问集合，避免重复
+        
+        //收集从起始节点的下一个节点到目标节点之间的所有节点
+        while (current != null && !current.getItIsEndNode()) {
+            //如果到达目标节点，添加目标节点后退出
+            if (current.getNodeID() == toNode.getNodeID()) {
+                nodeIDs += current.getNodeID() + ",";
+                nodeIDs += GetFutureCCNodes(current, rptGe, nodeIDs);
+                break;
+            }
+            
+            //防止死循环
+            if (visitedNodes.contains(current.getNodeID())) {
+                break;
+            }
+            visitedNodes.add(current.getNodeID());
+            
+            //收集当前节点（跳过路由节点）
+            if (current.getHisNodeType() != NodeType.RouteNode) {
+                nodeIDs += current.getNodeID() + ",";
+                nodeIDs += GetFutureCCNodes(current, rptGe, nodeIDs);
+                if (current.getHisNodeType() == NodeType.UserNode) {
+                    currentHisNode = current;
+                }
+            }
+            
+            //获取下一个节点
+            Node next = NodeSend_GenerNextStepNode_Ext(current, rptGe, this.getWebUser(), currentHisNode);
+            if (next == null || next.getNodeID() == current.getNodeID()) {
+                break; //避免死循环
+            }
+            
+            //如果下一个节点是子线程节点，跳过它，继续查找合流点
+            if (next.getItIsSubThread()) {
+                next = GetNormalOrHLNode(next, rptGe, currentHisNode);
+                if (next == null) {
+                    break;
+                }
+            }
+            
+            current = next;
+        }
+        
+        return nodeIDs;
     }
 
     /**

@@ -400,18 +400,18 @@ public class OverrideEvent {
             checkMsg.append(",");
             checkMsg.append("AppSecret");
         }
-        if (DataType.IsNullOrEmpty(SystemConfig.getWX_EncodingAESKey())) {
-            checkMsg.append(",");
-            checkMsg.append("EncodingAESKey");
-        }
+//        if (DataType.IsNullOrEmpty(SystemConfig.getWX_EncodingAESKey())) {
+//            checkMsg.append(",");
+//            checkMsg.append("EncodingAESKey");
+//        }
         if (DataType.IsNullOrEmpty(SystemConfig.getWX_MessageUrl())) {
             checkMsg.append(",");
             checkMsg.append("WeiXin_MessageUrl");
         }
-        if (DataType.IsNullOrEmpty(SystemConfig.getWX_WeiXinToken())) {
-            checkMsg.append(",");
-            checkMsg.append("WeiXinToken");
-        }
+//        if (DataType.IsNullOrEmpty(SystemConfig.getWX_WeiXinToken())) {
+//            checkMsg.append(",");
+//            checkMsg.append("WeiXinToken");
+//        }
         if (!DataType.IsNullOrEmpty(checkMsg.toString())) {
             checkMsg.substring(1);
             return false;

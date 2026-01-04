@@ -1,1 +1,0 @@
-import{b as e}from"./entry/index-B6rqEUac-1763899207088.js";import"./vue-D0O2LKXO.js";import"./antd-BlWSGu0I.js";function t(r){return e.get("/WF/InnerForVue/Search_Emps",{params:{keyword:r}})}export{t as searchEmps};

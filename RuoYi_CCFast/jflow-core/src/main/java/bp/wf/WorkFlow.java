@@ -526,7 +526,7 @@ public class WorkFlow
 				WorkFlow wf = new WorkFlow(workid);
 				//发送退回消息
 				PushMsgs pms1 = new PushMsgs();
-				pms1.Retrieve(PushMsgAttr.NodeID, gwf.getNodeID(), PushMsgAttr.EventNo, EventListFlow.AfterFlowDel, null);
+				pms1.Retrieve(PushMsgAttr.FlowNo, fl.getNo(), PushMsgAttr.EventNo, EventListFlow.AfterFlowDel, null);
 				Node node = new Node(gwf.getNodeID());
 				for (PushMsg pm : pms1.ToJavaList())
 				{
@@ -576,6 +576,9 @@ public class WorkFlow
 
 			///#region 正常的删除信息.
 		Log.DebugWriteInfo("@[" + fl.getName() + "]流程被[" + WebUser.getNo() + WebUser.getName() + "]删除，WorkID[" + workid + "]。");
+		String logMsg = "流程运行中删除流程实例：" + fl.getNo() + "-" + fl.getName() + "，WorkID=" + workid + "，操作人：" + WebUser.getNo() + "-" + WebUser.getName();
+		bp.sys.base.Glo.WriteUserLog(logMsg, "流程实例删除");
+
 		String msg = "";
 
 		// 删除单据信息.
@@ -583,7 +586,7 @@ public class WorkFlow
 
 		//发送退回消息
 		PushMsgs pms = new PushMsgs();
-		pms.Retrieve(PushMsgAttr.NodeID, gwf.getNodeID(), PushMsgAttr.EventNo, EventListFlow.AfterFlowDel, null);
+		pms.Retrieve(PushMsgAttr.FlowNo,fl.getNo(), PushMsgAttr.EventNo, EventListFlow.AfterFlowDel, null);
 		Node pnd = new Node(gwf.getNodeID());
 		for (PushMsg pm : pms.ToJavaList())
 		{
@@ -924,7 +927,9 @@ public class WorkFlow
 
 
 			///#region 正常的删除信息.
-		Log.DebugWriteInfo("@[" + this.getHisFlow().getName() + "]流程被[" + WebUser.getNo() + WebUser.getName() + "]删除，WorkID[" + this.getWorkID() + "]。");
+		String logMsg = "@流程运行过程中,[" + this.getHisFlow().getName() + "]流程被[" + WebUser.getNo() + WebUser.getName() + "]删除，WorkID[" + this.getWorkID() + "]。";
+		Log.DebugWriteInfo(logMsg);
+		bp.sys.base.Glo.WriteUserLog(logMsg, "流程实例删除");
 		String msg = "";
 		try
 		{
@@ -1367,7 +1372,12 @@ public class WorkFlow
 		{
 			// 是否删除流程注册表的数据？
 			ps = new Paras();
-			ps.SQL = "DELETE FROM WF_GenerWorkFlow WHERE WorkID=" + dbstr + "WorkID1 OR FID=" + dbstr + "WorkID2 ";
+			ps.SQL = new StringBuilder("DELETE FROM WF_GenerWorkFlow WHERE WorkID=")
+				.append(dbstr)
+				.append("WorkID1 OR FID=")
+				.append(dbstr)
+				.append("WorkID2 ")
+				.toString();
 			ps.Add("WorkID1", this.getWorkID());
 			ps.Add("WorkID2", this.getWorkID());
 			DBAccess.RunSQL(ps);
@@ -1378,14 +1388,22 @@ public class WorkFlow
 		if (this.getFID() == 0)
 		{
 			ps = new Paras();
-			ps.SQL = "DELETE FROM WF_GenerWorkFlow WHERE FID=" + dbstr + "WorkID";
+			ps.SQL = new StringBuilder("DELETE FROM WF_GenerWorkFlow WHERE FID=")
+				.append(dbstr)
+				.append("WorkID")
+				.toString();
 			ps.Add("WorkID", this.getWorkID());
 			DBAccess.RunSQL(ps);
 		}
 
 		// 清除工作者.
 		ps = new Paras();
-		ps.SQL = "DELETE FROM WF_GenerWorkerlist WHERE WorkID=" + dbstr + "WorkID1 OR FID=" + dbstr + "WorkID2 ";
+		ps.SQL = new StringBuilder("DELETE FROM WF_GenerWorkerlist WHERE WorkID=")
+			.append(dbstr)
+			.append("WorkID1 OR FID=")
+			.append(dbstr)
+			.append("WorkID2 ")
+			.toString();
 		ps.Add("WorkID1", this.getWorkID());
 		ps.Add("WorkID2", this.getWorkID());
 		DBAccess.RunSQL(ps);
@@ -1399,15 +1417,44 @@ public class WorkFlow
 				|| SystemConfig.getAppCenterDBType() == DBType.KingBaseR6 || SystemConfig.getAppCenterDBType() == DBType.PostgreSQL || SystemConfig.getAppCenterDBType() == DBType.HGDB
 				|| SystemConfig.getAppCenterDBType() == DBType.UX || SystemConfig.getAppCenterDBType() == DBType.GBASE8CByOracle)
 		{
-			ps.SQL = "UPDATE " + this.getHisFlow().getPTable() + " SET  FlowEmps= FlowEmps ||'" + emps + "', WFState=:WFState,WFSta=:WFSta WHERE OID=" + dbstr + "OID";
+			ps.SQL = new StringBuilder("UPDATE ")
+				.append(this.getHisFlow().getPTable())
+				.append(" SET  FlowEmps= FlowEmps ||'")
+				.append(emps)
+				.append("', WFState=:WFState,WFSta=:WFSta WHERE OID=")
+				.append(dbstr)
+				.append("OID")
+				.toString();
 		}
 		else if (SystemConfig.getAppCenterDBType() == DBType.MySQL  ||  SystemConfig.getAppCenterDBType() == DBType.GBASE8CByMySQL  ||  SystemConfig.getAppCenterDBType() == DBType.GBASE8A)
 		{
-			ps.SQL = "UPDATE " + this.getHisFlow().getPTable() + " SET FlowEmps= CONCAT(FlowEmps ,'" + emps + "'), WFState=" + dbstr + "WFState,WFSta=" + dbstr + "WFSta WHERE OID=" + dbstr + "OID";
+			ps.SQL = new StringBuilder("UPDATE ")
+				.append(this.getHisFlow().getPTable())
+				.append(" SET FlowEmps= CONCAT(FlowEmps ,'")
+				.append(emps)
+				.append("'), WFState=")
+				.append(dbstr)
+				.append("WFState,WFSta=")
+				.append(dbstr)
+				.append("WFSta WHERE OID=")
+				.append(dbstr)
+				.append("OID")
+				.toString();
 		}
 		else
 		{
-			ps.SQL = "UPDATE " + this.getHisFlow().getPTable() + " SET FlowEmps= FlowEmps + '" + emps + "', WFState=" + dbstr + "WFState,WFSta=" + dbstr + "WFSta WHERE OID=" + dbstr + "OID";
+			ps.SQL = new StringBuilder("UPDATE ")
+				.append(this.getHisFlow().getPTable())
+				.append(" SET FlowEmps= FlowEmps + '")
+				.append(emps)
+				.append("', WFState=")
+				.append(dbstr)
+				.append("WFState,WFSta=")
+				.append(dbstr)
+				.append("WFSta WHERE OID=")
+				.append(dbstr)
+				.append("OID")
+				.toString();
 		}
 
 		ps.Add("WFState", wfStateOver.getValue());

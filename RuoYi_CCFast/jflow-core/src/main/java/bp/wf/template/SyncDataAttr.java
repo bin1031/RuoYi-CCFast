@@ -12,6 +12,16 @@ public class SyncDataAttr extends EntityMyPKAttr
 	public static final String FlowNo = "FlowNo";
 	//同步类型.
 	public static final String SyncType = "SyncType";
+	//操作类型 0:新增 1:更新 2:删除
+	public static final String OperaType = "OperaType";
+	/**
+	 数据同步方式.DTSWay
+	 */
+	public static final String PDTSWay = "PDTSWay";
+	/**
+	 同步格式配置.
+	 */
+	public static final String DTSSpecNodes = "DTSSpecNodes";
 	//数据源ID
 	public static final String DBSrc = "DBSrc";
 	//数据源

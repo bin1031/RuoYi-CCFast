@@ -315,7 +315,10 @@ public class WebUser {
            // String sql = "";
                // sql = "SELECT FK_Dept FROM Port_DeptEmp WHERE FK_Emp='" + em.getNo() + "'";
             Paras paras = new Paras();
-            paras.SQL="SELECT FK_Dept FROM Port_DeptEmp WHERE FK_Emp="+SystemConfig.getAppCenterDBVarStr()+"FK_Emp";
+            paras.SQL = new StringBuilder("SELECT FK_Dept FROM Port_DeptEmp WHERE FK_Emp=")
+				.append(SystemConfig.getAppCenterDBVarStr())
+				.append("FK_Emp")
+				.toString();
             paras.Add("FK_Emp",em.getNo());
             String deptNo = DBAccess.RunSQLReturnString(paras);
             if (DataType.IsNullOrEmpty(deptNo)) {
@@ -510,7 +513,10 @@ public class WebUser {
         if (DataType.IsNullOrEmpty(userNo)) return "";
         
         try {
-            String sql = "SELECT AtPara FROM WF_Emp WHERE No = " + SystemConfig.getAppCenterDBVarStr() + "No";
+            String sql = new StringBuilder("SELECT AtPara FROM WF_Emp WHERE No = ")
+				.append(SystemConfig.getAppCenterDBVarStr())
+				.append("No")
+				.toString();
             bp.da.Paras paras = new bp.da.Paras();
             paras.SQL = sql;
             paras.Add("No",userNo);
@@ -1087,23 +1093,10 @@ public class WebUser {
             ContextHolderUtils.addCookie(key, ap.GetValStrByKey(key));
         }
     }
-
+   //是否管理员（包括二级）
     public static boolean getIsAdmin() {
         if (WebUser.getNo() != null &&( WebUser.getNo().equals("admin") || WebUser.getNo().equals("system")))
             return true;
-
-        try{
-            if (SystemConfig.getCCBPMRunModel() == CCBPMRunModel.Single) {
-                GloVar gloVar = new GloVar();
-                gloVar.setNo(WebUser.getNo() + "_Adminer");
-                if(gloVar.RetrieveFromDBSources()==0)
-                    return false; //单机版.
-                return true;
-            }
-        }catch(Exception e){
-            throw new RuntimeException(e.getMessage());
-        }
-
 
         // SAAS版本. 集团版
         if (SystemConfig.getCCBPMRunModel() != CCBPMRunModel.Single) {
@@ -1114,9 +1107,65 @@ public class WebUser {
             }
             return true;
         }
+
+        try{
+            if (SystemConfig.getCCBPMRunModel() == CCBPMRunModel.Single) {
+                String sql = "SELECT FK_Emp FROM Port_OrgAdminer WHERE FK_Emp='" + WebUser.getNo() + "'";
+                if (DBAccess.RunSQLReturnTable(sql).Rows.size() > 0) {
+                    return true;
+                }
+                //旧版
+                GloVar gloVar = new GloVar();
+                gloVar.setNo(WebUser.getNo() + "_Adminer");
+                if(gloVar.RetrieveFromDBSources()==0){
+                    String sqll = "SELECT FK_Emp FROM Port_OrgAdminer WHERE FK_Emp='" + WebUser.getUserID() + "'";
+                    if (DBAccess.RunSQLReturnTable(sqll).Rows.size() != 0)
+                        return true;
+                  return false; //单机版.
+                }
+                return true;
+            }
+        }catch(Exception e){
+            throw new RuntimeException(e.getMessage());
+        }
+
+
+
         return false;
     }
-
+    //是否二级管理员
+    public static boolean getIsAdmin2() {
+        if (WebUser.getNo() != null &&( WebUser.getNo().equals("admin") || WebUser.getNo().equals("system")))
+            return false;
+        // SAAS版本. 集团版
+        if (SystemConfig.getCCBPMRunModel() != CCBPMRunModel.Single) {
+            String sql = "SELECT FK_Emp FROM Port_OrgAdminer WHERE FK_Emp='" + WebUser.getNo() + "' AND OrgNo='"
+                    + WebUser.getOrgNo() + "'";
+            int rt=DBAccess.RunSQLReturnTable(sql).Rows.size();
+            sql = "SELECT adminer FROM port_org WHERE adminer='" + WebUser.getUserID() + "' AND No='"
+                    + WebUser.getOrgNo() + "'";
+            int rto=DBAccess.RunSQLReturnTable(sql).Rows.size();
+            if (rt==1 && rto==0)
+                return true;
+         }
+        //单组织
+        try{
+            if (SystemConfig.getCCBPMRunModel() == CCBPMRunModel.Single) {
+                String sql = "SELECT FK_Emp FROM Port_OrgAdminer WHERE FK_Emp='" + WebUser.getNo() + "'";
+                if (DBAccess.RunSQLReturnTable(sql).Rows.size() > 0) {
+                    return true;
+                }
+                //旧版
+                GloVar gloVar = new GloVar();
+                gloVar.setNo(WebUser.getNo() + "_Adminer");
+                if(gloVar.RetrieveFromDBSources()>0)
+                 return true;
+            }
+        }catch(Exception e){
+            throw new RuntimeException(e.getMessage());
+        }
+        return false;
+    }
     public static String getRootNo() throws Exception {
         if (WebUser.getNo().equals("admin"))
             return "0";
@@ -1241,8 +1290,12 @@ public class WebUser {
         // 判断是否视图，如果为视图则不进行修改
         if (!DBAccess.IsView("Port_Emp", SystemConfig.getAppCenterDBType())) {
             Paras ps = new Paras();
-            ps.SQL = "UPDATE Port_Emp SET SID=" + SystemConfig.getAppCenterDBVarStr() + "SID WHERE No="
-                    + SystemConfig.getAppCenterDBVarStr() + "No";
+            ps.SQL = new StringBuilder("UPDATE Port_Emp SET SID=")
+				.append(SystemConfig.getAppCenterDBVarStr())
+				.append("SID WHERE No=")
+				.append(SystemConfig.getAppCenterDBVarStr())
+				.append("No")
+				.toString();
             ps.Add("SID", sid);
             ps.Add("No", WebUser.getNo());
             DBAccess.RunSQL(ps);

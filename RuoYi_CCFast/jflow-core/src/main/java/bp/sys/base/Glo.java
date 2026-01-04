@@ -447,8 +447,11 @@ public class Glo
 			log.put("data", URLDecoder.decode(row, "UTF-8"));
 		}
 		if(logType.equals("实体数据删除"))
-			WriteDeleteLog(log.toString(),logType);
+			WriteDataLog(log.toString(),logType,"对["+en.getEnDesc()+"]的主键为["+log.get("PK")+"],值为["+log.get("PKVal")+")]删除操作",true);
 		else{
+			if (!SystemConfig.GetValByKeyBoolen("IsEnableLog", false)) {
+				return;
+			}
 			//权限控制
 			String sufStr = "变更";
 			if(logType.equals("实体数据写入"))
@@ -505,7 +508,7 @@ public class Glo
 					logType=en.getEnDesc()+sufStr;
 				}
 			}
-			WriteUserLog(log.toString(), logType);
+			WriteDataLog(log.toString(), logType,"对["+en.getEnDesc()+"]的主键为["+log.get("PK")+"],值为["+log.get("PKVal")+")]"+logType+"操作",true);
 		}
 	}
 
@@ -533,8 +536,10 @@ public class Glo
 			} catch (java.lang.Exception ignored) {}
 		});
 	}
-
 	public static void WriteDeleteLog(String msg,String logFlg){
+		WriteDataLog(msg,logFlg,"",true);
+	}
+	public static void WriteDataLog(String msg,String logFlg,String remark,boolean isEnable){
 		RequestAttributes requestAttributes = RequestContextHolder.getRequestAttributes();
 		es.submit(() -> {
 			RequestContextHolder.setRequestAttributes(requestAttributes);
@@ -545,13 +550,21 @@ public class Glo
 
 			ul.setLogFlag(logFlg);
 			ul.setDocs(msg);
+			ul.setRemarks(remark);
+			ul.setIsEnable(isEnable);
 			ul.setRDT(DataType.getCurrentDateTime());
 			try {
 				if (SystemConfig.isBSsystem()) {
 					ul.setIP(getRequest().getRemoteAddr());
 					ul.Insert();
 				}
-			} catch (java.lang.Exception ignored) {}
+			} catch (java.lang.Exception ignored) {
+                try {
+                    ul.Insert();
+                } catch (java.lang.Exception ignored1) {
+                }
+            }
+
 		});
 	}
 	///#endregion 写入用户日志.

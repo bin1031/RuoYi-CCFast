@@ -1,0 +1,1 @@
+import{n as t}from"./entry/index-BxABNOAN-1767487484436.js";import{r as e}from"./vue-3QyFLXOr.js";import"./antd-D6ttgieH.js";const{t:i}=t(),n=e([{No:"Msg",Name:"消息列表",Path:"GenerList",Paras:"?EnName=GL_Msg",Icon:"icon-bubbles"}]);export{n as default};

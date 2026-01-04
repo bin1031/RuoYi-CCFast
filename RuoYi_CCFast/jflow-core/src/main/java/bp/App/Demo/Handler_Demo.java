@@ -1,8 +1,32 @@
 package bp.App.Demo;
-import bp.da.DBAccess;
-import bp.da.DataTable;
+import bp.da.*;
+import bp.difference.SystemConfig;
 import bp.difference.handler.DirectoryPageBase;
 public class Handler_Demo extends DirectoryPageBase {
+
+
+    /**
+     * 使用占位符例子
+     * @return
+     * @throws Exception
+     */
+    public String ZhiBiaoFXFF_SetMainVer() throws Exception {
+        String no = this.GetRequestVal("No");
+        ZhiBiaoFXFF en = new ZhiBiaoFXFF(no);
+
+        StringBuilder sqlBuilder = new StringBuilder();
+        sqlBuilder.append("UPDATE Demo_ZhiBiaoFXFF SET EnSta=1 WHERE EnSta=0 AND Mark=")
+                .append(SystemConfig.getAppCenterDBVarStr()).append("mark");
+        Paras ps = new Paras();
+        ps.SQL = sqlBuilder.toString();
+        ps.Add("mark", en.getMark());
+        DBAccess.RunSQL(ps);
+
+        en.SetValByKey("EnSta", 0); //S设置为可用..
+        en.Update();
+//        Log.DebugWriteError("MidStrEx Err:" + ex.getMessage());
+        return "info@执行成功,请刷新.";
+    }
 
 
     /// <summary>
@@ -13,7 +37,13 @@ public class Handler_Demo extends DirectoryPageBase {
         String no = this.GetRequestVal("No");
         ZhiBiaoFXFF en = new ZhiBiaoFXFF(no);
 
-        int maxVer = DBAccess.RunSQLReturnValInt("SELECT count(*) FROM Demo_ZhiBiaoFXFF  WHERE Mark='" + en.getMark() + "' ") + 1;
+        StringBuilder sqlBuilder = new StringBuilder();
+        sqlBuilder.append("SELECT count(*) FROM Demo_ZhiBiaoFXFF WHERE Mark=")
+                .append(SystemConfig.getAppCenterDBVarStr()).append("Mark");
+        Paras ps = new Paras();
+        ps.SQL = sqlBuilder.toString();
+        ps.Add("Mark", en.getMark());
+        int maxVer = DBAccess.RunSQLReturnValInt(ps) + 1;
 
         //生成新的编号.
         en.setNo(en.getMark() + "_" + maxVer); // en.GenerNewNo;
@@ -25,17 +55,7 @@ public class Handler_Demo extends DirectoryPageBase {
 
         // return "版本生成成功,编号:" + en.No + " 版本号:" + maxVer;
     }
-    public String ZhiBiaoFXFF_SetMainVer() throws Exception {
-        String no = this.GetRequestVal("No");
-        ZhiBiaoFXFF en = new ZhiBiaoFXFF(no);
 
-        DBAccess.RunSQL("UPDATE Demo_ZhiBiaoFXFF SET EnSta=1 WHERE EnSta=0 AND Mark='" + en.getMark() + "'");
-
-        en.SetValByKey("EnSta", 0); //S设置为可用..
-        en.Update();
-
-        return "info@执行成功,请刷新.";
-    }
     /// <summary>
     /// 注销学籍
     /// </summary>

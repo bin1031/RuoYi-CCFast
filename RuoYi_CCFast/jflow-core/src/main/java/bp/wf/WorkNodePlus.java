@@ -3,6 +3,7 @@ package bp.wf;
 import bp.en.*;
 import bp.da.*;
 import bp.port.*;
+import bp.tools.StringHelper;
 import bp.web.*;
 import bp.sys.*;
 import bp.wf.template.*;
@@ -10,6 +11,8 @@ import bp.tools.*;
 import bp.wf.template.sflow.*;
 import bp.difference.*;
 import net.sf.json.JSONObject;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 import java.util.*;
 
@@ -20,6 +23,8 @@ import java.util.*;
 */
 public class WorkNodePlus
 {
+	private static final Logger log = LoggerFactory.getLogger(WorkNodePlus.class);
+
 	public static void InitWorkerList_Ext(WorkNode currWN, WorkNode town, DataTable dt, int toNodeId, Date dtOfShould, Date dtOfWarning, long nextUsersFID, boolean isFenLiuToSubThread, long nextUsersWorkID) throws Exception {
 		/* 如果有多个人员，就要考虑接收人是否记忆属性的问题。 */
 		RememberMe rm = currWN.GetHisRememberMe(town.getHisNode());
@@ -719,29 +724,34 @@ public class WorkNodePlus
 	public static String DTSData(Flow fl, GenerWorkFlow gwf, GERpt rpt, Node currNode, boolean isStopFlow) throws Exception {
 		String msg = "";
 
-		//判断同步类型.
-		if (fl.getDTSWay() == DataDTSWay.None)
-			return msg;
-
-		//流程结束时候同步，但是流程没有结束.
-		if (fl.getDTSWay() == DataDTSWay.WhenStopFlow && isStopFlow == false)
-			return msg;
-
-		//按照指定的节点同步.
-		if (fl.getDTSWay() == DataDTSWay.AfterSpecifiedNode && fl.getDTSSpecNodes().equals(String.valueOf(currNode.getNodeID())) == false)
-			return msg;
-
 		SyncDatas ens = new SyncDatas();
-		ens.Retrieve("FlowNo", fl.getNo());
+		ens.Retrieve("FlowNo", fl.getNo()," idx desc ");
 
 		for (SyncData item : ens.ToJavaList())
 		{
-			if (item.getSyncType().equals("DBSrc") == true) { // 数据源
-				msg += DTSData_DBSrc(item, fl, gwf, rpt, currNode, isStopFlow);
-			}
-			if (item.getSyncType().equals("APIOfSelf") == true) // 同步到API接口
-			{
-				msg += DTSData_APIOfSelf(item, fl, gwf, rpt, currNode, isStopFlow);
+			try {
+				//判断同步类型.
+				if (item.getPDTSWay() == DataDTSWay.None)
+					continue;
+
+				//流程结束时候同步，但是流程没有结束.
+				if (item.getPDTSWay() == DataDTSWay.WhenStopFlow && isStopFlow == false)
+					continue;
+
+				//按照指定的节点同步.
+				if (item.getPDTSWay() == DataDTSWay.AfterSpecifiedNode && item.getDTSSpecNodes().contains(String.valueOf(currNode.getNodeID())) == false)
+					continue;
+
+				if (item.getSyncType().equals("DBSrc") == true) { // 数据源
+					msg += DTSData_DBSrc(item, fl, gwf, rpt, currNode, isStopFlow);
+				}
+				if (item.getSyncType().equals("APIOfSelf") == true) // 同步到API接口
+				{
+					msg += DTSData_APIOfSelf(item, fl, gwf, rpt, currNode, isStopFlow);
+				}
+			}catch (Exception e){
+				msg += "@同步数据出现错误:" + e.getMessage();
+				Log.DebugWriteError("@同步数据出现错误:" + e.getMessage());
 			}
 		}
 		return msg;
@@ -949,6 +959,11 @@ public class WorkNodePlus
 		info += "}";
 
 		String apiUrl = sd.getAPIUrl();
+		if(apiUrl.contains("?")){
+			apiUrl+= "&OperaType="+sd.getOperaType();
+		}else{
+			apiUrl += "?OperaType="+sd.getOperaType();
+		}
 		Hashtable headerMap = new Hashtable();
 
 		//设置返回值格式
@@ -983,19 +998,20 @@ public class WorkNodePlus
 
 		String ptbale = sd.getPTable();
 		String tablePKName = sd.getTablePKName();
-		long workID = gwf.getWorkID();
+		String tablePKValue="";
+		String whereSql = sd.GetValStringByKey("WhereSql").trim();
 
-		String sql = "SELECT count(*) as Num  FROM " + ptbale + " WHERE " + tablePKName + "='" + workID + "'";
-		SFDBSrc src = new SFDBSrc(sd.getDBSrc());
-		int num = src.RunSQLReturnInt(sql, 0);
-		if (num == 0)
-		{
-			if (sd.getTablePKType().toLowerCase().contains("char"))
-				sql = "INSERT INTO " + ptbale + " (" + tablePKName + ") VALUES('" + workID + "')";
-			else
-				sql = "INSERT INTO " + ptbale + " (" + tablePKName + ") VALUES(" + workID + ")";
-			src.RunSQL(sql);
+		if((sd.getOperaType().equals("2") || sd.getOperaType().equals("1")) && DataType.IsNullOrEmpty(whereSql)){
+			Log.DebugWriteError("操作类型：修改、删除，没有设置WhereSql,sd.getMyPK()="+sd.getMyPK() );
+			return "操作类型：修改、删除，没有设置WhereSql";
 		}
+		if((sd.getOperaType().equals("0") || sd.getOperaType().equals("1") ) && sfs.size()==0 ){
+			Log.DebugWriteError("操作类型：新增、修改，没有设置字段,sd.getMyPK()="+sd.getMyPK() );
+			return "操作类型：新增、修改，没有设置字段";
+		}
+
+		String sql = "";
+		SFDBSrc src = new SFDBSrc(sd.getDBSrc());
 		Entity frmData = null;
 		if (sd.getFrmID().equals(rpt.getClassID()) == true)
 			frmData = rpt;
@@ -1005,7 +1021,45 @@ public class WorkNodePlus
 			frmData.SetValByKey("OID", gwf.getWorkID());
 			frmData.RetrieveFromDBSources();
 		}
+		if(whereSql.contains("@")){
+			//替换字段
+			for (Attr sf : frmData.getEnMap().getAttrs())
+			{
+				String k=sf.getKey();
+				String kv =frmData.GetValStringByKey(k);
+				whereSql=whereSql.replace("@"+k, kv);
+			}
+			//首先替换加; 的。
+			whereSql = whereSql.replace("@WebUser.No", WebUser.getNo());
+			whereSql = whereSql.replace("@WebUser.Name", WebUser.getName());
+			whereSql = whereSql.replace("@WebUser.FK_Dept", WebUser.getDeptNo());
+			whereSql = whereSql.replace("@WebUser.DeptNo", WebUser.getDeptNo());
+			whereSql = whereSql.replace("@WebUser.FK_DeptName", WebUser.getDeptName());
+			whereSql = whereSql.replace("@WebUser.DeptName", WebUser.getDeptName());
+		}
 
+		whereSql = whereSql.replace("~~", "\"");
+		whereSql = whereSql.replace("~", "'");
+     	/// 删除
+		if(sd.getOperaType().equals("2")){
+			sql = "DELETE FROM " + ptbale + " WHERE " + whereSql;
+			src.RunSQL(sql);
+			return "删除数据成功.";
+		}else if(sd.getOperaType().equals("0")){ //新增
+			if (sd.getTablePKType().toLowerCase().contains("char")){
+				tablePKValue=DBAccess.GenerGUID(5);
+				sql = "INSERT INTO " + ptbale + " (" + tablePKName + ") VALUES('" + tablePKValue + "')";
+			}else
+			{
+				sql="SELECT MAX(" + tablePKName + ") FROM " + ptbale;
+				tablePKValue=(src.RunSQLReturnInt( sql,1)+1)+"";
+				sql = "INSERT INTO " + ptbale + " (" + tablePKName + ") VALUES(" + tablePKValue + ")";
+			}
+
+			src.RunSQL(sql);
+		}else{
+			//修改
+		}
 		sql = "UPDATE " + ptbale + " SET ";
 		for (SyncDataField sf : sfs.ToJavaList())
 		{
@@ -1024,13 +1078,29 @@ public class WorkNodePlus
 				sql += attrKey + "= " + str + ",";
 			}
 		}
-		
 		sql = sql.substring(0, sql.length() - 1);
-		if (sd.getTablePKType().contains("char") == true || sd.getTablePKType().equals("1") == true)
-			sql += " WHERE " + sd.GetValStrByKey("TablePKName") + " ='" + workID + "'";
-		else
-			sql += " WHERE " + sd.GetValStrByKey("TablePKName") + "=" + workID;
-		src.RunSQL(sql);
+		if(sd.getOperaType().equals("0")){ //新增
+			if (sd.getTablePKType().contains("char") == true || sd.getTablePKType().equals("1") == true)
+				sql += " WHERE " + sd.GetValStrByKey("TablePKName") + " ='" + tablePKValue + "'";
+			else
+				sql += " WHERE " + sd.GetValStrByKey("TablePKName") + "=" + tablePKValue;
+		}else{
+			sql += " WHERE " + whereSql;
+		}
+		try{
+			src.RunSQL(sql);
+		}catch (Exception e){
+			Log.DebugWriteError("同步数据失败:" + sql);
+			Log.DebugWriteError("同步数据失败:" + e.getMessage());
+			if(sd.getOperaType().equals("0")){ //新增
+				if (sd.getTablePKType().contains("char") == true || sd.getTablePKType().equals("1") == true)
+					sql ="DELETE FROM " + ptbale + " WHERE " + sd.GetValStrByKey("TablePKName") + " ='" + tablePKValue + "'";
+				else
+					sql = "DELETE FROM " + ptbale +" WHERE " + sd.GetValStrByKey("TablePKName") + "=" + tablePKValue;
+			}
+			src.RunSQL(sql);
+			return "同步流程数据到:" + sd.getNote() + ",失败.";
+		}
 		return "同步流程数据到:" + sd.getNote() + ",成功.";
 	}
 	/**
@@ -1067,7 +1137,7 @@ public class WorkNodePlus
 			//兼职部门的人员.
 			if (nd.getGenerWorkerListDelRole() == 4)
 			{
-				sqlUnion += " SELECT FK_Dept FROM Port_DeptEmp WHERE FK_Dept='" + WebUser.getDeptNo() + "'";
+				sqlUnion += " SELECT FK_Emp FROM Port_DeptEmp WHERE FK_Dept='" + WebUser.getDeptNo() + "'";
 			}
 
 			//获得要删除的人员.

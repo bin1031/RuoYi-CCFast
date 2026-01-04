@@ -12,6 +12,7 @@ import bp.wf.template.PushMsgAttr;
 import bp.wf.template.PushMsgs;
 
 import java.util.ArrayList;
+import java.util.Collections;
 
 /**
  消息
@@ -491,33 +492,11 @@ public class SMS extends EntityMyPK
 		{
 			bp.da.Log.DefaultLogWriteLine(LogType.Info, "发送消息");
 
-			// 检查是否为SAAS模式并提前返回
-			if (isSaasMode()) {
-				bp.da.Log.DebugWriteInfo("SAAS模式不发送消息。");
-				return;
-			}
-
-			if (this.getHisEmailSta() != MsgSta.UnRun){
-				return;
-
-			}
-
-			// 解析参数并获取节点信息
-			String fkFlow = extractParameter("FK_Flow");
-			int nodeId = Integer.parseInt(extractParameter("NodeID"));
-
-			// 获取节点消息配置
-			PushMsg pm = getPushMsgConfig(fkFlow, nodeId);
-			if (pm == null) {
-				return; // 或抛出异常，取决于业务需求
-			}
 
 			try {
 				// 发送消息
-				sendMessage(pm);
+				sendMessage();
 
-				// 记录日志
-				bp.da.Log.DebugWriteInfo("消息发送成功");
 			}catch (Exception ex){
 				bp.da.Log.DebugWriteError(ex);
 			}
@@ -547,40 +526,75 @@ public class SMS extends EntityMyPK
 		return "";
 	}
 
-	private PushMsg getPushMsgConfig(String fkFlow, int nodeId) throws Exception {
-		PushMsgs pms = new PushMsgs();
-		// 判断是否存在
-		if (pms.Retrieve(PushMsgAttr.FlowNo, fkFlow, PushMsgAttr.NodeID, nodeId, PushMsgAttr.EventNo, "SendSuccess") != 0) {
-			return pms.ToJavaList().get(0);
-		}
-		return null;
-	}
 
-	private void sendMessage(PushMsg pm) throws Exception {
-		// 邮件
-		if (pm.getIsEnableEmail() == 1) {
-			bp.wf.OverrideEvent.SendToEmail(this);
+
+	/**
+	 * 发送消息
+	 * 业务：
+	 *  1.如果属性配置文件设置了推送方式开启，则只推送发送成功和退回的消息
+	 *  2.如果属性配置文件未设置推送方式开启，则根据节点属性或流程属性中消息设置的配置进行发送
+	 * @throws Exception
+	 */
+	private void sendMessage() throws Exception {
+		// 检查是否为SAAS模式并提前返回
+		if (isSaasMode()) {
+			bp.da.Log.DebugWriteInfo("SAAS模式不发送消息。");
+			return;
 		}
-		// 短信
-		if (pm.getIsEnableSMS() == 1) {
-			bp.wf.OverrideEvent.SendToMobile(this);
+        String msgType =this.getMsgType();
+		//根据全局配置文件来判断,消息的写入方式.
+		if(msgType.equals(EventListNode.SendSuccess)||msgType.equals(EventListNode.ReturnAfter)){
+			// 发送邮件.
+			if (bp.difference.SystemConfig.getMessageIsEnableEmail()){
+				EmailToOutLookCalendarUtils.sendMail(this.getTitle(),this.getDocOfEmail(),"", "", "", Collections.singletonList(this.getEmail()));
+			}
+             // 发送短信
+			if (bp.difference.SystemConfig.getMessageIsEnableSMS()){
+
+			}
+			// 钉钉
+			if (bp.difference.SystemConfig.getMessageIsEnableDingDing()) {
+				bp.wf.OverrideEvent.SendToDingDing(this);
+			}
+			// 企业微信
+			if (bp.difference.SystemConfig.getMessageIsEnableWeiXin()) {
+				bp.wf.OverrideEvent.SendToWeiXin(this);
+			}
+
+			// 自定义
+//			if (bp.difference.SystemConfig.getMessageIsEnableSelf()) {
+//				//bp.wf.OverrideEvent.MessageIsEnableSelf(this);
+//			}
+			// 发送RabbitMQ消息
+//			if (bp.difference.SystemConfig.getMessageIsEnableRabbitMQ() == true){
+//				//bp.wf.OverrideEvent.SendToRabbitMQ(this);
+//			}
 		}
-		// 钉钉
-		if (bp.difference.SystemConfig.getMessageIsEnableDingDing()) {
-			bp.wf.OverrideEvent.SendToDingDing(this);
+
+		//根据消息设置中的配置进行发送
+		String pushType =this.extractParameter("PushType");
+//		String PushType="SMS"+this.getIsEnableSMS()+",EMAIL"+this.getIsEnableEmail()+",DD"+this.GetValIntByKey(PushMsgAttr.DD)+",WeChat"+this.GetValIntByKey(PushMsgAttr.WeChat)+",Msg"+this.GetValIntByKey(PushMsgAttr.Msg)+",WebServices"+this.GetValIntByKey(PushMsgAttr.WebServices);
+		if(!DataType.IsNullOrEmpty(pushType)){
+			// 发送邮件.
+			if (!bp.difference.SystemConfig.getMessageIsEnableEmail()&&pushType.contains("EMAIL1")){
+				SendEmailNowAsync(this.getEmail(),this.getTitle(),this.getDocOfEmail());
+			}
+			// 发送短信
+			if (!bp.difference.SystemConfig.getMessageIsEnableSMS()&&pushType.contains("SMS1")){
+
+			}
+			// 钉钉
+			if (!bp.difference.SystemConfig.getMessageIsEnableDingDing()&&pushType.contains("DD1")) {
+				bp.wf.OverrideEvent.SendToDingDing(this);
+			}
+			// 企业微信
+			if (!bp.difference.SystemConfig.getMessageIsEnableWeiXin()&&pushType.contains("WeChat1")) {
+				bp.wf.OverrideEvent.SendToWeiXin(this);
+			}
+
 		}
-		// 企业微信
-		if (bp.difference.SystemConfig.getMessageIsEnableWeiXin()) {
-			bp.wf.OverrideEvent.SendToWeiXin(this);
-		}
-		// 自定义
-		if (bp.difference.SystemConfig.getMessageIsEnableSelf()) {
-			//bp.wf.OverrideEvent.MessageIsEnableSelf(this);
-		}
-		// 发送RabbitMQ消息
-		if (bp.difference.SystemConfig.getMessageIsEnableRabbitMQ() == true){
-			//bp.wf.OverrideEvent.SendToRabbitMQ(this);
-		}
+		// 记录日志
+		bp.da.Log.DebugWriteInfo("消息发送成功");
 	}
 
 	/**

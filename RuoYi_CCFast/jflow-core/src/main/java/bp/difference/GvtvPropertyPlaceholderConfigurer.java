@@ -14,6 +14,11 @@ public class GvtvPropertyPlaceholderConfigurer extends PropertyPlaceholderConfig
 		while (keys.hasMoreElements()) {
 			String key = (String) keys.nextElement();
 			String value = props.getProperty(key);
+            // 新增空值检测
+            if (key == null || key.trim().isEmpty()) {
+                System.err.println("配置文件[jflow.properties]存在空的key，请检查并修改配置。");
+                continue;
+            }
 			if (key.endsWith(".encryption") && null != value) {
 				props.remove(key);
 

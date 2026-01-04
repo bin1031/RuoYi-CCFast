@@ -72,7 +72,7 @@ public class FrmPrintDB extends EntityMyPK
 		map.AddTBDateTime("RDT", null,"打印日期", false, false);
 		map.AddTBString("FileExt", null, "文件后缀", false, false, 0, 60, 60);
 		map.AddTBString("State", null, "状态", false, false, 0, 60, 60);
-
+		map.AddTBInt("TemplateFileModel", 0, "模版模式", false, true);
 		this.set_enMap(map);
 		return this.get_enMap();
 	}

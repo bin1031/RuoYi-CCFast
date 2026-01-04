@@ -1,1 +1,0 @@
-import{w as t}from"./entry/index-B6rqEUac-1763899207088.js";import"./vue-D0O2LKXO.js";import"./antd-BlWSGu0I.js";function f(e,p="驰骋"){if(typeof e!="string")return"";const{VITE_GLOB_SX_TITLE:r}=t();return e.replace(new RegExp(p,"g"),r)}export{f as appTitleHelper};

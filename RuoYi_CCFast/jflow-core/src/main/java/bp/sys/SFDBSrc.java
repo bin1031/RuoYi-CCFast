@@ -583,6 +583,14 @@ public class SFDBSrc extends EntityNoName
 				}
 				url="jdbc:postgresql://"+ip+":"+port+"/"+dbname+"?serverTimezone=Asia/Shanghai&useUnicode=true&characterEncoding=utf8&characterSetResults=utf8&useSSL=false&allowMultiQueries=true";
 				break;
+            case DBSrcType.DM:
+                try{
+                    Class.forName("dm.jdbc.driver.DmDriver") ;
+                }catch(ClassNotFoundException e){
+                    Log.DebugWriteError("找不到驱动程序类 ，加载驱动失败！"+e.getMessage());
+                }
+                url="jdbc:dm://"+ip+":"+port+"/"+dbname+"?compatibleMode=oracle&zeroDateTimeBehavior=convertToNull&useUnicode=true&characterEncoding=utf-8";
+                break;
 			default:
 				throw new RuntimeException("@没有判断的类型.");
 		}
@@ -702,6 +710,7 @@ public class SFDBSrc extends EntityNoName
 			case DBSrcType.GBASE8CByMySQL:
 			case DBSrcType.GBASE8A:
 			case DBSrcType.PostgreSQL:
+            case DBSrcType.DM:
 			case DBSrcType.HGDB:
 				conn =this.getConnection();
 				try{
@@ -976,7 +985,10 @@ public class SFDBSrc extends EntityNoName
 					return false;
 				}
 			case MSSQL:
-				sql = "select xtype from sysobjects WHERE name =" + SystemConfig.getAppCenterDBVarStr() + "v";
+				sql = new StringBuilder("select xtype from sysobjects WHERE name =")
+					.append(SystemConfig.getAppCenterDBVarStr())
+					.append("v")
+					.toString();
 				paras.clear();
 				paras.Add("v", tabelOrViewName);
 				DataTable dt1 = this.RunSQLReturnTable(sql, paras);
@@ -1812,11 +1824,6 @@ public class SFDBSrc extends EntityNoName
 				sql.append("       END AS xtype" + "\r\n");
 				sql.append("  FROM user_objects uo" + "\r\n");
 				sql.append(" WHERE (uo.OBJECT_TYPE = 'TABLE' OR uo.OBJECT_TYPE = 'VIEW')" + "\r\n");
-				//sql.AppendLine("   AND uo.OBJECT_NAME NOT LIKE 'ND%'");
-				//sql.AppendLine("   AND uo.OBJECT_NAME NOT LIKE 'Demo_%'");
-				//sql.AppendLine("   AND uo.OBJECT_NAME NOT LIKE 'Sys_%'");
-				//sql.AppendLine("   AND uo.OBJECT_NAME NOT LIKE 'WF_%'");
-				//sql.AppendLine("   AND uo.OBJECT_NAME NOT LIKE 'GPM_%'");
 				sql.append(" ORDER BY uo.OBJECT_TYPE, uo.OBJECT_NAME" + "\r\n");
 				break;
 			case DBSrcType.MySQL:
@@ -1854,12 +1861,26 @@ public class SFDBSrc extends EntityNoName
 			case DBSrcType.PostgreSQL:
 			case DBSrcType.UX:
 			case DBSrcType.HGDB:
-				sql.append("SELECT table_name AS No,CONCAT('[',CASE table_type WHEN 'BASE TABLE' THEN '表'ELSE '视图'END,'] ',table_name) " +
-						"AS Name,CASE table_type WHEN 'BASE TABLE' THEN 'U'ELSE 'V' END AS xtype");
-				sql.append(" FROM information_schema.tables");
-				sql.append(String.format("  WHERE  table_catalog = '%1$s'", GetTableSchema()));
-				sql.append(" AND (table_type = 'BASE TABLE'OR table_type = 'VIEW')AND table_name NOT LIKE 'Demo_%'AND table_name NOT LIKE 'Sys_%'");
-				sql.append(" AND table_name NOT LIKE 'WF_%' AND table_name NOT LIKE 'GPM_%' AND TABLE_NAME NOT LIKE'port_%' and  table_schema NOT IN ('pg_catalog', 'information_schema')AND table_name NOT LIKE 'pg_%' AND table_name NOT LIKE 'sql_%' GROUP BY no ORDER BY table_type , table_name;");
+				// 使用 pg_class 和 pg_namespace 查询表和视图（兼容所有PostgreSQL版本）
+				sql.append("SELECT c.relname AS No, ");
+				sql.append("'[' || CASE WHEN c.relkind = 'v' THEN '视图' ELSE '表' END || '] ' || c.relname AS Name, ");
+				sql.append("CASE WHEN c.relkind = 'v' THEN 'V' ELSE 'U' END AS xtype ");
+				sql.append("FROM pg_catalog.pg_class c ");
+				sql.append("INNER JOIN pg_catalog.pg_namespace n ON n.oid = c.relnamespace ");
+				sql.append("WHERE n.nspname NOT IN ('pg_catalog', 'information_schema', 'pg_toast') ");
+				sql.append("AND c.relkind IN ('r', 'v') ");
+				sql.append("AND c.relname NOT LIKE 'Demo_%' AND c.relname NOT LIKE 'Sys_%' ");
+				sql.append("AND c.relname NOT LIKE 'WF_%' AND c.relname NOT LIKE 'GPM_%' AND c.relname NOT LIKE 'port_%' ");
+				sql.append("AND c.relname NOT LIKE 'pg_%' AND c.relname NOT LIKE 'sql_%' ");
+				sql.append("ORDER BY xtype, No;");
+
+				// PostgreSQL 9.1+ 版本使用 information_schema
+//				sql.append("SELECT table_name AS No,CONCAT('[',CASE table_type WHEN 'BASE TABLE' THEN '表'ELSE '视图'END,'] ',table_name) " +
+//						"AS Name,CASE table_type WHEN 'BASE TABLE' THEN 'U'ELSE 'V' END AS xtype");
+//				sql.append(" FROM information_schema.tables");
+//				sql.append(String.format("  WHERE  table_catalog = '%1$s'", GetTableSchema()));
+//				sql.append(" AND (table_type = 'BASE TABLE' OR table_type = 'VIEW') AND table_name NOT LIKE 'Demo_%' AND table_name NOT LIKE 'Sys_%'");
+//				sql.append(" AND table_name NOT LIKE 'WF_%' AND table_name NOT LIKE 'GPM_%' AND table_name NOT LIKE 'port_%' AND table_schema NOT IN ('pg_catalog', 'information_schema') AND table_name NOT LIKE 'pg_%' AND table_name NOT LIKE 'sql_%' ORDER BY table_type, table_name;");
 				break;
 			default:
 				break;
@@ -1869,10 +1890,13 @@ public class SFDBSrc extends EntityNoName
 		if (Objects.equals(this.getNo(), "local"))
 		{
 			allTables = DBAccess.RunSQLReturnTable(sql.toString());
+		}else
+			allTables = RunSQLReturnTable(sql.toString());
 
-
-				///#region 把tables 的英文名称替换为中文.
-			//把tables 的英文名称替换为中文.
+		///#region 把tables 的英文名称替换为中文.
+		//把tables 的英文名称替换为中文.
+		if (allTables != null)
+		{
 			String mapDT = "SELECT PTable,Name FROM Sys_MapData ";
 			DataTable myDT = DBAccess.RunSQLReturnTable(mapDT);
 			for (DataRow myDR : allTables.Rows)
@@ -1896,15 +1920,8 @@ public class SFDBSrc extends EntityNoName
 					myDR.setValue("Name", myDR.getValue("Name").toString() + "-" + name);
 				}
 			}
-
-				///#endregion 把tables 的英文名称替换为中文.
-
-
 		}
-		else
-		{
-			allTables = RunSQLReturnTable(sql.toString());
-		}
+		///#endregion 把tables 的英文名称替换为中文.
 
 		//去除已经使用的表
 		String filter = "";

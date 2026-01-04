@@ -48,7 +48,7 @@ public class PortPage extends bp.difference.handler.DirectoryPageBase
 		String addQue = "";
 		if (!DataType.IsNullOrEmpty(searchText))
 		{
-			addQue = "  AND (pe.No like '%" + searchText + "%' or pe.Name like '%" + searchText + "%') ";
+			addQue = new StringBuilder("  AND (pe.No like '%").append(searchText).append("%' or pe.Name like '%").append(searchText).append("%') ").toString();
 		}
 
 		String pageNumber = this.GetRequestVal("pageNumber");
@@ -57,7 +57,12 @@ public class PortPage extends bp.difference.handler.DirectoryPageBase
 		String pageSize = this.GetRequestVal("pageSize");
 		int iPageSize = DataType.IsNullOrEmpty(pageSize) ? 9999 : Integer.parseInt(pageSize);
 
-		String sql = "(select pe.*,pd.name FK_DutyText from Port_Emp pe left join port_duty pd on pd.no = pe.fk_duty where pe.no in (select fk_emp from Port_DeptEmp where fk_dept='" + deptNo + "') " + addQue + " ) dbSo ";
+		String sql = new StringBuilder("(select pe.*,pd.name FK_DutyText from Port_Emp pe left join port_duty pd on pd.no = pe.fk_duty where pe.no in (select fk_emp from Port_DeptEmp where fk_dept='")
+			.append(deptNo)
+			.append("') ")
+			.append(addQue)
+			.append(" ) dbSo ")
+			.toString();
 
 
 		return DBPaging(sql, iPageNumber, iPageSize, "No", orderBy);
@@ -94,15 +99,45 @@ public class PortPage extends bp.difference.handler.DirectoryPageBase
 				int beginIndex = (pageNumber - 1) * pageSize + 1;
 				int endIndex = pageNumber * pageSize;
 
-				sql = "SELECT * FROM ( SELECT A.*, ROWNUM RN " + "FROM (SELECT * FROM  " + dataSource + orderByStr + ") A WHERE ROWNUM <= " + endIndex + " ) WHERE RN >=" + beginIndex;
+				sql = new StringBuilder("SELECT * FROM ( SELECT A.*, ROWNUM RN FROM (SELECT * FROM  ")
+					.append(dataSource)
+					.append(orderByStr)
+					.append(") A WHERE ROWNUM <= ")
+					.append(endIndex)
+					.append(" ) WHERE RN >=")
+					.append(beginIndex)
+					.toString();
 				break;
 			case MSSQL:
-				sql = "SELECT TOP " + pageSize + " * FROM " + dataSource + " WHERE " + key + " NOT IN  (" + "SELECT TOP (" + pageSize + "*(" + pageNumber + "-1)) " + key + " FROM " + dataSource + " )" + orderByStr;
+				sql = new StringBuilder("SELECT TOP ")
+					.append(pageSize)
+					.append(" * FROM ")
+					.append(dataSource)
+					.append(" WHERE ")
+					.append(key)
+					.append(" NOT IN  (SELECT TOP (")
+					.append(pageSize)
+					.append("*(")
+					.append(pageNumber)
+					.append("-1)) ")
+					.append(key)
+					.append(" FROM ")
+					.append(dataSource)
+					.append(" )")
+					.append(orderByStr)
+					.toString();
 				break;
 			case MySQL:
 			case GBASE8CByMySQL:
 			case GBASE8A:
-				sql = "select * from  " + dataSource + orderByStr + " limit " + (pageNumber - 1) * pageSize + "," + pageSize;
+				sql = new StringBuilder("select * from  ")
+					.append(dataSource)
+					.append(orderByStr)
+					.append(" limit ")
+					.append((pageNumber - 1) * pageSize)
+					.append(",")
+					.append(pageSize)
+					.toString();
 				break;
 			default:
 				throw new RuntimeException("暂不支持您的数据库类型.");
@@ -110,7 +145,7 @@ public class PortPage extends bp.difference.handler.DirectoryPageBase
 
 		DataTable DTable = DBAccess.RunSQLReturnTable(sql);
 
-		int totalCount = DBAccess.RunSQLReturnCOUNT("select " + key + " from " + dataSource);
+		int totalCount = DBAccess.RunSQLReturnCOUNT(new StringBuilder("select ").append(key).append(" from ").append(dataSource).toString());
 
 		return DataTableConvertJson.DataTable2Json(DTable, totalCount);
 	}
@@ -127,31 +162,45 @@ public class PortPage extends bp.difference.handler.DirectoryPageBase
 	public final String GPM_DB_Menus() throws Exception {
 		String appNo = this.GetRequestVal("AppNo");
 
-		String sql1 = "SELECT No,Name,FK_Menu,ParentNo,UrlExt,Icon,Idx ";
-		sql1 += " FROM V_GPM_EmpMenu ";
-		sql1 += " WHERE FK_Emp = '" + WebUser.getNo() + "' ";
-		sql1 += " AND MenuType = '3' ";
-		sql1 += " AND FK_App = '" + appNo + "' ";
-		sql1 += " UNION "; //加入不需要权限控制的菜单.
-		sql1 += "SELECT No,Name, No as FK_Menu,ParentNo,UrlExt,Icon,Idx";
-		sql1 += " FROM GPM_Menu ";
-		sql1 += " WHERE MenuCtrlWay=1 ";
-		sql1 += " AND MenuType = '3' ";
-		sql1 += " AND FK_App = '" + appNo + "' ORDER BY Idx ";
+		String sql1 = new StringBuilder("SELECT No,Name,FK_Menu,ParentNo,UrlExt,Icon,Idx ")
+			.append(" FROM V_GPM_EmpMenu ")
+			.append(" WHERE FK_Emp = '")
+			.append(WebUser.getNo())
+			.append("' ")
+			.append(" AND MenuType = '3' ")
+			.append(" AND FK_App = '")
+			.append(appNo)
+			.append("' ")
+			.append(" UNION ") //加入不需要权限控制的菜单.
+			.append("SELECT No,Name, No as FK_Menu,ParentNo,UrlExt,Icon,Idx")
+			.append(" FROM GPM_Menu ")
+			.append(" WHERE MenuCtrlWay=1 ")
+			.append(" AND MenuType = '3' ")
+			.append(" AND FK_App = '")
+			.append(appNo)
+			.append("' ORDER BY Idx ")
+			.toString();
 		DataTable dirs = DBAccess.RunSQLReturnTable(sql1);
 		dirs.setTableName("Dirs"); //获得目录.
 
-		String sql2 = "SELECT No,Name,FK_Menu,ParentNo,UrlExt,Icon,Idx ";
-		sql2 += " FROM V_GPM_EmpMenu ";
-		sql2 += " WHERE FK_Emp = '" + WebUser.getNo() + "'";
-		sql2 += " AND MenuType = '4' ";
-		sql2 += " AND FK_App = '" + appNo + "' ";
-		sql2 += " UNION "; //加入不需要权限控制的菜单.
-		sql2 += "SELECT No,Name, No as FK_Menu,ParentNo,UrlExt,Icon,Idx ";
-		sql2 += " FROM GPM_Menu "; //加入不需要权限控制的菜单.
-		sql2 += " WHERE MenuCtrlWay=1 ";
-		sql2 += " AND MenuType = '4' ";
-		sql2 += " AND FK_App = '" + appNo + "' ORDER BY Idx ";
+		String sql2 = new StringBuilder("SELECT No,Name,FK_Menu,ParentNo,UrlExt,Icon,Idx ")
+			.append(" FROM V_GPM_EmpMenu ")
+			.append(" WHERE FK_Emp = '")
+			.append(WebUser.getNo())
+			.append("'")
+			.append(" AND MenuType = '4' ")
+			.append(" AND FK_App = '")
+			.append(appNo)
+			.append("' ")
+			.append(" UNION ") //加入不需要权限控制的菜单.
+			.append("SELECT No,Name, No as FK_Menu,ParentNo,UrlExt,Icon,Idx ")
+			.append(" FROM GPM_Menu ") //加入不需要权限控制的菜单.
+			.append(" WHERE MenuCtrlWay=1 ")
+			.append(" AND MenuType = '4' ")
+			.append(" AND FK_App = '")
+			.append(appNo)
+			.append("' ORDER BY Idx ")
+			.toString();
 
 		DataTable menus = DBAccess.RunSQLReturnTable(sql2);
 		menus.setTableName("Menus"); //获得菜单.
@@ -173,7 +222,12 @@ public class PortPage extends bp.difference.handler.DirectoryPageBase
 
 		Paras ps = new Paras();
 		String dbstr = bp.difference.SystemConfig.getAppCenterDBVarStr();
-		ps.SQL = "SELECT No FROM GPM_Menu WHERE MenuType=" + dbstr + "MenuType AND FK_App=" + dbstr + "FK_App";
+		ps.SQL = new StringBuilder("SELECT No FROM GPM_Menu WHERE MenuType=")
+			.append(dbstr)
+			.append("MenuType AND FK_App=")
+			.append(dbstr)
+			.append("FK_App")
+			.toString();
 		ps.Add("MenuType", 2);
 		ps.Add("FK_App", appNo, false);
 
@@ -184,31 +238,53 @@ public class PortPage extends bp.difference.handler.DirectoryPageBase
 			return "[]";
 		}
 
-		String sql1 = "SELECT No,Name,FK_Menu,MenuType,ParentNo,Url,UrlExt,Tag1,Tag2,Tag3,WebPath,Icon,Idx ";
-		sql1 += " FROM v_gpm_empmenu ";
-		sql1 += " WHERE FK_Emp = '" + WebUser.getNo() + "' ";
-		sql1 += " AND ParentNo = '" + ParentNo + "' ";
-		sql1 += " AND FK_App = '" + appNo + "' ";
-		sql1 += " UNION "; //加入不需要权限控制的菜单.
-		sql1 += "SELECT No,Name, No as FK_Menu,MenuType,ParentNo,Url,UrlExt,Tag1,Tag2,Tag3,WebPath,Icon,Idx";
-		sql1 += " FROM GPM_Menu ";
-		sql1 += " WHERE MenuCtrlWay=1 ";
-		sql1 += " AND ParentNo = '" + ParentNo + "' ";
-		sql1 += " AND FK_App = '" + appNo + "' ORDER BY Idx ";
+		String sql1 = new StringBuilder("SELECT No,Name,FK_Menu,MenuType,ParentNo,Url,UrlExt,Tag1,Tag2,Tag3,WebPath,Icon,Idx ")
+			.append(" FROM v_gpm_empmenu ")
+			.append(" WHERE FK_Emp = '")
+			.append(WebUser.getNo())
+			.append("' ")
+			.append(" AND ParentNo = '")
+			.append(ParentNo)
+			.append("' ")
+			.append(" AND FK_App = '")
+			.append(appNo)
+			.append("' ")
+			.append(" UNION ") //加入不需要权限控制的菜单.
+			.append("SELECT No,Name, No as FK_Menu,MenuType,ParentNo,Url,UrlExt,Tag1,Tag2,Tag3,WebPath,Icon,Idx")
+			.append(" FROM GPM_Menu ")
+			.append(" WHERE MenuCtrlWay=1 ")
+			.append(" AND ParentNo = '")
+			.append(ParentNo)
+			.append("' ")
+			.append(" AND FK_App = '")
+			.append(appNo)
+			.append("' ORDER BY Idx ")
+			.toString();
 		DataTable dirs = DBAccess.RunSQLReturnTable(sql1);
 		dirs.setTableName("Dirs"); //获得目录.
 
-		String sql2 = "SELECT No,Name,FK_Menu,MenuType,ParentNo,Url,UrlExt,Tag1,Tag2,Tag3,WebPath,Icon,Idx,openway ";
-		sql2 += " FROM v_gpm_empmenu ";
-		sql2 += " WHERE FK_Emp = '" + WebUser.getNo() + "'";
-		sql2 += " AND ParentNo != '" + ParentNo + "'  ";
-		sql2 += " AND FK_App = '" + appNo + "' ";
-		sql2 += " UNION "; //加入不需要权限控制的菜单.
-		sql2 += "SELECT No,Name, No as FK_Menu,MenuType,ParentNo,Url,UrlExt,Tag1,Tag2,Tag3,WebPath,Icon,Idx,openway ";
-		sql2 += " FROM GPM_Menu "; //加入不需要权限控制的菜单.
-		sql2 += " WHERE MenuCtrlWay=1 ";
-		sql2 += " AND ParentNo != '" + ParentNo + "' ";
-		sql2 += " AND FK_App = '" + appNo + "' ORDER BY Idx ";
+		String sql2 = new StringBuilder("SELECT No,Name,FK_Menu,MenuType,ParentNo,Url,UrlExt,Tag1,Tag2,Tag3,WebPath,Icon,Idx,openway ")
+			.append(" FROM v_gpm_empmenu ")
+			.append(" WHERE FK_Emp = '")
+			.append(WebUser.getNo())
+			.append("'")
+			.append(" AND ParentNo != '")
+			.append(ParentNo)
+			.append("'  ")
+			.append(" AND FK_App = '")
+			.append(appNo)
+			.append("' ")
+			.append(" UNION ") //加入不需要权限控制的菜单.
+			.append("SELECT No,Name, No as FK_Menu,MenuType,ParentNo,Url,UrlExt,Tag1,Tag2,Tag3,WebPath,Icon,Idx,openway ")
+			.append(" FROM GPM_Menu ") //加入不需要权限控制的菜单.
+			.append(" WHERE MenuCtrlWay=1 ")
+			.append(" AND ParentNo != '")
+			.append(ParentNo)
+			.append("' ")
+			.append(" AND FK_App = '")
+			.append(appNo)
+			.append("' ORDER BY Idx ")
+			.toString();
 
 		DataTable menus = DBAccess.RunSQLReturnTable(sql2);
 		menus.setTableName("Menus"); //获得菜单.
@@ -246,17 +322,24 @@ public class PortPage extends bp.difference.handler.DirectoryPageBase
 	public final DataTable GPM_GenerFlagDB()
 	{
 		String appNo = this.GetRequestVal("AppNo");
-		String sql2 = "SELECT Flag,Idx";
-		sql2 += " FROM V_GPM_EmpMenu ";
-		sql2 += " WHERE FK_Emp = '" + WebUser.getNo() + "'";
-		sql2 += " AND MenuType = '5' ";
-		sql2 += " AND FK_App = '" + appNo + "' ";
-		sql2 += " UNION "; //加入不需要权限控制的菜单.
-		sql2 += "SELECT Flag,Idx ";
-		sql2 += " FROM GPM_Menu "; //加入不需要权限控制的菜单.
-		sql2 += " WHERE MenuCtrlWay=1 ";
-		sql2 += " AND MenuType = '5' ";
-		sql2 += " AND FK_App = '" + appNo + "' ORDER BY Idx ";
+		String sql2 = new StringBuilder("SELECT Flag,Idx")
+			.append(" FROM V_GPM_EmpMenu ")
+			.append(" WHERE FK_Emp = '")
+			.append(WebUser.getNo())
+			.append("'")
+			.append(" AND MenuType = '5' ")
+			.append(" AND FK_App = '")
+			.append(appNo)
+			.append("' ")
+			.append(" UNION ") //加入不需要权限控制的菜单.
+			.append("SELECT Flag,Idx ")
+			.append(" FROM GPM_Menu ") //加入不需要权限控制的菜单.
+			.append(" WHERE MenuCtrlWay=1 ")
+			.append(" AND MenuType = '5' ")
+			.append(" AND FK_App = '")
+			.append(appNo)
+			.append("' ORDER BY Idx ")
+			.toString();
 		DataTable dt = DBAccess.RunSQLReturnTable(sql2);
 		return dt;
 	}
@@ -281,7 +364,17 @@ public class PortPage extends bp.difference.handler.DirectoryPageBase
 		//var SearchDept = this.GetRequestVal("SearchDept");
 		//var SearchEmp = this.GetRequestVal("SearchEmp");
 		//var SearchTel = this.GetRequestVal("SearchTel");
-		String sql = "SELECT e.No AS No,e.Name AS Name,d.Name AS deptName,e.Email AS Email,e.Tel AS Tel from Port_Dept d,Port_Emp e " + "where d.No=e.FK_Dept AND (e.No LIKE '%" + searchKey + "%' or e.NAME LIKE '%" + searchKey + "%' or d.Name LIKE '%" + searchKey + "%' or e.Tel LIKE '%" + searchKey + "%')";
+		String sql = new StringBuilder("SELECT e.No AS No,e.Name AS Name,d.Name AS deptName,e.Email AS Email,e.Tel AS Tel from Port_Dept d,Port_Emp e ")
+			.append("where d.No=e.FK_Dept AND (e.No LIKE '%")
+			.append(searchKey)
+			.append("%' or e.NAME LIKE '%")
+			.append(searchKey)
+			.append("%' or d.Name LIKE '%")
+			.append(searchKey)
+			.append("%' or e.Tel LIKE '%")
+			.append(searchKey)
+			.append("%')")
+			.toString();
 		DataTable dt = DBAccess.RunSQLReturnTable(sql);
 		return bp.tools.Json.ToJson(dt);
 	}

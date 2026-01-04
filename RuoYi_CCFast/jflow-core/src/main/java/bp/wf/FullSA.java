@@ -104,7 +104,22 @@ public class FullSA
 			return;
 		}
 		//获得到达的节点.
-		Node toNode = currWorkNode.NodeSend_GenerNextStepNode_Ext(currND); //NodeSend_GenerNextStepNode();
+		//如果是分流或者分合流就不计算接收人，找到合流点
+		Node toNode = null;
+		if(currND.getHisRunModel() == RunModel.FL || currND.getHisRunModel() == RunModel.FHL){
+			Nodes toNodes  = currWorkNode.Func_GenerNextStepNodes();
+			for(Node nextNode :toNodes.ToJavaList()){
+				if(nextNode.getItIsSubThread()){
+					toNode = GetNomarlORHLNode(currWorkNode,nextNode);
+					break;
+				}
+				toNode = nextNode;
+				break;
+
+			}
+		}else{
+			toNode = currWorkNode.NodeSend_GenerNextStepNode_Ext(currND); //NodeSend_GenerNextStepNode();
+		}
 
 		//1.调用处理下一个节点的接收人.
 		WebUserCopy webUser = new WebUserCopy();
@@ -119,6 +134,12 @@ public class FullSA
 		InitToNode(currWorkNode, toNode, webUser,"CommonNode");
 		//更新人员.
 		DBAccess.RunSQL("UPDATE WF_SelectAccper SET EmpName = (SELECT Name FROM Port_Emp WHERE NO=WF_SelectAccper.FK_Emp ) WHERE WF_SelectAccper.WorkID=" + this.WorkID);
+	}
+	private final Node GetNomarlORHLNode(WorkNode currWN,Node currNode) throws Exception {
+		Node toNode = currWN.NodeSend_GenerNextStepNode_Ext(currNode);
+		if(toNode.getItIsSubThread())
+			toNode = GetNomarlORHLNode(currWN,toNode);
+		return toNode;
 	}
 
 	/**
@@ -238,8 +259,22 @@ public class FullSA
 
 					}
 				}
-				if(toNodeToID == 0)
-					toNodeTo = town.NodeSend_GenerNextStepNode_Ext(toNode);
+				if(toNodeToID == 0){
+					if(toNode.getHisRunModel() == RunModel.FL || toNode.getHisRunModel() == RunModel.FHL){
+						Nodes toNodes  = town.Func_GenerNextStepNodes();
+						for(Node nextNode :toNodes.ToJavaList()){
+							if(nextNode.getItIsSubThread()){
+								toNodeTo = GetNomarlORHLNode(town,nextNode);
+								break;
+							}
+							toNodeTo = nextNode;
+							break;
+
+						}
+					}else{
+						toNodeTo = town.NodeSend_GenerNextStepNode_Ext(toNode);
+					}
+				}
 				//递归调用.
 				InitToNode(town, toNodeTo, myWebUser,nodeType);
 			}else{

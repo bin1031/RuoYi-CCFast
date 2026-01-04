@@ -118,6 +118,8 @@ public class WF_Admin_Cond2020 extends bp.difference.handler.DirectoryPageBase
 				break;
 			case PostgreSQL:
 			case MySQL:
+            case HGDB:
+            case UX:
 			case GBASE8CByMySQL:
 			case GBASE8A:
 				sql = " SELECT No FROM Port_Emp WHERE " + str + "   limit 1 ";
@@ -140,7 +142,7 @@ public class WF_Admin_Cond2020 extends bp.difference.handler.DirectoryPageBase
 		}
 		catch (RuntimeException ex)
 		{
-			return "err@不符合规范:" + str;
+			return "err@您配置的方向条件不符合规范:" + str;
 		}
 	}
 	/**

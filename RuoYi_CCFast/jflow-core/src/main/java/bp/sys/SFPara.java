@@ -34,6 +34,7 @@ public class SFPara extends EntityMyPK
             case "@WebUser.DeptNo":
                 return bp.web.WebUser.getDeptNo();
             case "@WebUser.FK_DeptName":
+			case "@WebUser.DeptName":
                 return bp.web.WebUser.getDeptName();
             case "@WebUser.OrgNo":
                 return bp.web.WebUser.getOrgNo();

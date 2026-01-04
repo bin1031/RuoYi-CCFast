@@ -455,8 +455,10 @@ public class MapAttr extends EntityMyPK
 			case "@webuser.name":
 				return bp.web.WebUser.getName();
 			case "@webuser.fk_dept":
+			case "@webuser.deptno":
 				return bp.web.WebUser.getDeptNo();
 			case "@webuser.fk_deptname":
+			case "@webuser.deptname":
 				return bp.web.WebUser.getDeptName();
 			case "@webuser.fk_deptfullname":
 				return bp.web.WebUser.getDeptNameOfFull();

@@ -245,7 +245,7 @@ public class WindowTemplates extends EntitiesNoName
 
 		html += "<tr>";
 		html += " <td>部门</td>";
-		html += " <td>@WebUser.FK_DeptName</td>";
+		html += " <td>@WebUser.DeptName</td>";
 		html += "</tr>";
 		en.setDocs(html);
 		en.setColSpan(1);

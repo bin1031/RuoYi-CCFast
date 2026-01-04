@@ -715,6 +715,7 @@ public class Flow extends bp.en.EntityNoName
 		}
 		catch (RuntimeException ex)
 		{
+            Log.DebugWriteError(ex);
 			wk.CheckPhysicsTable();
 
 			//检查报表.
@@ -1435,6 +1436,7 @@ public class Flow extends bp.en.EntityNoName
 		Nodes nds = this.getHisNodes();
 
 		String msg = "";
+		String warnMsg = "";
 		for (Node nd : nds.ToJavaList())
 		{
 			if (nd.getItIsStartNode() == true)
@@ -1446,9 +1448,9 @@ public class Flow extends bp.en.EntityNoName
 				continue;
 			}
 
-			if (nd.getHisRunModel() != RunModel.Ordinary)
+			if (nd.getItIsSubThread())
 			{
-				msg += "@节点:" + nd.getNodeID() + "," + nd.getName() + ",不是工作节点,不支持分合流.";
+				warnMsg += "@节点:" + nd.getNodeID() + "," + nd.getName() + "是子线程节点,不计算接收人.";
 			}
 
 			if (nd.getHisDeliveryWay() == DeliveryWay.BySelected)
@@ -1469,12 +1471,11 @@ public class Flow extends bp.en.EntityNoName
 			}
 		}
 
-		if (DataType.IsNullOrEmpty(msg) == true)
-		{
-			return "info@流程设置正确符合，自动计算接收人的预期.";
-		}
-
-		return "err@设置自动计算接受人不符合要求,详情如下." + msg;
+		if(!DataType.IsNullOrEmpty(msg))
+			return "err@设置自动计算接受人不符合要求,详情如下." + msg;
+		if(!DataType.IsNullOrEmpty(warnMsg))
+			return "warn@设置自动计算接受人提醒,详情如下." + warnMsg;
+		return "info@流程设置正确符合，自动计算接收人的预期.";
 	}
 	public final String DoBTableDTS() throws Exception {
 		if (this.getDTSWay() == DataDTSWay.None)
@@ -2221,7 +2222,7 @@ public class Flow extends bp.en.EntityNoName
 		String str = this.GetValStringByKey(FlowAttr.TitleRole);
 		if (DataType.IsNullOrEmpty(str) == true)
 		{
-			return "@WebUser.FK_DeptName - @WebUser.Name 在 @RDT 发起";
+			return "@WebUser.DeptName - @WebUser.Name 在 @RDT 发起";
 		}
 		return str;
 	}
@@ -2940,11 +2941,8 @@ public class Flow extends bp.en.EntityNoName
 	{
 		//检查设计流程权限,集团模式下，不是自己创建的流程，不能设计流程.
 		TemplateGlo.CheckPower(this.getNo());
-
-
 		//写入日志.
-		bp.sys.base.Glo.WriteUserLog("删除流程：" + this.getName() + " - " + this.getNo(), "通用操作");
-
+		bp.sys.base.Glo.WriteUserLog("删除流程：" + this.getName() + " - " + this.getNo(), "流程删除");
 		//throw new Exception("err@请反馈给我们，非法的删除操作。 ");
 		return super.beforeDelete();
 	}
@@ -3204,6 +3202,52 @@ public class Flow extends bp.en.EntityNoName
 			if(DataType.IsNullOrEmpty(this.getFlowMark())==false)
 				newFlow.setFlowMark(this.getFlowMark());
 			newFlow.DirectUpdate();
+			//创建的模板,拷贝一下SearchFlow相关的信息
+			String frmID =  "FlowRpt" + this.getNo();
+			//表单属性
+			MapData mapData = new MapData();
+			mapData.setNo(frmID);
+			int i = mapData.RetrieveFromDBSources();
+			if(i ==1){
+				MapAttrs  mapattrs = new MapAttrs();
+				mapattrs.Retrieve("FK_MapData",frmID);
+				String newFrmID = "FlowRpt"+newFlow.getNo();
+				for(MapAttr attr : mapattrs.ToJavaList()){
+					attr.setFrmID(newFrmID);
+					attr.setMyPK(newFrmID+"_"+attr.getKeyOfEn());
+					attr.DirectInsert();
+				}
+				MapExts exts = new MapExts();
+				exts.Retrieve("FK_MapData",frmID);
+				for(MapExt mapExt : exts.ToJavaList()){
+					mapExt.setFrmID(newFrmID);
+					mapExt.setMyPK(mapExt.getMyPK().replace(frmID,newFrmID));
+					mapExt.DirectInsert();
+				}
+				//枚举外键的数据拷贝
+				String sql="SELECT FrmID,KeyOfEn,Name,UIBindKey,IsEnum,ShowWay,IsMultiSelect,IsReadonly,DefVal,Idx From Frm_SearchFKEnum WHERE FrmID='"+frmID+"'";
+				String sqls="";
+				DataTable dt = DBAccess.RunSQLReturnTable(sql);
+				for(DataRow dr : dt.Rows){
+					String guid = DBAccess.GenerGUID();
+					String keyOfEn = dr.getValue(1) != null ? dr.getValue(1).toString() : "";
+					String name = dr.getValue(2) != null ? dr.getValue(2).toString() : "";
+					String uiBindKey = dr.getValue(3) != null ? dr.getValue(3).toString(): "";
+					String isEnum = dr.getValue(4) != null ? dr.getValue(4).toString() : "0";
+					String showWay = dr.getValue(5) != null ? dr.getValue(5).toString() : "";
+					String isMultiSelect = dr.getValue(6) != null ? dr.getValue(6).toString() : "0";
+					String isReadonly = dr.getValue(7) != null ? dr.getValue(7).toString() : "0";
+					String defVal = dr.getValue(8) != null ? dr.getValue(8).toString().replace('\'', '~') : "";
+					String idx = dr.getValue(9) != null ? dr.getValue(9).toString() : "0";
+					sqls += "INSERT INTO Frm_SearchFKEnum(MyPK,FrmID,KeyOfEn,Name,UIBindKey,IsEnum,ShowWay,IsMultiSelect,IsReadonly,DefVal,Idx)values('" + guid + "','" + newFrmID + "','" + keyOfEn + "','" + name + "','" + uiBindKey + "'," + isEnum + ",'" + showWay + "'," + isMultiSelect + "," + isReadonly + ",'" + defVal + "'," + idx + ");";
+				}
+				if(!DataType.IsNullOrEmpty(sqls)){
+					DBAccess.RunSQL(sqls);
+				}
+				mapData.setNo(newFrmID);
+				mapData.setName(newFrmID);
+				mapData.DirectInsert();
+			}
 			return newFlow.getNo();
 		}
 		catch (RuntimeException ex)

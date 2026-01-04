@@ -1246,9 +1246,9 @@ public class SqlBuilder  implements Serializable {
         String val = ""; // key = null;
         String mainTable = "";
         Map map = en.getEnMap();
-        if (en.getEnMap().getHisFKAttrs().size() != 0) {
+        //if (en.getEnMap().getHisFKAttrs().size() != 0) {
             mainTable = en.getEnMap().getPhysicsTable() + ".";
-        }
+        //}
         Attrs attrs = map.getAttrs();
         for (Attr attr : attrs) {
             if (attr.getMyFieldType() == FieldType.RefText) {
@@ -1383,9 +1383,9 @@ public class SqlBuilder  implements Serializable {
         String val = "";
         String mainTable = "";
 
-        if (en.getEnMap().getHisFKAttrs().size() != 0) {
+        //if (en.getEnMap().getHisFKAttrs().size() != 0) {
             mainTable = en.getEnMap().getPhysicsTable() + ".";
-        }
+        //}
 
         for (Attr attr : en.getEnMap().getAttrs()) {
             if (attr.getMyFieldType() == FieldType.RefText) {
@@ -1804,9 +1804,9 @@ public class SqlBuilder  implements Serializable {
         String val = "";
         String mainTable = "";
 
-        if (en.getEnMap().getHisFKAttrs().size() != 0) {
+       // if (en.getEnMap().getHisFKAttrs().size() != 0) {
             mainTable = en.getEnMap().getPhysicsTable() + ".";
-        }
+        //}
 
         for (Attr attr : en.getEnMap().getAttrs()) {
             if (attr.getMyFieldType() == FieldType.RefText) {

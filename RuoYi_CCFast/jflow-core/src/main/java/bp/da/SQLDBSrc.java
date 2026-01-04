@@ -85,7 +85,7 @@ public class SQLDBSrc {
         //节点属性 绑定字典 AccepterRoleBindSFTable 请选择字典
         if (mark.equals("DBSrc_BindSFTable") == true)
         {
-            return "SELECT No,Name FROM Sys_SFTable WHERE CodeStruct=0";
+            return "SELECT No,Name,FK_SFDBSrc FROM Sys_SFTable WHERE CodeStruct=0";
         }
         //ARWebAPI 绑定WebAPI
         if (mark.equals("DBSrc_WebAPISFTable") == true)

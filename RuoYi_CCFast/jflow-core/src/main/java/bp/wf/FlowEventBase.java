@@ -481,6 +481,7 @@ public abstract class FlowEventBase
      @return
  */
 	public String FlowRollBackBefore() { return null; }
+	public String FlowRollBackAfter(){return null;}
 
 		///#endregion 要求子类重写的方法(节点事件).
 	/**
@@ -666,8 +667,10 @@ public abstract class FlowEventBase
 				return this.WorkArrive();
 			case EventListNode.ReturnThisNode: // 退回到此节点.
 				return this.ReturnThisNode();
-			case EventListFlow.FlowRollBackBefore: // 节点事件 - 保存前.。
+			case EventListFlow.FlowRollBackBefore: // 节点事件 - 回滚前事件.。
 				return this.FlowRollBackBefore();
+			case EventListFlow.FlowRollBackAfter: // 节点事件 - 回滚前事件.。
+				return this.FlowRollBackAfter();
 			default:
 				throw new RuntimeException("@没有判断的事件类型:" + eventType);
 		}

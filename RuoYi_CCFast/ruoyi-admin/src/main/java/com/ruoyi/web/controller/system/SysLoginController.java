@@ -4,6 +4,7 @@ import java.util.List;
 import java.util.Set;
 
 import bp.wf.Dev2Interface;
+import bp.wf.Upgrader;
 import com.ruoyi.common.utils.MessageUtils;
 import com.ruoyi.framework.manager.AsyncManager;
 import com.ruoyi.framework.manager.factory.AsyncFactory;
@@ -61,6 +62,9 @@ public class SysLoginController
             String jflowToken = Dev2Interface.GenerateTokenToThird(loginBody.getUsername(),"PC");
             ajax.put(Constants.TOKEN, token);
             ajax.put(Constants.JFLOW_TOKEN, jflowToken);
+            if(loginBody.getUsername().equals("admin")){
+                Upgrader.UpdataCCFlowVer();
+            }
             return ajax;
         } catch (Exception e) {
             String rmsg=e.getMessage();

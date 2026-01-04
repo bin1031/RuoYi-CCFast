@@ -335,7 +335,27 @@ public class Json
 		json.append("]");
 		return json.toString();
 	}
-	
+	/**
+	 * Datatable的page部分转换为Json
+	 *
+	 * param table DataTable对象
+	 */
+	public static String ToJsonPage(DataTable table) {
+		if (table == null || table.Rows.size() == 0) {
+			return "";
+		}
+
+		// 使用更高效的方式：预估容量，减少内存重分配
+		StringBuilder json = new StringBuilder();
+		json.append("{");
+		//总页数
+		json.append("\"totalCount\":").append(table.getTotalCount()).append(",");
+		json.append("\"pageIndex\":").append(table.getPageIndex()).append(",");
+		json.append("\"pageSize\":").append(table.getPageSize()).append(",");
+		json.append("\"totalPages\":").append(table.getTotalPages());
+		json.append("}");
+		return json.toString();
+	}
 	// 重构的行转换方法：更清晰的逻辑
 	private static String convertRowToJson(DataTable table, DataRow row) {
 		StringBuilder json = new StringBuilder();

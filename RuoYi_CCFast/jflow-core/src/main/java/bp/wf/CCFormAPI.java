@@ -39,7 +39,12 @@ public class CCFormAPI extends Dev2Interface
 		//判断该字段是否启用了pop返回值？
 		String dbVarStr = SystemConfig.getAppCenterDBVarStr();
 		Paras ps = new Paras();
-		ps.SQL = "SELECT  Tag1 AS VAL FROM Sys_FrmEleDB WHERE RefPKVal=" + dbVarStr + "RefPKVal AND EleID=" + dbVarStr + "EleID";
+		ps.SQL = new StringBuilder("SELECT  Tag1 AS VAL FROM Sys_FrmEleDB WHERE RefPKVal=")
+			.append(dbVarStr)
+			.append("RefPKVal AND EleID=")
+			.append(dbVarStr)
+			.append("EleID")
+			.toString();
 		ps.Add("RefPKVal", pk);
 		ps.Add("EleID", fieldName);
 		DataTable dtVals = DBAccess.RunSQLReturnTable(ps);
@@ -2121,7 +2126,7 @@ public class CCFormAPI extends Dev2Interface
 			String sql = qo.getSQL();
 			int top = pageSize * (pageIdx - 1);
 			sql = sql.replace("TOP 99999"," ");
-			sql+="  offset "+top+" rows fetch next "+pageSize+" rows only";
+			sql = new StringBuilder(sql).append("  offset ").append(top).append(" rows fetch next ").append(pageSize).append(" rows only").toString();
 			Paras myParas = qo.getMyParas();
 			myParas.SQL = sql;
 			dt = DBAccess.RunSQLReturnTable(myParas);
@@ -2201,11 +2206,17 @@ public class CCFormAPI extends Dev2Interface
 					qo.addAnd();
 					if (SystemConfig.getAppCenterDBVarStr().equals("@") || SystemConfig.getAppCenterDBType( ) == DBType.MySQL || SystemConfig.getAppCenterDBType( ) == DBType.MSSQL)
 					{
-						qo.AddWhere(attr.getKeyOfEn(), " LIKE ", SystemConfig.getAppCenterDBType( ) == DBType.MySQL ? ("CONCAT('%'," + SystemConfig.getAppCenterDBVarStr() +  attr.getKeyOfEn() + ", '%')") : ("'%'+" + SystemConfig.getAppCenterDBVarStr()  + attr.getKeyOfEn() + "+'%'"));
+						String dbVarStr = SystemConfig.getAppCenterDBVarStr();
+						String likeExpr = SystemConfig.getAppCenterDBType( ) == DBType.MySQL ? 
+							(new StringBuilder("CONCAT('%',").append(dbVarStr).append(attr.getKeyOfEn()).append(", '%')").toString()) : 
+							(new StringBuilder("'%'+").append(dbVarStr).append(attr.getKeyOfEn()).append("+'%'").toString());
+						qo.AddWhere(attr.getKeyOfEn(), " LIKE ", likeExpr);
 					}
 					else
 					{
-						qo.AddWhere(attr.getKeyOfEn(), " LIKE ", "'%'||" + SystemConfig.getAppCenterDBVarStr()  + attr.getKeyOfEn() + "|| '%'");
+						String dbVarStr = SystemConfig.getAppCenterDBVarStr();
+						String likeExpr = new StringBuilder("'%'||").append(dbVarStr).append(attr.getKeyOfEn()).append("|| '%'").toString();
+						qo.AddWhere(attr.getKeyOfEn(), " LIKE ", likeExpr);
 					}
 					qo.getMyParas().Add(attr.getKeyOfEn(), val, false);
 					continue;
@@ -2308,11 +2319,17 @@ public class CCFormAPI extends Dev2Interface
 						qo.addAnd();
 						if (SystemConfig.getAppCenterDBVarStr().equals("@") || SystemConfig.getAppCenterDBType( ) == DBType.MySQL || SystemConfig.getAppCenterDBType( ) == DBType.MSSQL)
 						{
-							qo.AddWhere(attr.getKeyOfEn(), " LIKE ", SystemConfig.getAppCenterDBType( ) == DBType.MySQL ? ("CONCAT('%'," + SystemConfig.getAppCenterDBVarStr() +  attr.getKeyOfEn() + ", '%')") : ("'%'+" + SystemConfig.getAppCenterDBVarStr()  + attr.getKeyOfEn() + "+'%'"));
+							String dbVarStr = SystemConfig.getAppCenterDBVarStr();
+							String likeExpr = SystemConfig.getAppCenterDBType( ) == DBType.MySQL ? 
+								(new StringBuilder("CONCAT('%',").append(dbVarStr).append(attr.getKeyOfEn()).append(", '%')").toString()) : 
+								(new StringBuilder("'%'+").append(dbVarStr).append(attr.getKeyOfEn()).append("+'%'").toString());
+							qo.AddWhere(attr.getKeyOfEn(), " LIKE ", likeExpr);
 						}
 						else
 						{
-							qo.AddWhere(attr.getKeyOfEn(), " LIKE ", "'%'||" + SystemConfig.getAppCenterDBVarStr()  + attr.getKeyOfEn() + "|| '%'");
+							String dbVarStr = SystemConfig.getAppCenterDBVarStr();
+							String likeExpr = new StringBuilder("'%'||").append(dbVarStr).append(attr.getKeyOfEn()).append("|| '%'").toString();
+							qo.AddWhere(attr.getKeyOfEn(), " LIKE ", likeExpr);
 						}
 						qo.getMyParas().Add(attr.getKeyOfEn(), val, false);
 						continue;

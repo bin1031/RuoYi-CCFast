@@ -493,7 +493,7 @@ public class WF_CCForm extends bp.difference.handler.DirectoryPageBase {
 
 
         sql = sql.replace("@WebUser.No", WebUser.getNo());
-        sql = sql.replace("@WebUser.getName()", WebUser.getName());
+        sql = sql.replace("@WebUser.Name", WebUser.getName());
         sql = sql.replace("@WebUser.FK_Dept", WebUser.getDeptNo());
         sql = sql.replace("@WebUser.DeptNo", WebUser.getDeptNo());
 
@@ -676,9 +676,9 @@ public class WF_CCForm extends bp.difference.handler.DirectoryPageBase {
         ///#region 流程的独立运行的表单.
         if (this.getNodeID() != 0 && this.getNodeID() != 999999) {
             fn = new FrmNode(this.getNodeID(), this.getFrmID());
-            if (fn.getFrmSln() == FrmSln.Readonly) {
-                paras = paras + "&IsReadonly=1";
-            }
+            //if (fn.getFrmSln() == FrmSln.Readonly) {
+            //    paras = paras + "&IsReadonly=1";
+            //}
 
             if (fn != null && fn.getWhoIsPK() != WhoIsPK.OID) {
                 //太爷孙关系
@@ -1313,8 +1313,9 @@ public class WF_CCForm extends bp.difference.handler.DirectoryPageBase {
             expEn = expEn.replace("@Key", pk);
             if (expEn.contains("@") == true) {
                 expEn = expEn.replace("@WebUser.No", WebUser.getNo());
-                expEn = expEn.replace("@WebUser.getName()", WebUser.getName());
+                expEn = expEn.replace("@WebUser.Name", WebUser.getName());
                 expEn = expEn.replace("@WebUser.FK_DeptName", WebUser.getDeptName());
+                expEn = expEn.replace("@WebUser.DeptName", WebUser.getDeptName());
                 expEn = expEn.replace("@WebUser.FK_Dept", WebUser.getDeptNo());
                 expEn = expEn.replace("@WebUser.DeptNo", WebUser.getDeptNo());
             }
@@ -2270,7 +2271,7 @@ public class WF_CCForm extends bp.difference.handler.DirectoryPageBase {
                                         }
                                     }
                                     continue;
-                                case "@WebUser.getName()":
+                                case "@WebUser.Name":
                                     if (attr.getUIIsReadonly() == true) {
                                         en.SetValByKey(attr.getKey(), WebUser.getName());
                                     } else {
@@ -2290,6 +2291,7 @@ public class WF_CCForm extends bp.difference.handler.DirectoryPageBase {
                                     }
                                     continue;
                                 case "@WebUser.FK_DeptName":
+                                case "@WebUser.DeptName":
                                     if (attr.getUIIsReadonly() == true) {
                                         en.SetValByKey(attr.getKey(), WebUser.getDeptName());
                                     } else {
@@ -2486,7 +2488,14 @@ public class WF_CCForm extends bp.difference.handler.DirectoryPageBase {
                 }
 
                 if (fn.getFrmSln() == FrmSln.Readonly) {
-                    /*如果是不可以编辑*/
+                    /*如果是不可以编辑,启用了签批字段*/
+                    if(fn.isEnableFWC() == FrmWorkCheckSta.Enable && DataType.IsNullOrEmpty(fn.getCheckField()) == false)
+                    {
+                        en.SetValByKey("OID", pk);
+                        en.RetrieveFromDBSources();
+                        en.SetValByKey(fn.getCheckField(), this.GetRequestVal(fn.getCheckField()));
+                        en.Update();
+                    }
                     return "";
                 }
             }
@@ -3202,7 +3211,14 @@ public class WF_CCForm extends bp.difference.handler.DirectoryPageBase {
                 dtl.InsertAsOID(DBAccess.GenerOID(mdtl.getPTable()));
                 paras.clear();
                 //处理从表行数据插入成功后，更新FrmAttachmentDB中数据
-                paras.SQL = "UPDATE Sys_FrmAttachmentDB SET RefPKVal=" + dbstr + "RefPKVal  WHERE RefPKVal=" + dbstr + "OldRefPKVal AND FK_MapData='" + mdtl.getNo() + "'";
+                paras.SQL = new StringBuilder("UPDATE Sys_FrmAttachmentDB SET RefPKVal=")
+					.append(dbstr)
+					.append("RefPKVal  WHERE RefPKVal=")
+					.append(dbstr)
+					.append("OldRefPKVal AND FK_MapData='")
+					.append(mdtl.getNo())
+					.append("'")
+					.toString();
                 paras.Add("RefPKVal", String.valueOf(dtl.getOID()), false);
                 paras.Add("OldRefPKVal", this.getRefPKVal() + "_" + idx, false);
                 DBAccess.RunSQL(paras);
@@ -3257,8 +3273,22 @@ public class WF_CCForm extends bp.difference.handler.DirectoryPageBase {
         paras.Add("FK_MapData", this.getFrmID(), false);
 
         String dbstr = SystemConfig.getAppCenterDBVarStr();
-        String athSQL = "UPDATE Sys_FrmAttachmentDB SET RefPKVal=" + dbstr + "RefPKVal  WHERE RefPKVal=" + dbstr + "OldRefPKVal AND FK_MapData=" + dbstr + "FK_MapData";
-        String eleSQL = "UPDATE Sys_FrmEleDB SET RefPKVal=" + dbstr + "RefPKVal  WHERE RefPKVal=" + dbstr + "OldRefPKVal AND FK_MapData=" + dbstr + "FK_MapData";
+        String athSQL = new StringBuilder("UPDATE Sys_FrmAttachmentDB SET RefPKVal=")
+			.append(dbstr)
+			.append("RefPKVal  WHERE RefPKVal=")
+			.append(dbstr)
+			.append("OldRefPKVal AND FK_MapData=")
+			.append(dbstr)
+			.append("FK_MapData")
+			.toString();
+        String eleSQL = new StringBuilder("UPDATE Sys_FrmEleDB SET RefPKVal=")
+			.append(dbstr)
+			.append("RefPKVal  WHERE RefPKVal=")
+			.append(dbstr)
+			.append("OldRefPKVal AND FK_MapData=")
+			.append(dbstr)
+			.append("FK_MapData")
+			.toString();
         String refPKVal = this.getRefPKVal();
         String newRefPKVal = refPKVal + "_" + newIdx + "_" + newIdx;
         String oldRefPKVal = refPKVal + "_" + oldIdx;
@@ -3309,27 +3339,67 @@ public class WF_CCForm extends bp.difference.handler.DirectoryPageBase {
         String eleSQL = "";
         switch (SystemConfig.getAppCenterDBType()) {
             case MSSQL:
-                athSQL = "UPDATE Sys_FrmAttachmentDB SET RefPKVal=SUBSTRING(RefPKVal,0,CHARINDEX('_', RefPKVal, CHARINDEX('_', RefPKVal) + 1))  WHERE RefPKVal LIKE " + dbstr + "RefPKVal+'[_]%[_]%' AND FK_MapData=" + dbstr + "FK_MapData";
-                eleSQL = "UPDATE Sys_FrmEleDB SET RefPKVal=SUBSTRING(RefPKVal,0,CHARINDEX('_', RefPKVal, CHARINDEX('_', RefPKVal) + 1))  WHERE RefPKVal LIKE " + dbstr + "RefPKVal+'[_]%[_]%' AND FK_MapData=" + dbstr + "FK_MapData";
+                athSQL = new StringBuilder("UPDATE Sys_FrmAttachmentDB SET RefPKVal=SUBSTRING(RefPKVal,0,CHARINDEX('_', RefPKVal, CHARINDEX('_', RefPKVal) + 1))  WHERE RefPKVal LIKE ")
+					.append(dbstr)
+					.append("RefPKVal+'[_]%[_]%' AND FK_MapData=")
+					.append(dbstr)
+					.append("FK_MapData")
+					.toString();
+                eleSQL = new StringBuilder("UPDATE Sys_FrmEleDB SET RefPKVal=SUBSTRING(RefPKVal,0,CHARINDEX('_', RefPKVal, CHARINDEX('_', RefPKVal) + 1))  WHERE RefPKVal LIKE ")
+					.append(dbstr)
+					.append("RefPKVal+'[_]%[_]%' AND FK_MapData=")
+					.append(dbstr)
+					.append("FK_MapData")
+					.toString();
                 break;
             case Oracle:
             case DM:
             case KingBaseR3:
             case KingBaseR6:
             case GBASE8CByOracle:
-                athSQL = "UPDATE Sys_FrmAttachmentDB SET RefPKVal=SUBSTR(RefPKVal,0,INSTR(RefPKVal,'_',1,2))  WHERE RefPKVal LIKE " + dbstr + "RefPKVal||'\\_%\\_%'  ESCAPE '\\' AND FK_MapData=" + dbstr + "FK_MapData";
-                eleSQL = "UPDATE Sys_FrmEleDB SET RefPKVal=SUBSTR(RefPKVal,0,INSTR(RefPKVal,'_',1,2))  WHERE RefPKVal LIKE " + dbstr + "RefPKVal||'\\_%\\_%'  ESCAPE '\\' AND FK_MapData=" + dbstr + "FK_MapData";
+                athSQL = new StringBuilder("UPDATE Sys_FrmAttachmentDB SET RefPKVal=SUBSTR(RefPKVal,0,INSTR(RefPKVal,'_',1,2))  WHERE RefPKVal LIKE ")
+					.append(dbstr)
+					.append("RefPKVal||'\\_%\\_%'  ESCAPE '\\' AND FK_MapData=")
+					.append(dbstr)
+					.append("FK_MapData")
+					.toString();
+                eleSQL = new StringBuilder("UPDATE Sys_FrmEleDB SET RefPKVal=SUBSTR(RefPKVal,0,INSTR(RefPKVal,'_',1,2))  WHERE RefPKVal LIKE ")
+					.append(dbstr)
+					.append("RefPKVal||'\\_%\\_%'  ESCAPE '\\' AND FK_MapData=")
+					.append(dbstr)
+					.append("FK_MapData")
+					.toString();
                 break;
             case MySQL:
             case GBASE8CByMySQL:
             case GBASE8A:
-                athSQL = "UPDATE Sys_FrmAttachmentDB SET RefPKVal=SUBSTRING(RefPKVal,1,LOCATE('_', RefPKVal, LOCATE('_', RefPKVal)+1)-1)  WHERE RefPKVal LIKE CONCAT(" + dbstr + "RefPKVal,'\\\\_%\\\\_%') AND FK_MapData=" + dbstr + "FK_MapData";
-                eleSQL = "UPDATE Sys_FrmEleDB SET RefPKVal=SUBSTRING(RefPKVal,1,LOCATE('_', RefPKVal, LOCATE('_', RefPKVal)+1)-1)  WHERE RefPKVal LIKE CONCAT(" + dbstr + "RefPKVal,'\\\\_%\\\\_%') AND FK_MapData=" + dbstr + "FK_MapData";
+                athSQL = new StringBuilder("UPDATE Sys_FrmAttachmentDB SET RefPKVal=SUBSTRING(RefPKVal,1,LOCATE('_', RefPKVal, LOCATE('_', RefPKVal)+1)-1)  WHERE RefPKVal LIKE CONCAT(")
+					.append(dbstr)
+					.append("RefPKVal,'\\\\_%\\\\_%') AND FK_MapData=")
+					.append(dbstr)
+					.append("FK_MapData")
+					.toString();
+                eleSQL = new StringBuilder("UPDATE Sys_FrmEleDB SET RefPKVal=SUBSTRING(RefPKVal,1,LOCATE('_', RefPKVal, LOCATE('_', RefPKVal)+1)-1)  WHERE RefPKVal LIKE CONCAT(")
+					.append(dbstr)
+					.append("RefPKVal,'\\\\_%\\\\_%') AND FK_MapData=")
+					.append(dbstr)
+					.append("FK_MapData")
+					.toString();
                 break;
             case PostgreSQL:
             case HGDB:
-                athSQL = "UPDATE Sys_FrmAttachmentDB SET RefPKVal=SUBSTRING(RefPKVal,1,CHAR_LENGTH(RefPKVal)-POSITION('_' in REVERSE(RefPKVal)))  WHERE RefPKVal LIKE CONCAT(" + dbstr + "RefPKVal,'!_%!_%')  ESCAPE '!' AND FK_MapData=" + dbstr + "FK_MapData";
-                eleSQL = "UPDATE Sys_FrmEleDB SET RefPKVal=SUBSTRING(RefPKVal,1,CHAR_LENGTH(RefPKVal)-POSITION('_' in REVERSE(RefPKVal)))  WHERE RefPKVal LIKE CONCAT(" + dbstr + "RefPKVal,'!_%!_%')  ESCAPE '!' AND FK_MapData=" + dbstr + "FK_MapData";
+                athSQL = new StringBuilder("UPDATE Sys_FrmAttachmentDB SET RefPKVal=SUBSTRING(RefPKVal,1,CHAR_LENGTH(RefPKVal)-POSITION('_' in REVERSE(RefPKVal)))  WHERE RefPKVal LIKE CONCAT(")
+					.append(dbstr)
+					.append("RefPKVal,'!_%!_%')  ESCAPE '!' AND FK_MapData=")
+					.append(dbstr)
+					.append("FK_MapData")
+					.toString();
+                eleSQL = new StringBuilder("UPDATE Sys_FrmEleDB SET RefPKVal=SUBSTRING(RefPKVal,1,CHAR_LENGTH(RefPKVal)-POSITION('_' in REVERSE(RefPKVal)))  WHERE RefPKVal LIKE CONCAT(")
+					.append(dbstr)
+					.append("RefPKVal,'!_%!_%')  ESCAPE '!' AND FK_MapData=")
+					.append(dbstr)
+					.append("FK_MapData")
+					.toString();
                 break;
             default:
                 return "err@" + SystemConfig.getAppCenterDBType() + "还未解析";
@@ -3492,18 +3562,52 @@ public class WF_CCForm extends bp.difference.handler.DirectoryPageBase {
                 String dbstr = SystemConfig.getAppCenterDBVarStr();
                 Paras paras = new Paras();
                 if (SystemConfig.getAppCenterDBType() == DBType.DM || SystemConfig.getAppCenterDBType() == DBType.Oracle || SystemConfig.getAppCenterDBType() == DBType.PostgreSQL || SystemConfig.getAppCenterDBType() == DBType.HGDB || SystemConfig.getAppCenterDBType() == DBType.UX || SystemConfig.getAppCenterDBType() == DBType.KingBaseR3 || SystemConfig.getAppCenterDBType() == DBType.KingBaseR6 || SystemConfig.getAppCenterDBType() == DBType.GBASE8CByOracle) {
-                    paras.SQL = "UPDATE Sys_FrmEleDB SET RefPKVal=" + dbstr + "RefPKVal,MyPK=EleID||'_'||" + String.valueOf(dtl.getOID()) + "||'_'||Tag1  WHERE RefPKVal=" + dbstr + "OldRefPKVal AND FK_MapData=" + dbstr + "FK_MapData";
+                    paras.SQL = new StringBuilder("UPDATE Sys_FrmEleDB SET RefPKVal=")
+						.append(dbstr)
+						.append("RefPKVal,MyPK=EleID||'_'||")
+						.append(String.valueOf(dtl.getOID()))
+						.append("||'_'||Tag1  WHERE RefPKVal=")
+						.append(dbstr)
+						.append("OldRefPKVal AND FK_MapData=")
+						.append(dbstr)
+						.append("FK_MapData")
+						.toString();
                 } else if (SystemConfig.getAppCenterDBType() == DBType.MySQL || SystemConfig.getAppCenterDBType() == DBType.GBASE8CByMySQL || SystemConfig.getAppCenterDBType() == DBType.GBASE8A) {
-                    paras.SQL = "UPDATE Sys_FrmEleDB SET RefPKVal=" + dbstr + "RefPKVal,MyPK=CONCAT(EleID,'_'," + String.valueOf(dtl.getOID()) + ",'_',Tag1)  WHERE RefPKVal=" + dbstr + "OldRefPKVal AND FK_MapData=" + dbstr + "FK_MapData";
+                    paras.SQL = new StringBuilder("UPDATE Sys_FrmEleDB SET RefPKVal=")
+						.append(dbstr)
+						.append("RefPKVal,MyPK=CONCAT(EleID,'_',")
+						.append(String.valueOf(dtl.getOID()))
+						.append(",'_',Tag1)  WHERE RefPKVal=")
+						.append(dbstr)
+						.append("OldRefPKVal AND FK_MapData=")
+						.append(dbstr)
+						.append("FK_MapData")
+						.toString();
                 } else {
-                    paras.SQL = "UPDATE Sys_FrmEleDB SET RefPKVal=" + dbstr + "RefPKVal,MyPK= EleID+'_'+'" + String.valueOf(dtl.getOID()) + "'+'_'+Tag1  WHERE RefPKVal=" + dbstr + "OldRefPKVal AND FK_MapData=" + dbstr + "FK_MapData";
+                    paras.SQL = new StringBuilder("UPDATE Sys_FrmEleDB SET RefPKVal=")
+						.append(dbstr)
+						.append("RefPKVal,MyPK= EleID+'_'+'")
+						.append(String.valueOf(dtl.getOID()))
+						.append("'+'_'+Tag1  WHERE RefPKVal=")
+						.append(dbstr)
+						.append("OldRefPKVal AND FK_MapData=")
+						.append(dbstr)
+						.append("FK_MapData")
+						.toString();
                 }
                 paras.Add("RefPKVal", String.valueOf(dtl.getOID()), false);
                 paras.Add("OldRefPKVal", refval, false);
                 paras.Add("FK_MapData", fk_mapDtl, false);
                 DBAccess.RunSQL(paras);
                 //处理从表行数据插入成功后，更新FrmAttachmentDB中数据
-                paras.SQL = "UPDATE Sys_FrmAttachmentDB SET RefPKVal=" + dbstr + "RefPKVal  WHERE RefPKVal=" + dbstr + "OldRefPKVal AND FK_MapData=" + dbstr + "FK_MapData";
+                paras.SQL = new StringBuilder("UPDATE Sys_FrmAttachmentDB SET RefPKVal=")
+					.append(dbstr)
+					.append("RefPKVal  WHERE RefPKVal=")
+					.append(dbstr)
+					.append("OldRefPKVal AND FK_MapData=")
+					.append(dbstr)
+					.append("FK_MapData")
+					.toString();
                 DBAccess.RunSQL(paras);
             }
             if (isVue3 == true) {
@@ -3560,17 +3664,45 @@ public class WF_CCForm extends bp.difference.handler.DirectoryPageBase {
         String dbstr = SystemConfig.getAppCenterDBVarStr();
         Paras paras = new Paras();
         if (SystemConfig.getAppCenterDBType() == DBType.DM || SystemConfig.getAppCenterDBType() == DBType.Oracle || SystemConfig.getAppCenterDBType() == DBType.PostgreSQL || SystemConfig.getAppCenterDBType() == DBType.HGDB || SystemConfig.getAppCenterDBType() == DBType.UX || SystemConfig.getAppCenterDBType() == DBType.KingBaseR3 || SystemConfig.getAppCenterDBType() == DBType.KingBaseR6 || SystemConfig.getAppCenterDBType() == DBType.GBASE8CByOracle) {
-            paras.SQL = "UPDATE Sys_FrmEleDB SET RefPKVal=" + dbstr + "RefPKVal,MyPK=EleID||'_'||'" + newRefVal + "'||'_'||Tag1  WHERE RefPKVal=" + dbstr + "OldRefPKVal";
+            paras.SQL = new StringBuilder("UPDATE Sys_FrmEleDB SET RefPKVal=")
+				.append(dbstr)
+				.append("RefPKVal,MyPK=EleID||'_'||'")
+				.append(newRefVal)
+				.append("'||'_'||Tag1  WHERE RefPKVal=")
+				.append(dbstr)
+				.append("OldRefPKVal")
+				.toString();
         } else if (SystemConfig.getAppCenterDBType() == DBType.MySQL || SystemConfig.getAppCenterDBType() == DBType.GBASE8CByMySQL || SystemConfig.getAppCenterDBType() == DBType.GBASE8A) {
-            paras.SQL = "UPDATE Sys_FrmEleDB SET RefPKVal=" + dbstr + "RefPKVal,MyPK=CONCAT(EleID,'_','" + newRefVal + "','_',Tag1)  WHERE RefPKVal=" + dbstr + "OldRefPKVal";
+            paras.SQL = new StringBuilder("UPDATE Sys_FrmEleDB SET RefPKVal=")
+				.append(dbstr)
+				.append("RefPKVal,MyPK=CONCAT(EleID,'_','")
+				.append(newRefVal)
+				.append("','_',Tag1)  WHERE RefPKVal=")
+				.append(dbstr)
+				.append("OldRefPKVal")
+				.toString();
         } else {
-            paras.SQL = "UPDATE Sys_FrmEleDB SET RefPKVal=" + dbstr + "RefPKVal,MyPK= EleID+'_'+'" + newRefVal + "'+'_'+Tag1  WHERE RefPKVal=" + dbstr + "OldRefPKVal";
+            paras.SQL = new StringBuilder("UPDATE Sys_FrmEleDB SET RefPKVal=")
+				.append(dbstr)
+				.append("RefPKVal,MyPK= EleID+'_'+'")
+				.append(newRefVal)
+				.append("'+'_'+Tag1  WHERE RefPKVal=")
+				.append(dbstr)
+				.append("OldRefPKVal")
+				.toString();
         }
         paras.Add("RefPKVal", newRefVal, false);
         paras.Add("OldRefPKVal", refval, false);
         DBAccess.RunSQL(paras);
         //处理从表行数据插入成功后，更新FrmAttachmentDB中数据
-        paras.SQL = "UPDATE Sys_FrmAttachmentDB SET RefPKVal=" + dbstr + "RefPKVal  WHERE RefPKVal=" + dbstr + "OldRefPKVal AND FK_MapData=" + dbstr + "FK_MapData";
+        paras.SQL = new StringBuilder("UPDATE Sys_FrmAttachmentDB SET RefPKVal=")
+			.append(dbstr)
+			.append("RefPKVal  WHERE RefPKVal=")
+			.append(dbstr)
+			.append("OldRefPKVal AND FK_MapData=")
+			.append(dbstr)
+			.append("FK_MapData")
+			.toString();
         paras.Add("FK_MapData", this.getFrmID(), false);
         DBAccess.RunSQL(paras);
         return "执行成功";
@@ -4810,7 +4942,7 @@ public class WF_CCForm extends bp.difference.handler.DirectoryPageBase {
         String sql = dtl.getImpSQLSearch();
         sql = sql.replace("@Key", this.GetRequestVal("Key"));
         sql = sql.replace("@WebUser.No", WebUser.getNo());
-        sql = sql.replace("@WebUser.getName()", WebUser.getName());
+        sql = sql.replace("@WebUser.Name", WebUser.getName());
         sql = sql.replace("@WebUser.FK_Dept", WebUser.getDeptNo());
         sql = sql.replace("@WebUser.DeptNo", WebUser.getDeptNo());
 
@@ -6867,7 +6999,15 @@ public class WF_CCForm extends bp.difference.handler.DirectoryPageBase {
             if (SystemConfig.getAppCenterDBType() == DBType.Oracle || SystemConfig.getAppCenterDBType() == DBType.GBASE8CByOracle) {
                 try {
                     Paras ps = new Paras();
-                    ps.SQL = "UPDATE " + ptable + " SET " + this.getKeyOfEn() + "=" + SystemConfig.getAppCenterDBVarStr() + "KeyOfEn WHERE OID=" + Long.parseLong(pkval);
+                    ps.SQL = new StringBuilder("UPDATE ")
+						.append(ptable)
+						.append(" SET ")
+						.append(this.getKeyOfEn())
+						.append("=")
+						.append(SystemConfig.getAppCenterDBVarStr())
+						.append("KeyOfEn WHERE OID=")
+						.append(Long.parseLong(pkval))
+						.toString();
                     ps.Add("KeyOfEn", vals, false);
                     DBAccess.RunSQL(ps);
                 } catch (RuntimeException ex) {
@@ -6875,7 +7015,15 @@ public class WF_CCForm extends bp.difference.handler.DirectoryPageBase {
                         //更改当前字段的长度
                         DBAccess.RunSQL("ALTER table " + ptable + " modify " + this.getKeyOfEn() + " VARCHAR2(4000)");
                         Paras ps = new Paras();
-                        ps.SQL = "UPDATE " + ptable + " SET " + this.getKeyOfEn() + "=" + SystemConfig.getAppCenterDBVarStr() + "KeyOfEn WHERE OID=" + Long.parseLong(pkval);
+                        ps.SQL = new StringBuilder("UPDATE ")
+							.append(ptable)
+							.append(" SET ")
+							.append(this.getKeyOfEn())
+							.append("=")
+							.append(SystemConfig.getAppCenterDBVarStr())
+							.append("KeyOfEn WHERE OID=")
+							.append(Long.parseLong(pkval))
+							.toString();
                         ps.Add("KeyOfEn", vals, false);
                         DBAccess.RunSQL(ps);
                     }
@@ -6936,7 +7084,16 @@ public class WF_CCForm extends bp.difference.handler.DirectoryPageBase {
             if (SystemConfig.getAppCenterDBType() == DBType.Oracle || SystemConfig.getAppCenterDBType() == DBType.GBASE8CByOracle) {
                 try {
                     Paras ps = new Paras();
-                    ps.SQL = "UPDATE " + ptable + " SET " + this.getKeyOfEn() + "=" + SystemConfig.getAppCenterDBVarStr() + "KeyOfEn WHERE No='" + pkval+"'";
+                    ps.SQL = new StringBuilder("UPDATE ")
+						.append(ptable)
+						.append(" SET ")
+						.append(this.getKeyOfEn())
+						.append("=")
+						.append(SystemConfig.getAppCenterDBVarStr())
+						.append("KeyOfEn WHERE No='")
+						.append(pkval)
+						.append("'")
+						.toString();
                     ps.Add("KeyOfEn", vals, false);
                     DBAccess.RunSQL(ps);
                 } catch (RuntimeException ex) {
@@ -7036,7 +7193,14 @@ public class WF_CCForm extends bp.difference.handler.DirectoryPageBase {
      */
     public final String ChartFrm_GetBigTextByVer() throws Exception {
         String dbstr = SystemConfig.getAppCenterDBVarStr();
-        String sql = "SELECT MyPK FROM Sys_FrmDBVer WHERE FrmID=" + dbstr + "FrmID AND RefPKVal=" + dbstr + "RefPKVal AND Ver=" + dbstr + "Ver";
+        String sql = new StringBuilder("SELECT MyPK FROM Sys_FrmDBVer WHERE FrmID=")
+			.append(dbstr)
+			.append("FrmID AND RefPKVal=")
+			.append(dbstr)
+			.append("RefPKVal AND Ver=")
+			.append(dbstr)
+			.append("Ver")
+			.toString();
         Paras ps = new Paras();
         ps.SQL = sql;
         ps.Add("FrmID", this.getFrmID(), false);

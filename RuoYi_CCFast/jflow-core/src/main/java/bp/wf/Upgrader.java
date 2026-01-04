@@ -14,6 +14,7 @@ import bp.sys.*;
 import bp.sys.frmui.ExtImg;
 import bp.web.WebUser;
 import bp.wf.data.CH;
+import bp.wf.data.PressWork;
 import bp.wf.template.*;
 import bp.wf.template.Printer.FrmPrintTemplate;
 import bp.wf.template.frm.MapDataExt;
@@ -36,13 +37,13 @@ public class Upgrader {
     /// <summary>
     /// 当前版本号-为了升级使用.
     /// </summary>
-    public static int Ver = 20250930;
+    public static int Ver = 2025123101;
 
     /// <summary>
     /// 升级文件入口
     /// </summary>
     /// <returns></returns>
-    public static String UpdataCCFlowVer() throws Exception {
+    public static String  UpdataCCFlowVer() throws Exception {
         //版本记录库是否存在
         if (DBAccess.IsExitsObject("Sys_Serial") == false) {
             return "";
@@ -62,11 +63,16 @@ public class Upgrader {
         //升级 track表   2025-11-12
         updateFlowTrackTables();
 
+        //2025/1223 添加表PressWork
+        PressWork ressWork = new PressWork();
+        ressWork.CheckPhysicsTable();
 
 
-
-
-
+        //升级sql数据源 20251231
+        UpdataGenerDBSrc_ForRpt();
+        UpdataGenerDBSrc_FrmEvent();
+        UpdataGenerDBSrc_MapExtPop();
+        UpdataGenerDBSrc_ForAccepter();
 
 
 
@@ -104,9 +110,7 @@ public class Upgrader {
         InitDBSrc_LocalWebApi();
         InitDBSrc_Weather();
 
-        UpdataGenerDBSrc_ForRpt();
-        UpdataGenerDBSrc_FrmEvent();
-        UpdataGenerDBSrc_MapExtPop();
+
 
         //#endregion 升级数据源. 2025-09-22
         //删除无效的消息.
@@ -241,7 +245,7 @@ public class Upgrader {
                     DBAccess.RunSQL("ALTER TABLE " + tableTrack + " ALTER COLUMN MyPK TYPE BIGINT");
                     break;
                 case Oracle:
-                    DBAccess.RunSQL("ALTER TABLE " + tableTrack + " MODIFY (MyPK BIGINT)");
+                    DBAccess.RunSQL("ALTER TABLE " + tableTrack + " ADD MyPK NUMBER(19) NOT NULL");
                     break;
                 default:
                     break;
@@ -269,7 +273,6 @@ public class Upgrader {
         if (DBAccess.IsExitsTableCol("Sys_FrmEvent", "FK_Flow") == true) {
             FrmEvent myfe = new FrmEvent();
             myfe.CheckPhysicsTable();
-
             DBAccess.RunSQL("UPDATE Sys_FrmEvent SET FlowNo=FK_Flow WHERE FlowNo IS NULL ");
             DBAccess.RunSQL("UPDATE Sys_FrmEvent SET NodeID=FK_Node WHERE NodeID IS NULL OR NodeID=0 ");
 
@@ -290,6 +293,8 @@ public class Upgrader {
         fbill.CheckPhysicsTable();
         FrmBill bill = new FrmBill();
         bill.CheckPhysicsTable();
+
+
 
         //   #region 导入数据错误的问题.
         String sql1 = "SELECT No FROM Sys_MapData WHERE EnPK='No' AND No LIKE 'ND%'";
@@ -1415,7 +1420,7 @@ public class Upgrader {
                 emps.RetrieveAllFromDBSource();
                 for (Emp empEn : emps.ToJavaList()) {
                     if (DataType.IsNullOrEmpty(empEn.getPass()) || empEn.getPass().length() < 30) {
-                        empEn.setPass(bp.tools.MD5Utill.MD5Encode(empEn.getPass(), "UTF8"));
+                        empEn.setPass(bp.tools.MD5Utill.HmacMd5Encode(empEn.getPass()));
                         empEn.DirectUpdate();
                     }
                 }
@@ -2533,6 +2538,16 @@ public class Upgrader {
                     en.SetPara("IsUp", 1);
                     en.Update();
                 }
+                //下拉框填充主表
+                if (en.getExtModel().equals("DDLFullCtrl") == true && en.GetParaBoolen("IsUp") == false)
+                {
+                    en.SetPara("IsUp", 1);
+                    en.Update();
+                    if (DataType.IsNullOrEmpty(en.getTag6()) == false)
+                    {
+                        GloGenerDBSrc.InitGenerDBSrc_SelfSQL(en.getMyPK(), "FullDataBody", "Search", en.getTag6());
+                    }
+                }
             }
         } catch (Exception e) {
             Log.DebugWriteError(e.getMessage());
@@ -2577,6 +2592,36 @@ public class Upgrader {
             throw new Exception(e);
         }
         return "";
+    }
+
+    /**
+     * 升级接收人
+     * @throws Exception
+     */
+    public static void UpdataGenerDBSrc_ForAccepter() throws Exception {
+        Nodes nds = new Nodes();
+        nds.RetrieveIn(NodeAttr.DeliveryWay, "(2,12,52,45)");
+        for(Node nd : nds.ToJavaList())
+        {
+            if (nd.GetParaBoolen("IsUp", false) == true)
+                continue;
+            if(nd.getHisDeliveryWay() == DeliveryWay.BySQL || nd.getHisDeliveryWay() == DeliveryWay.BySQLAsSubThreadEmpsAndData)
+                GloGenerDBSrc.InitGenerDBSrc_SelfSQL(String.valueOf(nd.getNodeID()), "ByGenerDBSrc", "SFTable", nd.getDeliveryParas());
+
+            if(nd.getHisDeliveryWay() == DeliveryWay.BySFTable)
+                GloGenerDBSrc.InitGenerDBSrc_SFTable(String.valueOf(nd.getNodeID()), "ByGenerDBSrc", "SFTable", nd.getDeliveryParas());
+
+            if (nd.getHisDeliveryWay() == DeliveryWay.ByAPIUrl)
+                GloGenerDBSrc.InitGenerDBSrc_SFTable(String.valueOf(nd.getNodeID()), "ByGenerDBSrc", "SFTable", nd.GetParaString("NodeWebAPI"));
+
+
+            if (nd.getHisDeliveryWay() == DeliveryWay.BySQLAsSubThreadEmpsAndData)
+                nd.setHisDeliveryWay(DeliveryWay.SubThreadByGenerDBSrc);
+            else nd.setHisDeliveryWay(DeliveryWay.ByGenerDBSrc);
+            nd.SetPara("IsUp", 1);
+            nd.Update();
+        }
+
     }
 //  #endregion 升级数据源.
 }

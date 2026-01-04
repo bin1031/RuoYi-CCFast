@@ -140,6 +140,7 @@ public class WorkCC
 			if(type.equals("WorkNode") && DataType.IsNullOrEmpty(emps) == false)
 			{
 				emps = emps.substring(0,emps.length()-1);
+				String ccEmpNos = emps;
 				emps = "'"+emps.replace(",","','")+"'";
 				String sql = "SELECT GROUP_CONCAT(Name) FROM Port_Emp WHERE No IN("+emps+")";
 				if(SystemConfig.getAppCenterDBType() == DBType.MSSQL){
@@ -153,7 +154,7 @@ public class WorkCC
 				}
 				cctoEmps = DBAccess.RunSQLReturnString(sql);
 				empNames+=cctoEmps;
-				Glo.AddToTrack(ActionType.CC, nd.getFlowNo(), this.WorkID, 0, currWN.getHisNode().getNodeID(), currWN.getHisNode().getName(), WebUser.getNo(), WebUser.getName(), myCCNode.getNodeID(), myCCNode.getName(), emps, cctoEmps, "来自" + WebUser.getName() + "的抄送", null);
+				Glo.AddToTrack(ActionType.CC, nd.getFlowNo(), this.WorkID, 0, currWN.getHisNode().getNodeID(), currWN.getHisNode().getName(), WebUser.getNo(), WebUser.getName(), myCCNode.getNodeID(), myCCNode.getName(), ccEmpNos, cctoEmps, "来自" + WebUser.getName() + "的抄送", null);
 			}
 		}
 

@@ -1,5 +1,7 @@
 package bp.tools;
 
+import bp.difference.SystemConfig;
+
 import javax.crypto.Mac;
 import javax.crypto.spec.SecretKeySpec;
 import java.security.InvalidKeyException;
@@ -28,20 +30,20 @@ public class MD5Utill {
         return hexDigits[d1] + hexDigits[d2];
     }
 
-    public static String MD5Encode(String origin, String charsetname) {
-        String resultString = null;
-        try {
-            resultString = new String(origin);
-            MessageDigest md = MessageDigest.getInstance("MD5");
-            if (charsetname == null || "".equals(charsetname)) {
-                resultString = byteArrayToHexString(md.digest(resultString.getBytes()));
-            } else {
-                resultString = byteArrayToHexString(md.digest(resultString.getBytes(charsetname)));
-            }
-        } catch (Exception exception) {
-        }
-        return resultString;
-    }
+//    public static String MD5Encode(String origin, String charsetname) {
+//        String resultString = null;
+//        try {
+//            resultString = new String(origin);
+//            MessageDigest md = MessageDigest.getInstance("MD5");
+//            if (charsetname == null || "".equals(charsetname)) {
+//                resultString = byteArrayToHexString(md.digest(resultString.getBytes()));
+//            } else {
+//                resultString = byteArrayToHexString(md.digest(resultString.getBytes(charsetname)));
+//            }
+//        } catch (Exception exception) {
+//        }
+//        return resultString;
+//    }
     public static String MD52X_Encrypt(String origin ) {
         try {
             MessageDigest md = MessageDigest.getInstance("MD5");
@@ -87,6 +89,15 @@ public class MD5Utill {
                 e.printStackTrace();
             }
             return "";
+    }
+    /**
+     * md5加密
+     * @param data       要加密的数据
+     * @return
+     */
+    public static String HmacMd5Encode(String data){
+             String localKey = SystemConfig.GetValByKey("PrivateKey", "DiGuaDiGua,IamCCBPM");
+             return HmacMd5Encode(data,localKey);
     }
     public static void main(String[] args) {
         String data="123";

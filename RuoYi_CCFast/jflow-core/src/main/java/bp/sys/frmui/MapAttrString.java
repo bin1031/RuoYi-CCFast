@@ -505,7 +505,12 @@ public class MapAttrString extends EntityMyPK
 			sql = "DELETE FROM Sys_MapAttr WHERE FK_MapData='" + fk_mapData + "' AND( KeyOfEn='" + this.getKeyOfEn() + "T' OR KeyOfEn='" + this.getKeyOfEn() + "')";
 			DBAccess.RunSQL(sql);
 		}
-
+		//删除字段后判断改字段是否有默认值
+		if (DataType.IsNullOrEmpty(this.GetValStrByKey("DefVal")) == false)
+		{
+			MapData mapData = new MapData(this.getFrmID());
+			DBAccess.UpdateTableColumnDefaultVal(mapData.getPTable(), this.getKeyOfEn(), "");
+		}
 		//调用frmEditAction, 完成其他的操作.
 		CCFormAPI.AfterFrmEditAction(this.getFrmID());
 

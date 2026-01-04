@@ -245,6 +245,10 @@ public class WindowTemplate extends EntityNoName
 		map.AddTBInt(WindowTemplateAttr.PopW, 500, "Pop宽度", false, true);
 		map.AddTBInt(WindowTemplateAttr.PopH, 400, "Pop高度", false, true);
 
+
+        map.AddTBInt(WindowTemplateAttr.RefreshM, 0, "分钟", false, true);
+        map.AddTBInt(WindowTemplateAttr.RefreshS, 0, "秒", false, true);
+
 			///#endregion 更多的信息定义.
 
 

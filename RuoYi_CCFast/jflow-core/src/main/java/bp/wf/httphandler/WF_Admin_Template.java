@@ -151,6 +151,12 @@ public class WF_Admin_Template extends bp.difference.handler.DirectoryPageBase
 			}
 			md = CCFormAPI.Template_LoadXmlTemplateAsSpecFrmID(frmID, ds, frmSort); // MapData.ImpMapData(ds);
 		}
+		String entityType = this.GetRequestVal("EntityType");
+		if(DataType.IsNullOrEmpty(entityType) == false && entityType.equals(String.valueOf(md.getEntityType().getValue())) == false){
+			md.setHisEntityType(Integer.parseInt(entityType));
+			md.Update();
+		}
+
 		if(md.getEntityType() == EntityType.FrmBill){
 			FrmBill frmBill = new FrmBill(md.getNo());
 			frmBill.CheckEnityTypeAttrsFor_Bill();

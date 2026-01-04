@@ -44,7 +44,7 @@ public class Verify
 
         String atPara = DBAccess.RunSQLReturnString("SELECT AtPara FROM WF_Emp WHERE No='" + userNo + "'");
         bp.da.AtPara ap = new bp.da.AtPara(atPara);
-        ap.SetVal(codeSign, Encodes.encodeBase64(MD5Utill.MD5Encode(str, "UTF8").replace("+", "%2B")));
+        ap.SetVal(codeSign, Encodes.encodeBase64(MD5Utill.HmacMd5Encode(str).replace("+", "%2B")));
 
         DBAccess.RunSQL("UPDATE WF_Emp SET AtPara='" + ap.GenerAtParaStrs() + "' WHERE No='" + userNo + "'");
 

@@ -160,7 +160,7 @@ public class OrganizationAPI
 				}
 				//MD5加密类型
 				if(type.equals("1")){
-					encodPass = MD5Utill.MD5Encode(pass, "UTF8");
+					encodPass = MD5Utill.HmacMd5Encode(pass);
 				}
 				emp.setPass(encodPass);
 			}
@@ -339,7 +339,7 @@ public class OrganizationAPI
 				}
 				//MD5加密类型
 				if(type.equals("1")){
-					encodPass = MD5Utill.MD5Encode(pass, "UTF8");
+					encodPass = MD5Utill.HmacMd5Encode(pass);
 				}
 				emp.setPass(encodPass);
 			}

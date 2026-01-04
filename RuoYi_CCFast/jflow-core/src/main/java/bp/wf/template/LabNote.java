@@ -24,22 +24,37 @@ public class LabNote extends EntityMyPK
 	/** 
 	 x
 	*/
-	public final int getX()  {
-		return this.GetValIntByKey(NodeAttr.X);
+//	public final int getX()  {
+//		return this.GetValIntByKey(NodeAttr.X);
+//	}
+//	public final void setX(int value){
+//		this.SetValByKey(NodeAttr.X, value);
+//	}
+//
+//	/**
+//	 y
+//	*/
+//	public final int getY()  {
+//		return this.GetValIntByKey(NodeAttr.Y);
+//	}
+//	public final void setY(int value){
+//		this.SetValByKey(NodeAttr.Y, value);
+//	}
+	public final String getX()  {
+		return this.GetValStringByKey(NodeAttr.X);
 	}
-	public final void setX(int value){
-		this.SetValByKey(NodeAttr.X, value);
+	public final void setX(String value) throws Exception
+	{
+		SetValByKey(NodeAttr.X, value);
+	}
+	public final String getY()  {
+		return this.GetValStringByKey(NodeAttr.Y);
+	}
+	public final void setY(String value) throws Exception
+	{
+		SetValByKey(NodeAttr.Y, value);
 	}
 
-	/** 
-	 y
-	*/
-	public final int getY()  {
-		return this.GetValIntByKey(NodeAttr.Y);
-	}
-	public final void setY(int value){
-		this.SetValByKey(NodeAttr.Y, value);
-	}
 	/** 
 	 标签的事务编号
 	*/
@@ -97,8 +112,11 @@ public class LabNote extends EntityMyPK
 		map.AddTBString(NodeAttr.Name, null, null, true, false, 0, 400, 10, true);
 		map.AddTBString(NodeAttr.FK_Flow, null, "流程", false, true, 0, 10, 10);
 
-		map.AddTBInt(NodeAttr.X, 0, "X坐标", false, false);
-		map.AddTBInt(NodeAttr.Y, 0, "Y坐标", false, false);
+//		map.AddTBInt(NodeAttr.X, 0, "X坐标", false, false);
+//		map.AddTBInt(NodeAttr.Y, 0, "Y坐标", false, false);
+
+		map.AddTBString(NodeAttr.X, null, null, true, false, 0, 400, 10, true);
+		map.AddTBString(NodeAttr.Y, null, null, true, false, 0, 400, 10, true);
 
 		this.set_enMap(map);
 		return this.get_enMap();

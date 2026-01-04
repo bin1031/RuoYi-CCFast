@@ -167,7 +167,7 @@ public class Knowledges extends EntitiesNoName
 	public final String SelectEmpByKey(String searchKey)
 	{
 		String dbStr = SystemConfig.getAppCenterDBVarStr();
-		String sql = " SELECT A.No,A.Name,B.NameOfPath,B.Name AS DeptName From Port_Emp A ,Port_Dept B WHERE A.FK_Dept=B.No AND (A.No like";
+		StringBuilder sqlBuilder = new StringBuilder(" SELECT A.No,A.Name,B.NameOfPath,B.Name AS DeptName From Port_Emp A ,Port_Dept B WHERE A.FK_Dept=B.No AND (A.No like");
 		switch (SystemConfig.getAppCenterDBType())
 		{
 			case MySQL:
@@ -175,17 +175,29 @@ public class Knowledges extends EntitiesNoName
 			case HGDB:
 			case GBASE8CByMySQL:
 			case GBASE8A:
-				sql += " CONCAT('%'," + SystemConfig.getAppCenterDBVarStr() + "No,'%') OR A.Name like CONCAT('%'," + SystemConfig.getAppCenterDBVarStr() + "Name,'%'))";
+				sqlBuilder.append(" CONCAT('%',")
+					.append(SystemConfig.getAppCenterDBVarStr())
+					.append("No,'%') OR A.Name like CONCAT('%',")
+					.append(SystemConfig.getAppCenterDBVarStr())
+					.append("Name,'%'))");
 				break;
 			case MSSQL:
-				sql += " '%'+" + SystemConfig.getAppCenterDBVarStr() + "No+'%' OR A.Name like '%'+" + SystemConfig.getAppCenterDBVarStr() + "Name+'%')";
+				sqlBuilder.append(" '%'+")
+					.append(SystemConfig.getAppCenterDBVarStr())
+					.append("No+'%' OR A.Name like '%'+")
+					.append(SystemConfig.getAppCenterDBVarStr())
+					.append("Name+'%')");
 				break;
 			case Oracle:
 			case DM:
 			case KingBaseR3:
 			case KingBaseR6:
 			case GBASE8CByOracle:
-				sql += " '%'||" + SystemConfig.getAppCenterDBVarStr() + "No||'%' OR A.Name like '%'||" + SystemConfig.getAppCenterDBVarStr() + "Name||'%')";
+				sqlBuilder.append(" '%'||")
+					.append(SystemConfig.getAppCenterDBVarStr())
+					.append("No||'%' OR A.Name like '%'||")
+					.append(SystemConfig.getAppCenterDBVarStr())
+					.append("Name||'%')");
 				break;
 			default:
 				throw new RuntimeException("err@数据据" + SystemConfig.getAppCenterDBType() + "还未解析");
@@ -193,8 +205,13 @@ public class Knowledges extends EntitiesNoName
 		}
 		if (SystemConfig.getCCBPMRunModel() != CCBPMRunModel.Single)
 		{
-			sql += " AND A.OrgNo='" + WebUser.getOrgNo() + "' AND B.OrgNo='" + WebUser.getOrgNo() + "'";
+			sqlBuilder.append(" AND A.OrgNo='")
+				.append(WebUser.getOrgNo())
+				.append("' AND B.OrgNo='")
+				.append(WebUser.getOrgNo())
+				.append("'");
 		}
+		String sql = sqlBuilder.toString();
 		Paras paras = new Paras();
 		paras.SQL = sql;
 		paras.Add("No", searchKey, false);

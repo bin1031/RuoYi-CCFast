@@ -22,6 +22,8 @@ public class UserLogAttr
 	 处理内容
 	*/
 	public static final String Docs = "Docs";
+	public static final String Remarks = "Remarks";
+	public static final String IsEnabled = "IsEnabled";
 	/** 
 	 记录日期
 	*/

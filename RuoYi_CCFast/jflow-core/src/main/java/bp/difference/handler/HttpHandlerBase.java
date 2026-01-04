@@ -58,7 +58,10 @@ public abstract class HttpHandlerBase {
             // 构建可读堆栈
             String err;
             String paras = null;
-            try { paras = ctrl.GetRequestVal("DoMethod"); } catch (Exception ignore) {}
+            try {
+                paras = ctrl.GetRequestVal("DoMethod");
+            } catch (Exception ignore) {}
+
             java.io.StringWriter sw = new java.io.StringWriter();
             java.io.PrintWriter pw = new java.io.PrintWriter(sw);
             ex.printStackTrace(pw);
@@ -69,12 +72,25 @@ public abstract class HttpHandlerBase {
             }
             err = "err@在执行类[" + this.getCtrlType().toString() + "]，方法[" + ctrl.getDoType() + "][" + paras + "]错误 \t\n @"
                     + (msg == null ? ex.toString() : msg) + " \t\n @技术信息:\n" + stack;
+
             try {
-                if (out == null) {
+                // 检查响应是否已经提交
+                if (!response.isCommitted()) {
+                    // 重置缓冲区，清除已写入的内容
+                    response.resetBuffer();
+
+                    // 设置响应头
                     response.setContentType("text/html;charset=UTF-8");
-                    out = response.getWriter();
+                    response.setHeader("Access-Control-Allow-Origin", "*");
+                    response.setHeader("Access-Control-Allow-Methods", "*");
+
+                    // 获取输出流并写入错误数据
+                    PrintWriter errorOut = response.getWriter();
+                    errorOut.write(err);
+                    errorOut.flush();
+                } else {
+                    bp.da.Log.DebugWriteError("响应已经提交，无法写入错误响应: " + err);
                 }
-                out.write(err);
             } catch (Exception e) {
                 bp.da.Log.DebugWriteError("无法写入错误响应: " + e.getMessage());
             }

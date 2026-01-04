@@ -7,6 +7,7 @@ import bp.difference.ContextHolderUtils;
 import bp.difference.SystemConfig;
 import bp.sys.Glo;
 import bp.web.WebUser;
+import jodd.util.StringUtil;
 import org.apache.commons.lang.StringUtils;
 import org.apache.http.protocol.HttpContext;
 
@@ -658,7 +659,11 @@ public abstract class DirectoryPageBase {
 		if (str == null || str.equals("") || str.equals("null"))
 			return null;
 		if(DataType.IsNullOrEmpty(str) == false)
-			return bp.wf.Dev2Interface.Flow_TurnFlowMark2FlowNo(str);
+			str =  bp.wf.Dev2Interface.Flow_TurnFlowMark2FlowNo(str);
+
+		//如果获取的流程编号不能转换成数值型则报流程编号错误
+		if(DataType.IsNumStr(str) == false)
+			throw new RuntimeException("传的参数流程编号FlowNo/FK_Flow不正确,必须是数值型编号");
 		return str;
 	}
 	public String getMsg()

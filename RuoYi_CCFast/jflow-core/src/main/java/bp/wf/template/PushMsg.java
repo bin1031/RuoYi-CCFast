@@ -481,7 +481,8 @@ public class PushMsg extends EntityMyPK
 		return DoSendMessage(currNode, en, atPara, objs, null, null, Long.parseLong(en.getPKVal().toString()));
 	}
 
-	public final String DoSendMessage(Node currNode, Entity en, String atPara, SendReturnObjs objs, Node jumpToNode, String jumpToEmps,long workID) throws Exception {
+	public final String DoSendMessage(Node currNode, Entity en, String atPara, SendReturnObjs objs
+			, Node jumpToNode, String jumpToEmps,long workID) throws Exception {
 		if (en == null)
 		{
 			return "";
@@ -583,8 +584,12 @@ public class PushMsg extends EntityMyPK
 	 @return
 	 */
 	private String SendMessage(String title, Entity en, Node currNode, long workid, String jumpToEmps, String openUrl, SendReturnObjs objs, Row r) throws Exception {
+        //推送类型开关
+        String PushType="SMS"+this.getIsEnableSMS()+",EMAIL"+this.getIsEnableEmail()+",DD"+this.GetValIntByKey(PushMsgAttr.DD)+",WeChat"+this.GetValIntByKey(PushMsgAttr.WeChat)+",Msg"+this.GetValIntByKey(PushMsgAttr.Msg)+",WebServices"+this.GetValIntByKey(PushMsgAttr.WebServices);
+		String atParas = "@FK_Flow=" + currNode.getFlowNo() + "@WorkID=" + workid + "@NodeID=" + currNode.getNodeID()
+				+ "@FK_Node=" + currNode.getNodeID()+ "@PushType=" + PushType;
 
-		String atParas = "@FK_Flow=" + currNode.getFlowNo() + "@WorkID=" + workid + "@NodeID=" + currNode.getNodeID() + "@FK_Node=" + currNode.getNodeID();
+
 		String generAlertMessage = ""; //定义要返回的提示消息.
 		String mailTitle = this.getMailTitle(); // 邮件标题.
 		String smsDoc = this.getSMSDoc(); //消息模板.
@@ -638,7 +643,7 @@ public class PushMsg extends EntityMyPK
 		if (this.getPushWayNo().equals("Field")==true)
 		{
 			/*从字段里取数据. */
-			String toEmp = r.get(this.getSMSField()) instanceof String ? (String)r.get(this.getSMSField()) : null;
+			String toEmp = r.GetValStrByKey(this.GetValStringByKey("PushWayExp1"));
 			//修改内容
 			smsDoc = smsDoc.replace("{EmpStr}", toEmp);
 			openUrl = openUrl.replace("{EmpStr}", toEmp);

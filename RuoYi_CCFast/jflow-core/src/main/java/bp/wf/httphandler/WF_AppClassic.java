@@ -108,7 +108,12 @@ public class WF_AppClassic extends bp.difference.handler.DirectoryPageBase
 
 		/**单点登录*/
 		Paras ps = new Paras();
-		ps.SQL = "SELECT No FROM Port_Emp WHERE No=" + SystemConfig.getAppCenterDBVarStr() + "No and Tel=" + SystemConfig.getAppCenterDBVarStr() + "Tel";
+		ps.SQL = new StringBuilder("SELECT No FROM Port_Emp WHERE No=")
+			.append(SystemConfig.getAppCenterDBVarStr())
+			.append("No and Tel=")
+			.append(SystemConfig.getAppCenterDBVarStr())
+			.append("Tel")
+			.toString();
 		ps.Add("No", userNo, false);
 		ps.Add("Tel", tel, false);
 		String No = DBAccess.RunSQLReturnString(ps);
@@ -227,7 +232,10 @@ public class WF_AppClassic extends bp.difference.handler.DirectoryPageBase
 			{
 				/*如果包含昵称列,就检查昵称是否存在.*/
 				Paras ps = new Paras();
-				ps.SQL = "SELECT No FROM Port_Emp WHERE NikeName=" + SystemConfig.getAppCenterDBVarStr() + "NikeName";
+				ps.SQL = new StringBuilder("SELECT No FROM Port_Emp WHERE NikeName=")
+					.append(SystemConfig.getAppCenterDBVarStr())
+					.append("NikeName")
+					.toString();
 				ps.Add("NikeName", userNo, false);
 				String no = DBAccess.RunSQLReturnStringIsNull(ps, null);
 				if (DataType.IsNullOrEmpty(no) == false)
@@ -243,7 +251,10 @@ public class WF_AppClassic extends bp.difference.handler.DirectoryPageBase
 			{
 				/*如果包含Name列,就检查Name是否存在.*/
 				Paras ps = new Paras();
-				ps.SQL = "SELECT No FROM Port_Emp WHERE Tel=" + SystemConfig.getAppCenterDBVarStr() + "Tel";
+				ps.SQL = new StringBuilder("SELECT No FROM Port_Emp WHERE Tel=")
+					.append(SystemConfig.getAppCenterDBVarStr())
+					.append("Tel")
+					.toString();
 				ps.Add("Tel", userNo, false);
 				String no = DBAccess.RunSQLReturnStringIsNull(ps, null);
 				if (DataType.IsNullOrEmpty(no) == false)

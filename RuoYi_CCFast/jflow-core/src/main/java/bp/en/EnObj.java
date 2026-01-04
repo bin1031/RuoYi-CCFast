@@ -74,7 +74,12 @@ public abstract class EnObj implements Serializable {
         ps.Add("enName", this.toString());
         ps.Add("key", key);
 
-        return (String) DBAccess.RunSQLReturnVal("select attrValue from Sys_ExtMap WHERE className=" + SystemConfig.getAppCenterDBVarStr() + "enName AND attrKey=" + SystemConfig.getAppCenterDBVarStr() + "key", ps);
+        return (String) DBAccess.RunSQLReturnVal(new StringBuilder("select attrValue from Sys_ExtMap WHERE className=")
+			.append(SystemConfig.getAppCenterDBVarStr())
+			.append("enName AND attrKey=")
+			.append(SystemConfig.getAppCenterDBVarStr())
+			.append("key")
+			.toString(), ps);
     }
 
 
@@ -476,11 +481,13 @@ public abstract class EnObj implements Serializable {
         exp = exp.replace("@WebUser.FK_Dept;", WebUser.getDeptNo());
         exp = exp.replace("@WebUser.DeptNo;", WebUser.getDeptNo());
         exp = exp.replace("@WebUser.FK_DeptName;", WebUser.getDeptName());
+        exp = exp.replace("@WebUser.DeptName;", WebUser.getDeptName());
 
         // 替换没有 ; 的 .
         exp = exp.replace("@WebUser.No", WebUser.getNo());
         exp = exp.replace("@WebUser.Name", WebUser.getName());
         exp = exp.replace("@WebUser.FK_DeptName", WebUser.getDeptName());
+        exp = exp.replace("@WebUser.DeptName", WebUser.getDeptName());
         exp = exp.replace("@WebUser.FK_Dept", WebUser.getDeptNo());
         exp = exp.replace("@WebUser.DeptNo", WebUser.getDeptNo());
 
@@ -623,6 +630,7 @@ public abstract class EnObj implements Serializable {
                     this.SetValByKey(attr.getKey(), WebUser.getDeptNo());
                     continue;
                 case "@WebUser.FK_DeptName":
+                case "@WebUser.DeptName":
                     this.SetValByKey(attr.getKey(), WebUser.getDeptName());
                     continue;
                 case "@WebUser.FK_DeptNameOfFull":

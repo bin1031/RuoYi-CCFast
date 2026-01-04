@@ -97,7 +97,49 @@ public class FindWorker
 			dt.Rows.add(dr);
 			return dt;
 		}
-
+		//#region 按照数据源配置接收人
+		if(town.getHisNode().getHisDeliveryWay() == DeliveryWay.ByGenerDBSrc
+				|| town.getHisNode().getHisDeliveryWay() == DeliveryWay.SubThreadByGenerDBSrc)
+		{
+			String mypk = "Accepter." + town.getHisNode().getNodeID() + ".ByGenerDBSrc";
+			GenerDBSrc generDBSrc = new GenerDBSrc();
+			generDBSrc.setMyPK(mypk);
+			if(generDBSrc.RetrieveFromDBSources() == 0)
+				throw new RuntimeException("@您设置的当前节点按照数据源的方式，决定下一步的接受人员，但是你没有设置数据源.");
+			if(generDBSrc.getDoWay().equals("None") || generDBSrc.getDoWay().equals("0"))
+				throw new RuntimeException("@您设置的当前节点按照数据源的方式，决定下一步的接受人员，但是你没有配置数据源.");
+			Hashtable htt = new Hashtable();
+			if (this.currWn.getHisNode().getFormType() == NodeFormType.RefOneFrmTree)
+			{
+				Node nd = this.currWn.getHisNode();
+				FrmNode frmNode = new FrmNode(nd.getNodeID(), nd.getNodeFrmID());
+				long oid = this.currWn.getHisWork().getOID();
+				if (frmNode.getWhoIsPK() == WhoIsPK.FID)
+					oid = this.currWn.getHisGenerWorkFlow().getFID();
+				if (frmNode.getWhoIsPK() == WhoIsPK.PWorkID)
+					oid = this.currWn.getHisGenerWorkFlow().getPWorkID();
+				GEEntity en = new GEEntity(this.currWn.getHisNode().getNodeFrmID(), oid);
+				htt = en.getRow();
+			}
+			else
+				htt = this.currWn.rptGe.getRow();
+			//增加其他的数据
+			htt.put("WorkID",String.valueOf(this.currWn.getHisWork().getOID()));
+			htt.put("FK_Node",String.valueOf(this.town.getHisNode().getNodeID()));
+			htt.put("NodeID",String.valueOf(this.town.getHisNode().getNodeID()));
+			GenerWorkFlow gwf = this.currWn.getHisGenerWorkFlow();
+			AtPara ap = gwf.getatPara();
+			for(String key : ap.getHisHT().keySet())
+			{
+				if (htt.containsKey(key) == false)
+					htt.put(key, ap.GetValStrByKey(key));
+			}
+			dt = GloGenerDBSrc.ExecGenerDBSrc_SFTableSearch(generDBSrc,htt);
+			if (dt.Rows.isEmpty())
+				throw new Exception("@没有找到可接受的工作人员@技术信息：执行的数据源配置没有获取到人员");
+			return dt;
+		}
+        //#endregion 按照数据源配置接收人
 		//首先判断是否配置了获取下一步接受人员的sql.
 		if (town.getHisNode().getHisDeliveryWay() == DeliveryWay.BySQL || town.getHisNode().getHisDeliveryWay() == DeliveryWay.BySQLTemplate || town.getHisNode().getHisDeliveryWay() == DeliveryWay.BySQLAsSubThreadEmpsAndData)
 		{
@@ -215,10 +257,24 @@ public class FindWorker
 					}
 
 					ps = new Paras();
-					ps.SQL = "SELECT " + empFild + ", * FROM " + dtl.getPTable() + " WHERE RefPK=" + dbStr + "OID ORDER BY OID";
+					ps.SQL = new StringBuilder("SELECT ")
+						.append(empFild)
+						.append(", * FROM ")
+						.append(dtl.getPTable())
+						.append(" WHERE RefPK=")
+						.append(dbStr)
+						.append("OID ORDER BY OID")
+						.toString();
 					if (bp.difference.SystemConfig.getAppCenterDBType() == DBType.MySQL)
 					{
-						ps.SQL = "SELECT " + empFild + ", A.FID,A.Idx,A.RDT,A.Rec,A.RefPK,A.OID FROM " + dtl.getPTable() + " A WHERE RefPK=" + dbStr + "OID ORDER BY OID";
+						ps.SQL = new StringBuilder("SELECT ")
+							.append(empFild)
+							.append(", A.FID,A.Idx,A.RDT,A.Rec,A.RefPK,A.OID FROM ")
+							.append(dtl.getPTable())
+							.append(" A WHERE RefPK=")
+							.append(dbStr)
+							.append("OID ORDER BY OID")
+							.toString();
 					}
 					ps.Add("OID", dtlRefPKVal);
 					dt = DBAccess.RunSQLReturnTable(ps);
@@ -303,7 +359,14 @@ public class FindWorker
 				}
 
 				ps = new Paras();
-				ps.SQL = "SELECT FK_Emp FROM WF_GenerWorkerlist WHERE WorkID=" + dbStr + "OID AND FK_Node=" + dbStr + "FK_Node AND (IsPass=1 OR FK_Emp="+dbStr+"FK_Emp)";
+				ps.SQL = new StringBuilder("SELECT FK_Emp FROM WF_GenerWorkerlist WHERE WorkID=")
+					.append(dbStr)
+					.append("OID AND FK_Node=")
+					.append(dbStr)
+					.append("FK_Node AND (IsPass=1 OR FK_Emp=")
+					.append(dbStr)
+					.append("FK_Emp)")
+					.toString();
 				ps.Add("OID", this.WorkID);
 				ps.Add("FK_Node", Integer.parseInt(str));
 				ps.Add("FK_Emp",WebUser.getNo());
@@ -532,7 +595,12 @@ public class FindWorker
 
 				}
 
-				ps.SQL = "SELECT DISTINCT(FK_Emp) FROM WF_GenerWorkerlist WHERE " + workSQL + " AND FK_Node=" + dbStr + "FK_Node AND IsEnable=1 ";
+				ps.SQL = new StringBuilder("SELECT DISTINCT(FK_Emp) FROM WF_GenerWorkerlist WHERE ")
+					.append(workSQL)
+					.append(" AND FK_Node=")
+					.append(dbStr)
+					.append("FK_Node AND IsEnable=1 ")
+					.toString();
 				ps.Add("FK_Node", Integer.parseInt(nd));
 
 				DataTable dt_ND = DBAccess.RunSQLReturnTable(ps);
@@ -844,8 +912,40 @@ public class FindWorker
 				deptNo = en.GetValByKey(specEmpFields).toString();
 				if (!DataType.IsNullOrEmpty(deptNo))
 				{
-					dr.setValue(0, DBAccess.RunSQLReturnString("SELECT Leader FROM Port_Dept WHERE No='" + deptNo + "'"));
-					dt.Rows.add(dr);
+					// 判断deptNo是否包含多个部门编号（逗号分隔）
+					if (deptNo.contains(",")) {
+						// 处理多个部门编号的情况，使用IN关键字
+						String[] deptNos = deptNo.split(",");
+						StringBuilder whereIn = new StringBuilder();
+						for (int i = 0; i < deptNos.length; i++) {
+							if (i > 0) {
+								whereIn.append(",");
+							}
+							whereIn.append("'").append(deptNos[i].trim()).append("'");
+						}
+						DataTable leaderDt = DBAccess.RunSQLReturnTable("SELECT Leader FROM Port_Dept WHERE No IN (" + whereIn.toString() + ")");
+						if (DataType.IsNullOrEmpty(leaderDt)){
+							Depts depts = new Depts();
+							QueryObject qo = new QueryObject(depts);
+							qo.AddWhere(DeptAttr.No, " IN (", whereIn + ")");
+							qo.DoQuery();
+							String deptNames = "";
+							for (Dept dept : depts.ToJavaList()) {
+								deptNames += dept.getName() + ",";
+							}
+							throw new Exception("@没有找到可接受的工作人员，部门【 " + deptNames + " 】中未指定部门领导（请您联系管理员在组织中找到此部门配置部门领导），工作无法向下发送。");
+						}
+						return leaderDt; // 返回多个部门领导
+					} else {
+						// 处理单个部门编号的情况
+						String leaderNo = DBAccess.RunSQLReturnString("SELECT Leader FROM Port_Dept WHERE No='" + deptNo + "'");
+						if (DataType.IsNullOrEmpty(leaderNo)){
+							Dept dept = new Dept(deptNo);
+							throw new Exception("@没有找到可接受的工作人员，部门【 " + dept.getName() + " 】中未指定部门领导（请您联系管理员在组织中找到此部门配置部门领导），工作无法向下发送。");
+						}
+						dr.setValue(0, leaderNo);
+						dt.Rows.add(dr);
+					}
 					return dt;
 				}
 			}

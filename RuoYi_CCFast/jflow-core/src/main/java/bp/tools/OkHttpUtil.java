@@ -1,24 +1,115 @@
 package bp.tools;
 
-import okhttp3.FormBody;
-import okhttp3.HttpUrl;
-import okhttp3.OkHttpClient;
-import okhttp3.Request;
-import okhttp3.Response;
-import okhttp3.ResponseBody;
+import okhttp3.*;
 
 import java.io.IOException;
 import java.nio.charset.StandardCharsets;
+import java.util.Collections;
 import java.util.Map;
 import java.util.Objects;
+import java.util.concurrent.TimeUnit;
 
 /**
  * 有道Http工具类
  */
 public class OkHttpUtil {
+    private static final OkHttpClient client = new OkHttpClient.Builder()
+            .connectTimeout(10, TimeUnit.SECONDS)
+            .readTimeout(10, TimeUnit.SECONDS)
+            .writeTimeout(10, TimeUnit.SECONDS)
+            .build();
 
-    private static OkHttpClient httpClient = new OkHttpClient.Builder().build();
+    public static final MediaType JSON = MediaType.get("application/json; charset=utf-8");
 
+    // GET 请求
+    public static String doGet(String url) throws IOException {
+        return doGet(url, null);
+    }
+    // 异步 GET 请求
+    public static void doGetAsync(String url, Callback callback) {
+        Request request = new Request.Builder()
+                .url(url)
+                .build();
+        client.newCall(request).enqueue(callback);
+    }
+
+    // GET 请求（带请求头）
+    public static String doGet(String url, Map<String, String> headers) throws IOException {
+        Request.Builder builder = new Request.Builder().url(url);
+
+        if (headers != null) {
+            for (Map.Entry<String, String> entry : headers.entrySet()) {
+                builder.addHeader(entry.getKey(), entry.getValue());
+            }
+        }
+
+        Request request = builder.build();
+
+        try (Response response = client.newCall(request).execute()) {
+            if (!response.isSuccessful()) {
+                throw new IOException("Unexpected code: " + response);
+            }
+            return response.body().string();
+        }
+    }
+
+    // POST 表单请求
+    public static String doPostForm(String url, Map<String, String> formData, Map<String, String> HeaderMap) throws IOException {
+        FormBody.Builder formBuilder = new FormBody.Builder();
+
+        if (formData != null) {
+            for (Map.Entry<String, String> entry : formData.entrySet()) {
+                formBuilder.add(entry.getKey(), entry.getValue());
+            }
+        }
+        //设置 头
+        Headers.Builder headersBuilder = new Headers.Builder();
+        headersBuilder.add("Content-Type", "application/x-www-form-urlencoded");
+        if (HeaderMap != null) {
+            for (Map.Entry<String, String> entry : HeaderMap.entrySet()) {
+                headersBuilder.add(entry.getKey(), entry.getValue());
+            }
+        }
+
+        RequestBody formBody = formBuilder.build();
+        Request request = new Request.Builder()
+                .url(url)
+                .post(formBody)
+                .headers(headersBuilder.build())
+                .build();
+
+        try (Response response = client.newCall(request).execute()) {
+//            if (!response.isSuccessful()) {
+//                throw new IOException("Unexpected code: " + response);
+//            }
+            return response.body().string();
+        }
+    }
+
+    // POST JSON 请求
+    public static String doPostJson(String url, String json, Map<String, String> HeaderMap) throws IOException {
+        RequestBody body = RequestBody.create(json, JSON);
+        //设置 头
+        Headers.Builder headersBuilder = new Headers.Builder();
+        headersBuilder.add("Content-Type", "application/json");
+        if (HeaderMap != null) {
+            for (Map.Entry<String, String> entry : HeaderMap.entrySet()) {
+                headersBuilder.add(entry.getKey(), entry.getValue());
+            }
+        }
+        Request request = new Request.Builder()
+                .url(url)
+                .post(body)
+                .headers(headersBuilder.build())
+                .build();
+
+        try (Response response = client.newCall(request).execute()) {
+//            if (!response.isSuccessful()) {
+//                throw new IOException("Unexpected code: " + response);
+//            }
+            return response.body().string();
+        }
+    }
     public static byte[] doGet(String url, Map<String, String[]> header, Map<String, String[]> params, String expectContentType) {
         Request.Builder builder = new Request.Builder();
         addHeader(builder, header);
@@ -82,7 +173,7 @@ public class OkHttpUtil {
     private static byte[] requestExec(Request request, String expectContentType) {
         Objects.requireNonNull(request, "okHttp request is null");
 
-        try (Response response = httpClient.newCall(request).execute()) {
+        try (Response response = client.newCall(request).execute()) {
             if (response.code() == 200) {
                 ResponseBody body = response.body();
                 if (body != null) {

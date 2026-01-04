@@ -350,6 +350,7 @@ public class MapExt extends EntityMyPK
 		fullSQL = fullSQL.replace("@WebUser.FK_Dept", WebUser.getDeptNo());
 		fullSQL = fullSQL.replace("@WebUser.DeptNo", WebUser.getDeptNo());
 		fullSQL = fullSQL.replace("@WebUser.FK_DeptName", WebUser.getDeptName());
+		fullSQL = fullSQL.replace("@WebUser.DeptName", WebUser.getDeptName());
 
 		if (fullSQL.contains("@"))
 		{
@@ -405,6 +406,7 @@ public class MapExt extends EntityMyPK
 		sql = sql.replace("@WebUser.Name", WebUser.getName());
 		sql = sql.replace("@WebUser.FK_DeptNameOfFull", WebUser.getDeptNameOfFull());
 		sql = sql.replace("@WebUser.FK_DeptName", WebUser.getDeptName());
+		sql = sql.replace("@WebUser.DeptName", WebUser.getDeptName());
 		sql = sql.replace("@WebUser.FK_Dept", WebUser.getDeptNo());
 		sql = sql.replace("@WebUser.DeptNo", WebUser.getDeptNo());
 		return sql;
@@ -416,6 +418,7 @@ public class MapExt extends EntityMyPK
 		sql = sql.replace("@WebUser.Name", WebUser.getName());
 		sql = sql.replace("@WebUser.FK_DeptNameOfFull", WebUser.getDeptNameOfFull());
 		sql = sql.replace("@WebUser.FK_DeptName", WebUser.getDeptName());
+		sql = sql.replace("@WebUser.DeptName", WebUser.getDeptName());
 		sql = sql.replace("@WebUser.FK_Dept", WebUser.getDeptNo());
 		sql = sql.replace("@WebUser.DeptNo", WebUser.getDeptNo());
 		return sql;
@@ -1631,6 +1634,7 @@ public class MapExt extends EntityMyPK
 		exp = exp.replace("@WebUser.Name;", WebUser.getName());
 		exp = exp.replace("@WebUser.FK_DeptNameOfFull;", WebUser.getDeptNameOfFull());
 		exp = exp.replace("@WebUser.FK_DeptName;", WebUser.getDeptName());
+		exp = exp.replace("@WebUser.DeptName;", WebUser.getDeptName());
 		exp = exp.replace("@WebUser.FK_Dept;", WebUser.getDeptNo());
 		exp = exp.replace("@WebUser.DeptNo;", WebUser.getDeptNo());
 		exp = exp.replace("@WebUser.OrgNo;", WebUser.getOrgNo());
@@ -1643,6 +1647,7 @@ public class MapExt extends EntityMyPK
 		exp = exp.replace("@WebUser.Name", WebUser.getName());
 		exp = exp.replace("@WebUser.FK_DeptNameOfFull", WebUser.getDeptNameOfFull());
 		exp = exp.replace("@WebUser.FK_DeptName", WebUser.getDeptName());
+		exp = exp.replace("@WebUser.DeptName", WebUser.getDeptName());
 		exp = exp.replace("@WebUser.FK_Dept", WebUser.getDeptNo());
 		exp = exp.replace("@WebUser.DeptNo", WebUser.getDeptNo());
 		exp = exp.replace("@WebUser.OrgNo", WebUser.getOrgNo());

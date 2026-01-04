@@ -1172,20 +1172,20 @@ public class QueryObject
 	public final String GenerPKsByTableWithParaMySQL(String pk, String sql, int from, int to)throws Exception
 	{
 		DataTable dt = this.getEn().RunSQLReturnTable(sql, this.getMyParas());
-		String pks = "";
 		int paraI = 0;
 
 		String dbStr = this.getEn().getEnMap().getAppCenterDBVarStr();
+		StringBuilder pksBuilder = new StringBuilder();
 		for (DataRow dr : dt.Rows)
 		{
 			paraI++;
 			if (dbStr.equals("?"))
 			{
-				pks += "?,";
+				pksBuilder.append("?,");
 			}
 			else
 			{
-				pks += dbStr + "R" + paraI + ",";
+				pksBuilder.append(dbStr).append("R").append(paraI).append(",");
 			}
 
 			if (pk.equals("OID") || pk.equals("WorkID") || pk.equals("NodeID"))
@@ -1197,6 +1197,7 @@ public class QueryObject
 				this.getMyParasR().Add("R" + paraI, dr.getValue(0).toString());
 			}
 		}
+		String pks = pksBuilder.toString();
 
 		if (pks.equals(""))
 			return null;
@@ -1206,11 +1207,11 @@ public class QueryObject
 	public final String GenerPKsByTableWithPara(String pk, String sql, int from, int to)throws Exception
 	{
 		DataTable dt = this.getEn().RunSQLReturnTable(sql, this.getMyParas());
-		String pks = "";
 		int i = 0;
 		int paraI = 0;
 
 		String dbStr = this.getEn().getEnMap().getAppCenterDBVarStr();
+		StringBuilder pksBuilder = new StringBuilder();
 		for (DataRow dr : dt.Rows)
 		{
 			i++;
@@ -1220,11 +1221,11 @@ public class QueryObject
 				//pks += "'" + dr[0).toString() + "'";
 				if (dbStr.equals("?"))
 				{
-					pks += "?,";
+					pksBuilder.append("?,");
 				}
 				else
 				{
-					pks += dbStr + "R" + paraI + ",";
+					pksBuilder.append(dbStr).append("R").append(paraI).append(",");
 				}
 
 				if (pk.equals("OID") || pk.equals("WorkID") || pk.equals("NodeID"))
@@ -1236,13 +1237,14 @@ public class QueryObject
 					this.getMyParasR().Add("R" + paraI, dr.getValue(0).toString());
 				}
 
-
 				if (i >= to)
 				{
+					String pks = pksBuilder.toString();
 					return pks.substring(0, pks.length() - 1);
 				}
 			}
 		}
+		String pks = pksBuilder.toString();
 		if (pks.equals(""))
 			return null;
 

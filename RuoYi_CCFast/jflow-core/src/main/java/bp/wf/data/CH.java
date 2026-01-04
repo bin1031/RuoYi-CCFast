@@ -76,20 +76,20 @@ public class CH extends EntityMyPK
 	/** 
 	 流程编号
 	*/
-	public final String getFK_Flow()  {
-		return this.GetValStringByKey(CHAttr.FK_Flow);
+	public final String getFlowNo()  {
+		return this.GetValStringByKey(CHAttr.FlowNo);
 	}
-	public final void setFK_Flow(String value){
-		this.SetValByKey(CHAttr.FK_Flow, value);
+	public final void setFlowNo(String value){
+		this.SetValByKey(CHAttr.FlowNo, value);
 	}
 	/** 
 	 流程
 	*/
-	public final String getFK_FlowT()  {
-		return this.GetValStringByKey(CHAttr.FK_FlowT);
+	public final String getFlowNoT()  {
+		return this.GetValStringByKey(CHAttr.FlowNoT);
 	}
-	public final void setFK_FlowT(String value){
-		this.SetValByKey(CHAttr.FK_FlowT, value);
+	public final void setFlowNoT(String value){
+		this.SetValByKey(CHAttr.FlowNoT, value);
 	}
 	/** 
 	 限期
@@ -249,20 +249,20 @@ public class CH extends EntityMyPK
 	/** 
 	 节点ID
 	*/
-	public final int getFK_Node()  {
-		return this.GetValIntByKey(CHAttr.FK_Node);
+	public final int getNodeID()  {
+		return this.GetValIntByKey(CHAttr.NodeID);
 	}
 	public final void setNodeID(int value){
-		this.SetValByKey(CHAttr.FK_Node, value);
+		this.SetValByKey(CHAttr.NodeID, value);
 	}
 	/** 
 	 节点名称
 	*/
-	public final String getFK_NodeT()  {
-		return this.GetValStrByKey(CHAttr.FK_NodeT);
+	public final String getNodeIDT()  {
+		return this.GetValStrByKey(CHAttr.NodeIDT);
 	}
-	public final void setFK_NodeT(String value){
-		this.SetValByKey(CHAttr.FK_NodeT, value);
+	public final void setNodeIDT(String value){
+		this.SetValByKey(CHAttr.NodeIDT, value);
 	}
 	/** 
 	 总扣分
@@ -332,11 +332,11 @@ public class CH extends EntityMyPK
 		map.AddTBInt(CHAttr.FID, 0, "FID", false, true);
 		map.AddTBString(CHAttr.Title, null, "标题", false, false, 0, 900, 5);
 
-		map.AddTBString(CHAttr.FK_Flow, null, "流程", false, false, 0, 4, 3);
-		map.AddTBString(CHAttr.FK_FlowT, null, "流程名称", true, true, 0, 200, 5);
+		map.AddTBString(CHAttr.FlowNo, null, "流程", false, false, 0, 4, 3);
+		map.AddTBString(CHAttr.FlowNoT, null, "流程名称", true, true, 0, 200, 5);
 
-		map.AddTBInt(CHAttr.FK_Node, 0, "节点", false, false);
-		map.AddTBString(CHAttr.FK_NodeT, null, "节点名称", true, true, 0, 200, 5);
+		map.AddTBInt(CHAttr.NodeID, 0, "节点", false, false);
+		map.AddTBString(CHAttr.NodeIDT, null, "节点名称", true, true, 0, 200, 5);
 
 
 		map.AddTBString(CHAttr.Sender, null, "发送人", false, false, 0, 200, 3);

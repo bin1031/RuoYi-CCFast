@@ -1,5 +1,7 @@
 package bp.wf;
 
+import bp.ccbill.FrmActionType;
+import bp.ccbill.template.MethodAttr;
 import bp.da.DBAccess;
 import bp.sys.*;
 import bp.en.*;
@@ -19,7 +21,8 @@ public class CCBill_FlowEvent
 			///#region 如果是修改基础资料流程。
 		/**如果是修改基础资料流程.
 		*/
-		if (wn.getHisGenerWorkFlow().GetParaBoolen("FlowBaseData", false) == true)
+		GenerWorkFlow gwf = wn.getHisGenerWorkFlow();
+		if (gwf.GetParaBoolen("FlowBaseData", false) == true)
 		{
 			String dictWorkID = wn.getHisGenerWorkFlow().GetValStringByKey("PWorkID");
 			String dictFrmID = wn.getHisGenerWorkFlow().getPFlowNo();
@@ -91,10 +94,10 @@ public class CCBill_FlowEvent
 
 
 			///#region 如果是新建实体流程.
-		if (wn.getHisGenerWorkFlow().GetParaBoolen("FlowNewEntity", false) == true)
+		if (gwf.GetParaBoolen("FlowNewEntity", false) == true)
 		{
 
-			String menuNo = wn.getHisGenerWorkFlow().GetParaString("MenuNo");
+			String menuNo = gwf.GetParaString("MenuNo");
 
 			bp.ccbill.template.MethodFlowNewEntity menu = new bp.ccbill.template.MethodFlowNewEntity(menuNo);
 
@@ -129,6 +132,37 @@ public class CCBill_FlowEvent
 			myparas += "@PFlowNo=" + wn.getHisFlow().getNo();
 			myparas += "@PNodeID=" + wn.getHisNode().getNodeID();
 			bp.ccbill.Dev2Interface.WriteTrack(menu.getFrmID(),"", String.valueOf(wn.getWorkID()), bp.ccbill.FrmActionType.StartRegFlow, "流程创建实体", myparas, wn.getHisFlow().getNo(), wn.getHisFlow().getName(), wn.getHisNode().getNodeID(), wn.getWorkID());
+		}
+		//发起多次业务流程
+		if (gwf.GetParaBoolen("DictFlowEtc", false) == true)
+		{
+			//如果只发起一次流程，流程结束后就更新
+			long pWorkID = gwf.getPWorkID();
+			String frmID = gwf.getFlowNo();
+			String methodNo = frmID+"_"+gwf.getFlowNo();
+			bp.ccbill.template.MethodFlowEtc method = new bp.ccbill.template.MethodFlowEtc();
+			method.setNo(methodNo);
+			if(method.RetrieveFromDBSources() == 0)
+				return;
+			if(!method.GetValBooleanByKey(MethodAttr.DTSWhenFlowOver, false))
+				return;
+
+			//创建工作，并copy数据过去.
+			Row row = wn.rptGe.getRow();
+			GEEntity en = new GEEntity(frmID);
+			en.setPKVal(pWorkID);
+			en.RetrieveFromDBSources();
+			for (String key : row.keySet())
+			{
+				if (bp.wf.Glo.getFlowFields().contains("," + key + ",") == true)
+					continue;
+
+				//设置值.
+				en.SetValByKey(key, row.GetValByKey(key));
+			}
+			en.Update();
+			//写入日志.
+			bp.ccbill.Dev2Interface.WriteTrack(frmID,"", String.valueOf(pWorkID), FrmActionType.Save, "单据发起多业务流程审批结束，数据回填到单据中",bp.tools.Json.ToJson(en.ToDataTableField()), wn.getHisFlow().getNo(), wn.getHisFlow().getName(), wn.getHisNode().getNodeID(), wn.getWorkID());
 		}
 
 			///#endregion 如果是新建实体流程.

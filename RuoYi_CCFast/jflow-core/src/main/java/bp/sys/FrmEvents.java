@@ -110,7 +110,7 @@ public class FrmEvents extends EntitiesMyPK
 			ht.put("FK_MapData",en.getClassID());
 		if(ht.containsKey("EventSource")==false)
 			ht.put("EventSource",nev.getEventNo());
-
+		else ht.put("EventSource",dotype);
 		// #region 节点事件.
 		if (nev.getNodeID() > 0)
 		{

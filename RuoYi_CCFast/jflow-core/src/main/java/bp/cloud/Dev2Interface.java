@@ -88,11 +88,16 @@ public class Dev2Interface
 			String pass = SystemConfig.getUserDefaultPass();
 			//MD5
 			if (SystemConfig.getIsPasswordEncryptionType().equals("1")){
-				pass = bp.tools.MD5Utill.MD5Encode(pass, "UTF8");
+				pass = bp.tools.MD5Utill.HmacMd5Encode(pass);
 			}if (SystemConfig.getIsPasswordEncryptionType().equals("2")){ //BCrypt加密类型
 			    pass =  BCryptUtils.hashpw(pass);
 		    }
-			DBAccess.RunSQL("UPDATE Port_Emp SET Pass='" + pass + "' WHERE No='" + orgNo + "_" + orgNo +"'");
+			Paras ps = new Paras();
+			String dbStr = SystemConfig.getAppCenterDBVarStr();
+			ps.SQL = "UPDATE Port_Emp SET Pass=" + dbStr + "Pass WHERE No=" + dbStr + "No";
+			ps.Add("Pass", pass);
+			ps.Add("No", orgNo + "_" + orgNo);
+			DBAccess.RunSQL(ps);
 
 				///#endregion 创建组织.
 
@@ -246,14 +251,23 @@ public class Dev2Interface
 		}
 		catch (RuntimeException ex)
 		{
-			String sql = "DELETE FROM Port_Org WHERE No='" + orgNo + "';";
-			sql += "DELETE FROM Port_OrgAdminer WHERE OrgNo='" + orgNo + "'; ";
-			sql += "DELETE FROM Port_Dept WHERE OrgNo='" + orgNo + "'; ";
-			sql += "DELETE FROM Port_DeptEmp WHERE OrgNo='" + orgNo + "'; ";
-			sql += "DELETE FROM Port_Emp WHERE OrgNo='" + orgNo + "'; ";
-			sql += "DELETE FROM WF_FlowSort WHERE OrgNo='" + orgNo + "'; ";
-			sql += "DELETE FROM Sys_FormTree WHERE OrgNo='" + orgNo + "'; ";
-			DBAccess.RunSQLs(sql);
+			Paras ps = new Paras();
+			String dbStr = SystemConfig.getAppCenterDBVarStr();
+			String sql = "DELETE FROM Port_Org WHERE No=" + dbStr + "OrgNo;";
+			sql += "DELETE FROM Port_OrgAdminer WHERE OrgNo=" + dbStr + "OrgNo; ";
+			sql += "DELETE FROM Port_Dept WHERE OrgNo=" + dbStr + "OrgNo; ";
+			sql += "DELETE FROM Port_DeptEmp WHERE OrgNo=" + dbStr + "OrgNo; ";
+			sql += "DELETE FROM Port_Emp WHERE OrgNo=" + dbStr + "OrgNo; ";
+			sql += "DELETE FROM WF_FlowSort WHERE OrgNo=" + dbStr + "OrgNo; ";
+			sql += "DELETE FROM Sys_FormTree WHERE OrgNo=" + dbStr + "OrgNo; ";
+			ps.SQL = sql;
+			ps.Add("OrgNo", orgNo);
+			try {
+				DBAccess.RunSQLs(ps.getSQLNoPara());
+			} catch (Exception e) {
+				// 如果转换失败，使用原始方式
+				DBAccess.RunSQLs(sql.replace(dbStr + "OrgNo", "'" + orgNo + "'"));
+			}
 			return "info@创建失败:" + ex.getMessage();
 		} catch (Exception e) {
 			throw new RuntimeException(e);
@@ -738,30 +752,39 @@ public class Dev2Interface
 	*/
 	public static int getTodolistReturnNum()
 	{
-		String sql = "SELECT  COUNT(WorkID) AS Num from WF_GenerWorkFlow where WFState=5 and (TodoEmps like '%" + WebUser.getNo() + ",%' OR TodoEmps like '%" + WebUser.getNo() + ";%') AND OrgNo='" + WebUser.getOrgNo() + "' AND WorkID in (SELECT distinct WorkID FROM WF_ReturnWork WHERE ReturnToEmp='" + WebUser.getNo() + "')";
-
-		return DBAccess.RunSQLReturnValInt(sql);
+		Paras ps = new Paras();
+		String dbStr = SystemConfig.getAppCenterDBVarStr();
+		ps.SQL = "SELECT  COUNT(WorkID) AS Num from WF_GenerWorkFlow where WFState=5 and (TodoEmps like " + dbStr + "TodoEmps1 OR TodoEmps like " + dbStr + "TodoEmps2) AND OrgNo=" + dbStr + "OrgNo AND WorkID in (SELECT distinct WorkID FROM WF_ReturnWork WHERE ReturnToEmp=" + dbStr + "ReturnToEmp)";
+		ps.Add("TodoEmps1", "%" + WebUser.getNo() + ",%");
+		ps.Add("TodoEmps2", "%" + WebUser.getNo() + ";%");
+		ps.Add("OrgNo", WebUser.getOrgNo());
+		ps.Add("ReturnToEmp", WebUser.getNo());
+		return DBAccess.RunSQLReturnValInt(ps, 0);
 	}
 	/**
 	 待办逾期的数量
 	*/
 	public static int getTodolistOverWorkNum() throws Exception {
-		String sql = "";
+		Paras ps = new Paras();
+		String dbStr = SystemConfig.getAppCenterDBVarStr();
 		String whereSQL = "AND convert(varchar(100),A.SDT,120)<CONVERT(varchar(100), GETDATE(), 120) AND A.WFState=2 AND A.FK_Node NOT like '%01' AND ListType=0";
 
-
+		String sql = "";
 		if (bp.wf.Glo.isEnableTaskPool() == true)
 		{
-			sql = "SELECT  Count(*) FROM WF_EmpWorks A WHERE  TaskSta=0 AND A.FK_Emp='" + WebUser.getNo() + "' " + whereSQL;
+			sql = "SELECT  Count(*) FROM WF_EmpWorks A WHERE  TaskSta=0 AND A.FK_Emp=" + dbStr + "FK_Emp " + whereSQL;
+			ps.Add("FK_Emp", WebUser.getNo());
 		}
 		else
 		{
-			sql = "SELECT Count(*) FROM WF_EmpWorks A WHERE  A.FK_Emp='" + WebUser.getNo() + "' " + whereSQL;
+			sql = "SELECT Count(*) FROM WF_EmpWorks A WHERE  A.FK_Emp=" + dbStr + "FK_Emp " + whereSQL;
+			ps.Add("FK_Emp", WebUser.getNo());
 		}
 
 		//获得授权信息.
 		Auths aths = new Auths();
 		aths.Retrieve(AuthAttr.AutherToEmpNo, WebUser.getNo(), null);
+		int authIndex = 0;
 		for (Auth ath : aths.ToJavaList())
 		{
 
@@ -778,19 +801,24 @@ public class Dev2Interface
 
 				if (ath.getAuthType() == AuthorWay.SpecFlows)
 				{
-					sql += "SELECT Count(*) FROM WF_EmpWorks A WHERE  FK_Emp='" + ath.getAuther() + "' AND FK_Flow='" + ath.getFlowNo() + "' " + whereSQL;
+					String authEmpKey = "FK_Emp" + authIndex;
+					String authFlowKey = "FK_Flow" + authIndex;
+					sql += "SELECT Count(*) FROM WF_EmpWorks A WHERE  FK_Emp=" + dbStr + authEmpKey + " AND FK_Flow=" + dbStr + authFlowKey + " " + whereSQL;
+					ps.Add(authEmpKey, ath.getAuther());
+					ps.Add(authFlowKey, ath.getFlowNo());
 				}
 				else
 				{
-					sql += "SELECT Count(*) FROM WF_EmpWorks A WHERE  FK_Emp='" + ath.getAuther() + "' " + whereSQL;
+					String authEmpKey = "FK_Emp" + authIndex;
+					sql += "SELECT Count(*) FROM WF_EmpWorks A WHERE  FK_Emp=" + dbStr + authEmpKey + " " + whereSQL;
+					ps.Add(authEmpKey, ath.getAuther());
 				}
-
+				authIndex++;
 
 			}
 		}
 
-		//String sql = "SELECT COUNT(*) FROM WF_EmpWorks WHERE OrgNo='" + WebUser.getOrgNo() + "' AND FK_Emp='" + WebUser.getNo() + "' AND A.FK_Node=B.FK_Node  AND  convert(varchar(100),A.SDT,120)>CONVERT(varchar(100), GETDATE(), 120)";
-
-		return DBAccess.RunSQLReturnValInt(sql);
+		ps.SQL = sql;
+		return DBAccess.RunSQLReturnValInt(ps, 0);
 	}
 }

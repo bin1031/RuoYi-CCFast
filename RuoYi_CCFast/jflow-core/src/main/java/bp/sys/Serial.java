@@ -66,11 +66,17 @@ public class Serial extends Entity
 		Paras ps = new Paras();
 		ps.Add("p", CfgKey);
 
-		String sql = "SELECT IntVal Sys_Serial WHERE CfgKey=" + bp.difference.SystemConfig.getAppCenterDBVarStr() + "p";
+		String sql = new StringBuilder("SELECT IntVal Sys_Serial WHERE CfgKey=")
+			.append(bp.difference.SystemConfig.getAppCenterDBVarStr())
+			.append("p")
+			.toString();
 		int val = DBAccess.RunSQLReturnValInt(sql, 0, ps);
 		if (val == 0)
 		{
-			sql = "INSERT INTO Sys_Serial VALUES(" + bp.difference.SystemConfig.getAppCenterDBVarStr() + "p,1)";
+			sql = new StringBuilder("INSERT INTO Sys_Serial VALUES(")
+				.append(bp.difference.SystemConfig.getAppCenterDBVarStr())
+				.append("p,1)")
+				.toString();
 			DBAccess.RunSQLReturnVal(sql, ps);
 			return 1;
 		}
@@ -78,7 +84,12 @@ public class Serial extends Entity
 		{
 			val++;
 			ps.Add("intV", val);
-			sql = "UPDATE  Sys_Serial SET IntVal=" + bp.difference.SystemConfig.getAppCenterDBVarStr() + "intV WHERE  CfgKey=" + bp.difference.SystemConfig.getAppCenterDBVarStr() + "p";
+			sql = new StringBuilder("UPDATE  Sys_Serial SET IntVal=")
+				.append(bp.difference.SystemConfig.getAppCenterDBVarStr())
+				.append("intV WHERE  CfgKey=")
+				.append(bp.difference.SystemConfig.getAppCenterDBVarStr())
+				.append("p")
+				.toString();
 			DBAccess.RunSQLReturnVal(sql);
 			return val;
 		}

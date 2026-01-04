@@ -94,7 +94,7 @@ public class WorkFlowBuessRole
 
 			if (DataType.IsNullOrEmpty(titleRole) || titleRole.contains("@") == false)
 			{
-				titleRole = "@WebUser.FK_DeptName-@WebUser.No,@WebUser.Name在@RDT发起.";
+				titleRole = "@WebUser.DeptName-@WebUser.No,@WebUser.Name在@RDT发起.";
 			}
 		}
 
@@ -102,6 +102,7 @@ public class WorkFlowBuessRole
 		titleRole = titleRole.replace("@WebUser.Name", emp.getName());
 		titleRole = titleRole.replace("@WebUser.FK_DeptNameOfFull", WebUser.getDeptNameOfFull());
 		titleRole = titleRole.replace("@WebUser.FK_DeptName", emp.getDeptText());
+		titleRole = titleRole.replace("@WebUser.DeptName", emp.getDeptText());
 		titleRole = titleRole.replace("@WebUser.FK_Dept", emp.getDeptNo());
 		titleRole = titleRole.replace("@WebUser.DeptNo", emp.getDeptNo());
 		titleRole = titleRole.replace("@RDT", rdt);
@@ -207,6 +208,7 @@ public class WorkFlowBuessRole
 		titleRole = titleRole.replace("@WebUser.FK_DeptNameOfFull", WebUser.getDeptNameOfFull());
 
 		titleRole = titleRole.replace("@WebUser.FK_DeptName", WebUser.getDeptName());
+		titleRole = titleRole.replace("@WebUser.DeptName", WebUser.getDeptName());
 		titleRole = titleRole.replace("@WebUser.FK_Dept", WebUser.getDeptNo());
 		titleRole = titleRole.replace("@WebUser.DeptNo", WebUser.getDeptNo());
 		titleRole = titleRole.replace("@RDT", DataType.getCurrentDateTime());
@@ -338,6 +340,7 @@ public class WorkFlowBuessRole
 		titleRole = titleRole.replace("@WebUser.Name", WebUser.getName());
 		titleRole = titleRole.replace("@WebUser.FK_DeptNameOfFull", WebUser.getDeptNameOfFull());
 		titleRole = titleRole.replace("@WebUser.FK_DeptName", WebUser.getDeptName());
+		titleRole = titleRole.replace("@WebUser.DeptName", WebUser.getDeptName());
 		titleRole = titleRole.replace("@WebUser.FK_Dept", WebUser.getDeptNo());
 		titleRole = titleRole.replace("@WebUser.DeptNo", WebUser.getDeptNo());
 		titleRole = titleRole.replace("@RDT", wk.getFlowStartRDT());

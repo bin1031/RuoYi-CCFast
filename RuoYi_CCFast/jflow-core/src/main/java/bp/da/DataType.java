@@ -796,8 +796,9 @@ public class DataType {
         } catch (Exception e) {
             // 改进：不要吞掉异常，而是记录详细错误并抛出
             String errorMsg = "读取文件失败: " + filePath +
-                    "\njar包模式: " + SystemConfig.isJarRun() +
-                    "\nisRunJar判断: " + isRunJar +
+                    "  \njar包模式: " + SystemConfig.isJarRun() +
+                    " \nisRunJar判断: " + isRunJar +
+                    "\n 请检查配置文件jflow.properties中IsStartJarPackage值配置是否正确"+
                     "\n异常信息: " + e.getMessage();
             bp.da.Log.DebugWriteError(errorMsg);
             e.printStackTrace();

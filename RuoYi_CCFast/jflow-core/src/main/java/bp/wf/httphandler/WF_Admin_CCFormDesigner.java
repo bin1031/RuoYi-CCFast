@@ -396,8 +396,7 @@ public class WF_Admin_CCFormDesigner extends bp.difference.handler.DirectoryPage
                 entityDict.CheckEnityTypeAttrsFor_EntityNoName();
 
                 //生成按钮.
-                FrmDict frmDict = new FrmDict(md.getNo());
-                frmDict.InsertToolbarBtns();
+                entityDict.InsertToolbarBtns();
 
                 md.SetValByKey("EnPK", "No");
                 md.Update();

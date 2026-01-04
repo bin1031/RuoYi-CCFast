@@ -60,26 +60,24 @@ public class CHExt extends EntityMyPK
 	 {
 		this.SetValByKey(CHAttr.Title, value);
 	}
-	/** 
-	 流程编号
-	*/
-	public final String getFK_Flow()  {
-		return this.GetValStringByKey(CHAttr.FK_Flow);
-	}
-	public final void setFK_Flow(String value)  throws Exception
-	 {
-		this.SetValByKey(CHAttr.FK_Flow, value);
-	}
-	/** 
-	 流程
-	*/
-	public final String getFK_FlowT()  {
-		return this.GetValStringByKey(CHAttr.FK_FlowT);
-	}
-	public final void setFK_FlowT(String value)  throws Exception
-	 {
-		this.SetValByKey(CHAttr.FK_FlowT, value);
-	}
+    /**
+     流程编号
+     */
+    public final String getFlowNo()  {
+        return this.GetValStringByKey(CHAttr.FlowNo);
+    }
+    public final void setFlowNo(String value){
+        this.SetValByKey(CHAttr.FlowNo, value);
+    }
+    /**
+     流程
+     */
+    public final String getFlowNoT()  {
+        return this.GetValStringByKey(CHAttr.FlowNoT);
+    }
+    public final void setFlowNoT(String value){
+        this.SetValByKey(CHAttr.FlowNoT, value);
+    }
 	/** 
 	 限期
 	*/
@@ -160,26 +158,24 @@ public class CHExt extends EntityMyPK
 	 {
 		this.SetValByKey(CHAttr.FID, value);
 	}
-	/** 
-	 节点ID
-	*/
-	public final int getFK_Node()  {
-		return this.GetValIntByKey(CHAttr.FK_Node);
-	}
-	public final void setNodeID(int value)  throws Exception
-	 {
-		this.SetValByKey(CHAttr.FK_Node, value);
-	}
-	/** 
-	 节点名称
-	*/
-	public final String getFK_NodeT()  {
-		return this.GetValStrByKey(CHAttr.FK_NodeT);
-	}
-	public final void setFK_NodeT(String value)  throws Exception
-	 {
-		this.SetValByKey(CHAttr.FK_NodeT, value);
-	}
+    /**
+     节点ID
+     */
+    public final int getNodeID()  {
+        return this.GetValIntByKey(CHAttr.NodeID);
+    }
+    public final void setNodeID(int value){
+        this.SetValByKey(CHAttr.NodeID, value);
+    }
+    /**
+     节点名称
+     */
+    public final String getNodeIDT()  {
+        return this.GetValStrByKey(CHAttr.NodeIDT);
+    }
+    public final void setNodeIDT(String value){
+        this.SetValByKey(CHAttr.NodeIDT, value);
+    }
 
 		///#endregion
 
@@ -235,9 +231,11 @@ public class CHExt extends EntityMyPK
 		map.AddTBString(CHAttr.EmpNoT, null, "当事人", true, true, 0, 900, 5, true);
 
 		map.AddTBString(CHAttr.Title, null, "标题", true, true, 0, 900, 5, true);
-		map.AddTBString(CHAttr.FK_Flow, null, "流程编号", true, true, 0, 900, 5, false);
-		map.AddTBString(CHAttr.FK_FlowT, null, "名称", true, true, 0, 900, 5, false);
-		map.AddTBString(CHAttr.FK_NodeT, null, "节点名称", true, true, 0, 50, 5);
+        map.AddTBString(CHAttr.FlowNo, null, "流程", false, false, 0, 4, 3);
+        map.AddTBString(CHAttr.FlowNoT, null, "流程名称", true, true, 0, 200, 5);
+
+        map.AddTBInt(CHAttr.NodeID, 0, "节点", false, false);
+        map.AddTBString(CHAttr.NodeIDT, null, "节点名称", true, true, 0, 200, 5);
 
 		map.AddTBString(CHAttr.DTFrom, null, "时间从", true, true, 0, 50, 5);
 		map.AddTBString(CHAttr.DTTo, null, "到", true, true, 0, 50, 5);
@@ -273,6 +271,6 @@ public class CHExt extends EntityMyPK
 		///#endregion
 
 	public final String DoOpen() {
-		return "../../MyView.htm?FK_Flow" + this.getFK_Flow() + "&WorkID=" + this.getWorkID() + "&OID=" + this.getWorkID();
+		return "../../MyView.htm?FK_Flow" + this.getFlowNo() + "&WorkID=" + this.getWorkID() + "&OID=" + this.getWorkID();
 	}
 }

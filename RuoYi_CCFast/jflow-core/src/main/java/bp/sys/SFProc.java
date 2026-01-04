@@ -115,6 +115,10 @@ public class SFProc extends EntityNoName
 		{
 			runObj = runObj.replace("@WebUser.FK_DeptName", WebUser.getDeptName());
 		}
+		if (runObj.contains("@WebUser.DeptName"))
+		{
+			runObj = runObj.replace("@WebUser.DeptName", WebUser.getDeptName());
+		}
 
 		if (runObj.contains("@WebUser.FK_Dept"))
 		{

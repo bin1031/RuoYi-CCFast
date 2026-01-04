@@ -1,1 +1,0 @@
-import{F as t}from"./entry/index-B6rqEUac-1763899207088.js";import{_ as o}from"./Authority.vue_vue_type_script_lang-XXOoeXlu.js";import"./vue-D0O2LKXO.js";import"./antd-BlWSGu0I.js";const s=t(o);export{s as Authority};

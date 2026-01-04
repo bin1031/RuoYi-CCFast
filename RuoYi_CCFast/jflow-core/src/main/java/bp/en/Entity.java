@@ -25,7 +25,19 @@ public abstract class Entity extends EnObj implements Serializable
 		Row row = this.getRow();
 		JSONObject json = new JSONObject();
 		for(String key : row.keySet()) {
-			json.put(key, row.get(key));
+			Object value = row.get(key);
+			// 只序列化基本类型和字符串，避免序列化复杂对象导致深度嵌套或循环引用
+			if (value == null) {
+				json.put(key, null);
+			} else if (value instanceof String || value instanceof Number || 
+					   value instanceof Boolean || value instanceof Date ||
+					   value instanceof Character || value instanceof java.sql.Date ||
+					   value instanceof java.sql.Timestamp || value instanceof java.sql.Time) {
+				json.put(key, value);
+			} else {
+				// 对于复杂对象，转换为字符串，避免深度嵌套
+				json.put(key, value.toString());
+			}
 		}
 		return json;
 	}
@@ -109,13 +121,13 @@ public abstract class Entity extends EnObj implements Serializable
 				ens.Retrieve(refKey, refVal, refKey2, refVal2);
 		}
 
-		if (ens.size() != 0)
-		{
-			this.SetPara(clsName + "_AutoNum", ens.size()); //设置他的数量.
-			this.DirectUpdate();
-		}
-
-		this.SetRefObject(clsName, ens);
+//		if (ens.size() != 0)
+//		{
+//			this.SetPara(clsName + "_AutoNum", ens.size()); //设置他的数量.
+//			this.DirectUpdate();
+//		}
+//
+//		this.SetRefObject(clsName, ens);
 		return ens;
 	}
 	/**
@@ -827,7 +839,6 @@ public abstract class Entity extends EnObj implements Serializable
 				case MSSQL:
 					sql = "SELECT CONVERT(INT, MAX(CAST(" + field + " as int)) )+1 AS No FROM " + this.getEnMap().getPhysicsTable();
 					break;
-				case PostgreSQL:
 				case HGDB:
 					sql = "SELECT to_number( MAX(" + field + ") ,'99999999')+1   FROM " + this.getEnMap().getPhysicsTable();
 					break;
@@ -843,7 +854,10 @@ public abstract class Entity extends EnObj implements Serializable
 				case GBASE8A:
 					sql = "SELECT CONVERT(MAX(CAST(" + field + " AS SIGNED INTEGER)),SIGNED) +1 AS No FROM " + this.getEnMap().getPhysicsTable();
 					break;
-				case Informix:
+                case PostgreSQL:
+                    sql = "SELECT COALESCE(LPAD((MAX(" + field + "::INTEGER) + 1)::TEXT, 3, '0'), '001') AS No FROM " + this.getEnMap().getPhysicsTable();
+                    break;
+                case Informix:
 					sql = "SELECT MAX(" + field + ") +1 AS No FROM " + this.getEnMap().getPhysicsTable();
 					break;
 				case Access:
@@ -1061,10 +1075,53 @@ public abstract class Entity extends EnObj implements Serializable
 			{
 				beforeNo = myNo;
 			}
-			DBAccess.RunSQL("UPDATE " + table + " SET " + idxAttr + "=" + idx + " WHERE " + pk + "='" + myNo + "'");
+			Paras ps = new Paras();
+			ps.SQL = new StringBuilder("UPDATE ")
+				.append(table)
+				.append(" SET ")
+				.append(idxAttr)
+				.append("=")
+				.append(SystemConfig.getAppCenterDBVarStr())
+				.append("Idx WHERE ")
+				.append(pk)
+				.append("=")
+				.append(SystemConfig.getAppCenterDBVarStr())
+				.append("MyNo")
+				.toString();
+			ps.Add("Idx", idx);
+			ps.Add("MyNo", myNo);
+			DBAccess.RunSQL(ps);
 		}
-		DBAccess.RunSQL("UPDATE " + table + " SET " + idxAttr + "=" + idxAttr + "+1 WHERE " + pk + "='" + beforeNo + "'");
-		DBAccess.RunSQL("UPDATE " + table + " SET " + idxAttr + "=" + idxAttr + "-1 WHERE " + pk + "='" + pkval + "'");
+		Paras ps1 = new Paras();
+		ps1.SQL = new StringBuilder("UPDATE ")
+			.append(table)
+			.append(" SET ")
+			.append(idxAttr)
+			.append("=")
+			.append(idxAttr)
+			.append("+1 WHERE ")
+			.append(pk)
+			.append("=")
+			.append(SystemConfig.getAppCenterDBVarStr())
+			.append("BeforeNo")
+			.toString();
+		ps1.Add("BeforeNo", beforeNo);
+		DBAccess.RunSQL(ps1);
+		Paras ps2 = new Paras();
+		ps2.SQL = new StringBuilder("UPDATE ")
+			.append(table)
+			.append(" SET ")
+			.append(idxAttr)
+			.append("=")
+			.append(idxAttr)
+			.append("-1 WHERE ")
+			.append(pk)
+			.append("=")
+			.append(SystemConfig.getAppCenterDBVarStr())
+			.append("PkVal")
+			.toString();
+		ps2.Add("PkVal", pkval);
+		DBAccess.RunSQL(ps2);
 	}
 	protected final void DoOrderUp(String groupKeyAttr, String groupKeyVal, String idxAttr) throws Exception {
 		//  String pkval = this.PKVal as string;
@@ -1092,10 +1149,53 @@ public abstract class Entity extends EnObj implements Serializable
 			{
 				beforeNo = myNo;
 			}
-			DBAccess.RunSQL("UPDATE " + table + " SET " + idxAttr + "=" + idx + " WHERE " + pk + "='" + myNo + "'");
+			Paras ps = new Paras();
+			ps.SQL = new StringBuilder("UPDATE ")
+				.append(table)
+				.append(" SET ")
+				.append(idxAttr)
+				.append("=")
+				.append(SystemConfig.getAppCenterDBVarStr())
+				.append("Idx WHERE ")
+				.append(pk)
+				.append("=")
+				.append(SystemConfig.getAppCenterDBVarStr())
+				.append("MyNo")
+				.toString();
+			ps.Add("Idx", idx);
+			ps.Add("MyNo", myNo);
+			DBAccess.RunSQL(ps);
 		}
-		DBAccess.RunSQL("UPDATE " + table + " SET " + idxAttr + "=" + idxAttr + "+1 WHERE " + pk + "='" + beforeNo + "'");
-		DBAccess.RunSQL("UPDATE " + table + " SET " + idxAttr + "=" + idxAttr + "-1 WHERE " + pk + "='" + pkval + "'");
+		Paras ps1 = new Paras();
+		ps1.SQL = new StringBuilder("UPDATE ")
+			.append(table)
+			.append(" SET ")
+			.append(idxAttr)
+			.append("=")
+			.append(idxAttr)
+			.append("+1 WHERE ")
+			.append(pk)
+			.append("=")
+			.append(SystemConfig.getAppCenterDBVarStr())
+			.append("BeforeNo")
+			.toString();
+		ps1.Add("BeforeNo", beforeNo);
+		DBAccess.RunSQL(ps1);
+		Paras ps2 = new Paras();
+		ps2.SQL = new StringBuilder("UPDATE ")
+			.append(table)
+			.append(" SET ")
+			.append(idxAttr)
+			.append("=")
+			.append(idxAttr)
+			.append("-1 WHERE ")
+			.append(pk)
+			.append("=")
+			.append(SystemConfig.getAppCenterDBVarStr())
+			.append("PkVal")
+			.toString();
+		ps2.Add("PkVal", pkval);
+		DBAccess.RunSQL(ps2);
 	}
 	protected final void DoOrderUp(String groupKeyAttr, Object gVal1, String gKey2, Object gVal2, String idxAttr) throws Exception {
 		//  String pkval = this.PKVal as string;
@@ -1125,10 +1225,53 @@ public abstract class Entity extends EnObj implements Serializable
 				beforeNo = myNo;
 			}
 
-			DBAccess.RunSQL("UPDATE " + table + " SET " + idxAttr + "=" + idx + " WHERE " + pk + "='" + myNo + "'");
+			Paras ps = new Paras();
+			ps.SQL = new StringBuilder("UPDATE ")
+				.append(table)
+				.append(" SET ")
+				.append(idxAttr)
+				.append("=")
+				.append(SystemConfig.getAppCenterDBVarStr())
+				.append("Idx WHERE ")
+				.append(pk)
+				.append("=")
+				.append(SystemConfig.getAppCenterDBVarStr())
+				.append("MyNo")
+				.toString();
+			ps.Add("Idx", idx);
+			ps.Add("MyNo", myNo);
+			DBAccess.RunSQL(ps);
 		}
-		DBAccess.RunSQL("UPDATE " + table + " SET " + idxAttr + "=" + idxAttr + "+1 WHERE " + pk + "='" + beforeNo + "'");
-		DBAccess.RunSQL("UPDATE " + table + " SET " + idxAttr + "=" + idxAttr + "-1 WHERE " + pk + "='" + pkval + "'");
+		Paras ps1 = new Paras();
+		ps1.SQL = new StringBuilder("UPDATE ")
+			.append(table)
+			.append(" SET ")
+			.append(idxAttr)
+			.append("=")
+			.append(idxAttr)
+			.append("+1 WHERE ")
+			.append(pk)
+			.append("=")
+			.append(SystemConfig.getAppCenterDBVarStr())
+			.append("BeforeNo")
+			.toString();
+		ps1.Add("BeforeNo", beforeNo);
+		DBAccess.RunSQL(ps1);
+		Paras ps2 = new Paras();
+		ps2.SQL = new StringBuilder("UPDATE ")
+			.append(table)
+			.append(" SET ")
+			.append(idxAttr)
+			.append("=")
+			.append(idxAttr)
+			.append("-1 WHERE ")
+			.append(pk)
+			.append("=")
+			.append(SystemConfig.getAppCenterDBVarStr())
+			.append("PkVal")
+			.toString();
+		ps2.Add("PkVal", pkval);
+		DBAccess.RunSQL(ps2);
 	}
 	/**
 	 上移
@@ -1170,10 +1313,53 @@ public abstract class Entity extends EnObj implements Serializable
 				beforeNo = myNo;
 			}
 
-			DBAccess.RunSQL("UPDATE " + table + " SET " + idxAttr + "=" + idx + " WHERE " + pk + "='" + myNo + "'");
+			Paras ps = new Paras();
+			ps.SQL = new StringBuilder("UPDATE ")
+				.append(table)
+				.append(" SET ")
+				.append(idxAttr)
+				.append("=")
+				.append(SystemConfig.getAppCenterDBVarStr())
+				.append("Idx WHERE ")
+				.append(pk)
+				.append("=")
+				.append(SystemConfig.getAppCenterDBVarStr())
+				.append("MyNo")
+				.toString();
+			ps.Add("Idx", idx);
+			ps.Add("MyNo", myNo);
+			DBAccess.RunSQL(ps);
 		}
-		DBAccess.RunSQL("UPDATE " + table + " SET " + idxAttr + "=" + idxAttr + "+1 WHERE " + pk + "='" + beforeNo + "'");
-		DBAccess.RunSQL("UPDATE " + table + " SET " + idxAttr + "=" + idxAttr + "-1 WHERE " + pk + "='" + pkval + "'");
+		Paras ps1 = new Paras();
+		ps1.SQL = new StringBuilder("UPDATE ")
+			.append(table)
+			.append(" SET ")
+			.append(idxAttr)
+			.append("=")
+			.append(idxAttr)
+			.append("+1 WHERE ")
+			.append(pk)
+			.append("=")
+			.append(SystemConfig.getAppCenterDBVarStr())
+			.append("BeforeNo")
+			.toString();
+		ps1.Add("BeforeNo", beforeNo);
+		DBAccess.RunSQL(ps1);
+		Paras ps2 = new Paras();
+		ps2.SQL = new StringBuilder("UPDATE ")
+			.append(table)
+			.append(" SET ")
+			.append(idxAttr)
+			.append("=")
+			.append(idxAttr)
+			.append("-1 WHERE ")
+			.append(pk)
+			.append("=")
+			.append(SystemConfig.getAppCenterDBVarStr())
+			.append("PkVal")
+			.toString();
+		ps2.Add("PkVal", pkval);
+		DBAccess.RunSQL(ps2);
 	}
 
 	protected final void DoOrderUp(String groupKeyAttr, Object gVal1, String gKey2, Object gVal2, String gKey3, Object gVal3,  String gKey4, Object gVal4,String idxAttr) throws Exception {
@@ -1204,10 +1390,53 @@ public abstract class Entity extends EnObj implements Serializable
 				beforeNo = myNo;
 			}
 
-			DBAccess.RunSQL("UPDATE " + table + " SET " + idxAttr + "=" + idx + " WHERE " + pk + "='" + myNo + "'");
+			Paras ps = new Paras();
+			ps.SQL = new StringBuilder("UPDATE ")
+				.append(table)
+				.append(" SET ")
+				.append(idxAttr)
+				.append("=")
+				.append(SystemConfig.getAppCenterDBVarStr())
+				.append("Idx WHERE ")
+				.append(pk)
+				.append("=")
+				.append(SystemConfig.getAppCenterDBVarStr())
+				.append("MyNo")
+				.toString();
+			ps.Add("Idx", idx);
+			ps.Add("MyNo", myNo);
+			DBAccess.RunSQL(ps);
 		}
-		DBAccess.RunSQL("UPDATE " + table + " SET " + idxAttr + "=" + idxAttr + "+1 WHERE " + pk + "='" + beforeNo + "'");
-		DBAccess.RunSQL("UPDATE " + table + " SET " + idxAttr + "=" + idxAttr + "-1 WHERE " + pk + "='" + pkval + "'");
+		Paras ps1 = new Paras();
+		ps1.SQL = new StringBuilder("UPDATE ")
+			.append(table)
+			.append(" SET ")
+			.append(idxAttr)
+			.append("=")
+			.append(idxAttr)
+			.append("+1 WHERE ")
+			.append(pk)
+			.append("=")
+			.append(SystemConfig.getAppCenterDBVarStr())
+			.append("BeforeNo")
+			.toString();
+		ps1.Add("BeforeNo", beforeNo);
+		DBAccess.RunSQL(ps1);
+		Paras ps2 = new Paras();
+		ps2.SQL = new StringBuilder("UPDATE ")
+			.append(table)
+			.append(" SET ")
+			.append(idxAttr)
+			.append("=")
+			.append(idxAttr)
+			.append("-1 WHERE ")
+			.append(pk)
+			.append("=")
+			.append(SystemConfig.getAppCenterDBVarStr())
+			.append("PkVal")
+			.toString();
+		ps2.Add("PkVal", pkval);
+		DBAccess.RunSQL(ps2);
 	}
 	/**
 	 插队
@@ -1750,7 +1979,7 @@ public abstract class Entity extends EnObj implements Serializable
 
         }
 
-		Log.DefaultLogWriteLine(LogType.Error, "@没有[" + this.getEnMap().getEnDesc() + "  " + this.getEnMap().getPhysicsTable() + ", 类[" + this.toString() + "], 物理表[" + this.getEnMap().getPhysicsTable() + "] 实例。PK = " + this.GetValByKey(this.getPK()));
+//		Log.DefaultLogWriteLine(LogType.Error, "@没有[" + this.getEnMap().getEnDesc() + "  " + this.getEnMap().getPhysicsTable() + ", 类[" + this.toString() + "], 物理表[" + this.getEnMap().getPhysicsTable() + "] 实例。PK = " + this.GetValByKey(this.getPK()));
 		throw new RuntimeException("@记录[" + this.getEnMap().getEnDesc() + "  " + this.getEnMap().getPhysicsTable() + ", " + msg + "不存在.");
 	}
 	public boolean IsExits() throws Exception {
@@ -2333,6 +2562,7 @@ public abstract class Entity extends EnObj implements Serializable
 	 * @
 	*/
 	public final void SetPara(String key, String obj)  {
+		if(obj == null) obj = "";
 		if (getatPara() != null)
 		{
 			this.getRow().remove("_ATObj_");
@@ -2403,7 +2633,7 @@ public abstract class Entity extends EnObj implements Serializable
 			this.getRow().put("_" + key, "");
 			return;
 		}
-		this.getRow().put("_" + key, "");
+		this.getRow().put("_" + key, obj);
 
 		/*if (obj.getClass() == Enum.class)
 		{
@@ -3294,6 +3524,14 @@ public abstract class Entity extends EnObj implements Serializable
 			int pkconut = this.getPKCount();
 			if (pkconut == 1)
 			{
+				Attrs attrs = this.getEnMap().getAttrs();
+				if (DBAccess.IsExitsTableCol(this.getEnMap().getPhysicsTable(), this.getPKField()) == false)
+				{
+					Attr attr = attrs.GetAttrByKey(this.getPKField());
+					if (attr != null)
+						DBAccess.CreateTableColumn(this.getEnMap().getPhysicsTable(), this.getPKField(), attr.getMyDataType(), attr.getDesc(), attr.getDefaultVal() == null ? "" : attr.getDefaultVal().toString());
+				}
+
 				sfdbSrc.CreatePK(this.getEnMap().getPhysicsTable(), this.getPKField(), this.getEnMap().getEnDBUrl().getDBType());
 				sfdbSrc.CreatIndex(this.getEnMap().getPhysicsTable(), this.getPKField(),this.getEnMap().getEnDBUrl().getDBType());
 			}
@@ -3601,65 +3839,9 @@ public abstract class Entity extends EnObj implements Serializable
 			}
 
 		}
-			///
-			///建立主键
-		if (sfdbSrc.IsExitsTabPK(this.getEnMap().getPhysicsTable()) == false)
-		{
-			int pkconut = this.getPKCount();
-			if (pkconut == 1)
-			{
-				sfdbSrc.CreatePK(this.getEnMap().getPhysicsTable(), this.getPKField(), this.getEnMap().getEnDBUrl().getDBType());
-				sfdbSrc.CreatIndex(this.getEnMap().getPhysicsTable(), this.getPKField(), this.getEnMap().getEnDBUrl().getDBType());
-			}
-			else if (pkconut == 2)
-			{
-				String pk0 = this.getPKs()[0];
-				String pk1 = this.getPKs()[1];
-				sfdbSrc.CreatePK(this.getEnMap().getPhysicsTable(), pk0, pk1, this.getEnMap().getEnDBUrl().getDBType());
-				sfdbSrc.CreatIndex(this.getEnMap().getPhysicsTable(), pk0, pk1);
-			}
-			else if (pkconut == 3)
-			{
-				String pk0 = this.getPKs()[0];
-				String pk1 = this.getPKs()[1];
-				String pk2 = this.getPKs()[2];
-				sfdbSrc.CreatePK(this.getEnMap().getPhysicsTable(), pk0, pk1, pk2, this.getEnMap().getEnDBUrl().getDBType());
-				sfdbSrc.CreatIndex(this.getEnMap().getPhysicsTable(), pk0, pk1, pk2);
-			}
-		}
-			///
-			///重命名表名字段名.
-//		String ptable = this.getEnMap().getPhysicsTable();
-//		String sql = "exec sp_rename '" + this.getEnMap().getPhysicsTable() + "','" + this.getEnMap().getPhysicsTable() + "'";
-//		sfdbSrc.RunSQL(sql);
-//		for (Attr item : this.getEnMap().getAttrs())
-//		{
-//			if (item.getItIsRefAttr() == true)
-//			{
-//				continue;
-//			}
-//			boolean isHave = false;
-//			for (DataRow dr : dtAttr.Rows)
-//			{
-//				String fName = dr.getValue("FName").toString();
-//				if (fName.equals(item.getKey()) == true)
-//				{
-//					isHave = true;
-//					break;
-//				}
-//			}
-//			//如果字段有大小写的变化,就修正过来.
-//			if (isHave == false)
-//			{
-//				try{
-//					String sql = "exec sp_rename '" + ptable + ".[" + item.getKey() + "]','" + item.getKey() + "','column';";
-//					sfdbSrc.RunSQL(sql);
-//				}catch(Exception e){
-//					Log.DefaultLogWriteLineError("修改大小写失败，错误信息：{}", e.getMessage());
-//				}
-//			}
-//		}
-		/// 重命名表名字段名.
+		///建立主键
+		this.CreateIndexAndPK();
+
 
 	}
 	/**
@@ -3925,33 +4107,7 @@ public abstract class Entity extends EnObj implements Serializable
 		}
 
 
-
-			///建立主键
-		if (sfdbSrc.IsExitsTabPK(this.getEnMap().getPhysicsTable()) == false)
-		{
-			int pkconut = this.getPKCount();
-			if (pkconut == 1)
-			{
-				sfdbSrc.CreatePK(this.getEnMap().getPhysicsTable(), this.getPKField(), this.getEnMap().getEnDBUrl().getDBType());
-				sfdbSrc.CreatIndex(this.getEnMap().getPhysicsTable(), this.getPKField(), this.getEnMap().getEnDBUrl().getDBType());
-			}
-			else if (pkconut == 2)
-			{
-				String pk0 = this.getPKs()[0];
-				String pk1 = this.getPKs()[1];
-				sfdbSrc.CreatePK(this.getEnMap().getPhysicsTable(), pk0, pk1, this.getEnMap().getEnDBUrl().getDBType());
-				sfdbSrc.CreatIndex(this.getEnMap().getPhysicsTable(), pk0, pk1);
-			}
-			else if (pkconut == 3)
-			{
-				String pk0 = this.getPKs()[0];
-				String pk1 = this.getPKs()[1];
-				String pk2 = this.getPKs()[2];
-				sfdbSrc.CreatePK(this.getEnMap().getPhysicsTable(), pk0, pk1, pk2, this.getEnMap().getEnDBUrl().getDBType());
-				sfdbSrc.CreatIndex(this.getEnMap().getPhysicsTable(), pk0, pk1, pk2);
-			}
-		}
-
+		this.CreateIndexAndPK();
 
 
 			///创建索引.

@@ -156,7 +156,7 @@ public class Emp extends EntityNoName {
         }
         //MD5加密类型
         if(type.equals("1")){
-            pass= MD5Utill.MD5Encode(pass, "UTF8");
+            pass= MD5Utill.HmacMd5Encode(pass);
         }
         if (sqlPass.equals(pass) == true) {
             return true;
@@ -315,7 +315,8 @@ public class Emp extends EntityNoName {
         map.AddTBString(EmpAttr.Email, null, "邮箱", false, false, 0, 36, 36);
         map.AddTBString(EmpAttr.Leader, null, "直属部门领导", false, false, 0, 20, 130);
         map.SetHelperAlert(EmpAttr.Leader, "这里是领导的登录帐号，不是中文名字，用于流程的接受人规则中。");
-        map.AddTBString(EmpAttr.LeaderName, null, "领导名", true, true, 0, 20, 130);
+        map.AddTBString(EmpAttr.LeaderT, null, "领导名", true, true, 0, 20, 130);
+        map.AddTBString(EmpAttr.DeptPath, null, "部门全路径", true, true, 500, 800, 200);
         map.AddTBString(EmpAttr.OrgNo, null, "组织编号", true, true, 0, 50, 50);
         map.AddTBInt(EmpAttr.EmpSta, 0, "状态(0=启用，1=禁用)", false, false);
         //if (bp.difference.SystemConfig.getCCBPMRunModel() == CCBPMRunModel.GroupInc)
@@ -374,7 +375,7 @@ public class Emp extends EntityNoName {
         rm = new RefMethod();
         rm.Title = "设置部门直属领导";
         rm.ClassMethodName = this.toString() + ".DoEditLeader";
-        rm.RefAttrKey = EmpAttr.LeaderName;
+        rm.RefAttrKey = EmpAttr.Leader;
         rm.refMethodType = RefMethodType.LinkModel;
         map.AddRefMethod(rm);
 
@@ -443,7 +444,7 @@ public class Emp extends EntityNoName {
         }
         //MD5加密类型
         if(type.equals("1")){
-            pass= MD5Utill.MD5Encode(pass, "UTF8");
+            pass= MD5Utill.HmacMd5Encode(pass);
         }
 
         this.setPass(pass); //设置密码.
@@ -646,7 +647,7 @@ public class Emp extends EntityNoName {
         }
 
         if (SystemConfig.getIsEnablePasswordEncryption() == true) {
-            pass1 = bp.tools.MD5Utill.MD5Encode(pass1, "UTF8");
+            pass1 = bp.tools.MD5Utill.HmacMd5Encode(pass1);
         }
 
         if (WebUser.getIsAdmin() == false) {
@@ -739,7 +740,7 @@ public class Emp extends EntityNoName {
         }
         //MD5加密类型
         if(type.equals("1")){
-            encodPass = MD5Utill.MD5Encode(defaultPass, "UTF8");
+            encodPass = MD5Utill.HmacMd5Encode(defaultPass);
         }
         this.setPass(encodPass);
         return "执行成功.";
@@ -772,7 +773,7 @@ public class Emp extends EntityNoName {
         }
         //MD5加密类型
         if(type.equals("1")){
-            pass1= MD5Utill.MD5Encode(pass1, "UTF8");
+            pass1= MD5Utill.HmacMd5Encode(pass1);
         }
         DBAccess.RunSQL("UPDATE Port_Emp SET Pass='"+ pass1 + "' WHERE No='"+this.getNo()+"'");
         WebUser.setIsFirstLogin("0");

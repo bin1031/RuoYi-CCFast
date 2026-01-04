@@ -80,12 +80,7 @@ public class PubClass
 		if (_KeyFields == null)
 		{
             String filePath = SystemConfig.getPathOfData() + "Sys/FieldKeys.txt";
-            if (SystemConfig.isJarRun()) {
-                filePath = "META-INF/" + filePath;
-                _KeyFields = bp.da.DataType.ReadTextFile(filePath);
-            } else {
-                _KeyFields = bp.da.DataType.ReadTextFile(filePath);
-            }
+            _KeyFields = bp.da.DataType.ReadTextFile(filePath);
 		}
 		return _KeyFields;
 	}

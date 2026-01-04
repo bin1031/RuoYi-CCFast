@@ -233,6 +233,7 @@ public class WF_MyCC extends bp.difference.handler.DirectoryPageBase
 			sql = sql.replace("@WebUser.FK_Dept", WebUser.getDeptNo());
 			sql = sql.replace("@WebUser.DeptNo",WebUser.getDeptNo());
 			sql = sql.replace("@WebUser.FK_DeptName", WebUser.getDeptName());
+			sql = sql.replace("@WebUser.DeptName", WebUser.getDeptName());
 			sql = sql.replace("@WebUser.OrgNo", WebUser.getOrgNo());
 
 			if (sql.contains("@") == true)

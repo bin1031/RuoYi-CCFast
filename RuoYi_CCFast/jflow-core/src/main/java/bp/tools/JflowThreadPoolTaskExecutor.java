@@ -23,7 +23,7 @@ public class JflowThreadPoolTaskExecutor {
         private static ThreadPoolTaskExecutor createThreadPool() {
             ThreadPoolTaskExecutor executor = new ThreadPoolTaskExecutor();
             // 核心线程：核心线程一直存活
-            executor.setCorePoolSize(20);
+            executor.setCorePoolSize(40);
             // 队列容量：任务将队列塞满之后，扩展核心线程，线程总数最多不超过最大线程数
             executor.setQueueCapacity(200);
             // 最大线程

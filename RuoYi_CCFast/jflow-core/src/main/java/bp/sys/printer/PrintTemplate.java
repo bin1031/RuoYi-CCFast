@@ -193,7 +193,7 @@ public class PrintTemplate extends EntityMyPK {
         map.AddMyPK();
         map.AddTBString(PrintTemplateAttr.FrmID, null, "表单ID", false, false, 0, 60, 60);
         map.AddTBString(PrintTemplateAttr.Name, null, "模板名称", true, false, 0, 200, 100);
-        map.AddTBString(PrintTemplateAttr.TemplateFileModel, null, "模板类型(rtf,excel,word,wps)", false, false, 0, 200, 200);
+        map.AddTBInt(PrintTemplateAttr.TemplateFileModel, 0, "模板类型",true,true);
 
         String cfg1 = "@0=Word@1=PDF@2=Excel";
         map.AddDDLSysEnum(PrintTemplateAttr.PrintFileType, 0, "生成的文件类型", true, true, "PrintFileType", cfg1);

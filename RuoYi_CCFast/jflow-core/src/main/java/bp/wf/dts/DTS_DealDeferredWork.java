@@ -208,6 +208,7 @@ public class DTS_DealDeferredWork extends Method
 		exp = exp.replace("@WebUser.Name", WebUser.getName());
 		exp = exp.replace("@WebUser.FK_DeptNameOfFull", WebUser.getDeptNameOfFull());
 		exp = exp.replace("@WebUser.FK_DeptName", WebUser.getDeptName());
+		exp = exp.replace("@WebUser.DeptName", WebUser.getDeptName());
 		exp = exp.replace("@WebUser.FK_Dept", WebUser.getDeptNo());
 		exp = exp.replace("@WebUser.DeptNo",  WebUser.getDeptNo());
 

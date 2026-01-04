@@ -74,7 +74,7 @@ public class MethodFunc extends EntityNoName
 		String strs = this.GetBigTextFromDB("SQLScript");
 		if (DataType.IsNullOrEmpty(strs) == true)
 		{
-			return this.getMethodDocSQLDemo(); //返回默认信息.
+			return "";//this.getMethodDocSQLDemo(); //返回默认信息.
 		}
 		return strs;
 	}

@@ -1,19 +1,18 @@
 package bp.ccbill;
 
 import bp.da.*;
+import bp.difference.SystemConfig;
 import bp.sys.*;
-import bp.en.*; import bp.en.Map;
+import bp.en.*;
 import bp.tools.DateUtils;
 import bp.web.WebUser;
 import bp.wf.*;
 import bp.wf.httphandler.*;
 import bp.*;
-import bp.wf.template.Printer.FrmPrintDB;
-import bp.wf.template.Printer.FrmPrintDBs;
-import bp.wf.template.Printer.FrmPrintTemplate;
-import bp.wf.template.Printer.FrmPrintTemplates;
+import bp.wf.template.Printer.*;
 import bp.wf.template.frm.TemplateFileModel;
 
+import java.nio.charset.StandardCharsets;
 import java.util.*;
 import java.time.*;
 
@@ -136,20 +135,26 @@ public class WF_CCBill_Opt extends bp.difference.handler.DirectoryPageBase
 			qo.addLeftBracket();
 			if (Objects.equals(bp.difference.SystemConfig.getAppCenterDBVarStr(), "@") || Objects.equals(bp.difference.SystemConfig.getAppCenterDBVarStr(), "?"))
 			{
-				qo.AddWhere("Title", " LIKE ", bp.difference.SystemConfig.getAppCenterDBType() == DBType.MySQL ? (" CONCAT('%'," + bp.difference.SystemConfig.getAppCenterDBVarStr() + "SKey,'%')") : (" '%'+" + bp.difference.SystemConfig.getAppCenterDBVarStr() + "SKey+'%'"));
+				String likeExpr = bp.difference.SystemConfig.getAppCenterDBType() == DBType.MySQL 
+					? new StringBuilder(" CONCAT('%',").append(bp.difference.SystemConfig.getAppCenterDBVarStr()).append("SKey,'%')").toString()
+					: new StringBuilder(" '%'+").append(bp.difference.SystemConfig.getAppCenterDBVarStr()).append("SKey+'%'").toString();
+				qo.AddWhere("Title", " LIKE ", likeExpr);
 			}
 			else
 			{
-				qo.AddWhere("Title", " LIKE ", " '%'||" + bp.difference.SystemConfig.getAppCenterDBVarStr() + "SKey||'%'");
+				qo.AddWhere("Title", " LIKE ", new StringBuilder(" '%'||").append(bp.difference.SystemConfig.getAppCenterDBVarStr()).append("SKey||'%'").toString());
 			}
 			qo.addOr();
 			if (Objects.equals(bp.difference.SystemConfig.getAppCenterDBVarStr(), "@") || Objects.equals(bp.difference.SystemConfig.getAppCenterDBVarStr(), "?"))
 			{
-				qo.AddWhere("BillNo", " LIKE ", bp.difference.SystemConfig.getAppCenterDBType() == DBType.MySQL ? ("CONCAT('%'," + bp.difference.SystemConfig.getAppCenterDBVarStr() + "SKey,'%')") : ("'%'+" + bp.difference.SystemConfig.getAppCenterDBVarStr() + "SKey+'%'"));
+				String likeExpr = bp.difference.SystemConfig.getAppCenterDBType() == DBType.MySQL 
+					? new StringBuilder("CONCAT('%',").append(bp.difference.SystemConfig.getAppCenterDBVarStr()).append("SKey,'%')").toString()
+					: new StringBuilder("'%'+").append(bp.difference.SystemConfig.getAppCenterDBVarStr()).append("SKey+'%'").toString();
+				qo.AddWhere("BillNo", " LIKE ", likeExpr);
 			}
 			else
 			{
-				qo.AddWhere("BillNo", " LIKE ", "'%'||" + bp.difference.SystemConfig.getAppCenterDBVarStr() + "SKey||'%'");
+				qo.AddWhere("BillNo", " LIKE ", new StringBuilder("'%'||").append(bp.difference.SystemConfig.getAppCenterDBVarStr()).append("SKey||'%'").toString());
 			}
 
 			qo.getMyParas().Add("SKey", keyWord, false);
@@ -243,13 +248,156 @@ public class WF_CCBill_Opt extends bp.difference.handler.DirectoryPageBase
 				db.SetValByKey("WorkID", this.getWorkID());
 				db.SetValByKey("RTFFileName",template.GetParaString("FileName"));
 				db.SetValByKey("State","未打印");
+                db.SetValByKey("TemplateFileModel",template.getTemplateFileModel().getValue());
 				dbs.AddEntity(db);
 			}
 
 		}
 		return bp.tools.Json.ToJson(dbs.ToDataTableField());
 	}
+    public String Printer_Label() throws Exception{
+        String templateID = this.GetRequestVal("TemplateID");
+        int count = this.GetRequestValInt("Count");
+        FrmPrintTemplate template = new FrmPrintTemplate(templateID);
+        //判断文件是否存储到数据库表中
+        String file = SystemConfig.GetValByKey("LabelPath", SystemConfig.getPathOfTemp()) + template.GetParaString("FileName") + ".yix";
+        byte[] bytes = DBAccess.GetFileFromDB(file, "Sys_FrmPrintTemplate", "MyPK", template.getMyPK(), "DBFile");
+        if(bytes == null )
+            throw new RuntimeException("@读取标签模板时出现错误,请联系管理员检查是否已经上次单据模板【"+template.getName());
+        String val = new String(bytes, StandardCharsets.UTF_8);
+        //去读xml文件获取TextValue内容
+        DataTable dt = bp.tools.YixFileParser.parseValueTextEntities(val);
+        DataTable dtt = new DataTable();
+        for(int i = 0;i<dt.Rows.size();i++){
+            DataRow dr = dt.Rows.get(i);
+            String columnName = "item"+(i+1);
+            String textType = dr.getValue("TextType")!=null?dr.getValue("TextType").toString():"";
+            String textValue = dr.getValue("TextValue")!=null?dr.getValue("TextValue").toString():"";
+            if(textType.equals("Program")){
+                if(textValue.contains("@#@"))
+                    textValue = textValue.split("@#@")[0];
+            }
+            dtt.Columns.Add(textValue);
+        }
+        //获取表单数据处理数据
+        String frmID = this.getFrmID();
+        if(this.getNodeID()!=0){
+            //流程表单
+            Node nd = new Node(this.getNodeID());
+            if(nd.getHisFormType() == NodeFormType.SheetTree){
+                frmID = "ND"+Integer.parseInt(nd.getFlowNo())+"Rpt";
+            }
+            else frmID = nd.getNodeFrmID();
+        }
+        GEEntity en = new GEEntity(frmID);
+        en.setPKVal(this.getWorkIDStr());
+        en.RetrieveFromDBSources();
+        DataRow drr  = dtt.NewRow();
+        for(int k = 0;k<count;k++){
+            for(int i = 0;i<dt.Rows.size();i++){
+                DataRow dr = dt.Rows.get(i);
+                String textType = dr.getValue("TextType")!=null?dr.getValue("TextType").toString():"";
+                String textValue = dr.getValue("TextValue")!=null?dr.getValue("TextValue").toString():"";
+                if(DataType.IsNullOrEmpty(textType) == false){
+                    switch (textType){
+                        case "Text":
+                            drr.setValue(i,textValue);
+                            break;
+                        case "Program":
+                            if(textValue.contains("@#@"))
+                                textValue = textValue.split("@#@")[0];
+                            if(en.getRow().containsKey(textValue)){
+                                drr.setValue(i,en.GetValStringByKey(textValue));
+                                break;
+                            }
+                            //获取过程中是否存在该方法
+                            //根据key去数据库中Sys_FrmPrintTemplate中查找
+                            LabelTemplate tempEn = new LabelTemplate();
+                            if(tempEn.Retrieve("FieldNo",textValue)!=0){
+                                String fieldType = tempEn.GetValStringByKey("FieldType");
+                                String funcNo = tempEn.GetValStringByKey("FuncNo");
+                                if(fieldType.equals("Text")){
+                                    drr.setValue(i,en.GetValStringByKey(funcNo));
+                                    break;
+                                }
+                                // 解析 Doc 中的参数说明，将值按顺序拼接到 funcNo 中.
+                                // 示例：
+                                // Text.WenBen1
+                                // SQL.SELECT FK_Dept From Port_Emp WHERE No='@WebUser.No'
+                                // FN.Func_Year()
+                                // Def.'ABC'
+                                String doc = tempEn.GetValStringByKey("Doc");
+                                String funcSql = funcNo;
+                                if (DataType.IsNullOrEmpty(doc) == false){
+                                    java.util.List<String> args = new java.util.ArrayList<>();
+                                    String[] paras = doc.replace("\r\n", "\n").split("\n");
+                                    for(String para : paras){
+                                        if (DataType.IsNullOrEmpty(para))
+                                            continue;
+                                        para = para.trim();
+                                        if (para.startsWith("//"))
+                                            continue;
+                                        val = "";
+                                        if (para.startsWith("Text.")){
+                                            String key = para.substring("Text.".length()).trim();
+                                            val = en.GetValStringByKey(key);
+                                        }else if (para.startsWith("SQL.")){
+                                            String sql = para.substring("SQL.".length()).trim();
+                                            sql = bp.wf.Glo.DealExp(sql, en, "");
+                                            val = DBAccess.RunSQLReturnString(sql);
+                                        }else if (para.startsWith("FN.")){
+                                            String fn = para.substring("FN.".length()).trim();
+                                            val = DBAccess.RunSQLReturnString("CALL "+bp.wf.Glo.DealExp(fn, en, ""));
 
+                                        }else if (para.startsWith("Def.")){
+                                            String def = para.substring("Def.".length()).trim();
+                                            val = def.replace("^","\"").replace("~","'");
+                                        }
+                                        if (val == null)
+                                            val = "";
+                                        args.add("'" + val.replace("'", "''") + "'");
+                                    }
+                                    if (!args.isEmpty()){
+                                        // 约定：FuncNo 为过程/函数名，这里拼接为 FuncNo(arg1,arg2,...)
+                                        funcSql = funcNo + "(" + String.join(",", args) + ")";
+                                    }
+                                }
+                                funcSql = " CALL "+funcSql;
+                                DataTable ddd = DBAccess.RunSQLReturnTable(funcSql);
+                                boolean isJson = tempEn.GetValBooleanByKey("IsJson");
+                                if(isJson){
+                                    drr.setValue(i,bp.tools.Json.ToJson(ddd));
+                                }else{
+                                    drr.setValue(i,ddd.Rows.size()>0?"":ddd.Rows.get(0).getValue(0));
+                                }
+                                break;
+                            }
+
+                            SFProc sfProc = new SFProc();
+                            sfProc.setNo(textValue);
+                            if(sfProc.RetrieveFromDBSources()==1){
+                                DataTable dd = sfProc.GenerHisDataTable(en.getRow());
+                                drr.setValue(i,dd.Rows.get(0).getValue(0));
+                                break;
+                            }
+                            drr.setValue(i,textValue);
+                            break;
+                        case "DateTime":
+                            drr.setValue(i,DataType.getCurrentDateByFormart(dr.getValue("DateTimeFormat").toString()));
+                            break;
+                        case "ControlKey":
+                        case "SerialNo":
+                        default:
+                            drr.setValue(i,textValue);
+                            break;
+                    }
+                }
+            }
+            dtt.Rows.add(drr);
+        }
+
+        return bp.tools.Json.ToJson(dtt);
+    }
 	public String Printer_SelectOne() throws Exception {
 		String templateID = this.GetRequestVal("TemplateID");
 		String dbMyPK = this.GetRequestVal("DBMyPK");

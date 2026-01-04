@@ -5,6 +5,20 @@ import bp.*;
 
 public class Glo
 {
+	public static String GenerEmpNosByStationAndDeptJiaoJi(String stationNos, String deptNos)
+	{
+		if (DataType.IsNullOrEmpty(stationNos) == true && DataType.IsNullOrEmpty(deptNos) == true)
+			return "";
+
+		String sql = "SELECT B.No FROM Port_DeptEmpStation A,Port_Emp B  WHERE A.FK_Station IN (" + GenerWhereInSQL(stationNos) + ") AND A.FK_Dept IN (" + bp.port.Glo.GenerWhereInSQL(deptNos) + ") AND A.FK_Emp=B.No";
+		DataTable dt = DBAccess.RunSQLReturnTable(sql);
+		String strs = "";
+		for(DataRow dr : dt.Rows)
+		{
+			strs += dr.getValue(0)+",";
+		}
+		return strs;
+	}
 	/** 
 	 根据部门编号s，获得该部门下的人员编号s
 	 

@@ -215,6 +215,7 @@ public class Dev2Interface
 			rpt1.SetValByKey("StarterName", gb.getStarterName());
 			rpt1.SetValByKey("FK_Dept", WebUser.getDeptNo());
 			rpt1.SetValByKey("DeptNo", WebUser.getDeptNo());
+			rpt1.SetValByKey("DeptName", WebUser.getDeptName());
 			MapAttrDT mapAttr1 = new MapAttrDT();
 			mapAttr1.Retrieve(MapAttrAttr.MyPK,frmID+"_RDT");
 			rpt1.SetValByKey("RDT", DataType.getCurrentDateByFormart(mapAttr1.getFormatText()));
@@ -293,6 +294,7 @@ public class Dev2Interface
 		rpt.SetValByKey("StarterName", gb.getStarterName());
 		rpt.SetValByKey("FK_Dept", WebUser.getDeptNo());
 		rpt.SetValByKey("DeptNo", WebUser.getDeptNo());
+		rpt.SetValByKey("DeptName", WebUser.getDeptName());
 		//获取RDT的格式
 		MapAttrDT mapAttr = new MapAttrDT();
 		mapAttr.Retrieve(MapAttrAttr.MyPK,frmID+"_RDT");
@@ -1012,6 +1014,12 @@ public class Dev2Interface
 	public static String Bill_Save(long workID, String bodyData, DataSet dsDtls , DataSet dsAths) throws Exception {
          // 1. 赋值+保存主表数据.
 		GenerBill gb = new GenerBill(workID);
+		FrmBill fb = new FrmBill(gb.getFrmID());
+		if (DataType.IsNullOrEmpty(fb.getBillCheckModel()) == true || fb.getBillCheckModel().equals("None") || gb.getBillState() == BillState.Blank
+				|| gb.getBillState() == BillState.Draft)
+			gb.setBillState(BillState.Editing);
+
+
 		GEEntityOID wk = new GEEntityOID(gb.getFrmID(), workID);
 		AtPara ap = new AtPara(bodyData);
 		//Attrs attrs = wk.EnMap.Attrs;
@@ -1043,6 +1051,7 @@ public class Dev2Interface
 		//  en.Rec = WebUser.No;
 		// en.SetValByKey(GERptAttr.FK_Dept, WebUser.DeptNo);
 		//    ExecEvent.DoFrm(gb.FrmID EventListFrm.SaveBefore, en);
+		wk.SetValByKey("BillState", gb.getBillState().getValue());
 		wk.Update();
 
 		if (dsDtls != null)
@@ -1090,8 +1099,6 @@ public class Dev2Interface
 				}
 			}
 		}
-
-
 		if (dsAths != null)
 		{
 			//定义对象.
@@ -1176,6 +1183,8 @@ public class Dev2Interface
 				}
 			}
 		}
+
+		gb.Update();
 
 		return "保存成功.";
 	}
@@ -2209,7 +2218,10 @@ public class Dev2Interface
 			//需要删除相关的从表
 			MapDtls mapDtls = new MapDtls(fb.getNo());
 			for(MapDtl mapDtl : mapDtls.ToJavaList()){
-				DBAccess.RunSQL("DELETE FROM " + mapDtl.getPTable() + " WHERE RefPK='" + billEn.getOID()+"'");
+				String dbSrcNo = mapDtl.GetParaString("DBSrc","local");
+				SFDBSrc sfdbSrc = new SFDBSrc(dbSrcNo);
+				String sql = "DELETE FROM " + mapDtl.getPTable() + " WHERE RefPK='" + billEn.getOID()+"'";
+				sfdbSrc.RunSQL(sql);
 			}
 			//删除附件数据
 			DBAccess.RunSQL("DELETE FROM Sys_FrmAttachmentDB WHERE RefPKVal='" + billEn.getOID()+"' AND FK_MapData='"+fb.getNo()+"'");
@@ -2512,7 +2524,10 @@ public class Dev2Interface
 			//需要删除相关的从表
 			MapDtls mapDtls = new MapDtls(fe.getNo());
 			for(MapDtl mapDtl : mapDtls.ToJavaList()){
-				DBAccess.RunSQL("DELETE FROM " + mapDtl.getPTable() + " WHERE RefPK='" + billEn.getNo()+"'");
+				String dbSrcNo = mapDtl.GetParaString("DBSrc","local");
+				SFDBSrc sfdbSrc = new SFDBSrc(dbSrcNo);
+				String sql = "DELETE FROM " + mapDtl.getPTable() + " WHERE RefPK='" + billEn.getNo()+"'";
+				sfdbSrc.RunSQL(sql);
 			}
 			//删除附件数据
 			DBAccess.RunSQL("DELETE FROM Sys_FrmAttachmentDB WHERE RefPKVal='" + billEn.getNo()+"' AND FK_MapData='"+fe.getNo()+"'");

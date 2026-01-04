@@ -170,13 +170,23 @@ public class WorkReturn
 
 			// 删除其子线程流程.
 			ps.clear();
-			ps.SQL = "DELETE FROM WF_GenerWorkFlow WHERE FID=" + dbStr + "FID ";
+			ps.SQL = new StringBuilder("DELETE FROM WF_GenerWorkFlow WHERE FID=")
+				.append(dbStr)
+				.append("FID ")
+				.toString();
 			ps.Add("FID", this.WorkID);
 			DBAccess.RunSQL(ps);
 
 			/*如果退回到了开始的节点，就删除出开始节点以外的数据，不要删除节点表单数据，这样会导致流程轨迹打不开.*/
 			ps.clear();
-			ps.SQL = "DELETE FROM WF_GenerWorkerlist WHERE FK_Node!=" + dbStr + "FK_Node AND (WorkID=" + dbStr + "WorkID1 OR FID=" + dbStr + "WorkID2)";
+			ps.SQL = new StringBuilder("DELETE FROM WF_GenerWorkerlist WHERE FK_Node!=")
+				.append(dbStr)
+				.append("FK_Node AND (WorkID=")
+				.append(dbStr)
+				.append("WorkID1 OR FID=")
+				.append(dbStr)
+				.append("WorkID2)")
+				.toString();
 			ps.Add(GenerWorkerListAttr.FK_Node, this.ReturnToNode.getNodeID());
 			ps.Add("WorkID1", this.WorkID);
 			ps.Add("WorkID2", this.WorkID);
@@ -190,7 +200,16 @@ public class WorkReturn
 		ps.clear();
 
 
-		ps.SQL = "SELECT RDT,ActionType,NDFrom FROM ND" + Integer.parseInt(this.HisNode.getFlowNo()) + "Track WHERE  NDFrom=" + dbStr + "NDFrom AND WorkID=" + dbStr + "WorkID AND ActionType=" + ActionType.Forward.getValue() + " ORDER BY RDT desc ";
+		ps.SQL = new StringBuilder("SELECT RDT,ActionType,NDFrom FROM ND")
+			.append(Integer.parseInt(this.HisNode.getFlowNo()))
+			.append("Track WHERE  NDFrom=")
+			.append(dbStr)
+			.append("NDFrom AND WorkID=")
+			.append(dbStr)
+			.append("WorkID AND ActionType=")
+			.append(ActionType.Forward.getValue())
+			.append(" ORDER BY RDT desc ")
+			.toString();
 		ps.Add("NDFrom", this.ReturnToNode.getNodeID());
 		ps.Add("WorkID", this.WorkID);
 		DataTable dt = DBAccess.RunSQLReturnTable(ps);
@@ -222,7 +241,14 @@ public class WorkReturn
 
 				//删除中间的节点.
 				ps.clear();
-				ps.SQL = "DELETE FROM WF_GenerWorkerlist WHERE FK_Node=" + dbStr + "FK_Node AND (WorkID=" + dbStr + "WorkID1 OR FID=" + dbStr + "WorkID2) ";
+				ps.SQL = new StringBuilder("DELETE FROM WF_GenerWorkerlist WHERE FK_Node=")
+					.append(dbStr)
+					.append("FK_Node AND (WorkID=")
+					.append(dbStr)
+					.append("WorkID1 OR FID=")
+					.append(dbStr)
+					.append("WorkID2) ")
+					.toString();
 				ps.Add("FK_Node", nodeid);
 				ps.Add("WorkID1", this.WorkID);
 				ps.Add("WorkID2", this.WorkID);
@@ -230,7 +256,16 @@ public class WorkReturn
 
 				//删除审核意见
 				ps.clear();
-				ps.SQL = "DELETE FROM ND" + Integer.parseInt(this.ReturnToNode.getFlowNo()) + "Track WHERE NDFrom=" + dbStr + "NDFrom AND  (WorkID=" + dbStr + "WorkID1 OR FID=" + dbStr + "WorkID2) AND ActionType=22";
+				ps.SQL = new StringBuilder("DELETE FROM ND")
+					.append(Integer.parseInt(this.ReturnToNode.getFlowNo()))
+					.append("Track WHERE NDFrom=")
+					.append(dbStr)
+					.append("NDFrom AND  (WorkID=")
+					.append(dbStr)
+					.append("WorkID1 OR FID=")
+					.append(dbStr)
+					.append("WorkID2) AND ActionType=22")
+					.toString();
 				ps.Add("NDFrom", nodeid);
 				ps.Add("WorkID1", this.WorkID);
 				ps.Add("WorkID2", this.WorkID);
@@ -1315,6 +1350,7 @@ public class WorkReturn
 		{
 			throw new RuntimeException("err@没有找到要退回到节点的数据,请与管理员联系[WorkID=" + this.WorkID + ",ReturnToNode.getNodeID()=" + this.ReturnToNode.getNodeID() + "]");
 		}
+		int todoEmpsNum = 1;
 		if (this.ReturnToEmp.equals("AllEmps") == true)
 		{
 			String sql = "SELECT FK_Emp,EmpName FROM WF_GenerWorkerList WHERE WorkID=" + this.WorkID + " AND FK_Node=" + this.ReturnToNodeID;
@@ -1325,7 +1361,7 @@ public class WorkReturn
 			{
 				strs += dr.getValue(0).toString() + "," + dr.getValue(1).toString() + ";";
 			}
-
+			todoEmpsNum = mydt.Rows.size();
 			gwf.setTodoEmps(strs);
 		}
 		else
@@ -1334,7 +1370,7 @@ public class WorkReturn
 			Emp empReturn = new Emp(this.ReturnToEmp);
 			gwf.setTodoEmps(empReturn.getUserID() + "," + empReturn.getName() + ";");
 		}
-		gwf.setTodoEmpsNum(1);
+		gwf.setTodoEmpsNum(todoEmpsNum);
 		gwf.SetPara("IsBackTracking", this.IsBackTrack);
         //增加参与的人员
         if (gwf.getEmps().contains("@" + WebUser.getNo() + ",") == false)
@@ -1351,7 +1387,13 @@ public class WorkReturn
 			mygwl = item;
 			if (item.getEmpNo().equals(this.ReturnToEmp) == false  && this.ReturnToEmp.equals("AllEmps") == false)
 			{
-				item.Delete();
+				TodolistModel todolistModel = this.ReturnToNode.getTodolistModel();
+				if(todolistModel!=TodolistModel.Teamup && todolistModel!=TodolistModel.Order && todolistModel!=TodolistModel.TeamupGroupLeader)
+					item.Delete();
+				else{
+					item.setPassInt(1);
+					item.DirectUpdate();
+				}
 				continue;
 			}
 
@@ -1476,7 +1518,7 @@ public class WorkReturn
 		pms.Retrieve(PushMsgAttr.NodeID, this.ReturnToNode.getNodeID(), PushMsgAttr.EventNo, EventListNode.ReturnAfter, null);
 		for (PushMsg pm : pms.ToJavaList())
 		{
-			pm.DoSendMessage(this.ReturnToNode, this.HisWork, null, null, null, this.ReturnToEmp,this.WorkID);
+			pm.DoSendMessage(this.ReturnToNode, this.HisWork, null, null, null, returnToEmpNo,this.WorkID);
 		}
 
 		// 把消息

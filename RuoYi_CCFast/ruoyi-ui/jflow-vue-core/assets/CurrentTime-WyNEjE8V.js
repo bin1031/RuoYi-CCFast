@@ -1,1 +1,0 @@
-const a=()=>{const t=new Date,n=t.getFullYear(),r=String(t.getMonth()+1).padStart(2,"0"),o=String(t.getDate()).padStart(2,"0");return`${n}${r}${o}`},e=()=>Math.floor(Math.random()*1e3).toString().padStart(3,"0");export{a as generateCustomId,e as randomThree};

@@ -229,16 +229,20 @@ public class Dept extends EntityTree
 	}
 
 	/** 
-	 生成部门全名称.
+	 * 生成部门全名称用于组织集成后，计算部门全路径并更新到Emp表的DeptPath字段
 	*/
 	public final void GenerNameOfPath() throws Exception {
 		String name = this.getName();
+		String pathSeparator = "\\"; // 使用反斜杠作为路径分隔符
 
 		//根目录不再处理
 		if (this.getItIsRoot() == true)
 		{
 			this.setNameOfPath(name);
 			this.DirectUpdate();
+			// 更新根部门的人员路径
+			this.updateEmployeesDeptPath(this.getNo(), name);
+			// 递归处理子部门
 			this.GenerChildNameOfPath(this.getNo());
 			return;
 		}
@@ -247,56 +251,115 @@ public class Dept extends EntityTree
 		dept.setNo(this.getParentNo());
 		if (dept.RetrieveFromDBSources() == 0)
 		{
+			// 父部门不存在，只设置当前部门名称
+			this.setNameOfPath(name);
+			this.DirectUpdate();
+			this.updateEmployeesDeptPath(this.getNo(), name);
 			return;
 		}
 
-		while (true)
+		// 防止循环引用和无限循环
+		Set<String> visited = new HashSet<>();
+		visited.add(this.getNo()); // 添加当前部门
+		int maxDepth = 100; // 最大深度限制
+		int depth = 0;
+
+		// 向上遍历父部门，构建完整路径
+		while (depth < maxDepth)
 		{
 			if (dept.getItIsRoot())
 			{
 				break;
 			}
 
-			name = dept.getName() + "\\" + name;
-			dept = new Dept(dept.getParentNo());
+			// 检查循环引用
+			if (visited.contains(dept.getNo()))
+			{
+				throw new RuntimeException("检测到部门树循环引用，部门编号: " + dept.getNo() + " -> " + this.getNo());
+			}
+			visited.add(dept.getNo());
+
+			name = dept.getName() + pathSeparator + name;
+			
+			String parentNo = dept.getParentNo();
+			if (DataType.IsNullOrEmpty(parentNo))
+			{
+				break; // 父节点为空，停止
+			}
+
+			dept = new Dept(parentNo);
+			if (dept.RetrieveFromDBSources() == 0)
+			{
+				break; // 父部门不存在，停止
+			}
+			depth++;
 		}
+		
 		//根目录
-		name = dept.getName() + "\\" + name;
+		name = dept.getName() + pathSeparator + name;
 		this.setNameOfPath(name);
 		this.DirectUpdate();
 
-		this.GenerChildNameOfPath(this.getNo());
+		// 更新当前部门的人员路径
+		this.updateEmployeesDeptPath(this.getNo(), name);
 
-		//更新人员路径信息.
-		bp.port.Emps emps = new bp.port.Emps();
-		emps.Retrieve(bp.port.EmpAttr.FK_Dept, this.getNo());
-		for (bp.port.Emp emp : emps.ToJavaList())
-		{
-			emp.DirectUpdate();
-		}
+		// 递归处理子部门
+		this.GenerChildNameOfPath(this.getNo());
 	}
 
 	/** 
-	 处理子部门全名称
-	 
-	 @param deptNo
+	 * 递归处理指定部门的所有子部门，计算其全路径并更新人员路径
+	 * 
+	 @param deptNo 父部门编号
 	*/
 	public final void GenerChildNameOfPath(String deptNo) throws Exception {
 		Depts depts = new Depts(deptNo);
-		if (depts != null && depts.size()> 0)
+		if (depts != null && depts.size() > 0)
 		{
 			for (Dept dept : depts.ToJavaList())
 			{
 				dept.GenerNameOfPath();
-				GenerChildNameOfPath(dept.getNo());
+			}
+		}
+	}
 
-				//更新人员路径信息.
-				bp.port.Emps emps = new bp.port.Emps();
-				emps.Retrieve(bp.port.EmpAttr.FK_Dept, this.getNo());
-				for (bp.port.Emp emp : emps.ToJavaList())
-				{
-					emp.Update();
-				}
+	/**
+	 * 更新指定部门下所有人员的部门全路径（DeptPath字段）
+	 * 从部门的NameOfPath同步到Emp表的DeptPath字段
+	 * 
+	 * @param deptNo 部门编号
+	 * @param deptPath 部门全路径
+	 * @throws Exception
+	 */
+	private void updateEmployeesDeptPath(String deptNo, String deptPath) throws Exception {
+		if (DataType.IsNullOrEmpty(deptNo) || DataType.IsNullOrEmpty(deptPath))
+		{
+			return;
+		}
+
+		try
+		{
+			// 使用批量SQL更新，提高性能
+			Paras paras = new Paras();
+			paras.SQL = new StringBuilder("UPDATE Port_Emp SET DeptPath=")
+				.append(bp.difference.SystemConfig.getAppCenterDBVarStr())
+				.append("deptPath WHERE FK_Dept=")
+				.append(bp.difference.SystemConfig.getAppCenterDBVarStr())
+				.append("deptNo")
+				.toString();
+			paras.Add("deptPath", deptPath);
+			paras.Add("deptNo", deptNo);
+			DBAccess.RunSQL(paras);
+		}
+		catch (Exception e)
+		{
+			// 如果批量更新失败，回退到逐个更新（兼容性处理）
+			bp.port.Emps emps = new bp.port.Emps();
+			emps.Retrieve(bp.port.EmpAttr.FK_Dept, deptNo);
+			for (bp.port.Emp emp : emps.ToJavaList())
+			{
+				emp.SetValByKey(bp.port.EmpAttr.DeptPath, deptPath);
+				emp.DirectUpdate();
 			}
 		}
 	}

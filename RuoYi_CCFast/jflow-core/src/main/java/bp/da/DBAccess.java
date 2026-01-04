@@ -11,6 +11,9 @@ import java.nio.file.Paths;
 import java.sql.*;
 import java.util.*;
 import java.util.Date;
+import java.util.concurrent.ConcurrentHashMap;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
 
 import bp.sys.SFDBSrc;
 import bp.tools.MD5Utill;
@@ -21,6 +24,7 @@ import bp.difference.SystemConfig;
 import bp.en.*; import bp.en.Map;
 import bp.tools.CRC32Helper;
 import bp.web.*;
+import org.redisson.api.RMapCache;
 
 
 /**
@@ -28,6 +32,9 @@ import bp.web.*;
  * 数据库访问。 这个类负责处理了 实体信息
  */
 public class DBAccess {
+	private static final Pattern DELETE_PATTERN = Pattern.compile("DELETE\\s+FROM\\s+([^\\s\\(]+)", Pattern.CASE_INSENSITIVE);
+	private static final Pattern UPDATE_PATTERN = Pattern.compile("UPDATE\\s+([^\\s\\(]+)", Pattern.CASE_INSENSITIVE);
+	private static final Pattern INSERT_PATTERN = Pattern.compile("INSERT\\s+(?:INTO\\s+)?([^\\s\\(]+)", Pattern.CASE_INSENSITIVE);
 	public static String GenerMD5(String str){
 		return GenerMD5(str, false);
 	}
@@ -486,7 +493,18 @@ public class DBAccess {
 			return;
 		}
 		Paras ps = new Paras();
-		ps.SQL="UPDATE " + tableName + " SET " + saveToFileField + "=" + SystemConfig.getAppCenterDBVarStr() + "MyDocs WHERE " + tablePK + "=" + SystemConfig.getAppCenterDBVarStr() + "PKVal";
+		ps.SQL = new StringBuilder("UPDATE ")
+			.append(tableName)
+			.append(" SET ")
+			.append(saveToFileField)
+			.append("=")
+			.append(SystemConfig.getAppCenterDBVarStr())
+			.append("MyDocs WHERE ")
+			.append(tablePK)
+			.append("=")
+			.append(SystemConfig.getAppCenterDBVarStr())
+			.append("PKVal")
+			.toString();
 		ps.Add("MyDocs", docs);
 		ps.Add("PKVal", pkVal);
 
@@ -873,8 +891,12 @@ public class DBAccess {
 					ps.Add("intVal", n);
 					ps.Add("CfgKey", type);
 
-					String upd = "update Sys_Serial set intVal=" + SystemConfig.getAppCenterDBVarStr()
-							+ "intVal WHERE CfgKey=" + SystemConfig.getAppCenterDBVarStr() + "CfgKey";
+					String upd = new StringBuilder("update Sys_Serial set intVal=")
+						.append(SystemConfig.getAppCenterDBVarStr())
+						.append("intVal WHERE CfgKey=")
+						.append(SystemConfig.getAppCenterDBVarStr())
+						.append("CfgKey")
+						.toString();
 					DBAccess.RunSQL(upd, ps);
 				}
 
@@ -999,7 +1021,10 @@ public class DBAccess {
 				long curOID = 100+len;
 				DBAccess.RunSQL("INSERT INTO Sys_Serial (CfgKey,IntVal) VALUES ('"+cfgKey+"',"+curOID+")");
 			}
-			oid = DBAccess.RunSQLReturnValInt("SELECT  IntVal FROM Sys_Serial WHERE CfgKey='"+cfgKey+"'");
+			Paras ps = new Paras();
+			ps.SQL = "SELECT IntVal FROM Sys_Serial WHERE CfgKey=" + SystemConfig.getAppCenterDBVarStr() + "CfgKey";
+			ps.Add("CfgKey", cfgKey);
+			oid = DBAccess.RunSQLReturnValInt(ps);
 
 		}
 		lock_OID = true;
@@ -1049,6 +1074,7 @@ public class DBAccess {
 				num = 100;
 			}else{
 				sql = "SELECT IntVal FROM Sys_Serial WHERE CfgKey=" + SystemConfig.getAppCenterDBVarStr() + "CfgKey";
+				ps.Add("CfgKey", cfgKey);
 				num = DBAccess.RunSQLReturnValInt(sql, ps);
 			}
 			isRunSQL = true;
@@ -1088,7 +1114,10 @@ public class DBAccess {
 				long curOID = 100+len;
 				DBAccess.RunSQL("INSERT INTO Sys_Serial (CfgKey,IntVal) VALUES ('"+cfgKey+"',"+curOID+")");
 			}
-			oid = DBAccess.RunSQLReturnValInt("SELECT  IntVal FROM Sys_Serial WHERE CfgKey='"+cfgKey+"'");
+			Paras ps = new Paras();
+			ps.SQL = "SELECT IntVal FROM Sys_Serial WHERE CfgKey=" + SystemConfig.getAppCenterDBVarStr() + "CfgKey";
+			ps.Add("CfgKey", cfgKey);
+			oid = DBAccess.RunSQLReturnValInt(ps);
 			isRunSQL = true;
 		}
 		if(isRunSQL){
@@ -1121,15 +1150,29 @@ public class DBAccess {
 		ps.Add("CfgKey", intKey);
 
 		String sql = "";
-		sql = "UPDATE " + table + " SET IntVal=IntVal+1 WHERE CfgKey=" + SystemConfig.getAppCenterDBVarStr() + "CfgKey";
+		sql = new StringBuilder("UPDATE ")
+			.append(table)
+			.append(" SET IntVal=IntVal+1 WHERE CfgKey=")
+			.append(SystemConfig.getAppCenterDBVarStr())
+			.append("CfgKey")
+			.toString();
 		int num = DBAccess.RunSQL(sql, ps);
 		if (num == 0) {
-			sql = "INSERT INTO " + table + " (CFGKEY,INTVAL) VALUES (" + SystemConfig.getAppCenterDBVarStr()
-					+ "CfgKey,100)";
+			sql = new StringBuilder("INSERT INTO ")
+				.append(table)
+				.append(" (CFGKEY,INTVAL) VALUES (")
+				.append(SystemConfig.getAppCenterDBVarStr())
+				.append("CfgKey,100)")
+				.toString();
 			DBAccess.RunSQL(sql, ps);
 			return Integer.parseInt(intKey + "100");
 		}
-		sql = "SELECT  IntVal FROM " + table + " WHERE CfgKey=" + SystemConfig.getAppCenterDBVarStr() + "CfgKey";
+		sql = new StringBuilder("SELECT  IntVal FROM ")
+			.append(table)
+			.append(" WHERE CfgKey=")
+			.append(SystemConfig.getAppCenterDBVarStr())
+			.append("CfgKey")
+			.toString();
 		int val = DBAccess.RunSQLReturnValInt(sql, ps);
 
 		return Long.parseLong(intKey + (new Integer(val)).toString());
@@ -1329,7 +1372,12 @@ public class DBAccess {
 		if (DBAccess.IsExitsTableIndex(table, idxName) == true)
 			return;
 		String sql = "CREATE INDEX " + idxName + " ON " + table + " (" + fields + ")";
-		DBAccess.RunSQL(sql);
+		try {
+            DBAccess.RunSQL(sql);
+        } catch (Exception e) {
+            // 忽略错误.
+            // Log.DebugWriteError(e);
+        }
 	}
 	// index
 	public static void CreatIndex(String table, String fields, DBType db) {
@@ -1352,7 +1400,12 @@ public class DBAccess {
 				break;
 		}
 
-		DBAccess.RunSQL(sql);
+        try {
+            DBAccess.RunSQL(sql);
+        } catch (Exception e) {
+            // 忽略错误.
+            // Log.DebugWriteError(e);
+        }
 
 	}
 
@@ -1363,7 +1416,12 @@ public class DBAccess {
 		} catch (Exception ex) {
 			Log.DebugWriteError(ex);
 		}
-		DBAccess.RunSQL("CREATE INDEX " + idxName + " ON " + table + " (" + pk1 + "," + pk2 + ")");
+        try {
+            DBAccess.RunSQL("CREATE INDEX " + idxName + " ON " + table + " (" + pk1 + "," + pk2 + ")");
+        } catch (Exception e) {
+            // 忽略错误.
+            // Log.DebugWriteError(e);
+        }
 	}
 
 	public static void CreatIndex(String table, String pk1, String pk2, String pk3) {
@@ -1373,7 +1431,12 @@ public class DBAccess {
 		} catch (Exception ex) {
 			Log.DebugWriteError(ex);
 		}
-		DBAccess.RunSQL("CREATE INDEX " + idxName + " ON " + table + " (" + pk1 + "," + pk2 + "," + pk3 + ")");
+        try {
+            DBAccess.RunSQL("CREATE INDEX " + idxName + " ON " + table + " (" + pk1 + "," + pk2 + "," + pk3 + ")");
+        } catch (Exception e) {
+            // 忽略错误.
+            // Log.DebugWriteError(e);
+        }
 	}
 
 
@@ -1620,13 +1683,8 @@ public class DBAccess {
 				stmt = conn.createStatement();// 创建用于执行静态sql语句的Statement对象，st属局部变量
 				i = stmt.executeUpdate(sql);
 			}
-			if(sql.trim().toUpperCase().startsWith("DELETE")){
-				sql = sql.replaceAll("~","'");
-				if(paras.size() == 0)
-					bp.sys.base.Glo.WriteDeleteLog("SQL:"+sql,"SQL语句删除");
-				else
-					bp.sys.base.Glo.WriteDeleteLog("SQL:"+sql+"参数Param:"+paras.getDebugInfo(),"SQL语句删除");
-			}
+			DealRunSQLLog(sql,paras);
+
 			if (Log.isLoggerDebugEnabled()) {
 				Log.DefaultLogWriteLineDebug("SQL: " + sql);
 				Log.DefaultLogWriteLineDebug("Param: " + (paras==null?"":paras.getDebugInfo()) + ", Result: Rows=" + i);
@@ -1669,13 +1727,7 @@ public class DBAccess {
 				stmt = conn.createStatement();// 创建用于执行静态sql语句的Statement对象，st属局部变量
 				i = stmt.executeUpdate(sql);
 			}
-			if(sql.trim().toUpperCase().startsWith("DELETE")){
-				sql = sql.replaceAll("~","'");
-				if(paras.size() == 0)
-					bp.sys.base.Glo.WriteDeleteLog("SQL:"+sql,"SQL语句删除");
-				else
-					bp.sys.base.Glo.WriteDeleteLog("SQL:"+sql+"参数Param:"+paras.getDebugInfo(),"SQL语句删除");
-			}
+			DealRunSQLLog(sql,paras);
 			if (Log.isLoggerDebugEnabled()) {
 				Log.DefaultLogWriteLineDebug("SQL: " + sql);
 				Log.DefaultLogWriteLineDebug("Param: " + (paras==null?"":paras.getDebugInfo()) + ", Result: Rows=" + i);
@@ -1733,13 +1785,7 @@ public class DBAccess {
 				stmt = conn.createStatement();// 创建用于执行静态sql语句的Statement对象，st属局部变量
 				i = stmt.executeUpdate(sql);
 			}
-			if(sql.trim().toUpperCase().startsWith("DELETE")){
-				sql = sql.replaceAll("~","'");
-				if(paras.size() == 0)
-					bp.sys.base.Glo.WriteDeleteLog("SQL:"+sql,"SQL语句删除");
-				else
-					bp.sys.base.Glo.WriteDeleteLog("SQL:"+sql+"参数Param:"+paras.getDebugInfo(),"SQL语句删除");
-			}
+			DealRunSQLLog(sql,paras);
 			if (Log.isLoggerDebugEnabled()) {
 				Log.DefaultLogWriteLineDebug("SQL: " + sql);
 				Log.DefaultLogWriteLineDebug("Param: " + (paras==null?"":paras.getDebugInfo()) + ", Result: Rows=" + i);
@@ -1782,13 +1828,7 @@ public class DBAccess {
 				stmt = conn.createStatement();// 创建用于执行静态sql语句的Statement对象，st属局部变量
 				i = stmt.executeUpdate(sql);
 			}
-			if(sql.trim().toUpperCase().startsWith("DELETE")){
-				sql = sql.replaceAll("~","'");
-				if(paras.size() == 0)
-					bp.sys.base.Glo.WriteDeleteLog("SQL:"+sql,"SQL语句删除");
-				else
-					bp.sys.base.Glo.WriteDeleteLog("SQL:"+sql+"参数Param:"+paras.getDebugInfo(),"SQL语句删除");
-			}
+			DealRunSQLLog(sql,paras);
 			if (Log.isLoggerDebugEnabled()) {
 				Log.DefaultLogWriteLineDebug("SQL: " + sql);
 				Log.DefaultLogWriteLineDebug("Param: " + (paras==null?"":paras.getDebugInfo()) + ", Result: Rows=" + i);
@@ -1820,50 +1860,30 @@ public class DBAccess {
 	 */
 	private static int RunSQL_20191230_DM(String sql, Paras paras)
 	{
-		ResultSet rs = null;
-		Connection conn = null;
-		Statement stmt = null;
-		NamedParameterStatement pstmt = null;
 		try {
-            sql = bp.wf.Glo.DealDMSQLKey(sql);
-            sql = bp.wf.Glo.processSqlAlias(sql);
-			conn = DBAccess.getGetAppCenterDBConn_Oracle();
-			int i = 0;
-			if (null != paras && paras.size() > 0) {
-				pstmt = new NamedParameterStatement(conn, sql);
-				PrepareCommand(pstmt, paras);
-				i = pstmt.executeUpdate();
-			} else {
-				stmt = conn.createStatement();// 创建用于执行静态sql语句的Statement对象，st属局部变量
-				i = stmt.executeUpdate(sql);
+			sql = bp.wf.Glo.DealDMSQLKey(sql);
+			sql = bp.wf.Glo.processSqlAlias(sql);
+			int result;
+			try (Connection conn = DBAccess.getGetAppCenterDBConn_Oracle()) {
+				if (paras != null && paras.size() > 0) {
+					try (NamedParameterStatement pstmt = new NamedParameterStatement(conn, sql)) {
+						PrepareCommand(pstmt, paras);
+						result = pstmt.executeUpdate();
+					}
+				} else {
+					try (Statement stmt = conn.createStatement()) {
+						result = stmt.executeUpdate(sql);
+					}
+				}
 			}
-			if(sql.trim().toUpperCase().startsWith("DELETE")){
-				sql = sql.replaceAll("~","'");
-				if(paras.size() == 0)
-					bp.sys.base.Glo.WriteDeleteLog("SQL:"+sql,"SQL语句删除");
-				else
-					bp.sys.base.Glo.WriteDeleteLog("SQL:"+sql+"参数Param:"+paras.getDebugInfo(),"SQL语句删除");
-			}
+			DealRunSQLLog(sql,paras);
 			if (Log.isLoggerDebugEnabled()) {
 				Log.DefaultLogWriteLineDebug("SQL: " + sql);
-				Log.DefaultLogWriteLineDebug("Param: " + (paras==null?"":paras.getDebugInfo()) + ", Result: Rows=" + i);
+				Log.DefaultLogWriteLineDebug("Param: " + (paras==null?"":paras.getDebugInfo()) + ", Result: Rows=" + result);
 			}
-			return i;
+			return result;
 		} catch (Exception ex) {
 			throw DealRunSQLException(ex,sql,paras,"RunSQL_20191230_DM");
-		} finally {
-			try {
-				if (rs != null)
-					rs.close();
-				if (stmt != null)
-					stmt.close();
-				if (pstmt != null)
-					pstmt.close();
-				if (conn != null)
-					conn.close();
-			} catch (SQLException ex) {
-				ex.printStackTrace();
-			}
 		}
 	}
 	public static DataTable RunSQLReturnTable(String sql, Paras paras) {
@@ -1917,6 +1937,148 @@ public class DBAccess {
 		if(SystemConfig.isDebug())
 			return new RuntimeException(msg, ex);
 		return new RuntimeException("SQL语句执行错误,请联系管理员查看错误日志");
+	}
+	private static String GetTableNameCN(String tableName){
+		try {
+			// 通过 ClassFactory 获取所有 Entity 对象
+			String cl = "bp.en.Entity";
+			ArrayList al = bp.en.ClassFactory.GetObjects(cl);
+			// 遍历所有 Entity，查找匹配的物理表名
+			for (Object obj : al) {
+				if (obj == null || !(obj instanceof bp.en.Entity)) {
+					continue;
+				}
+				try {
+					bp.en.Entity en = (bp.en.Entity) obj;
+					bp.en.Map map = en.getEnMap();
+					if (map != null) {
+						String physicsTable = map.getPhysicsTable();
+						// 处理可能包含数据库前缀的情况（如 "database.table"）
+						if (physicsTable != null) {
+							if (physicsTable.contains(".")) {
+								String[] parts = physicsTable.split("\\.");
+								physicsTable = parts[parts.length - 1];
+							}
+							// 比较表名（不区分大小写）
+							if (physicsTable.equalsIgnoreCase(tableName)) {
+								String enDesc = map.getEnDesc();
+								if (!DataType.IsNullOrEmpty(enDesc)) {
+									return enDesc;
+								}
+							}
+						}
+					}
+				} catch (Exception e) {
+					// 忽略单个 Entity 的错误，继续查找
+					continue;
+				}
+			}
+
+			//根据Map
+			if(SystemConfig.getRedisIsEnable()){
+				RMapCache<String, java.util.Map<String, Object>> mapCache = Cache.getMapCacheRedsTS();
+				for(java.util.Map<String, Object> rmapCache : mapCache.values()){
+					if (rmapCache instanceof Hashtable) {
+						Hashtable<String, Object> container = (Hashtable<String, Object>) rmapCache;
+						if (container.containsKey("map")) {
+							Map enMap = (Map) container.get("map");
+							String enDesc = enMap.getEnDesc();
+							if (!DataType.IsNullOrEmpty(enDesc)) {
+								return enDesc;
+							}
+						}
+					}
+				}
+			} else {
+				ConcurrentHashMap<String, Map> mapCache = Cache.getMapCacheTS();
+				for(Map map : mapCache.values()){
+					if(map.getPhysicsTable().equalsIgnoreCase(tableName)){
+						String enDesc = map.getEnDesc();
+						if (!DataType.IsNullOrEmpty(enDesc)) {
+							return enDesc;
+						}
+					}
+
+				}
+			}
+		} catch (Exception e) {
+			// 如果通过 ClassFactory 查找失败，使用静态映射作为后备
+		}
+		return tableName;
+	}
+	private static void DealRunSQLLog(String sql,Paras paras){
+		//获取SQL操作的表
+		String tableName = extractTableNameFromSQL(sql);
+		if(DataType.IsNullOrEmpty(tableName))
+			return;
+		String tableNameCN = GetTableNameCN(tableName);
+		if(DataType.IsNullOrEmpty(tableNameCN))
+			tableNameCN = tableName;
+		sql = sql.trim();
+		sql = sql.replaceAll("~","'");
+		//定义不记录的日志表 流程的事件,单据实体,菜单
+		String[] notLogTables={"WF_","Port_","GPM_","Track","Sys_"};
+		//是否含有当前表, 记录日志但不显示,这些都是系统配置或者流程删除.
+		boolean isContains = tableName.startsWith("WF_") || tableName.startsWith("Port_") || tableName.startsWith("GPM_") || tableName.endsWith("Track")
+				|| tableName.startsWith("Rpt") || tableName.startsWith("Sys_") ;
+		//定义特殊说明的表
+		List<String> specialTables = new ArrayList<String>();
+		String remark="对["+tableNameCN+"]进行";//操作说明
+
+		//执行删除操作,需要全部记录,
+		if(sql.trim().toUpperCase().startsWith("DELETE")){
+			remark+="删除操作";
+			if(paras.size() == 0)
+				bp.sys.base.Glo.WriteDataLog("SQL:"+sql,"SQL语句删除",remark,isContains?false:true);
+			else
+				bp.sys.base.Glo.WriteDataLog("SQL:"+sql+"参数Param:"+paras.getDebugInfo(),"SQL语句删除",remark,isContains?false:true);
+			return;
+		}
+		if(isContains)
+			return;
+		//更新操作
+		if(sql.toUpperCase().startsWith("UPDATE")){
+			remark+="更新操作";
+			if(paras.size() == 0)
+				bp.sys.base.Glo.WriteDataLog("SQL:"+sql,"SQL语句更新",remark,isContains?false:true);
+			else
+				bp.sys.base.Glo.WriteDataLog("SQL:"+sql+"参数Param:"+paras.getDebugInfo(),"SQL语句更新",remark,isContains?false:true);
+		}
+		//插入操作
+		if(sql.toUpperCase().startsWith("INSERT")){
+			if(tableName.equalsIgnoreCase("Sys_UserLogT"))
+				return;
+			remark+="插入操作";
+			if(paras.size() == 0)
+				bp.sys.base.Glo.WriteDataLog("SQL:"+sql,"SQL语句插入",remark,isContains?false:true);
+			else
+				bp.sys.base.Glo.WriteDataLog("SQL:"+sql+"参数Param:"+paras.getDebugInfo(),"SQL语句插入",remark,isContains?false:true);
+		}
+	}
+	private static String extractTableNameFromSQL(String sql) {
+		if (DataType.IsNullOrEmpty(sql)) {
+			return null;
+		}
+		String cleaned = sql.trim();
+		cleaned = cleaned.replaceAll("--.*", "");
+		cleaned = cleaned.replaceAll("/\\*.*?\\*/", "");
+
+		Matcher matcher = DELETE_PATTERN.matcher(cleaned);
+		if (matcher.find()) {
+			return matcher.group(1).replace("`", "").replace("[", "").replace("]", "");
+		}
+
+		matcher = UPDATE_PATTERN.matcher(cleaned);
+		if (matcher.find()) {
+			return matcher.group(1).replace("`", "").replace("[", "").replace("]", "");
+		}
+
+		matcher = INSERT_PATTERN.matcher(cleaned);
+		if (matcher.find()) {
+			return matcher.group(1).replace("`", "").replace("[", "").replace("]", "");
+		}
+
+		return null;
 	}
 	public static DataTable RunSQLReturnTable_200705_SQL(String sql, Paras paras) {
 		ResultSet rs = null;
@@ -2126,6 +2288,278 @@ public class DBAccess {
 		}
 	}
 
+	private static int RunSQLReturnResultSet_201809_DM(String sql, Paras paras, Entity en, Attrs attrs) {
+		ResultSet rs = null;
+		Connection conn = null;
+		Statement stmt = null;
+		NamedParameterStatement pstmt = null;
+		if (sql.trim().endsWith("WHERE")) {
+			sql = sql.replace("WHERE", "");
+		}
+		try {
+			conn = DBAccess.getGetAppCenterDBConn_Oracle();
+			if (null != paras && paras.size() > 0) {
+				pstmt = new NamedParameterStatement(conn, sql);
+				PrepareCommand(pstmt, paras);
+				rs = pstmt.executeQuery();
+			} else {
+				stmt = conn.createStatement(ResultSet.TYPE_SCROLL_SENSITIVE, ResultSet.CONCUR_UPDATABLE);
+				rs = stmt.executeQuery(sql);
+			}
+			if (rs.next() == false)
+				return 0;
+
+			Hashtable ht = en.getRow();
+
+			for (int idx = 0; idx < attrs.size(); idx++) {
+				Attr attr = attrs.get(idx);
+
+				Object val = rs.getObject(idx + 1);
+
+				if (val == null) {
+					/*if (attr.getItIsNum() == true)
+						val = 0;
+					else*/
+						val = "";
+				}
+
+				ht.put(attr.getKey(), val);
+
+			}
+			if (Log.isLoggerDebugEnabled()) {
+				Log.DefaultLogWriteLineDebug("SQL: " + sql);
+				Log.DefaultLogWriteLineDebug("Param: " + paras.getDebugInfo() + ", Result: Rows=" + rs.getRow());
+			}
+			return 1;
+		} catch (Exception ex) {
+			String msg = "@运行查询在(RunSQLReturnTable_200705_Ora)出错。\n  @SQL: " + sql + "\n  @Param: "
+					+ paras.getDebugInfo() + "\n  @异常信息: " + StringUtils.replace(ex.getMessage(), "\n", " ");
+			Log.DefaultLogWriteLineError(msg);
+			throw new RuntimeException(msg, ex);
+		} finally {
+			try {
+				if (rs != null)
+					rs.close();
+				if (stmt != null)
+					stmt.close();
+				if (pstmt != null)
+					pstmt.close();
+				if (conn != null)
+					conn.close();
+			} catch (SQLException ex) {
+				ex.printStackTrace();
+			}
+		}
+	}
+
+	private static int RunSQLReturnTable_201902_PSQL(String sql, Paras paras, Entity en, Attrs attrs) {
+		ResultSet rs = null;
+		Connection conn = null;
+		Statement stmt = null;
+		NamedParameterStatement pstmt = null;
+		if (sql.trim().endsWith("WHERE")) {
+			sql = sql.replace("WHERE", "");
+		}
+		try {
+			conn = DBAccess.getGetAppCenterDBConn_Oracle();
+			if (null != paras && paras.size() > 0) {
+				pstmt = new NamedParameterStatement(conn, sql);
+				PrepareCommand(pstmt, paras);
+				rs = pstmt.executeQuery();
+			} else {
+				stmt = conn.createStatement(ResultSet.TYPE_SCROLL_SENSITIVE, ResultSet.CONCUR_UPDATABLE);
+				rs = stmt.executeQuery(sql);
+			}
+			if (rs.next() == false)
+				return 0;
+
+			Hashtable ht = en.getRow();
+
+			for (int idx = 0; idx < attrs.size(); idx++) {
+				Attr attr = attrs.get(idx);
+
+				Object val = rs.getObject(idx + 1);
+
+				if (val == null) {
+					/*if (attr.getItIsNum() == true)
+						val = 0;
+					else*/
+						val = "";
+				}
+
+				ht.put(attr.getKey(), val);
+
+			}
+			if (Log.isLoggerDebugEnabled()) {
+				Log.DefaultLogWriteLineDebug("SQL: " + sql);
+				Log.DefaultLogWriteLineDebug("Param: " + paras.getDebugInfo() + ", Result: Rows=" + rs.getRow());
+			}
+			return 1;
+		} catch (Exception ex) {
+			String msg = "@运行查询在(RunSQLReturnTable_200705_Ora)出错。\n  @SQL: " + sql + "\n  @Param: "
+					+ paras.getDebugInfo() + "\n  @异常信息: " + StringUtils.replace(ex.getMessage(), "\n", " ");
+			Log.DefaultLogWriteLineError(msg);
+			throw new RuntimeException(msg, ex);
+		} finally {
+			try {
+				if (rs != null)
+					rs.close();
+				if (stmt != null)
+					stmt.close();
+				if (pstmt != null)
+					pstmt.close();
+				if (conn != null)
+					conn.close();
+			} catch (SQLException ex) {
+				ex.printStackTrace();
+			}
+		}
+	}
+	private static int RunSQLReturnResultSet_201809_Ora(String sql, Paras paras, Entities ens, Attrs attrs) {
+		ResultSet rs = null;
+		Connection conn = null;
+		Statement stmt = null;
+		NamedParameterStatement pstmt = null;
+		if (sql.trim().endsWith("WHERE")) {
+			sql = sql.replace("WHERE", "");
+		}
+		try {
+			conn = DBAccess.getGetAppCenterDBConn_Oracle();
+			if (null != paras && paras.size() > 0) {
+				pstmt = new NamedParameterStatement(conn, sql);
+				PrepareCommand(pstmt, paras);
+				rs = pstmt.executeQuery();
+			} else {
+				stmt = conn.createStatement(ResultSet.TYPE_SCROLL_SENSITIVE, ResultSet.CONCUR_UPDATABLE);
+				rs = stmt.executeQuery(sql);
+			}
+			Attr attr = null;
+			Entity myen = ens.getNewEntity();
+			SQLCache sqlCache = myen.getSQLCache();
+			bp.en.Map map = myen.getEnMap();
+
+			while (rs.next()) {
+
+				Entity en = ens.getNewEntity();
+				en.setSQLCache(sqlCache);
+				en.set_enMap(map);
+
+				Hashtable ht = en.getRow();
+				for (int idx = 0; idx < attrs.size(); idx++) {
+					attr = attrs.get(idx);
+					Object val = rs.getObject(idx + 1);
+					if (val == null) {
+						/*if (attr.getItIsNum() == true)
+							val = 0;
+						else*/
+							val = "";
+					}
+					if(SystemConfig.getAppCenterDBType() == DBType.KingBaseR3)
+						ht.put(attr.getKey(), bp.sys.base.Glo.GenerRealType(attrs,attr.getKey(),val));
+					else
+						ht.put(attr.getKey(), val);
+				}
+				ens.add(en); // 加入里面去.
+			}
+
+			if (Log.isLoggerDebugEnabled()) {
+				Log.DefaultLogWriteLineDebug("SQL: " + sql);
+				Log.DefaultLogWriteLineDebug("Param: " + paras.getDebugInfo() + ", Result: Rows=" + ens.size());
+			}
+			return ens.size();
+
+		} catch (Exception ex) {
+			String msg = "@运行查询在(RunSQLReturnTable_200705_Ora)出错。\n  @SQL: " + sql + "\n  @Param: "
+					+ paras.getDebugInfo() + "\n  @异常信息: " + StringUtils.replace(ex.getMessage(), "\n", " ");
+			Log.DefaultLogWriteLineError(msg);
+			throw new RuntimeException(msg, ex);
+		} finally {
+			try {
+				if (rs != null)
+					rs.close();
+				if (stmt != null)
+					stmt.close();
+				if (pstmt != null)
+					pstmt.close();
+				if (conn != null)
+					conn.close();
+			} catch (SQLException ex) {
+				ex.printStackTrace();
+			}
+		}
+	}
+
+	private static int RunSQLReturnResultSet_201809_DM(String sql, Paras paras, Entities ens, Attrs attrs) {
+		ResultSet rs = null;
+		Connection conn = null;
+		Statement stmt = null;
+		NamedParameterStatement pstmt = null;
+		if (sql.trim().endsWith("WHERE")) {
+			sql = sql.replace("WHERE", "");
+		}
+		try {
+			conn = DBAccess.getGetAppCenterDBConn_Oracle();
+			if (null != paras && paras.size() > 0) {
+				pstmt = new NamedParameterStatement(conn, sql);
+				PrepareCommand(pstmt, paras);
+				rs = pstmt.executeQuery();
+			} else {
+				stmt = conn.createStatement(ResultSet.TYPE_SCROLL_SENSITIVE, ResultSet.CONCUR_UPDATABLE);
+				rs = stmt.executeQuery(sql);
+			}
+			Attr attr = null;
+			Entity myen = ens.getNewEntity();
+			SQLCache sqlCache = myen.getSQLCache();
+			bp.en.Map map = myen.getEnMap();
+
+			while (rs.next()) {
+
+				Entity en = ens.getNewEntity();
+				en.setSQLCache(sqlCache);
+				en.set_enMap(map);
+				// en.setRow( sqlCache.CreateNewRow() );
+
+				Hashtable ht = en.getRow();
+				for (int idx = 0; idx < attrs.size(); idx++) {
+					attr = attrs.get(idx);
+					Object val = rs.getObject(idx + 1);
+					if (val == null) {
+						/*if (attr.getItIsNum() == true)
+							val = 0;
+						else*/
+							val = "";
+					}
+					ht.put(attr.getKey(), val);
+				}
+				ens.add(en); // 加入里面去.
+			}
+
+			if (Log.isLoggerDebugEnabled()) {
+				Log.DefaultLogWriteLineDebug("SQL: " + sql);
+				Log.DefaultLogWriteLineDebug("Param: " + paras.getDebugInfo() + ", Result: Rows=" + ens.size());
+			}
+			return ens.size();
+
+		} catch (Exception ex) {
+			String msg = "@运行查询在(RunSQLReturnResultSet_201809_DM)出错。\n  @SQL: " + sql + "\n  @Param: "
+					+ paras.getDebugInfo() + "\n  @异常信息: " + StringUtils.replace(ex.getMessage(), "\n", " ");
+			Log.DefaultLogWriteLineError(msg);
+			throw new RuntimeException(msg, ex);
+		} finally {
+			try {
+				if (rs != null)
+					rs.close();
+				if (stmt != null)
+					stmt.close();
+				if (pstmt != null)
+					pstmt.close();
+				if (conn != null)
+					conn.close();
+			} catch (SQLException ex) {
+				ex.printStackTrace();
+			}
+		}
+	}
 
 	/**
 	 * RunSQLReturnTable_200705_MySQL
@@ -2261,85 +2695,26 @@ public class DBAccess {
 	 * @throws Exception
 	 */
 	private static DataTable RunSQLReturnTable_200705_DM(String sql, Paras paras) {
-		ResultSet rs = null;
-		Connection conn = null;
-		Statement stmt = null;
-		NamedParameterStatement pstmt = null;
 		if (sql.trim().endsWith("WHERE")) {
 			sql = sql.replace("WHERE", "");
 		}
 		try {
-            sql = bp.wf.Glo.DealDMSQLKey(sql);
-            sql = bp.wf.Glo.processSqlAlias(sql);
-			conn = DBAccess.getGetAppCenterDBConn_Oracle();
-
+			sql = bp.wf.Glo.DealDMSQLKey(sql);
+			sql = bp.wf.Glo.processSqlAlias(sql);
 			DataTable oratb = new DataTable("otb");
-			if (null != paras && paras.size() > 0) {
-				pstmt = new NamedParameterStatement(conn, sql);
-				PrepareCommand(pstmt, paras);
-				rs = pstmt.executeQuery();
-				ResultSetMetaData rsmd = rs.getMetaData();
-				int size = rsmd.getColumnCount();
-				for (int i = 0; i < size; i++) {
-					String s = rsmd.getColumnLabel(i + 1);
-					if ("NO".equals(s) && SystemConfig.getAppCenterDBType() == DBType.DM){
-						s="No";
-					}
-					oratb.Columns.Add(s, Para.getDAType(rsmd.getColumnType(i + 1)));
-				}
-				while (rs.next()) {
-					DataRow dr = oratb.NewRow();// 產生一列DataRow
-					for (int i = 0; i < size; i++) {
-						Object val = rs.getObject(i + 1);
-						if(dr.columns.get(i).DataType.toString().contains("String")){
-							val = rs.getString(i + 1);
-						}
-						if (dr.columns.get(i).DataType.toString().contains("BigDecimal")) {
-							if (val == null) {
-								dr.setValue(i, null);
-							} else {
-								dr.setValue(i, val);
-							}
-
-						} else {
-							dr.setValue(i, val);
+			try (Connection conn = DBAccess.getGetAppCenterDBConn_Oracle()) {
+				if (null != paras && paras.size() > 0) {
+					try (NamedParameterStatement pstmt = new NamedParameterStatement(conn, sql)) {
+						PrepareCommand(pstmt, paras);
+						try (ResultSet rs = pstmt.executeQuery()) {
+							fillDMDataTable(oratb, rs);
 						}
 					}
-					oratb.Rows.add(dr);// DataTable加入此DataRow
-				}
-			} else {
-				stmt = conn.createStatement(ResultSet.TYPE_SCROLL_SENSITIVE, ResultSet.CONCUR_UPDATABLE);
-				rs = stmt.executeQuery(sql);
-				ResultSetMetaData rsmd = rs.getMetaData();
-				int size = rsmd.getColumnCount();
-				for (int i = 0; i < size; i++) {
-					String s = rsmd.getColumnLabel(i + 1);
-					if ("NO".equals(s) && SystemConfig.getAppCenterDBType() == DBType.DM){
-						s="No";
+				} else {
+					try (Statement stmt = conn.createStatement(ResultSet.TYPE_SCROLL_SENSITIVE, ResultSet.CONCUR_UPDATABLE);
+						 ResultSet rs = stmt.executeQuery(sql)) {
+						fillDMDataTable(oratb, rs);
 					}
-					oratb.Columns.Add(s, Para.getDAType(rsmd.getColumnType(i + 1)));
-				}
-				while (rs.next()) {
-					DataRow dr = oratb.NewRow();// 產生一列DataRow
-
-					for (int i = 0; i < size; i++) {
-
-						Object val = rs.getObject(i + 1);
-						if(dr.columns.get(i).DataType.toString().contains("String")){
-							val = rs.getString(i + 1);
-						}
-						if (dr.columns.get(i).DataType.toString().contains("BigDecimal")) {
-							if (val == null) {
-								dr.setValue(i, null);
-							} else {
-								dr.setValue(i, val);
-							}
-
-						} else {
-							dr.setValue(i, val);
-						}
-					}
-					oratb.Rows.add(dr);// DataTable加入此DataRow
 				}
 			}
 			if (Log.isLoggerDebugEnabled()) {
@@ -2349,19 +2724,38 @@ public class DBAccess {
 			return oratb;
 		} catch (Exception ex) {
 			throw DealRunSQLException(ex,sql,paras,"RunSQLReturnTable_200705_DM");
-		} finally {
-			try {
-				if (rs != null)
-					rs.close();
-				if (stmt != null)
-					stmt.close();
-				if (pstmt != null)
-					pstmt.close();
-				if (conn != null)
-					conn.close();
-			} catch (SQLException ex) {
-				ex.printStackTrace();
+		}
+	}
+
+	private static void fillDMDataTable(DataTable table, ResultSet rs) throws Exception {
+		ResultSetMetaData rsmd = rs.getMetaData();
+		int size = rsmd.getColumnCount();
+		for (int i = 0; i < size; i++) {
+			String columnName = rsmd.getColumnLabel(i + 1);
+			if ("NO".equals(columnName) && SystemConfig.getAppCenterDBType() == DBType.DM){
+				columnName="No";
 			}
+			table.Columns.Add(columnName, Para.getDAType(rsmd.getColumnType(i + 1)));
+		}
+		while (rs.next()) {
+			DataRow dr = table.NewRow();
+			for (int i = 0; i < size; i++) {
+				Object val = rs.getObject(i + 1);
+				if(dr.columns.get(i).DataType.toString().contains("String")){
+					val = rs.getString(i + 1);
+				}
+				if (dr.columns.get(i).DataType.toString().contains("BigDecimal")) {
+					if (val == null) {
+						dr.setValue(i, null);
+					} else {
+						dr.setValue(i, val);
+					}
+
+				} else {
+					dr.setValue(i, val);
+				}
+			}
+			table.Rows.add(dr);
 		}
 	}
 
@@ -3966,7 +4360,10 @@ public class DBAccess {
 				return false;
 			}
 		case MSSQL:
-			sql = "select xtype from sysobjects WHERE name =" + SystemConfig.getAppCenterDBVarStr() + "v";
+			sql = new StringBuilder("select xtype from sysobjects WHERE name =")
+				.append(SystemConfig.getAppCenterDBVarStr())
+				.append("v")
+				.toString();
 			DataTable dt1 = DBAccess.RunSQLReturnTable(sql, "v", tabelOrViewName);
 			if (dt1.Rows.size() == 0) {
 				throw new RuntimeException("@表不存在[" + tabelOrViewName + "]");
@@ -4154,7 +4551,7 @@ public class DBAccess {
 			return oratb;
 		} catch (Exception ex) {
 
-			String msg = "@运行更新在(RunSQL_200705_SQL)出错。\n  @SQL: " + sql + "\n  @Param: " + paras.getDebugInfo()
+			String msg = "@运行更新在(RunProcReturnTable_SQL)出错。\n  @SQL: " + sql + "\n  @Param: " + paras.getDebugInfo()
 					+ "\n  @异常信息: " + StringUtils.replace(ex.getMessage(), "\n", " ");
 			Log.DefaultLogWriteLineError(msg);
 
@@ -4254,44 +4651,259 @@ public class DBAccess {
 			return;
 		try
 		{
-			/*不存在此列 , 就增加此列。*/
-			switch (attrMyDataType)
+			switch (SystemConfig.getAppCenterDBType())
 			{
-			case DataType.AppString:
-				DBAccess.RunSQL("ALTER TABLE " + tableName + " ADD " + columnName + " NVARCHAR(" + 300 + ") DEFAULT '" + defaultVal + "' NULL ");
-				break;
-			case DataType.AppDate:
-			case DataType.AppDateTime:
-				DBAccess.RunSQL("ALTER TABLE " + tableName + " ADD " + columnName + " NVARCHAR(20) DEFAULT '" + defaultVal + "' NULL ");
-				break;
-			case DataType.AppInt:
-			case DataType.AppBoolean:
-				if(DataType.IsNullOrEmpty(defaultVal)==true)
-					DBAccess.RunSQL("ALTER TABLE " + tableName + " ADD " + columnName + " INT DEFAULT NULL NULL ");
-				else
-					DBAccess.RunSQL("ALTER TABLE " + tableName + " ADD " + columnName + " INT DEFAULT " + Integer.parseInt(defaultVal) + " NULL ");
-				break;
-			case DataType.AppFloat:
-				if(DataType.IsNullOrEmpty(defaultVal)==true)
-					DBAccess.RunSQL("ALTER TABLE " + tableName + " ADD " + columnName + " FLOAT (11,2) DEFAULT NULL NULL ");
-				else
-					DBAccess.RunSQL("ALTER TABLE " + tableName + " ADD " + columnName + " FLOAT (11,2) DEFAULT '" + defaultVal + "' NULL ");
-				break;
-			case DataType.AppMoney:
-				if(DataType.IsNullOrEmpty(defaultVal)==true)
-					DBAccess.RunSQL("ALTER TABLE " + tableName + " ADD " + columnName + " DECIMAL (20,4) DEFAULT NULL NULL ");
-				else
-					DBAccess.RunSQL("ALTER TABLE " + tableName + " ADD " + columnName + " DECIMAL (20,4) DEFAULT '" + defaultVal + "' NULL ");
-				break;
-			case DataType.AppDouble:
-				if(DataType.IsNullOrEmpty(defaultVal)==true)
-					DBAccess.RunSQL("ALTER TABLE " + tableName + " ADD " + columnName + " DOUBLE DEFAULT NULL NULL ");
-				else
-					DBAccess.RunSQL("ALTER TABLE " + tableName + " ADD " + columnName + " DOUBLE DEFAULT '" + defaultVal + "'  NULL ");
-				break;
-			default:
-				throw new Exception("error MyFieldType= " + attrMyDataType + " key=" + columnName);
+				case MSSQL:
+					/*不存在此列 , 就增加此列。*/
+					switch (attrMyDataType)
+					{
+						case DataType.AppString:
+							DBAccess.RunSQL("ALTER TABLE " + tableName + " ADD " + columnName + " NVARCHAR(" + 300 + ") DEFAULT '" + defaultVal + "' NULL ");
+							break;
+						case DataType.AppDate:
+						case DataType.AppDateTime:
+							DBAccess.RunSQL("ALTER TABLE " + tableName + " ADD " + columnName + " NVARCHAR(20) DEFAULT '" + defaultVal + "' NULL ");
+							break;
+						case DataType.AppInt:
+						case DataType.AppBoolean:
+							if(DataType.IsNullOrEmpty(defaultVal)==true)
+								DBAccess.RunSQL("ALTER TABLE " + tableName + " ADD " + columnName + " INT DEFAULT NULL NULL ");
+							else
+								DBAccess.RunSQL("ALTER TABLE " + tableName + " ADD " + columnName + " INT DEFAULT " + Integer.parseInt(defaultVal) + " NULL ");
+							break;
+						case DataType.AppFloat:
+							if(DataType.IsNullOrEmpty(defaultVal)==true)
+								DBAccess.RunSQL("ALTER TABLE " + tableName + " ADD " + columnName + " FLOAT (11,2) DEFAULT NULL NULL ");
+							else
+								DBAccess.RunSQL("ALTER TABLE " + tableName + " ADD " + columnName + " FLOAT (11,2) DEFAULT '" + defaultVal + "' NULL ");
+							break;
+						case DataType.AppMoney:
+							if(DataType.IsNullOrEmpty(defaultVal)==true)
+								DBAccess.RunSQL("ALTER TABLE " + tableName + " ADD " + columnName + " DECIMAL (20,4) DEFAULT NULL NULL ");
+							else
+								DBAccess.RunSQL("ALTER TABLE " + tableName + " ADD " + columnName + " DECIMAL (20,4) DEFAULT '" + defaultVal + "' NULL ");
+							break;
+						case DataType.AppDouble:
+							if(DataType.IsNullOrEmpty(defaultVal)==true)
+								DBAccess.RunSQL("ALTER TABLE " + tableName + " ADD " + columnName + " DOUBLE DEFAULT NULL NULL ");
+							else
+								DBAccess.RunSQL("ALTER TABLE " + tableName + " ADD " + columnName + " DOUBLE DEFAULT '" + defaultVal + "'  NULL ");
+							break;
+						default:
+							throw new Exception("error MyFieldType= " + attrMyDataType + " key=" + columnName);
+					}
+					break;
+				case Oracle:
+				case DM:
+					/*不存在此列 , 就增加此列。*/
+					switch (attrMyDataType)
+					{
+						case DataType.AppString:
+							DBAccess.RunSQL("ALTER TABLE " + tableName + " ADD " + columnName + " VARCHAR(" + 300 + ") DEFAULT '" + defaultVal + "' NULL ");
+							break;
+						case DataType.AppDate:
+						case DataType.AppDateTime:
+							DBAccess.RunSQL("ALTER TABLE " + tableName + " ADD " + columnName + " VARCHAR(20) DEFAULT '" + defaultVal + "' NULL ");
+							break;
+						case DataType.AppInt:
+						case DataType.AppBoolean:
+							if(DataType.IsNullOrEmpty(defaultVal)==true)
+								DBAccess.RunSQL("ALTER TABLE " + tableName + " ADD " + columnName + " INT DEFAULT NULL NULL ");
+							else
+								DBAccess.RunSQL("ALTER TABLE " + tableName + " ADD " + columnName + " INT DEFAULT " + Integer.parseInt(defaultVal) + " NULL ");
+							break;
+						case DataType.AppFloat:
+							if(DataType.IsNullOrEmpty(defaultVal)==true)
+								DBAccess.RunSQL("ALTER TABLE " + tableName + " ADD " + columnName + " FLOAT (11,2) DEFAULT NULL NULL ");
+							else
+								DBAccess.RunSQL("ALTER TABLE " + tableName + " ADD " + columnName + " FLOAT (11,2) DEFAULT '" + defaultVal + "' NULL ");
+							break;
+						case DataType.AppMoney:
+							if(DataType.IsNullOrEmpty(defaultVal)==true)
+								DBAccess.RunSQL("ALTER TABLE " + tableName + " ADD " + columnName + " DECIMAL (20,4) DEFAULT NULL NULL ");
+							else
+								DBAccess.RunSQL("ALTER TABLE " + tableName + " ADD " + columnName + " DECIMAL (20,4) DEFAULT '" + defaultVal + "' NULL ");
+							break;
+						case DataType.AppDouble:
+							if(DataType.IsNullOrEmpty(defaultVal)==true)
+								DBAccess.RunSQL("ALTER TABLE " + tableName + " ADD " + columnName + " DOUBLE DEFAULT NULL NULL ");
+							else
+								DBAccess.RunSQL("ALTER TABLE " + tableName + " ADD " + columnName + " DOUBLE DEFAULT '" + defaultVal + "'  NULL ");
+							break;
+						default:
+							throw new Exception("error MyFieldType= " + attrMyDataType + " key=" + columnName);
+					}
+					break;
+				case MySQL:
+				case GBASE8CByMySQL:
+				case GBASE8A:
+					/*不存在此列 , 就增加此列。*/
+					switch (attrMyDataType)
+					{
+						case DataType.AppString:
+							DBAccess.RunSQL("ALTER TABLE " + tableName + " ADD " + columnName + " NVARCHAR(" + 300 + ") DEFAULT '" + defaultVal + "' NULL ");
+							break;
+						case DataType.AppDate:
+						case DataType.AppDateTime:
+							DBAccess.RunSQL("ALTER TABLE " + tableName + " ADD " + columnName + " NVARCHAR(20) DEFAULT '" + defaultVal + "' NULL ");
+							break;
+						case DataType.AppInt:
+						case DataType.AppBoolean:
+							if(DataType.IsNullOrEmpty(defaultVal)==true)
+								DBAccess.RunSQL("ALTER TABLE " + tableName + " ADD " + columnName + " INT DEFAULT NULL NULL ");
+							else
+								DBAccess.RunSQL("ALTER TABLE " + tableName + " ADD " + columnName + " INT DEFAULT " + Integer.parseInt(defaultVal) + " NULL ");
+							break;
+						case DataType.AppFloat:
+							if(DataType.IsNullOrEmpty(defaultVal)==true)
+								DBAccess.RunSQL("ALTER TABLE " + tableName + " ADD " + columnName + " FLOAT (11,2) DEFAULT NULL NULL ");
+							else
+								DBAccess.RunSQL("ALTER TABLE " + tableName + " ADD " + columnName + " FLOAT (11,2) DEFAULT '" + defaultVal + "' NULL ");
+							break;
+						case DataType.AppMoney:
+							if(DataType.IsNullOrEmpty(defaultVal)==true)
+								DBAccess.RunSQL("ALTER TABLE " + tableName + " ADD " + columnName + " DECIMAL (20,4) DEFAULT NULL NULL ");
+							else
+								DBAccess.RunSQL("ALTER TABLE " + tableName + " ADD " + columnName + " DECIMAL (20,4) DEFAULT '" + defaultVal + "' NULL ");
+							break;
+						case DataType.AppDouble:
+							if(DataType.IsNullOrEmpty(defaultVal)==true)
+								DBAccess.RunSQL("ALTER TABLE " + tableName + " ADD " + columnName + " DOUBLE DEFAULT NULL NULL ");
+							else
+								DBAccess.RunSQL("ALTER TABLE " + tableName + " ADD " + columnName + " DOUBLE DEFAULT '" + defaultVal + "'  NULL ");
+							break;
+						default:
+							throw new Exception("error MyFieldType= " + attrMyDataType + " key=" + columnName);
+					}
+					break;
+				case Informix:
+					/*不存在此列 , 就增加此列。*/
+					switch (attrMyDataType)
+					{
+						case DataType.AppString:
+							DBAccess.RunSQL("ALTER TABLE " + tableName + " ADD " + columnName + " varchar(" + 300 + ") DEFAULT '" + defaultVal + "' NULL ");
+							break;
+						case DataType.AppDate:
+						case DataType.AppDateTime:
+							DBAccess.RunSQL("ALTER TABLE " + tableName + " ADD " + columnName + " varchar(20) DEFAULT '" + defaultVal + "' NULL ");
+							break;
+						case DataType.AppInt:
+						case DataType.AppBoolean:
+							if(DataType.IsNullOrEmpty(defaultVal)==true)
+								DBAccess.RunSQL("ALTER TABLE " + tableName + " ADD " + columnName + " INT8 DEFAULT NULL NULL ");
+							else
+								DBAccess.RunSQL("ALTER TABLE " + tableName + " ADD " + columnName + " INT8 DEFAULT " + Integer.parseInt(defaultVal) + " NULL ");
+							break;
+						case DataType.AppFloat:
+							if(DataType.IsNullOrEmpty(defaultVal)==true)
+								DBAccess.RunSQL("ALTER TABLE " + tableName + " ADD " + columnName + " FLOAT (11,2) DEFAULT NULL NULL ");
+							else
+								DBAccess.RunSQL("ALTER TABLE " + tableName + " ADD " + columnName + " FLOAT (11,2) DEFAULT '" + defaultVal + "' NULL ");
+							break;
+						case DataType.AppMoney:
+							if(DataType.IsNullOrEmpty(defaultVal)==true)
+								DBAccess.RunSQL("ALTER TABLE " + tableName + " ADD " + columnName + " DECIMAL (20,4) DEFAULT NULL NULL ");
+							else
+								DBAccess.RunSQL("ALTER TABLE " + tableName + " ADD " + columnName + " DECIMAL (20,4) DEFAULT '" + defaultVal + "' NULL ");
+							break;
+						case DataType.AppDouble:
+							if(DataType.IsNullOrEmpty(defaultVal)==true)
+								DBAccess.RunSQL("ALTER TABLE " + tableName + " ADD " + columnName + " DOUBLE DEFAULT NULL NULL ");
+							else
+								DBAccess.RunSQL("ALTER TABLE " + tableName + " ADD " + columnName + " DOUBLE DEFAULT '" + defaultVal + "'  NULL ");
+							break;
+						default:
+							throw new Exception("error MyFieldType= " + attrMyDataType + " key=" + columnName);
+					}
+					break;
+				case PostgreSQL:
+				case HGDB:
+				case GBASE8CByOracle:
+					/*不存在此列 , 就增加此列。*/
+					switch (attrMyDataType)
+					{
+						case DataType.AppString:
+							DBAccess.RunSQL("ALTER TABLE " + tableName + " ADD " + columnName + " VARCHAR(" + 300 + ") DEFAULT '" + defaultVal + "' NULL ");
+							break;
+						case DataType.AppDate:
+						case DataType.AppDateTime:
+							DBAccess.RunSQL("ALTER TABLE " + tableName + " ADD " + columnName + " VARCHAR(20) DEFAULT '" + defaultVal + "' NULL ");
+							break;
+						case DataType.AppInt:
+						case DataType.AppBoolean:
+							if(DataType.IsNullOrEmpty(defaultVal)==true)
+								DBAccess.RunSQL("ALTER TABLE " + tableName + " ADD " + columnName + " INT DEFAULT NULL NULL ");
+							else
+								DBAccess.RunSQL("ALTER TABLE " + tableName + " ADD " + columnName + " INT DEFAULT " + Integer.parseInt(defaultVal) + " NULL ");
+							break;
+						case DataType.AppFloat:
+							if(DataType.IsNullOrEmpty(defaultVal)==true)
+								DBAccess.RunSQL("ALTER TABLE " + tableName + " ADD " + columnName + " FLOAT (11,2) DEFAULT NULL NULL ");
+							else
+								DBAccess.RunSQL("ALTER TABLE " + tableName + " ADD " + columnName + " FLOAT (11,2) DEFAULT '" + defaultVal + "' NULL ");
+							break;
+						case DataType.AppMoney:
+							if(DataType.IsNullOrEmpty(defaultVal)==true)
+								DBAccess.RunSQL("ALTER TABLE " + tableName + " ADD " + columnName + " DECIMAL (20,4) DEFAULT NULL NULL ");
+							else
+								DBAccess.RunSQL("ALTER TABLE " + tableName + " ADD " + columnName + " DECIMAL (20,4) DEFAULT '" + defaultVal + "' NULL ");
+							break;
+						case DataType.AppDouble:
+							if(DataType.IsNullOrEmpty(defaultVal)==true)
+								DBAccess.RunSQL("ALTER TABLE " + tableName + " ADD " + columnName + " DOUBLE DEFAULT NULL NULL ");
+							else
+								DBAccess.RunSQL("ALTER TABLE " + tableName + " ADD " + columnName + " DOUBLE DEFAULT '" + defaultVal + "'  NULL ");
+							break;
+						default:
+							throw new Exception("error MyFieldType= " + attrMyDataType + " key=" + columnName);
+					}
+					break;
+				case KingBaseR3:
+				case KingBaseR6:
+					/*不存在此列 , 就增加此列。*/
+					switch (attrMyDataType)
+					{
+						case DataType.AppString:
+							DBAccess.RunSQL("ALTER TABLE " + tableName + " ADD " + columnName + " VARCHAR(" + 300 + ") DEFAULT '" + defaultVal + "' NULL ");
+							break;
+						case DataType.AppDate:
+						case DataType.AppDateTime:
+							DBAccess.RunSQL("ALTER TABLE " + tableName + " ADD " + columnName + " VARCHAR(20) DEFAULT '" + defaultVal + "' NULL ");
+							break;
+						case DataType.AppInt:
+						case DataType.AppBoolean:
+							if(DataType.IsNullOrEmpty(defaultVal)==true)
+								DBAccess.RunSQL("ALTER TABLE " + tableName + " ADD " + columnName + " INT DEFAULT NULL NULL ");
+							else
+								DBAccess.RunSQL("ALTER TABLE " + tableName + " ADD " + columnName + " INT DEFAULT " + Integer.parseInt(defaultVal) + " NULL ");
+							break;
+						case DataType.AppFloat:
+							if(DataType.IsNullOrEmpty(defaultVal)==true)
+								DBAccess.RunSQL("ALTER TABLE " + tableName + " ADD " + columnName + " FLOAT (11,2) DEFAULT NULL NULL ");
+							else
+								DBAccess.RunSQL("ALTER TABLE " + tableName + " ADD " + columnName + " FLOAT (11,2) DEFAULT '" + defaultVal + "' NULL ");
+							break;
+						case DataType.AppMoney:
+							if(DataType.IsNullOrEmpty(defaultVal)==true)
+								DBAccess.RunSQL("ALTER TABLE " + tableName + " ADD " + columnName + " DECIMAL (20,4) DEFAULT NULL NULL ");
+							else
+								DBAccess.RunSQL("ALTER TABLE " + tableName + " ADD " + columnName + " DECIMAL (20,4) DEFAULT '" + defaultVal + "' NULL ");
+							break;
+						case DataType.AppDouble:
+							if(DataType.IsNullOrEmpty(defaultVal)==true)
+								DBAccess.RunSQL("ALTER TABLE " + tableName + " ADD " + columnName + " DOUBLE DEFAULT NULL NULL ");
+							else
+								DBAccess.RunSQL("ALTER TABLE " + tableName + " ADD " + columnName + " DOUBLE DEFAULT '" + defaultVal + "'  NULL ");
+							break;
+						default:
+							throw new Exception("error MyFieldType= " + attrMyDataType + " key=" + columnName);
+					}
+					break;
+				default:
+					throw new RuntimeException("@没有涉及到的数据库类型");
 			}
+
+
 		}
 		catch (Exception ex)
 		{
@@ -4489,5 +5101,133 @@ public class DBAccess {
 		private ColumnTypeInfo(int jdbcType) {
 			this.jdbcType = jdbcType;
 		}
+	}
+
+
+
+
+	/**
+	 * 通用SQL查询分页返回DataTable
+	 * pageSize(每页记录数量)  pageIdx(请求页码  从1开始)  放到request中
+	 *  1.request中检测到有这2个值 用分页，如果没有这2个值 不用分页，自动判断
+	 * @return
+	 *   DataTable 中增加存储分页相关数据
+	 */
+	public static DataTable RunSQLReturnTableByPageOwn(Paras paras) {
+		return RunSQLReturnTableByPageOwn(paras.SQL, paras);
+	}
+	/**
+	 * 通用SQL查询分页返回DataTable
+	 * pageSize(每页记录数量)  pageIdx(请求页码  从1开始)  放到request中
+	 *  1.request中检测到有这2个值 用分页，如果没有这2个值 不用分页，自动判断
+	 * @return
+	 *   DataTable 中增加存储分页相关数据
+	 */
+	public static DataTable RunSQLReturnTableByPageOwn(String  sql) {
+		return RunSQLReturnTableByPageOwn(sql, null);
+	}
+	/**
+	 * 通用SQL查询分页返回DataTable
+	 *  pageSize(每页记录数量)  pageIdx(请求页码 从1开始)  放到request中
+	 *  1.request中检测到有这2个值 用分页，如果没有这2个值 不用分页，自动判断
+	 * @return
+	 *   DataTable 中增加存储分页相关数据
+	 */
+	public static DataTable RunSQLReturnTableByPageOwn(String sql, Paras paras) {
+		DataTable oratb = new DataTable("otb");
+		//第几页
+		String pageIndexStr = ContextHolderUtils.getRequest().getParameter("pageIndex") == null ? "" : ContextHolderUtils.getRequest().getParameter("pageIndex").toString();
+		//每页显示的记录数
+		String pageSizeStr = ContextHolderUtils.getRequest().getParameter("pageSize") == null ? "" : ContextHolderUtils.getRequest().getParameter("pageSize").toString();
+		try {
+			if (DataType.IsNullOrEmpty(pageIndexStr) || DataType.IsNullOrEmpty(pageSizeStr)) {
+				return DBAccess.RunSQLReturnTable(sql, paras);
+			}
+			int pageIndex = Integer.parseInt(pageIndexStr);
+			int pageSize = Integer.parseInt(pageSizeStr);
+			if (pageIndex==0 || pageSize==0) {
+				return DBAccess.RunSQLReturnTable(sql, paras);
+			}
+			if (pageIndex < 1) pageIndex = 1;
+			if (pageSize < 1) pageSize = 10; // 默认每页10条
+			String countSql = "SELECT COUNT(*) FROM (" + sql + ") as total_count";
+			String updateSql = sql;
+			switch (DBAccess.getAppCenterDBType()) {
+				case MSSQL:
+					// MSSQL分页（兼容旧版本）
+					if (pageSize > 0) {
+						int offset = (pageIndex - 1) * pageSize;
+						int endRow = pageIndex * pageSize;
+
+						// 使用ROW_NUMBER()方法
+						updateSql = "SELECT * FROM (" +
+								"    SELECT *, ROW_NUMBER() OVER (ORDER BY (SELECT 1)) as RowNum " +
+								"    FROM (" + updateSql + ") as InnerQuery" +
+								") as PagedQuery " +
+								"WHERE RowNum > " + offset + " AND RowNum <= " + endRow;
+					}
+					break;
+				case Oracle:
+				case DM:   //达梦兼容 oracel的情况，如果兼容mysql的话，放到case mysql那里
+				case KingBaseR3:
+				case KingBaseR6:
+				case GBASE8CByOracle:
+					// Oracle分页 - 使用ROW_NUMBER()
+					if (pageSize > 0) {
+						int startRow = (pageIndex - 1) * pageSize + 1;
+						int endRow = pageIndex * pageSize;
+
+						// 提取ORDER BY子句（如果有）
+						String orderByClause = "";
+						String upperSql = updateSql.toUpperCase();
+						int orderByIndex = upperSql.lastIndexOf("ORDER BY");
+
+						if (orderByIndex > 0) {
+							orderByClause = updateSql.substring(orderByIndex);
+							updateSql = updateSql.substring(0, orderByIndex);
+						} else {
+							// 如果没有ORDER BY，可以按ROWNUM排序或添加默认排序
+							orderByClause = "ORDER BY ROWNUM";
+						}
+
+						updateSql = "SELECT * FROM (" +
+								"    SELECT t.*, ROW_NUMBER() OVER (" + orderByClause + ") as rn" +
+								"    FROM (" + updateSql + ") t" +
+								") WHERE rn BETWEEN " + startRow + " AND " + endRow;
+					}
+					break;
+				case MySQL:
+				case GBASE8CByMySQL:
+				case GBASE8A:
+					// 添加LIMIT分页
+					if (pageSize > 0) {
+						int offset = (pageIndex - 1) * pageSize;
+						updateSql += " LIMIT " + offset + ", " + pageSize;
+					}
+					break;
+				case PostgreSQL:
+				case HGDB:
+					if (pageSize > 0) {
+						int offset = (pageIndex - 1) * pageSize;
+						// 瀚高/PostgreSQL: LIMIT pageSize OFFSET offset
+						updateSql += " LIMIT " + pageSize + " OFFSET " + offset;
+					}
+					break;
+				default:
+					throw new RuntimeException("@未涉及的数据库类型！");
+			}
+			oratb=DBAccess.RunSQLReturnTable(updateSql, paras);
+			int totalCount = DBAccess.RunSQLReturnValInt(countSql, paras);
+			oratb.setTotalCount(totalCount);
+			oratb.setPageIndex(pageIndex);
+			oratb.setPageSize(pageSize);
+			oratb.setTotalPages(totalCount % pageSize == 0 ? totalCount / pageSize : totalCount / pageSize + 1);
+		} catch (Exception e) {
+			Log.DebugWriteError("RunSQLReturnTableByPage Err:" + e.getMessage());
+			Log.DebugWriteError("pageIndex:" + pageIndexStr);
+			Log.DebugWriteError("pageSize:" + pageSizeStr);
+			return DBAccess.RunSQLReturnTable(sql, paras);
+		}
+		return oratb;
 	}
 }

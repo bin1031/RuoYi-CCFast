@@ -101,7 +101,7 @@ public class FrmEntityNoName extends EntityNoName
 		String str = this.GetValStrByKey(FrmBillAttr.TitleRole);
 		if (DataType.IsNullOrEmpty(str) == true)
 		{
-			str = "@WebUser.FK_DeptName @WebUser.Name @RDT";
+			str = "@WebUser.DeptName @WebUser.Name @RDT";
 		}
 		return str;
 	}
@@ -272,83 +272,6 @@ public class FrmEntityNoName extends EntityNoName
 	public final void InsertToolbarBtns() throws Exception {
 		//删除已经存在的.
 		DBAccess.RunSQL("DELETE FROM Frm_Collection WHERE FrmID='" + this.getNo() + "'");
-		DBAccess.RunSQL("DELETE FROM Frm_ToolbarBtn WHERE FrmID='" + this.getNo() + "'");
-		//表单的工具栏权限
-		ToolbarBtn btn = new ToolbarBtn();
-		if (this.getEntityType() == EntityType.FrmDict || this.getEntityType() == EntityType.FrmEntityNoName)
-		{
-			btn.setFrmID(this.getNo());
-			btn.setBtnID("New");
-			btn.setBtnLab("新建");
-			btn.setMyPK(btn.getFrmID() + "_" + btn.getBtnID());
-			btn.SetValByKey("Idx", 0);
-			btn.Insert();
-
-
-			btn = new ToolbarBtn();
-			btn.setFrmID(this.getNo());
-			btn.setBtnID("Save");
-			btn.setBtnLab("保存");
-			btn.setMyPK(btn.getFrmID() + "_" + btn.getBtnID());
-			btn.SetValByKey("Idx", 1);
-			btn.Insert();
-
-
-			btn = new ToolbarBtn();
-			btn.setFrmID(this.getNo());
-			btn.setBtnID("Delete");
-			btn.setBtnLab("删除");
-			btn.setMyPK(btn.getFrmID() + "_" + btn.getBtnID());
-			btn.SetValByKey("Idx", 2);
-			btn.Insert();
-		}
-
-
-		btn = new ToolbarBtn();
-		btn.setFrmID(this.getNo());
-		btn.setBtnID("PrintHtml");
-		btn.setBtnLab("打印Html");
-		btn.setMyPK(btn.getFrmID() + "_" + btn.getBtnID());
-		btn.setItIsEnable(false);
-		btn.SetValByKey("Idx", 3);
-		btn.Insert();
-
-		btn = new ToolbarBtn();
-		btn.setFrmID(this.getNo());
-		btn.setBtnID("PrintPDF");
-		btn.setBtnLab("打印PDF");
-		btn.setMyPK(btn.getFrmID() + "_" + btn.getBtnID());
-		btn.setItIsEnable(false);
-		btn.SetValByKey("Idx", 4);
-		btn.Insert();
-
-		btn = new ToolbarBtn();
-		btn.setFrmID(this.getNo());
-		btn.setBtnID("PrintRTF");
-		btn.setBtnLab("打印RTF");
-		btn.setMyPK(btn.getFrmID() + "_" + btn.getBtnID());
-		btn.setItIsEnable(false);
-		btn.SetValByKey("Idx", 5);
-		btn.Insert();
-
-		btn = new ToolbarBtn();
-		btn.setFrmID(this.getNo());
-		btn.setBtnID("PrintCCWord");
-		btn.setBtnLab("打印CCWord");
-		btn.setMyPK(btn.getFrmID() + "_" + btn.getBtnID());
-		btn.setItIsEnable(false);
-		btn.SetValByKey("Idx", 6);
-		btn.Insert();
-
-		btn = new ToolbarBtn();
-		btn.setFrmID(this.getNo());
-		btn.setBtnID("ExpZip");
-		btn.setBtnLab("导出Zip包");
-		btn.setMyPK(btn.getFrmID() + "_" + btn.getBtnID());
-		btn.setItIsEnable(false);
-		btn.SetValByKey("Idx", 7);
-		btn.Insert();
-
 		//列表权限
 		//查询
 		Collection collection = new Collection();
@@ -359,6 +282,7 @@ public class FrmEntityNoName extends EntityNoName
 		collection.setMark("Search");
 		collection.setNo(collection.getFrmID() + "_" + collection.getMethodID());
 		collection.SetValByKey("Idx", 0);
+		collection.SetPara("IsDel",0);
 		collection.Insert();
 
 		if (this.getEntityType() == EntityType.FrmDict || this.getEntityType() == EntityType.FrmEntityNoName)
@@ -372,6 +296,7 @@ public class FrmEntityNoName extends EntityNoName
 			collection.setMark("New");
 			collection.setNo(collection.getFrmID() + "_" + collection.getMethodID());
 			collection.SetValByKey("Idx", 1);
+			collection.SetPara("IsDel",0);
 			collection.Insert();
 
 			//删除
@@ -384,6 +309,7 @@ public class FrmEntityNoName extends EntityNoName
 			collection.setNo(collection.getFrmID() + "_" + collection.getMethodID());
 			collection.SetValByKey("Idx", 2);
 			collection.SetPara("EnName","TS.CCBill.CollectionDelete");
+			collection.SetPara("IsDel",0);
 			collection.Insert();
 
 			//导入
@@ -395,6 +321,7 @@ public class FrmEntityNoName extends EntityNoName
 			collection.setMark("ImpExcel");
 			collection.setNo(collection.getFrmID() + "_" + collection.getMethodID());
 			collection.SetValByKey("Idx", 5);
+			collection.SetPara("IsDel",0);
 			collection.Insert();
 		}
 
@@ -408,6 +335,7 @@ public class FrmEntityNoName extends EntityNoName
 		collection.setNo(collection.getFrmID() + "_" + collection.getMethodID());
 		collection.SetValByKey("Idx", 3);
 		collection.SetValByKey("IsEnable", false);
+		collection.SetPara("IsDel",0);
 		collection.Insert();
 
 		//导出
@@ -419,6 +347,7 @@ public class FrmEntityNoName extends EntityNoName
 		collection.setMark("ExpExcel");
 		collection.setNo(collection.getFrmID() + "_" + collection.getMethodID());
 		collection.SetValByKey("Idx", 4);
+		collection.SetPara("IsDel",0);
 		collection.Insert();
 
 
@@ -656,5 +585,147 @@ public class FrmEntityNoName extends EntityNoName
 			attr.Insert();
 		}
 
+	}
+
+	public void CheckEnityTypeAttrsFor_AskFrm() throws Exception {
+
+		MapAttrs attrs = new MapAttrs(this.getNo());
+
+    	//#region 公共字段.
+		//创建表单ID。
+		int groupID = DBAccess.RunSQLReturnValInt("SELECT MAX(GroupID) FROM Sys_MapAttr WHERE FK_MapData='" + this.getNo() + "'", 0);
+		int idx = 100;
+		//关联的标题.
+		if (attrs.contains(this.getNo() + "_RefMyPK") == false)
+		{
+			/* 总分 */
+			MapAttr attr = new MapAttr();
+			attr.setFrmID(this.getNo());
+			attr.setKeyOfEn("RefMyPK");
+			attr.setName("关联的任务ID"); //  单据编号
+			attr.setMyDataType(DataType.AppString);
+			attr.setUIContralType(UIContralType.TB);
+			attr.setLGType(FieldTypeS.Normal);
+			attr.setUIVisible(false);
+			attr.setUIIsEnable(false);
+			attr.setUIIsLine(false);
+			attr.setMinLen(0);
+			attr.setMaxLen(100);
+			attr.setUIWidth(60);
+			attr.setIdx(idx++);
+			attr.setGroupID(groupID);
+			attr.setDefVal("0");
+			attr.setEditType(EditType.UnDel);//@hongyan.
+			attr.Insert();
+		}
+		if (attrs.contains(this.getNo() + "_RefTitile") == false)
+		{
+			/* 标题 */
+			MapAttr attr = new MapAttr();
+			attr.setFrmID(this.getNo());
+			attr.setKeyOfEn("RefTitile");
+			attr.setName("关联的任务标题"); //  单据编号
+			attr.setMyDataType(DataType.AppString);
+			attr.setUIContralType(UIContralType.TB);
+			attr.setLGType(FieldTypeS.Normal);
+			attr.setUIVisible(false);
+			attr.setUIIsEnable(false);
+			attr.setUIIsLine(false);
+			attr.setMinLen(0);
+			attr.setMaxLen(100);
+			attr.setUIWidth(60);
+			attr.setIdx(idx++);
+			attr.setGroupID(groupID);
+			attr.setDefVal("0");
+			attr.setEditType(EditType.UnDel);//@hongyan.
+			attr.Insert();
+		}
+		//状态.
+		if (attrs.contains(this.getNo() + "_AskFrmStateDtl") == false)
+		{
+			/* 标题 */
+			MapAttr attr = new MapAttr();
+			attr.setFrmID(this.getNo());
+			attr.setKeyOfEn("AskFrmStateDtl");
+			attr.setName("状态"); //  根据应用类型不同，有不同的状态。
+			attr.setMyDataType(DataType.AppInt);
+			attr.setUIContralType(UIContralType.TB);
+			attr.setLGType(FieldTypeS.Normal);
+			attr.setUIVisible(false);
+			attr.setUIIsEnable(false);
+			attr.setUIIsLine(false);
+			attr.setMinLen(0);
+			attr.setMaxLen(100);
+			attr.setUIWidth(60);
+			attr.setIdx(idx++);
+			attr.setGroupID(groupID);
+			attr.setDefVal("0");
+			attr.setEditType(EditType.UnDel);//@hongyan.
+			attr.Insert();
+		}
+		if (attrs.contains(this.getNo() + "_SubmitDT") == false)
+		{
+			MapAttr attr = new MapAttr();
+			attr.setFrmID(this.getNo());
+			attr.setEditType(EditType.UnDel);
+			attr.setKeyOfEn("SubmitDT");
+			attr.setName("提交时间");
+			attr.setMyDataType(DataType.AppDateTime);
+			attr.setUIContralType(UIContralType.TB);
+			attr.setLGType(FieldTypeS.Normal);
+			// attr.setDefVal("@RDT");
+			attr.setUIVisible(false);
+			attr.setUIIsEnable(false);
+			attr.setUIIsLine(false);
+			attr.setIdx(idx++);
+			attr.setGroupID(groupID);
+			attr.setEditType(EditType.UnDel);//@hongyan.
+			attr.SetValByKey("IsSupperText", 2); //设置日期格式.
+			attr.Insert();
+		}
+
+		if (attrs.contains(this.getNo() + "_AskExamResult") == false)
+		{
+			/* 标题 */
+			MapAttr attr = new MapAttr();
+			attr.setFrmID(this.getNo());
+			attr.setKeyOfEn("AskExamResult");
+			attr.setName("结果"); //试卷结果
+			attr.setMyDataType(DataType.AppString);
+			attr.setUIContralType(UIContralType.TB);
+			attr.setLGType(FieldTypeS.Normal);
+			attr.setUIVisible(false);
+			attr.setUIIsEnable(false);
+			attr.setUIIsLine(false);
+			attr.setMinLen(0);
+			attr.setMaxLen(100);
+			attr.setUIWidth(60);
+			attr.setIdx(idx++);
+			attr.setGroupID(groupID);
+			attr.setDefVal("0");
+			attr.setEditType(EditType.UnDel);//@hongyan.
+			attr.Insert();
+		}
+    	//#endregion 公共字段.
+
+		//隐藏如下字段.
+		DBAccess.RunSQL("UPDATE Sys_MapAttr SET UIVisible=0 WHERE MyPK='" + this.getNo() + "_No" + "'");
+		DBAccess.RunSQL("UPDATE Sys_MapAttr SET UIVisible=0 WHERE MyPK='" + this.getNo() + "_Name" + "'");
+		DBAccess.RunSQL("UPDATE Sys_MapAttr SET UIVisible=0 WHERE MyPK='" + this.getNo() + "_DeptName" + "'");
+
+		//设置名称.
+		DBAccess.RunSQL("UPDATE Sys_MapAttr SET Name='填报人编号' WHERE MyPK='" + this.getNo() + "_RecNo" + "'");
+		DBAccess.RunSQL("UPDATE Sys_MapAttr SET Name='填报人名称' WHERE MyPK='" + this.getNo() + "_RecName" + "'");
+
+		//调查问卷类型： 
+		String askFrmType = this.GetParaString("AskFrmType", "AskBillInside");
+
+    	//#region 单据
+
+    	//#endregion 信息采集.
+
+    	//#region 试卷-内部
+
+    	//#endregion 试卷.
 	}
 }

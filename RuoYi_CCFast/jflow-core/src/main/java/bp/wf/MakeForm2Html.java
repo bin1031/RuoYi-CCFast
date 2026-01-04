@@ -564,6 +564,13 @@ public class MakeForm2Html
 					}
 					columNum++;
 				}
+				if(columNum == 0)
+				{
+					sb.append("<tr><td valign=top colspan=24 >");
+					sb.append("不存在可以显示的列");
+					sb.append("</td></tr>");
+					continue;
+				}
 				int columWidth = (int)100 / columNum;
 				///#region 输出标题.
 				// 判断是否存在二级表头，三级表头
@@ -676,6 +683,19 @@ public class MakeForm2Html
 				///#region 输出数据.
 				GEDtls dtls = new GEDtls(gf.getCtrlID());
 				dtls.Retrieve(GEDtlAttr.RefPK, workid, "OID");
+				if(dtls.size()==0){
+					GEDtl dtlBlank = new GEDtl(mapdtl.getNo());
+					dtlBlank.ResetDefaultVal();
+					if ( mapdtl.getRowsOfList() != 0 && mapdtl.getItIsInsert() == true)
+					{
+						for (int i = 0; i < mapdtl.getRowsOfList(); i++)
+						{
+							GEDtl geDtl = new GEDtl(mapdtl.getNo());
+							geDtl.Copy(dtlBlank);
+							dtls.AddEntity(geDtl);
+						}
+					}
+				}
 				ds.Tables.add(dtls.ToDataTableField(mapdtl.getNo()));
 				for (GEDtl dtl : dtls.ToJavaList())
 				{
@@ -905,6 +925,7 @@ public class MakeForm2Html
 				url = url.replace("@WebUser.No", WebUser.getNo());
 				url = url.replace("@WebUser.Name;", WebUser.getName());
 				url = url.replace("@WebUser.FK_DeptName;", WebUser.getDeptName());
+				url = url.replace("@WebUser.DeptName;", WebUser.getDeptName());
 				url = url.replace("@WebUser.FK_Dept;", WebUser.getDeptNo());
 				url = url.replace("@WebUser.DeptNo;", WebUser.getDeptNo());
 				//替换参数
@@ -2742,6 +2763,7 @@ public class MakeForm2Html
 				url = url.replace("@WebUser.No", WebUser.getNo());
 				url = url.replace("@WebUser.Name;", WebUser.getName());
 				url = url.replace("@WebUser.FK_DeptName;", WebUser.getDeptName());
+				url = url.replace("@WebUser.DeptName;", WebUser.getDeptName());
 				url = url.replace("@WebUser.FK_Dept;", WebUser.getDeptNo());
 				url = url.replace("@WebUser.DeptNo;", WebUser.getDeptNo());
 				//替换参数

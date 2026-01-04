@@ -506,22 +506,21 @@ public class RTFEngine
 	 @param key
 	 @return
 	*/
-	public final String GetValueBPPaintStrs(String key) {
+	public final String GetValueBPPaintStrs(String key){
 		key = key.replace(" ", "");
 		key = key.replace("\r\n", "");
 
 		String[] strs = key.split("[.]", -1);
+
+		//获取KeyOfEn
+		String keyOfEn = strs[2].trim();
 		String filePath = "";
 		try {
-			filePath = DBAccess.RunSQLReturnString("SELECT Tag2 From Sys_FrmEleDB WHERE RefPKVal="
-					+ this.HisGEEntity.getPKVal() + " AND EleID='" + strs[2].trim() + "'");
-			if (filePath == null) {
-				return "";
-			}
+			String val = this.GetValueByKey(keyOfEn);
+			filePath = SystemConfig.getPathOfDataUser()+val.substring(val.indexOf("/DataUser")+9);
 		} catch (java.lang.Exception e) {
-			return "";
+			return e.getMessage();
 		}
-
 		// 定义rtf中图片字符串
 		StringBuilder pict = new StringBuilder();
 		// 获取要插入的图片
@@ -986,16 +985,11 @@ public class RTFEngine
                     return mypict.toString();
                 }
                 case "BPPaint": {
-                    String path1 = DBAccess.RunSQLReturnString("SELECT  Tag2 FROM Sys_FrmEleDB WHERE REFPKVAL="
-                            + this.HisGEEntity.getPKVal() + " AND EleID='" + strs[0].trim() + "'");
-                    // string path1 = SystemConfig.getPathOfDataUser() +
-                    // "\\BPPaint\\" + this.HisGEEntity.ToString().Trim() + "\\" +
-                    // this.HisGEEntity.PKVal + ".png";
+					String val = this.HisGEEntity.GetValStringByKey(strs[0].trim());
+                    String path1 =SystemConfig.getPathOfDataUser() + val.substring(val.indexOf("/DataUser/")+9);
                     // 定义rtf中图片字符串.
                     StringBuilder mypict = new StringBuilder();
-                    // 获取要插入的图片
-                    // System.Drawing.Image myBPPaint =
-                    // System.Drawing.Image.FromFile(path1);
+
                     BufferedImage image = null;
                     try {
                         image = ImageIO.read(new File(path1));
@@ -1003,8 +997,6 @@ public class RTFEngine
                         e.printStackTrace();
                     }
                     // 将要插入的图片转换为16进制字符串
-                    // String imgHexStringImgAth = GetImgHexString(myBPPaint,
-                    // System.Drawing.Imaging.ImageFormat.Jpeg);
                     String imgHexStringImgAth = ImageTo16String(path1);
                     // 生成rtf中图片字符串
                     mypict.append("\n");
@@ -1367,7 +1359,7 @@ public class RTFEngine
 					{
 						str = new StringBuilder(str.toString().replace("<" + para + ">", this.GetValueByKey(para)));
 					}
-					else if (para.contains("Siganture"))
+					else if (para.contains("Siganture") && !para.contains("WorkCheck.Siganture"))
 					{
 						str = new StringBuilder(str.toString().replace("<" + para + ">", this.GetValueByKey(para)));
 					}

@@ -66,16 +66,13 @@ public class Cache  implements Serializable {
     private static Hashtable<String, Object> _EnsData_Cache_Ext = new Hashtable<>();
     private static Hashtable<String, Object> _Map_Cache = new Hashtable<String, Object>();
     private static ConcurrentHashMap<String, Map> _Map_CacheTS = null;
-
-    public static void ClearCache() {
+    public static void ClearCache(){
         if (SystemConfig.getRedisIsEnable()) {
             getBS_Cache_Redis().clear();
             getBill_Cache_Redis().clear();
             getSQL_Cache_Redis().clear();
             getEnsData_Cache_Redis().clear();
             getEnsData_Cache_Ext_Redis().clear();
-            getMap_Cache_Redis().clear();
-            getMapCacheRedsTS().clear();
             getUserLockRedis().clear();
             getVerifyCodeRedis().clear();
             return;
@@ -89,19 +86,24 @@ public class Cache  implements Serializable {
         if (_EnsData_Cache != null) {
             _EnsData_Cache.clear();
         }
-        if (_Map_Cache != null) {
-            _Map_Cache.clear();
-        }
         if (_EnsData_Cache_Ext != null) {
             _EnsData_Cache_Ext.clear();
         }
         if (_Bill_Cache != null) {
             _Bill_Cache.clear();
         }
-//        if (_Map_CacheTS != null) {
-//            _Map_CacheTS.clear();
-//        }
     }
+//    public static void ClearCache() {
+//        ClearNotContainMapCache();
+//        if (SystemConfig.getRedisIsEnable()) {
+//            getMap_Cache_Redis().clear();
+//            getMapCacheRedsTS().clear();
+//            return;
+//        }
+//        if (_Map_Cache != null) {
+//            _Map_Cache.clear();
+//        }
+//    }
     public static void ClearCache(String enName) {
         if(SystemConfig.getRedisIsEnable()){
             getBS_Cache_Redis().remove(enName);
@@ -109,8 +111,8 @@ public class Cache  implements Serializable {
             getSQL_Cache_Redis().remove(enName);
             getEnsData_Cache_Redis().remove(enName);
             getEnsData_Cache_Ext_Redis().remove(enName);
-            getMap_Cache_Redis().remove(enName);
-            getMapCacheRedsTS().remove(enName);
+            //getMap_Cache_Redis().remove(enName);
+            //getMapCacheRedsTS().remove(enName);
             getUserLockRedis().clear();
             getVerifyCodeRedis().clear();
             return;
@@ -128,10 +130,10 @@ public class Cache  implements Serializable {
             if (_EnsData_Cache.containsKey(enName) == true)
                 _EnsData_Cache.remove(enName);
         }
-        if (_Map_Cache != null) {
-            if (_Map_Cache.containsKey(enName) == true)
-                _Map_Cache.remove(enName);
-        }
+//        if (_Map_Cache != null) {
+//            if (_Map_Cache.containsKey(enName) == true)
+//                _Map_Cache.remove(enName);
+//        }
         if (_EnsData_Cache_Ext != null) {
             if (_EnsData_Cache_Ext.containsKey(enName) == true)
                 _EnsData_Cache_Ext.remove(enName);
@@ -140,10 +142,10 @@ public class Cache  implements Serializable {
             if (_Bill_Cache.containsKey(enName) == true)
                 _Bill_Cache.remove(enName);
         }
-        if (_Map_CacheTS != null) {
-            if (_Map_CacheTS.containsKey(enName) == true)
-                _Map_CacheTS.remove(enName);
-        }
+//        if (_Map_CacheTS != null) {
+//            if (_Map_CacheTS.containsKey(enName) == true)
+//                _Map_CacheTS.remove(enName);
+//        }
     }
 
     // BS_Cache

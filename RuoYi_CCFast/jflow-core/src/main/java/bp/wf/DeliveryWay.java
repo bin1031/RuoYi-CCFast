@@ -231,8 +231,15 @@ public enum DeliveryWay
 	/**
 	 * 预置:固定模式
 	 */
-	PreplaceWokerFix(711);
-
+	PreplaceWokerFix(711),
+	/**
+	 * 按照数据源获取接收人
+	 */
+	ByGenerDBSrc(80),
+	/**
+	 * 按照数据源获取接收人
+	 */
+	SubThreadByGenerDBSrc(81);
 	private int intValue;
 	private static volatile java.util.HashMap<Integer, DeliveryWay> mappings;
 	private static java.util.HashMap<Integer, DeliveryWay> getMappings()

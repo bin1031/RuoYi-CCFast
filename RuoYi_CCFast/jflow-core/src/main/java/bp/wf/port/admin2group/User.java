@@ -237,7 +237,7 @@ public class User extends EntityNoName
 			{
 				this.setPass("123");
 			}
-			this.setPass(bp.tools.MD5Utill.MD5Encode(this.getPass(), "UTF8"));
+			this.setPass(bp.tools.MD5Utill.HmacMd5Encode(this.getPass()));
 		}
 		return super.beforeInsert();
 	}
@@ -309,7 +309,7 @@ public class User extends EntityNoName
 
 		if (bp.difference.SystemConfig.getIsEnablePasswordEncryption() == true)
 		{
-			pass1 = bp.tools.MD5Utill.MD5Encode(pass1, "UTF8");
+			pass1 = bp.tools.MD5Utill.HmacMd5Encode(pass1);
 		}
 
 		this.setPass(pass1);

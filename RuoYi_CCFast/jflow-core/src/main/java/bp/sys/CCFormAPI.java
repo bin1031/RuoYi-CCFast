@@ -1150,7 +1150,9 @@ public class CCFormAPI
 		ds.Tables.add(frmImgs.ToDataTableField("Sys_FrmImg"));
 
 		//Sys_FrmRB.
-		DataTable Sys_FrmRB = md.getFrmRBs().ToDataTableField("Sys_FrmRB");
+		FrmRBs frmRBs = new FrmRBs();
+		frmRBs.RetrieveIn(FrmRBAttr.FrmID, frmIDs);
+		DataTable Sys_FrmRB = frmRBs.ToDataTableField("Sys_FrmRB");
 		ds.Tables.add(Sys_FrmRB);
 
 

@@ -1459,7 +1459,7 @@ public class Install {
         try {
             String pass = SystemConfig.getUserDefaultPass();
             if (SystemConfig.getIsPasswordEncryptionType().equals("1")){
-                pass = bp.tools.MD5Utill.MD5Encode(pass, "UTF8");//bp.tools.Encodes.encodeBase64(pass);
+                pass = bp.tools.MD5Utill.HmacMd5Encode(pass);//bp.tools.Encodes.encodeBase64(pass);
                 logInstallStep(STEP_FINAL_CHECK, "使用MD5加密方式");
             }else if(SystemConfig.getIsPasswordEncryptionType().equals("2")){
                 pass= BCryptUtils.hashpw(pass);

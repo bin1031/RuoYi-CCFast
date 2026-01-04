@@ -262,7 +262,7 @@ public class WF_MyFlow extends bp.difference.handler.DirectoryPageBase {
             sql = sql.replace("@WebUser.FK_Dept", WebUser.getDeptNo());
             sql = sql.replace("@WebUser.DeptNo", WebUser.getDeptNo());
             sql = sql.replace("@WebUser.FK_DeptName", WebUser.getDeptName());
-
+            sql = sql.replace("@WebUser.DeptName", WebUser.getDeptName());
             if (sql.contains("@") == true) {
                 for (String key : ContextHolderUtils.getRequest().getParameterMap().keySet()) {
                     sql = sql.replace("@" + key, this.GetRequestVal(key));
@@ -885,6 +885,7 @@ public class WF_MyFlow extends bp.difference.handler.DirectoryPageBase {
                 sql = sql.replace("@WebUser.No", WebUser.getNo());
                 sql = sql.replace("@WebUser.Name", WebUser.getName());
                 sql = sql.replace("@WebUser.FK_DeptName", WebUser.getDeptName());
+                sql = sql.replace("@WebUser.DeptName", WebUser.getDeptName());
                 sql = sql.replace("@WebUser.FK_Dept", WebUser.getDeptNo());
                 sql = sql.replace("@WebUser.DeptNo", WebUser.getDeptNo());
 
@@ -1438,7 +1439,8 @@ public class WF_MyFlow extends bp.difference.handler.DirectoryPageBase {
                 dt.Rows.add(dr);
 
             }
-            if (btnLab.getPreplaceWokerEnable()>0) {
+            boolean isBackTracking = gwf.getWFState() == WFState.ReturnSta ? (gwf.GetParaInt("IsBackTracking") == 1 ? true : false) : false;
+            if (btnLab.getPreplaceWokerEnable()>0 && isBackTracking==false) {
                 /* 预置处理人.. */
                 dr = dt.NewRow();
                 dr.setValue("No", "PreplaceWoker");
@@ -2564,7 +2566,7 @@ public class WF_MyFlow extends bp.difference.handler.DirectoryPageBase {
         sql = sql.replace("@WebUser.FK_Dept", WebUser.getDeptNo());
         sql = sql.replace("@WebUser.DeptNo", WebUser.getDeptNo());
         sql = sql.replace("@WebUser.FK_DeptName", WebUser.getDeptName());
-
+        sql = sql.replace("@WebUser.DeptName", WebUser.getDeptName());
         DataTable dt = DBAccess.RunSQLReturnTable(sql);
         // 获取选中的数据源
         DataRow[] drArr = dt.Select("No in(" + StringHelper.trimEnd(SKey, ',') + ")");

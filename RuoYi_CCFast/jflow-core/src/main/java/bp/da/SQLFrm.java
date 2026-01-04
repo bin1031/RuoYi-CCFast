@@ -57,9 +57,9 @@ public class SQLFrm {
         if (mark.equals("Frm_BindFrmList") == true)
         {
             if (bp.difference.SystemConfig.getCCBPMRunModel() == CCBPMRunModel.Single)
-                return "SELECT No,Name,FK_FormTree AS GroupNo FROM Sys_MapData WHERE EntityType=1 or EntityType=1 or EntityType=2 or EntityType=0";
+                return "SELECT No,Name,FK_FormTree AS GroupNo FROM Sys_MapData WHERE (EntityType=1 or EntityType=2 or EntityType=0) AND No NOT IN(Select No From Sys_MapDtl)";
             else
-                return "SELECT No,Name,FK_FormTree AS GroupNo FROM Sys_MapData WHERE OrgNo='" + WebUser.getOrgNo() + "' AND  (EntityType=1 or EntityType=1 or EntityType=2) ";
+                return "SELECT No,Name,FK_FormTree AS GroupNo FROM Sys_MapData WHERE OrgNo='" + WebUser.getOrgNo() + "' AND  (EntityType=0 or EntityType=1 or EntityType=2)  AND No NOT IN(Select No From Sys_MapDtl)";
         }
         //单据表单列表
         if (mark.equals("Frm_FrmListOfDictBill") == true)
@@ -254,7 +254,7 @@ public class SQLFrm {
         //表单(实体&单据)向导 GPN_WindowFrm 查询需要的字段
         if (mark.equals("Frm_WindowFrmFkEnumSQL") == true)
         {
-            return "SELECT KeyOfEn as No,Name FROM Sys_MapAttr WHERE MyDataType IN (2,1)  AND UIContralType in (1, 3) AND FK_MapData = '" + key + "'";
+            return "SELECT KeyOfEn as No,Name FROM Sys_MapAttr WHERE MyDataType IN (2,1)  AND UIContralType in (1, 3) AND LGType=1 AND FK_MapData = '" + key + "'";
         }
 
         //获取菜单  不传参
@@ -371,7 +371,7 @@ public class SQLFrm {
         //推送对象选择方式 GPN_PushMsg  表单字段
         if (mark.equals("Frm_PushMsgFields") == true)
         {
-            return "SELECT OID as No, Lab as Name from Sys_GroupField WHERE FrmID='ND"+ key + "'";
+            return "SELECT OID as No, Lab as Name from Sys_GroupField WHERE FrmID='"+ key + "'";
         }
         //推送对象选择方式 GPN_PushMsg 表单上的字段作为接受对象
         if (mark.equals("Frm_PushMsgSrcList") == true)

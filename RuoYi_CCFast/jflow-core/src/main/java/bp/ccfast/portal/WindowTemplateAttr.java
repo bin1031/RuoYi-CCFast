@@ -116,4 +116,12 @@ public class WindowTemplateAttr extends EntityNoNameAttr
 
 		///#endregion 百分比扇形图
 
+
+
+    /**
+     刷新频率
+    */
+    public static final String RefreshM = "RefreshM";
+    public static final String RefreshS = "RefreshS";
+
 }

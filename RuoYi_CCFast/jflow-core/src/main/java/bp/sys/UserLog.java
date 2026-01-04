@@ -92,8 +92,16 @@ public class UserLog extends EntityMyPK
 		this.SetValByKey(UserLogAttr.Docs, value);
 	}
 
+	public final String getRemarks()  {
+		return this.GetValStringByKey(UserLogAttr.Remarks);
+	}
+	public final void setRemarks(String value){
+		this.SetValByKey(UserLogAttr.Remarks, value);
+	}
+	public final void setIsEnable(boolean value){this.SetValByKey(UserLogAttr.IsEnabled,value);}
 
-		///#endregion
+
+	///#endregion
 
 
 		///#region 构造方法
@@ -123,13 +131,14 @@ public class UserLog extends EntityMyPK
 		map.AddTBString(UserLogAttr.Locatinon, null, "位置", true, true, 0, 200, 100);
 		map.AddTBString(UserLogAttr.Brower, null, "浏览器", true, true, 0, 100, 100);
 		map.AddTBString(UserLogAttr.OS, null, "操作系统", true, true, 0, 100, 100);
-		map.AddTBStringDoc(UserLogAttr.Docs, null, "说明", true, true, true);
+		map.AddTBStringDoc(UserLogAttr.Docs, null, "操作", true, true, true);
+		map.AddTBStringDoc(UserLogAttr.Remarks, null, "解释说明", true, true, true);
 
 		//map.AddDDLEntities(UserLogAttr.LogFlag, null, "类型", new UserLogTypes(), false);
 		//map.AddDDLEntities(UserLogAttr.Level, null, "级别", new UserLogLevels(), false);
 		map.AddTBString(UserLogAttr.LogFlag, null, "类型", true, true, 0, 200, 20);
 		map.AddTBString(UserLogAttr.LevelText, null, "级别", true, true, 0, 200, 20);
-
+		map.AddBoolean(UserLogAttr.IsEnabled,true,"是否启用",false,false);
 
 		map.DTSearchKey = UserLogAttr.RDT;
 		map.DTSearchWay = DTSearchWay.ByDate;

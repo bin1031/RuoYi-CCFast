@@ -790,30 +790,53 @@ public class FlowExt extends EntityNoName
 
 		DataTable dt = DBAccess.RunSQLReturnTable(sql);
 
-		String msg = "如下流程ID被删除:";
+		LinkedHashSet<Long> targetWorkIDs = new LinkedHashSet<>();
+		HashMap<Long, String> workFlowNoMap = new HashMap<>();
+
 		for (DataRow dr : dt.Rows)
 		{
 			long workid = Long.parseLong(dr.getValue("WorkID").toString());
-			String fk_flow = dr.getValue("FK_Flow").toString();
+			targetWorkIDs.add(workid);
+			workFlowNoMap.put(workid, dr.getValue("FK_Flow").toString());
+		}
+
+		if (targetWorkIDs.isEmpty() == false)
+		{
+			StringBuilder idsBuilder = new StringBuilder();
+			for (Long wid : targetWorkIDs)
+			{
+				if (idsBuilder.length() > 0)
+				{
+					idsBuilder.append(",");
+				}
+				idsBuilder.append(wid);
+			}
+			String inClause = idsBuilder.toString();
+			sql = "SELECT WorkID, FK_Flow FROM WF_GenerWorkFlow WHERE FID IN (" + inClause + ")";
+			DataTable subDt = DBAccess.RunSQLReturnTable(sql);
+			for (DataRow dr : subDt.Rows)
+			{
+				long workid = Long.parseLong(dr.getValue("WorkID").toString());
+				targetWorkIDs.add(workid);
+				workFlowNoMap.put(workid, dr.getValue("FK_Flow").toString());
+			}
+		}
+
+		if (targetWorkIDs.isEmpty())
+		{
+			return "未找到需要删除的流程数据。";
+		}
+
+		String msg = "如下流程ID被删除:";
+		for (Long workid : targetWorkIDs)
+		{
+			String fk_flow = workFlowNoMap.containsKey(workid) ? workFlowNoMap.get(workid) : this.getNo();
 			DoDelFlowByWorkID(workid, fk_flow);
-			//删除指定日期范围内的流程并删除消息
 			String delSms = "DELETE FROM Sys_SMS WHERE WorkID=" + workid;
 			DBAccess.RunSQL(delSms);
-
 			msg += " " + workid;
 		}
 
-		sql = "SELECT WorkID, FK_Flow FROM WF_GenerWorkerlist  WHERE RDT >= '" + dtFrom + "' AND RDT <= '" + dtTo + "' AND FK_Node IN (SELECT NodeID From WF_Node WHERE FK_Flow='" + this.getNo() + "')";
-
-		dt = DBAccess.RunSQLReturnTable(sql);
-
-		for (DataRow dr : dt.Rows)
-		{
-			long workid = Long.parseLong(dr.getValue("WorkID").toString());
-			String fk_flow = dr.getValue("FK_Flow").toString();
-			DoDelFlowByWorkID(workid, fk_flow);
-			msg += " " + workid;
-		}
 		return msg;
 	}
 	public final void DoDelFlowByWorkID(long workid, String fk_flow) throws Exception {
@@ -821,6 +844,9 @@ public class FlowExt extends EntityNoName
 		{
 			fk_flow = this.getNo();
 		}
+		String logMsg = "@流程属性维护中,[" + this.getName() + "]流程被[" + WebUser.getNo() + WebUser.getName() + "]删除，WorkID[" + workid + "]。";
+		Log.DebugWriteInfo(logMsg);
+		bp.sys.base.Glo.WriteUserLog(logMsg, "流程实例删除");
 			///#region 删除独立表单数据
 		FrmNodes fns = new FrmNodes();
 		fns.Retrieve(FrmNodeAttr.FK_Flow, fk_flow, null);
@@ -882,7 +908,7 @@ public class FlowExt extends EntityNoName
 			try
 			{
 				Work wk = nd.getHisWork();
-				DBAccess.RunSQL("DELETE FROM " + wk.getEnMap().getPhysicsTable() + " Where OID=" + workid);
+				DBAccess.RunSQL("DELETE FROM " + wk.getEnMap().getPhysicsTable() + " Where OID=" + workid + " OR FID = " + workid);
 			}
 			catch (java.lang.Exception e2)
 			{
@@ -1349,10 +1375,24 @@ public class FlowExt extends EntityNoName
 			Paras ps = new Paras();
 			ps.Add("Title", title, false);
 			ps.Add("OID", wk.getOID());
-			ps.SQL = "UPDATE " + table + " SET Title=" + SystemConfig.getAppCenterDBVarStr() + "Title WHERE OID=" + SystemConfig.getAppCenterDBVarStr() + "OID";
+			ps.SQL = new StringBuilder("UPDATE ")
+				.append(table)
+				.append(" SET Title=")
+				.append(SystemConfig.getAppCenterDBVarStr())
+				.append("Title WHERE OID=")
+				.append(SystemConfig.getAppCenterDBVarStr())
+				.append("OID")
+				.toString();
 			DBAccess.RunSQL(ps);
 
-			ps.SQL = "UPDATE " + md.getPTable() + " SET Title=" + SystemConfig.getAppCenterDBVarStr() + "Title WHERE OID=" + SystemConfig.getAppCenterDBVarStr() + "OID";
+			ps.SQL = new StringBuilder("UPDATE ")
+				.append(md.getPTable())
+				.append(" SET Title=")
+				.append(SystemConfig.getAppCenterDBVarStr())
+				.append("Title WHERE OID=")
+				.append(SystemConfig.getAppCenterDBVarStr())
+				.append("OID")
+				.toString();
 			DBAccess.RunSQL(ps);
 
 			ps.SQL = "UPDATE WF_GenerWorkFlow SET Title=" + SystemConfig.getAppCenterDBVarStr() + "Title WHERE WorkID=" + SystemConfig.getAppCenterDBVarStr() + "OID";
@@ -1401,13 +1441,27 @@ public class FlowExt extends EntityNoName
 			ps.Add("OID", wk.getOID());
 			if (DBAccess.IsExitsTableCol(md.getPTable(), "Title") == true)
 			{
-				ps.SQL = "UPDATE " + md.getPTable() + " SET Title=" + SystemConfig.getAppCenterDBVarStr() + "Title WHERE OID=" + SystemConfig.getAppCenterDBVarStr() + "OID";
+				ps.SQL = new StringBuilder("UPDATE ")
+					.append(md.getPTable())
+					.append(" SET Title=")
+					.append(SystemConfig.getAppCenterDBVarStr())
+					.append("Title WHERE OID=")
+					.append(SystemConfig.getAppCenterDBVarStr())
+					.append("OID")
+					.toString();
 				DBAccess.RunSQL(ps);
 			}
 
 			if (table.equals(md.getPTable()) == false && DBAccess.IsExitsTableCol(table, "Title") == true)
 			{
-				ps.SQL = "UPDATE " + table + " SET Title=" + SystemConfig.getAppCenterDBVarStr() + "Title WHERE OID=" + SystemConfig.getAppCenterDBVarStr() + "OID";
+				ps.SQL = new StringBuilder("UPDATE ")
+					.append(table)
+					.append(" SET Title=")
+					.append(SystemConfig.getAppCenterDBVarStr())
+					.append("Title WHERE OID=")
+					.append(SystemConfig.getAppCenterDBVarStr())
+					.append("OID")
+					.toString();
 				DBAccess.RunSQL(ps);
 			}
 

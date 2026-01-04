@@ -37,14 +37,18 @@ public class EmpAttr extends EntityNoNameAttr
 	*/
 	public static final String Email = "Email";
 	/** 
-	 直属部门领导
+	 直属部门领导/直接主管 编号
 	*/
 	public static final String Leader = "Leader";
-	/** 
-	 部门领导编号
+	/**
+     直属部门领导/直接主管 名称
 	*/
-	public static final String LeaderName = "LeaderName";
-	/** 
+	public static final String LeaderT = "LeaderT";
+    /**
+     * 部门全路径
+     */
+	public static final String DeptPath = "DeptPath";
+	/**
 	 排序
 	*/
 	public static final String Idx = "Idx";

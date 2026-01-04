@@ -139,6 +139,24 @@ public class DataV_Lowcode extends DirectoryPageBase
                         window.SetValByKey("C0Ens", "err@"+e.getMessage());
                     }
                 }
+                String C1Ens = window.GetValStrByKey("C1Ens");
+                if (DataType.IsNullOrEmpty(C1Ens) == false)
+                {
+                    try{
+                        window.SetValByKey("C1Ens", SFDBSrcs.RunSQLReturnTableJson(C1Ens, window.getDBSrc()));
+                    }catch(Exception e){
+                        window.SetValByKey("C1Ens", "err@"+e.getMessage());
+                    }
+                }
+                String C2Ens = window.GetValStrByKey("C2Ens");
+                if (DataType.IsNullOrEmpty(C2Ens) == false)
+                {
+                    try{
+                        window.SetValByKey("C2Ens", SFDBSrcs.RunSQLReturnTableJson(C2Ens, window.getDBSrc()));
+                    }catch(Exception e){
+                        window.SetValByKey("C2Ens", "err@"+e.getMessage());
+                    }
+                }
             }
             if( window.getWinDocModel().equals(WinDocModel.ChartRate) == true){
                 String SQLOfFZ = window.GetValStringByKey("SQLOfFZ");

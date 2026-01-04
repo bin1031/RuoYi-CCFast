@@ -1,9 +1,7 @@
 package bp.en;
 import java.util.Hashtable;
-import bp.da.DataColumn;
-import bp.da.DataRow;
-import bp.da.DataTable;
-import bp.da.DataType;
+
+import bp.da.*;
 
 /**
  * Row 的摘要说明。 用来处理一条记录
@@ -43,8 +41,19 @@ public class Row extends Hashtable<String, Object>
 				case bp.da.DataType.AppDouble:
 					if(attr.getDefaultVal() ==null)
 						this.put(attr.getKey(),"");
-					else
-						this.put(attr.getKey(), bp.difference.context.XSSSafeDoubleParser.parse(attr.getDefaultVal().toString()));
+					else{
+						Object defaultVal = attr.getDefaultVal();
+						// 如果已经是Double类型，直接使用；否则转换为字符串后解析
+						if (defaultVal instanceof Double) {
+							this.put(attr.getKey(), (Double)defaultVal);
+						} else if (defaultVal instanceof Number) {
+							this.put(attr.getKey(), ((Number)defaultVal).doubleValue());
+						} else {
+							// 只有是字符串时才使用XSSSafeDoubleParser解析
+							this.put(attr.getKey(), bp.difference.context.XSSSafeDoubleParser.parse(defaultVal.toString(), 0.0));
+						}
+					}
+
 					break;
 				default:
 					Object obj = attr.getDefaultVal();

@@ -11,6 +11,7 @@ import bp.web.WebUser;
 import bp.wf.*;
 import bp.wf.CCFormAPI;
 
+import java.net.URLDecoder;
 import java.util.*;
 
 /**
@@ -492,7 +493,7 @@ public class Cond extends EntityMyPK
 			{
 				return getWebUser().DeptNo;
 			}
-			if (s.equals("@WebUser.FK_DeptName") == true)
+			if (s.equals("@WebUser.FK_DeptName") == true || s.equals("@WebUser.DeptName"))
 			{
 				return getWebUser().DeptName;
 			}
@@ -801,20 +802,25 @@ public class Cond extends EntityMyPK
 			sql = sql.replace("@WebUser.No", bp.web.WebUser.getNo());
 			sql = sql.replace("@WebUser.Name", bp.web.WebUser.getName());
 			sql = sql.replace("@WebUser.FK_DeptName", bp.web.WebUser.getDeptName());
+			sql = sql.replace("@WebUser.DeptName", bp.web.WebUser.getDeptName());
 			sql = sql.replace("@WebUser.FK_Dept", bp.web.WebUser.getDeptNo());
 			sql = sql.replace("@WebUser.DeptNo", bp.web.WebUser.getDeptNo());
 
 			sql = sql.replace("@WebUser.OrgNo", bp.web.WebUser.getOrgNo());
 			//获取参数值
-			//System.Collections.Specialized.NameValueCollection urlParams = ContextHolderUtils.getRequest().getParameter; // System.Web.HttpContext.Current.Request.Form;
 			for (String key : ContextHolderUtils.getRequest().getParameterMap().keySet())
 			{
 				//循环使用数组
 				if (DataType.IsNullOrEmpty(key) == false && sql.contains(key) == true)
 				{
-					sql = sql.replace("@" + key, ContextHolderUtils.getRequest().getParameter(key));
+					String val = ContextHolderUtils.getRequest().getParameter(key);
+					try{
+						val =  URLDecoder.decode(val, "UTF-8");
+					}catch(RuntimeException e){
+						val = ContextHolderUtils.getRequest().getParameter(key);
+					}
+					sql = sql.replace("@" + key, val);
 				}
-				//sql = sql.replace("@" + key, urlParams[key]);
 			}
 
 			if (en.getItIsOIDEntity() == true)
@@ -1301,11 +1307,19 @@ public class Cond extends EntityMyPK
 			GEDtls dtls = new GEDtls(mapDtl.getNo());
 			QueryObject qo = CCFormAPI.GetDtls(dtls, mapDtl, en, refPKVal, 0, "", "", "");
 			qo.DoQuery();
+			String dtlType = this.GetParaString("DtlType","One");
+			if(dtls.size() == 0)
+				return false;
 			for(GEDtl gedtl : dtls.ToJavaList())
 			{
-				if (CheckIsPass(gedtl))
+				boolean flag = CheckIsPass(gedtl);
+				if (flag && dtlType.equals("One"))
 					return true;
+				if(flag == false && dtlType.equals("All"))
+					return false;
 			}
+			if (dtlType.equals("All"))
+				return true;
 			return false;
 		}
 

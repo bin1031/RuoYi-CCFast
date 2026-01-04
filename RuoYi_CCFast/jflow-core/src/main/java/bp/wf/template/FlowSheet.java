@@ -527,7 +527,9 @@ public class FlowSheet extends EntityNoName
 			//写入该日志.
 			wn = new WorkNode(workid, currWl.getNodeID());
 			wn.AddToTrack(ActionType.RebackOverFlow, currWl.getEmpNo(), currWl.getEmpName(), currWl.getNodeID(), currWl.getNodeName(), note);
-
+			msg = bp.wf.ExecEvent.DoFlow(EventListFlow.FlowRollBackAfter, wn, null);
+			if (DataType.IsNullOrEmpty(msg) == false && msg.contains("err@") == true)
+				throw new Exception(msg);
 			return "@已经还原成功,现在的流程已经复原到(" + currWl.getNodeName() + "). @当前工作处理人为(" + currWl.getEmpNo() + " , " + currWl.getEmpName() + ")  @请通知他处理工作.";
 		}
 		catch (RuntimeException ex)
@@ -606,13 +608,32 @@ public class FlowSheet extends EntityNoName
 			Paras ps = new Paras();
 			ps.Add("Title", title, false);
 			ps.Add("OID", wk.getOID());
-			ps.SQL = "UPDATE " + table + " SET Title=" + bp.difference.SystemConfig.getAppCenterDBVarStr() + "Title WHERE OID=" + bp.difference.SystemConfig.getAppCenterDBVarStr() + "OID";
+			ps.SQL = new StringBuilder("UPDATE ")
+				.append(table)
+				.append(" SET Title=")
+				.append(bp.difference.SystemConfig.getAppCenterDBVarStr())
+				.append("Title WHERE OID=")
+				.append(bp.difference.SystemConfig.getAppCenterDBVarStr())
+				.append("OID")
+				.toString();
 			DBAccess.RunSQL(ps);
 
-			ps.SQL = "UPDATE " + md.getPTable() + " SET Title=" + bp.difference.SystemConfig.getAppCenterDBVarStr() + "Title WHERE OID=" + bp.difference.SystemConfig.getAppCenterDBVarStr() + "OID";
+			ps.SQL = new StringBuilder("UPDATE ")
+				.append(md.getPTable())
+				.append(" SET Title=")
+				.append(bp.difference.SystemConfig.getAppCenterDBVarStr())
+				.append("Title WHERE OID=")
+				.append(bp.difference.SystemConfig.getAppCenterDBVarStr())
+				.append("OID")
+				.toString();
 			DBAccess.RunSQL(ps);
 
-			ps.SQL = "UPDATE WF_GenerWorkFlow SET Title=" + bp.difference.SystemConfig.getAppCenterDBVarStr() + "Title WHERE WorkID=" + bp.difference.SystemConfig.getAppCenterDBVarStr() + "OID";
+			ps.SQL = new StringBuilder("UPDATE WF_GenerWorkFlow SET Title=")
+				.append(bp.difference.SystemConfig.getAppCenterDBVarStr())
+				.append("Title WHERE WorkID=")
+				.append(bp.difference.SystemConfig.getAppCenterDBVarStr())
+				.append("OID")
+				.toString();
 			DBAccess.RunSQL(ps);
 
 
@@ -659,13 +680,32 @@ public class FlowSheet extends EntityNoName
 			Paras ps = new Paras();
 			ps.Add("Title", title, false);
 			ps.Add("OID", wk.getOID());
-			ps.SQL = "UPDATE " + table + " SET Title=" + bp.difference.SystemConfig.getAppCenterDBVarStr() + "Title WHERE OID=" + bp.difference.SystemConfig.getAppCenterDBVarStr() + "OID";
+			ps.SQL = new StringBuilder("UPDATE ")
+				.append(table)
+				.append(" SET Title=")
+				.append(bp.difference.SystemConfig.getAppCenterDBVarStr())
+				.append("Title WHERE OID=")
+				.append(bp.difference.SystemConfig.getAppCenterDBVarStr())
+				.append("OID")
+				.toString();
 			DBAccess.RunSQL(ps);
 
-			ps.SQL = "UPDATE " + md.getPTable() + " SET Title=" + bp.difference.SystemConfig.getAppCenterDBVarStr() + "Title WHERE OID=" + bp.difference.SystemConfig.getAppCenterDBVarStr() + "OID";
+			ps.SQL = new StringBuilder("UPDATE ")
+				.append(md.getPTable())
+				.append(" SET Title=")
+				.append(bp.difference.SystemConfig.getAppCenterDBVarStr())
+				.append("Title WHERE OID=")
+				.append(bp.difference.SystemConfig.getAppCenterDBVarStr())
+				.append("OID")
+				.toString();
 			DBAccess.RunSQL(ps);
 
-			ps.SQL = "UPDATE WF_GenerWorkFlow SET Title=" + bp.difference.SystemConfig.getAppCenterDBVarStr() + "Title WHERE WorkID=" + bp.difference.SystemConfig.getAppCenterDBVarStr() + "OID";
+			ps.SQL = new StringBuilder("UPDATE WF_GenerWorkFlow SET Title=")
+				.append(bp.difference.SystemConfig.getAppCenterDBVarStr())
+				.append("Title WHERE WorkID=")
+				.append(bp.difference.SystemConfig.getAppCenterDBVarStr())
+				.append("OID")
+				.toString();
 			DBAccess.RunSQL(ps);
 
 

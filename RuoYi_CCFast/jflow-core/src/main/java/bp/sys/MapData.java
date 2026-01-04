@@ -1501,6 +1501,8 @@ public class MapData extends EntityNoName
 						}
 
 						//执行保存，并统一生成PK的规则.
+						if(en.getMyPK().contains("_")==false)
+							en.setMyPK("");
 						en.InitPK();
 						en.DirectSave();
 						if (en.getExtType().equals("HtmlText") == true && DataType.IsNullOrEmpty(text) == false)
@@ -1824,12 +1826,11 @@ public class MapData extends EntityNoName
 				attr.setFrmID(this.getNo());
 				attr.setKeyOfEn(this.getEnPK());
 				attr.setName(this.getEnPK().equals("No")?"编码":this.getEnPK());
-				attr.setMyDataType(DataType.AppInt);
+				attr.setMyDataType(DataType.AppString);
 				attr.setUIContralType(UIContralType.TB);
 				attr.setLGType(FieldTypeS.Normal);
 				attr.SetValByKey(MapAttrAttr.UIVisible, this.getEnPK().equals("No")?true:false);
 				attr.SetValByKey(MapAttrAttr.UIIsEnable, false);
-				attr.setDefVal("0");
 				attr.setHisEditType(EditType.Readonly);
 				attr.Insert();
 			}

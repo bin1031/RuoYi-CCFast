@@ -81,6 +81,9 @@ public class ccbpmServices extends Method
 		Auto_Rpt_Dtl_DTS dtRpts = new Auto_Rpt_Dtl_DTS();
 		dtRpts.Do();
 
+		AutoSync autoSync = new AutoSync();
+		autoSync.Do();
+
 		return "执行完成...";
 	}
 	/**
@@ -112,7 +115,7 @@ public class ccbpmServices extends Method
 
 			//判断流程是否设置逾期消息
 			PushMsg pushMsg = new PushMsg();
-			int count = pushMsg.Retrieve(PushMsgAttr.FlowNo, fk_flow, PushMsgAttr.NodeID, 0, PushMsgAttr.EventNo, EventListNode.FlowOverDue);
+			int count = pushMsg.Retrieve(PushMsgAttr.FlowNo, fk_flow,PushMsgAttr.EventNo, EventListNode.FlowOverDue);
 			if (count != 0)
 			{
 				Node node = new Node(fk_node);
@@ -140,7 +143,7 @@ public class ccbpmServices extends Method
 			String title = dr.getValue("Title") + "";
 			//判断流程是否设置逾期消息
 			PushMsg pushMsg = new PushMsg();
-			int count = pushMsg.Retrieve(PushMsgAttr.FlowNo, fk_flow, PushMsgAttr.NodeID, 0, PushMsgAttr.EventNo, EventListNode.FlowWarning);
+			int count = pushMsg.Retrieve(PushMsgAttr.FlowNo, fk_flow,  PushMsgAttr.EventNo, EventListNode.FlowWarning);
 			if (count != 0)
 			{
 				Node node = new Node(fk_node);

@@ -94,6 +94,22 @@ public class PushMsgAttr
 	*/
 	public static final String BySQL = "BySQL";
 	/**
+	 钉钉消息是否发送
+	 */
+	public static final String DD = "DD";
+	/**
+	 企业微信消息是否发送
+	 */
+	public static final String WeChat = "WeChat";
+	/**
+	 Msg 站内消息 发送方式是否开启
+	 */
+	public static final String Msg = "Msg";
+	/**
+	 WebServices 发送方式是否开启
+	 */
+	public static final String WebServices = "WebServices";
+	/**
 	 发送给指定的接受人
 	*/
 	public static final String ByEmps = "ByEmps";

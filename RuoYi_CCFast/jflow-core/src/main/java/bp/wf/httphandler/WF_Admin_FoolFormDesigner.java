@@ -3000,4 +3000,17 @@ public class WF_Admin_FoolFormDesigner extends bp.difference.handler.DirectoryPa
 		return bp.tools.Json.ToJson(dt);
 	}
 
+	public final String GetFormJson() throws Exception {
+		MapDatas mapDatas = new MapDatas();
+		QueryObject qo = new QueryObject(mapDatas);
+		qo.AddWhere("FK_FormTree", this.GetRequestVal("FormTreeNo"));
+		qo.addAnd();
+		qo.AddWhereNotInSQL("No", "SELECT No From Sys_MapDtl");
+		qo.addAnd();
+		qo.AddWhere("No", "NOT LIKE", "FlowRpt%");
+		qo.addOrderBy("Idx");
+		qo.DoQuery();
+		return bp.tools.Json.ToJson(mapDatas.ToDataTableField());
+	}
+
 }

@@ -18,11 +18,11 @@ public class CHAttr
 	/** 
 	 流程编号
 	*/
-	public static final String FK_Flow = "FK_Flow";
+	public static final String FlowNo = "FlowNo";
 	/** 
 	 流程编号
 	*/
-	public static final String FK_FlowT = "FK_FlowT";
+	public static final String FlowNoT = "FlowNoT";
 
 	/** 
 	 发送人
@@ -36,11 +36,11 @@ public class CHAttr
 	/** 
 	 节点
 	*/
-	public static final String FK_Node = "FK_Node";
+	public static final String NodeID = "NodeID";
 	/** 
 	 节点编号
 	*/
-	public static final String FK_NodeT = "FK_NodeT";
+	public static final String NodeIDT = "NodeIDT";
 
 	/** 
 	 部门编号

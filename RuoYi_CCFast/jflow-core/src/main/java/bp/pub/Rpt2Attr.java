@@ -51,7 +51,9 @@ public class Rpt2Attr
 		title = title.replace("@WebUser.No", WebUser.getNo());
 		title = title.replace("@WebUser.Name", WebUser.getName());
 		title = title.replace("@WebUser.FK_Dept", WebUser.getDeptNo());
+		title = title.replace("@WebUser.DeptNo", WebUser.getDeptNo());
 		title = title.replace("@WebUser.FK_DeptName", WebUser.getDeptName());
+		title = title.replace("@WebUser.DeptName", WebUser.getDeptName());
 		if (title.contains("@") == false)
 		{
 			return title;

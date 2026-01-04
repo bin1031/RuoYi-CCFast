@@ -232,21 +232,21 @@ public class WF extends bp.difference.handler.DirectoryPageBase
 		ps.SQL = "SELECT WorkID,FlowName,NodeName,StarterName,RDT,SendDT,WFState,Title,SDTOfNode FROM WF_GenerWorkFlow ";
 		String dbstr = SystemConfig.getAppCenterDBVarStr();
 
-		ps.SQL += "  WHERE (Starter=" + dbstr + "Starter OR ";
+		ps.SQL = new StringBuilder(ps.SQL).append("  WHERE (Starter=").append(dbstr).append("Starter OR ").toString();
 		if (Objects.equals(SystemConfig.getAppCenterDBVarStr(), "@") || Objects.equals(SystemConfig.getAppCenterDBVarStr(), "?"))
 		{
 			if (SystemConfig.getAppCenterDBType() == DBType.MySQL)
 			{
-				ps.SQL += " Emps like CONCAT('%'," + dbstr + "Emps" + ",'%'))";
+				ps.SQL = new StringBuilder(ps.SQL).append(" Emps like CONCAT('%',").append(dbstr).append("Emps").append(",'%'))").toString();
 			}
 			else
 			{
-				ps.SQL += " Emps like '%' +" + dbstr + "Emps" + "+'%')";
+				ps.SQL = new StringBuilder(ps.SQL).append(" Emps like '%' +").append(dbstr).append("Emps").append("+'%')").toString();
 			}
 		}
 		else
 		{
-			ps.SQL += "  Emps like '%'||" + dbstr + "Emps" + "||'%')";
+			ps.SQL = new StringBuilder(ps.SQL).append("  Emps like '%'||").append(dbstr).append("Emps").append("||'%')").toString();
 		}
 
 		ps.Add("Starter", WebUser.getNo(), false);
@@ -256,26 +256,26 @@ public class WF extends bp.difference.handler.DirectoryPageBase
 		{
 			if (Objects.equals(SystemConfig.getAppCenterDBVarStr(), "@") || Objects.equals(SystemConfig.getAppCenterDBVarStr(), "?"))
 			{
-				if (SystemConfig.getAppCenterDBType() == DBType.MySQL)
-				{
-					ps.SQL += " AND Title like CONCAT('%'," + dbstr + "Title" + ",'%')";
-				}
-				else
-				{
-					ps.SQL += "  AND Title like '%' +" + dbstr + "Title" + "+'%'";
-				}
+			if (SystemConfig.getAppCenterDBType() == DBType.MySQL)
+			{
+				ps.SQL = new StringBuilder(ps.SQL).append(" AND Title like CONCAT('%',").append(dbstr).append("Title").append(",'%')").toString();
 			}
 			else
 			{
-				ps.SQL += " AND Title like '%'||" + dbstr + "Title" + "||'%'";
+				ps.SQL = new StringBuilder(ps.SQL).append("  AND Title like '%' +").append(dbstr).append("Title").append("+'%'").toString();
 			}
+		}
+		else
+		{
+			ps.SQL = new StringBuilder(ps.SQL).append(" AND Title like '%'||").append(dbstr).append("Title").append("||'%'").toString();
+		}
 			ps.Add("Title", key, false);
 		}
 
 		//如果有日期从到.
 		if (DataType.IsNullOrEmpty(dtFrom) == false)
 		{
-			ps.SQL += " AND ( RDT >= " + dbstr + "DtFrom AND RDT <=" + dbstr + "DtTo ) ";
+			ps.SQL = new StringBuilder(ps.SQL).append(" AND ( RDT >= ").append(dbstr).append("DtFrom AND RDT <=").append(dbstr).append("DtTo ) ").toString();
 			ps.Add("DtFrom", dtFrom, false);
 			ps.Add("DtTo", dtTo, false);
 		}
@@ -284,14 +284,14 @@ public class WF extends bp.difference.handler.DirectoryPageBase
 		//如果有流程编号.
 		if (DataType.IsNullOrEmpty(flowNo) == false)
 		{
-			ps.SQL += " AND  FK_Flow= " + dbstr + "FK_Flow ";
+			ps.SQL = new StringBuilder(ps.SQL).append(" AND  FK_Flow= ").append(dbstr).append("FK_Flow ").toString();
 			ps.Add("FK_Flow", flowNo, false);
 		}
 
 		//如果有流程状态.
 		if (DataType.IsNullOrEmpty(wfState) == false && wfState.equals("all") == false)
 		{
-			ps.SQL += " AND  WFState= " + dbstr + "WFState ";
+			ps.SQL = new StringBuilder(ps.SQL).append(" AND  WFState= ").append(dbstr).append("WFState ").toString();
 			ps.Add("WFState", wfState, false);
 		}
 		else
@@ -773,6 +773,25 @@ public class WF extends bp.difference.handler.DirectoryPageBase
 
 		///#endregion 我的关注.
 
+	///#region 催办相关
+	/// <summary>
+	/// 我的催办初始化
+	/// </summary>
+	/// <returns></returns>
+	public String MyPressWork_Init() throws Exception {
+		DataTable dt = bp.wf.Dev2Interface.DB_MyPressWork(WebUser.getNo());
+		return bp.tools.Json.ToJson(dt);
+	}
+
+	/// <summary>
+	/// 我发起的催办初始化
+	/// </summary>
+	/// <returns></returns>
+	public String MyStarPressWork_Init() throws Exception {
+		DataTable dt = bp.wf.Dev2Interface.DB_MyStarPressWork(WebUser.getNo());
+		return bp.tools.Json.ToJson(dt);
+	}
+    ///#endregion 催办相关
 	/**
 	 方法
 
@@ -1166,7 +1185,16 @@ public class WF extends bp.difference.handler.DirectoryPageBase
 		if(DataType.IsNullOrEmpty(flowNo) == false)
 		{
 			//如果存在flowNo表示中间件模式的分流程查询接口
-			ps.SQL = "SELECT  * FROM WF_GenerWorkFlow  WHERE (Emps LIKE '%@" + WebUser.getNo() + "@%' OR Emps LIKE '%@" + WebUser.getNo() + ",%' OR Emps LIKE '%," + WebUser.getNo() + "@%') AND (WFState=3 OR WFState=11) AND FK_Flow=" + dbstr + "FK_Flow ORDER BY  RDT DESC";
+			ps.SQL = new StringBuilder("SELECT  * FROM WF_GenerWorkFlow  WHERE (Emps LIKE '%@")
+				.append(WebUser.getNo())
+				.append("@%' OR Emps LIKE '%@")
+				.append(WebUser.getNo())
+				.append(",%' OR Emps LIKE '%,")
+				.append(WebUser.getNo())
+				.append("@%') AND (WFState=3 OR WFState=11) AND FK_Flow=")
+				.append(dbstr)
+				.append("FK_Flow ORDER BY  RDT DESC")
+				.toString();
 			ps.Add("FK_Flow", flowNo);
 		}
 		else
@@ -1561,7 +1589,7 @@ public class WF extends bp.difference.handler.DirectoryPageBase
 		sql += " FROM WF_GenerWorkFlow A, WF_GenerWorkerlist B ";
 		sql += " WHERE A.WorkID=B.WorkID and a.FK_Node=b.FK_Node ";
 		sql += " AND (B.IsPass=90 OR A.AtPara LIKE '%HuiQianZhuChiRen=" + WebUser.getNo() + "%') ";
-		sql += " AND B.FK_Emp=" + SystemConfig.getAppCenterDBVarStr() + "FK_Emp";
+		sql = new StringBuilder(sql).append(" AND B.FK_Emp=").append(SystemConfig.getAppCenterDBVarStr()).append("FK_Emp").toString();
 
 		Paras ps = new Paras();
 		ps.Add("FK_Emp", WebUser.getNo(), false);
@@ -1684,7 +1712,7 @@ public class WF extends bp.difference.handler.DirectoryPageBase
 		String sql = "SELECT A.WorkID, A.Title,A.FK_Flow, A.FlowName, A.Starter, A.StarterName, A.Sender, A.Sender,A.FK_Node,A.NodeName,A.SDTOfNode,A.TodoEmps";
 		sql += " FROM WF_GenerWorkFlow A, WF_GenerWorkerlist B, WF_Node C ";
 		sql += " WHERE A.WorkID=B.WorkID and a.FK_Node=b.FK_Node AND A.FK_Node=C.NodeID AND C.TodolistModel=1 ";
-		sql += " AND B.IsPass=0 AND B.FK_Emp=" + SystemConfig.getAppCenterDBVarStr() + "FK_Emp";
+		sql = new StringBuilder(sql).append(" AND B.IsPass=0 AND B.FK_Emp=").append(SystemConfig.getAppCenterDBVarStr()).append("FK_Emp").toString();
 		//   sql += " AND B.IsPass=0 AND B.FK_Emp=" + bp.difference.SystemConfig.getAppCenterDBVarStr() + "FK_Emp";
 
 		Paras ps = new Paras();
@@ -1735,7 +1763,7 @@ public class WF extends bp.difference.handler.DirectoryPageBase
 	{
 		String sql = "SELECT A.WorkID, A.Title,A.FK_Flow, A.FlowName, A.Starter, A.StarterName, A.Sender, A.Sender,A.FK_Node,A.NodeName,A.SDTOfNode,A.TodoEmps";
 		sql += " FROM WF_GenerWorkFlow A, WF_GenerWorkerlist B, WF_Node C ";
-		sql += " WHERE A.WorkID=B.WorkID and a.FK_Node=b.FK_Node AND B.IsPass=0 AND B.FK_Emp=" + SystemConfig.getAppCenterDBVarStr() + "FK_Emp";
+		sql = new StringBuilder(sql).append(" WHERE A.WorkID=B.WorkID and a.FK_Node=b.FK_Node AND B.IsPass=0 AND B.FK_Emp=").append(SystemConfig.getAppCenterDBVarStr()).append("FK_Emp").toString();
 		sql += " AND B.AtPara LIKE '%IsHuiQian=1%' ";
 		sql += " AND A.FK_Node=C.NodeID ";
 		sql += " AND C.TodolistModel= 4";
@@ -2556,7 +2584,12 @@ public class WF extends bp.difference.handler.DirectoryPageBase
 		Paras ps = new Paras();
 		if (fid == 0)
 		{
-			sqlOfWhere1 = " WHERE (FID=" + dbStr + "WorkID11 OR WorkID=" + dbStr + "WorkID12 )  ";
+			sqlOfWhere1 = new StringBuilder(" WHERE (FID=")
+				.append(dbStr)
+				.append("WorkID11 OR WorkID=")
+				.append(dbStr)
+				.append("WorkID12 )  ")
+				.toString();
 			ps.Add("WorkID11", workid);
 			ps.Add("WorkID12", workid);
 		}
