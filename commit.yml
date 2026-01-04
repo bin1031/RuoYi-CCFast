@@ -3,144 +3,15 @@ branches: {
   }
 fileChange:
   /RuoYi_CCFast:
-    newFile: !uuid 'e96dd58a2b3943e4b49b2946731c11519d9de18f'
-    oldFile: !uuid '02e748a12857757908358b711e23ad75e26a55a5'
-  /RuoYi_CCFast/jflow-core:
-    newFile: !uuid 'd6141992c1ddfa6b84ab9e2c8134e66fec4e42c5'
-    oldFile: !uuid 'e92973f7d69c777eb622198dcfe85f735b2150d3'
-  /RuoYi_CCFast/jflow-core/src:
-    newFile: !uuid 'a7905d13c708ca945ff3a81bdcdbf2271c9e0e2b'
-    oldFile: !uuid '0b8d1065a481bb6b2d3ef4cfd01d30cffbabbd96'
-  /RuoYi_CCFast/jflow-core/src/main:
-    newFile: !uuid '526d5e00016513a0853c6bf734fcd185a3c800cc'
-    oldFile: !uuid '015d165661a0a8ee8d64110d07b0abd7f3d1a948'
-  /RuoYi_CCFast/jflow-core/src/main/java:
-    newFile: !uuid '9f8d8b6edba93016caa1c9d3cfe60a24ae311a6e'
-    oldFile: !uuid '4f654d138c0c661df54da8220a775bda57787e02'
-  /RuoYi_CCFast/jflow-core/src/main/java/bp:
-    newFile: !uuid 'e4b638865bbb848dbcea07baf400be6d18c5afd0'
-    oldFile: !uuid 'cea3c6dc96d6415890550282aed1b24d5d29799d'
-  /RuoYi_CCFast/jflow-core/src/main/java/bp/App:
-    newFile: !uuid '5dcfb570740d8323ef5c81b7f11560f36a4f1c41'
-    oldFile: !uuid 'b26c3da602cffe4255544cf1b9de28af337423f3'
-  /RuoYi_CCFast/jflow-core/src/main/java/bp/App/Demo:
-    newFile: !uuid 'be3dbf7981400370aaaca5d1bf3976fb59624ef4'
-    oldFile: !uuid '06332b9f0dfb6eee4dbae37050fccf633cbebe40'
-  /RuoYi_CCFast/jflow-core/src/main/java/bp/App/Demo/Event:
-    newFile: !uuid '4e7c2b7a443169964401f64728dbf09541aab586'
-    oldFile: !uuid '5d0aead1a4671f83e8eadf55038a62e2f40c0b39'
-  /RuoYi_CCFast/jflow-core/src/main/java/bp/App/Demo/Event/BuessUnitDemo.java:
-    newFile: !uuid '55d5d751aea7af72c191853d0dd850461e02fe38'
-    oldFile: null
-  /RuoYi_CCFast/jflow-core/src/main/java/bp/ccbill:
-    newFile: !uuid '9350360f2813fd34fdfa375b04cf035a92c38ff5'
-    oldFile: !uuid '4c4708b1828830c71b4ae8c9a0a5a21e991a23b5'
-  /RuoYi_CCFast/jflow-core/src/main/java/bp/ccbill/FrmSearchFKEnum.java:
-    newFile: !uuid 'f8ba16cafc6c5b71f32e558151ee5dd0460079c3'
-    oldFile: null
-  /RuoYi_CCFast/jflow-core/src/main/java/bp/ccbill/FrmSearchFKEnumAttr.java:
-    newFile: !uuid '1a26524dcc0c53537cacfad21f6bf6b30d8da845'
-    oldFile: null
-  /RuoYi_CCFast/jflow-core/src/main/java/bp/ccbill/FrmSearchFKEnums.java:
-    newFile: !uuid 'e3398f8060e66cd4f55894dbfed846d0df283a46'
-    oldFile: null
-  /RuoYi_CCFast/jflow-core/src/main/java/bp/ccbill/askfrm:
-    newFile: !uuid 'd139bf42516dee56047e94b1c520953983beb5cf'
-    oldFile: null
-  /RuoYi_CCFast/jflow-core/src/main/java/bp/ccbill/askfrm/AskBillInside.java:
-    newFile: !uuid '4a0098b83ebb5ec56520af290623a07e53c2644d'
-    oldFile: null
-  /RuoYi_CCFast/jflow-core/src/main/java/bp/ccbill/askfrm/AskBillInsides.java:
-    newFile: !uuid '96c867b3e6d08396f0a1143d11547fd074637fa5'
-    oldFile: null
-  /RuoYi_CCFast/jflow-core/src/main/java/bp/ccbill/askfrm/AskExamInside.java:
-    newFile: !uuid '646b9baa88f415d1c440395b811377d5ce26b0b8'
-    oldFile: null
-  /RuoYi_CCFast/jflow-core/src/main/java/bp/ccbill/askfrm/AskExamInsides.java:
-    newFile: !uuid 'a5563458585db91bae6c78e8c32b7ede7f74b3a8'
-    oldFile: null
-  /RuoYi_CCFast/jflow-core/src/main/java/bp/ccbill/askfrm/AskFrmState.java:
-    newFile: !uuid '5b5dafa6b34aa4a9b08d748c5f8f3042e43f6360'
-    oldFile: null
-  /RuoYi_CCFast/jflow-core/src/main/java/bp/ccbill/askfrm/AskFrmStateDtl.java:
-    newFile: !uuid '19dca8a7ad0a1c41d71ef75cfd83d07f7ddb948b'
-    oldFile: null
-  /RuoYi_CCFast/jflow-core/src/main/java/bp/ccbill/askfrm/Dev2InterfaceAskFrm.java:
-    newFile: !uuid '6a9b111da899191db862fb22437ca0cfa6a7e9f7'
-    oldFile: null
-  /RuoYi_CCFast/jflow-core/src/main/java/bp/ccbill/askfrm/GenerAskFrm.java:
-    newFile: !uuid '1560d77806a56803ca84d7b27642f11450090713'
-    oldFile: null
-  /RuoYi_CCFast/jflow-core/src/main/java/bp/ccbill/askfrm/GenerAskFrmDtl.java:
-    newFile: !uuid 'aa679e591eda8874f4e1c75b8f963ad133e7fe7d'
-    oldFile: null
-  /RuoYi_CCFast/jflow-core/src/main/java/bp/ccbill/askfrm/GenerAskFrmDtls.java:
-    newFile: !uuid '1f0f67bf24960d256be0354e751d02d70f97e724'
-    oldFile: null
-  /RuoYi_CCFast/jflow-core/src/main/java/bp/ccbill/askfrm/GenerAskFrms.java:
-    newFile: !uuid '15dd882b3a84a4fbfb9274be92fdf7346a9a3e1f'
-    oldFile: null
-  /RuoYi_CCFast/jflow-core/src/main/java/bp/ccbill/askfrm/HttpHandlerFrmAsk.java:
-    newFile: !uuid 'a45aa904760d3e5a16e0865c944278ff6a8123ce'
-    oldFile: null
-  /RuoYi_CCFast/jflow-core/src/main/java/bp/sys:
-    newFile: !uuid 'b97e9cb11b0d8abe0a6ce072b9e6f0236b5271bc'
-    oldFile: !uuid '26bebdb8b10255d91f7619ee91b4ed897a3c6b69'
-  /RuoYi_CCFast/jflow-core/src/main/java/bp/sys/Sync.java:
-    newFile: !uuid 'b9d05a081e43a21d31d7c6da5d8f2726c970e3cb'
-    oldFile: null
-  /RuoYi_CCFast/jflow-core/src/main/java/bp/sys/SyncAttr.java:
-    newFile: !uuid '93c3bd90b873d69b1644dd6dc799450dbc08869c'
-    oldFile: null
-  /RuoYi_CCFast/jflow-core/src/main/java/bp/sys/SyncModel.java:
-    newFile: !uuid 'abaccfe0aabf89a681dba42fa3cbd5fda16742b0'
-    oldFile: null
-  /RuoYi_CCFast/jflow-core/src/main/java/bp/sys/SyncType.java:
-    newFile: !uuid '8983e19e1d74560a6229aa8161b055d0318c1ec5'
-    oldFile: null
-  /RuoYi_CCFast/jflow-core/src/main/java/bp/sys/Syncs.java:
-    newFile: !uuid 'd8b254c6e3528c0c4d3ce151d00bc228c5ffc6bd'
-    oldFile: null
-  /RuoYi_CCFast/jflow-core/src/main/java/bp/tools:
-    newFile: !uuid '3daab6b2533a34eff0801e096ff8a65f827613b5'
-    oldFile: !uuid 'd7f02648af3c1011863f4458ca35770d297b962a'
-  /RuoYi_CCFast/jflow-core/src/main/java/bp/tools/YixFileParser.java:
-    newFile: !uuid 'aa852e8d668d2ff18a800342058b35091402e1cb'
-    oldFile: null
-  /RuoYi_CCFast/jflow-core/src/main/java/bp/wf:
-    newFile: !uuid '51bf9b17d12f4c30d2fdd58beba1b7a8dd58f26d'
-    oldFile: !uuid 'ad0c97ac0e867e06580b845c9cb127f456c6f8ea'
-  /RuoYi_CCFast/jflow-core/src/main/java/bp/wf/data:
-    newFile: !uuid '873aa79706e07650229d84480e21ee1ca271f4b9'
-    oldFile: !uuid '8a5e783886f4b76c4d2d7750ad641d7f33173ff1'
-  /RuoYi_CCFast/jflow-core/src/main/java/bp/wf/data/PressWork.java:
-    newFile: !uuid '587ad4b38a5a7089ea98bedb42c1728d78b0d011'
-    oldFile: null
-  /RuoYi_CCFast/jflow-core/src/main/java/bp/wf/data/PressWorkAttr.java:
-    newFile: !uuid '3e1adf14ab1f69f09ec8b84ade9ecf9475412efe'
-    oldFile: null
-  /RuoYi_CCFast/jflow-core/src/main/java/bp/wf/data/PressWorks.java:
-    newFile: !uuid 'e88accf8aed14dd51dc7ce26ac66bdfd3a343caa'
-    oldFile: null
-  /RuoYi_CCFast/jflow-core/src/main/java/bp/wf/dts:
-    newFile: !uuid 'a0be184750e1312a8937b660cfed0718a02af552'
-    oldFile: !uuid '53d0bf0be2e2aa94ead6b209acf29417f31f725b'
-  /RuoYi_CCFast/jflow-core/src/main/java/bp/wf/dts/AutoSync.java:
-    newFile: !uuid '4a958d90e9b218bd0a8212f8e76da1bdf309b44a'
-    oldFile: null
-  /RuoYi_CCFast/jflow-core/src/main/java/bp/wf/template:
-    newFile: !uuid 'b58e8ab7d99c1907e1dd33a90e553a0b458f9eb8'
-    oldFile: !uuid '3a50010017f9cb08c25d39eca80bae40e67f6e5d'
-  /RuoYi_CCFast/jflow-core/src/main/java/bp/wf/template/Printer:
-    newFile: !uuid '407a05930ed9afd9d86ffe7abe5bf0af1d90010a'
-    oldFile: !uuid 'd245c1581a4c8651072b0392ce7d742244b002c8'
-  /RuoYi_CCFast/jflow-core/src/main/java/bp/wf/template/Printer/LabelTemplate.java:
-    newFile: !uuid '225f163ef807faf30f8db2c860ace3ca154e6c4d'
-    oldFile: null
-  /RuoYi_CCFast/jflow-core/src/main/java/bp/wf/template/Printer/LabelTemplates.java:
-    newFile: !uuid '0593253d6849119d46b0827ebcaba28fb1d48d91'
-    oldFile: null
-gitCommitId: !uuid 'ebc94f6f3b7130e83ac816ddc13cba5ef510b5ff'
+    newFile: !uuid '1a46476de113d0ae1b6325a7b323ebd2c71286c9'
+    oldFile: !uuid 'e96dd58a2b3943e4b49b2946731c11519d9de18f'
+  /RuoYi_CCFast/sql:
+    newFile: !uuid 'ece9b75dbc7d553d44e4792c5e2c174a32a08219'
+    oldFile: !uuid '921a01e90a0a7c17a8bd490aa43836865a509428'
+  /RuoYi_CCFast/sql/ruoyijflowvue3rel.sql:
+    newFile: !uuid '1d932a12fc4fcb3356087055d8b5a2133442d572'
+    oldFile: !uuid '81e648c628b31b9a2126c3c99bb341231a08b363'
+gitCommitId: !uuid '615fe9dd07b5d3cfd244bbf987db73955dccfd73'
 renames: {
   }
-revisionId: 578
+revisionId: 579
