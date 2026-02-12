@@ -1,5 +1,6 @@
 import { AppConfig } from './AppConfig';
 import {getJFlowToken} from "@/utils/auth";
+import {Port_GetWebUser} from "@/Toolkit/Dev2ApiInterface";
 /**
  * 说明:
  * 1. 该类是一个接口文件需要引入到自己的前端vue项目中去.
@@ -153,12 +154,12 @@ export function Menu_Admin_DBView(No,EnName) {
     const url = `${host}/#/WF/Port?DoWhat=EntitySearch&EnName=TS.FlowData.GenerWorkFlowView&token=${getJFlowToken()}`;
     return url;
   }
-  //我的设置菜单
-  export function MySettingMenu(){
-    const host = AppConfig.AppCenterHost
-    const url =  `${host}/#/WF/Port?DoWhat=En&EnName=TS.Port.MySetting&PKVal=${WebUser.No}&token=${getJFlowToken()}`
-    return url;
-  }
+  //我的设置菜单,包括电子签名
+export function MySettingMenu(){
+  const host = AppConfig.AppCenterHost
+  const url =  `${host}/#/WF/Port?DoWhat=En&EnName=TS.User.MySettingPortEmp&PKVal=${Port_GetWebUser().userId}&token=${getJFlowToken()}`
+  return url;
+}
   //白色大屏
   export function RptWhiteView(No){
     const host = AppConfig.AppCenterHost

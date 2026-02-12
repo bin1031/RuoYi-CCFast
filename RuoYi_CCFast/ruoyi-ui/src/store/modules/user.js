@@ -1,5 +1,5 @@
 import {login, logout, getInfo, nologin} from '@/api/login'
-import {getToken, setToken, removeToken, setJFlowToken, setJFlowUserToken} from '@/utils/auth'
+import {getToken, setToken, removeToken, setJFlowToken, setJFlowUserToken, setJFlowUser} from '@/utils/auth'
 import { isHttp, isEmpty } from "@/utils/validate"
 import defAva from '@/assets/images/profile.jpg'
 import * as Dev2ApiInterface from "@/Toolkit/Dev2ApiInterface";
@@ -75,6 +75,7 @@ const user = {
         getInfo().then(res => {
           const user = res.user
           let avatar = user.avatar || ""
+          setJFlowUser(user);
           if (!isHttp(avatar)) {
             avatar = (isEmpty(avatar)) ? defAva : process.env.VUE_APP_BASE_API + avatar
           }
