@@ -53,6 +53,7 @@ const user = {
         login(username, password, code, uuid).then(res => {
           setToken(res.token)
           setJFlowToken(res.jflow_token);
+          setJFlowUserID(username);
           commit('SET_TOKEN', res.token)
           resolve()
         }).catch(error => {
@@ -75,7 +76,7 @@ const user = {
         getInfo().then(res => {
           const user = res.user
           let avatar = user.avatar || ""
-          setJFlowUser(user);
+
           if (!isHttp(avatar)) {
             avatar = (isEmpty(avatar)) ? defAva : process.env.VUE_APP_BASE_API + avatar
           }

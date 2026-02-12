@@ -1,5 +1,5 @@
 import { AppConfig } from './AppConfig';
-import {getJFlowToken} from "@/utils/auth";
+import {getJFlowToken, getJFlowUserID} from "@/utils/auth";
 import {Port_GetWebUser} from "@/Toolkit/Dev2ApiInterface";
 /**
  * 说明:
@@ -157,7 +157,7 @@ export function Menu_Admin_DBView(No,EnName) {
   //我的设置菜单,包括电子签名
 export function MySettingMenu(){
   const host = AppConfig.AppCenterHost
-  const url =  `${host}/#/WF/Port?DoWhat=En&EnName=TS.User.MySettingPortEmp&PKVal=${Port_GetWebUser().userId}&token=${getJFlowToken()}`
+  const url =  `${host}/#/WF/Port?DoWhat=En&EnName=TS.User.MySettingPortEmp&PKVal=${getJFlowUserID()}&token=${getJFlowToken()}`
   return url;
 }
   //白色大屏

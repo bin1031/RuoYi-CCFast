@@ -29,12 +29,12 @@ export function setJFlowToken(token) {
 export function removeJFlowToken() {
   return Cookies.remove(JFlowTokenKey)
 }
-export function getJFlowUser() {
+export function getJFlowUserID() {
   return Cookies.get(JFlowUserKey)
 }
 
-export function setJFlowUser(userinfo) {
-  return Cookies.set(JFlowUserKey, userinfo)
+export function setJFlowUserID(userinfoID) {
+  return Cookies.set(JFlowUserKey, userinfoID)
 }
 
 export function removeJFlowUser() {
