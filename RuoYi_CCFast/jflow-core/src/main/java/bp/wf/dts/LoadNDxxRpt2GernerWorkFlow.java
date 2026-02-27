@@ -6,16 +6,16 @@ import bp.*;
 import bp.wf.*;
 
 /** 
- 装载已经完成的流程数据到WF_GenerWorkflow
+ 装载已经完成的流程数据到WF_GenerWorkFlow
 */
 public class LoadNDxxRpt2GernerWorkFlow extends Method
 {
 	/** 
-	 装载已经完成的流程数据到WF_GenerWorkflow
+	 装载已经完成的流程数据到WF_GenerWorkFlow
 	*/
 	public LoadNDxxRpt2GernerWorkFlow()
 	{
-		this.Title = "装载已经完成的流程数据到WF_GenerWorkflow（升级扩展流程数据完成模式下的旧数据查询不到的问题）";
+		this.Title = "装载已经完成的流程数据到WF_GenerWorkFlow（升级扩展流程数据完成模式下的旧数据查询不到的问题）";
 		this.Help = "升级扩展流程数据完成模式下的旧数据查询不到的问题。";
 		this.GroupName = "流程维护";
 

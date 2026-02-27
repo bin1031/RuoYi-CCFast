@@ -262,7 +262,7 @@ public class WindowTemplates extends EntitiesNoName
 		en.setWinDocModel(WinDocModel.ChartLine); //柱状图.
 
 		html = "SELECT NodeName AS '流程名', COUNT(WorkID) as '数量' ";
-		html += " FROM WF_GenerWorkerlist WHERE FK_Emp = '@WebUser.No' AND IsPass=0 GROUP BY NodeName ";
+		html += " FROM WF_GenerWorkerList WHERE FK_Emp = '@WebUser.No' AND IsPass=0 GROUP BY NodeName ";
 		en.setDocs(html);
 		en.setMoreLinkModel(1);
 		en.setColSpan(4);

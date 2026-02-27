@@ -40,6 +40,8 @@ import java.time.*;
 import java.util.Map;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
+import java.util.stream.Collectors;
+import javax.servlet.http.HttpServletRequest;
 
 /**
  全局(方法处理)
@@ -792,9 +794,56 @@ public class Glo
 				throw new RuntimeException("err@表达式错误:[" + exp + "]没有找到参数[" + valPara + "]的值，导致无法计算。");
 			}
 
+			// 解析val，可能是变量名或常量值
+			String valResolved = val;
+			if (ht.containsKey(val) == true)
+			{
+				valResolved = ht.get(val).toString().trim();
+			}
+			else
+			{
+				boolean isHave = false;
+				if (myWorkID != 0)
+				{
+					//从工作流参数中查找val
+					GenerWorkFlow gwf = new GenerWorkFlow(myWorkID);
+					AtPara at = gwf.getatPara();
+					for (String str : at.getHisHT().keySet())
+					{
+						if (val.equals(str) == true)
+						{
+							valResolved = at.GetValStrByKey(val);
+							isHave = true;
+							break;
+						}
+					}
+				}
+
+				if (isHave == false)
+				{
+					try
+					{
+						if (SystemConfig.isBSsystem() == true && CommonUtils.getRequest().getParameterMap().keySet().contains(val) == true)
+						{
+							valResolved = ContextHolderUtils.getRequest().getParameter(val);
+						}
+					}
+					catch (java.lang.Exception e)
+					{
+						//val可能是常量，保持原值
+					}
+				}
+			}
+
+			// 验证valResolved是否为数字
+			if (DataType.IsNumStr(valResolved) == false)
+			{
+				throw new RuntimeException("err@表达式错误:[" + exp + "]右侧值[" + val + "]解析后[" + valResolved + "]不是数字，无法进行数值比较。");
+			}
+
 			if (Objects.equals(oper, ">"))
 			{
-				if (Float.parseFloat(valPara) > Float.parseFloat(val))
+				if (Float.parseFloat(valPara) > Float.parseFloat(valResolved))
 				{
 					return true;
 				}
@@ -805,7 +854,7 @@ public class Glo
 			}
 			if (Objects.equals(oper, ">="))
 			{
-				if (Float.parseFloat(valPara) >= Float.parseFloat(val))
+				if (Float.parseFloat(valPara) >= Float.parseFloat(valResolved))
 				{
 					return true;
 				}
@@ -816,7 +865,7 @@ public class Glo
 			}
 			if (Objects.equals(oper, "<"))
 			{
-				if (Float.parseFloat(valPara) < Float.parseFloat(val))
+				if (Float.parseFloat(valPara) < Float.parseFloat(valResolved))
 				{
 					return true;
 				}
@@ -827,7 +876,7 @@ public class Glo
 			}
 			if (Objects.equals(oper, "<="))
 			{
-				if (Float.parseFloat(valPara) <= Float.parseFloat(val))
+				if (Float.parseFloat(valPara) <= Float.parseFloat(valResolved))
 				{
 					return true;
 				}
@@ -839,7 +888,7 @@ public class Glo
 
 			if (Objects.equals(oper, "!="))
 			{
-				if (Float.parseFloat(valPara) != Float.parseFloat(val))
+				if (Float.parseFloat(valPara) != Float.parseFloat(valResolved))
 				{
 					return true;
 				}
@@ -922,33 +971,41 @@ public class Glo
 			{
 				return exp;
 			}
+			Row ht = en.getRow();
+			// 按长度降序排序键，优先替换长键名，避免短键名误替换
+			List<String> sortedKeys = ht.keySet().stream()
+					.sorted((k1, k2) -> Integer.compare(k2.length(), k1.length()))
+					.collect(Collectors.toList());
 
+			for (String key : sortedKeys) {
+				// 值为空或者null不替换
+				if (ht.get(key) == null) {
+					continue;
+				}
 
-			boolean isHaveFenHao = exp.contains(";");
+				String value = ht.get(key).toString();
 
-			String result = exp;
-			boolean isHaveAt = true;
-			while (isHaveAt) {
-				isHaveAt = false;
-				for (String key : row.keySet()) {
-					if (row.get(key) == null)
-						continue;
+				if (exp.contains("@" + key + ";")) {
+					// 先替换有单引号的.
+					exp = exp.replace("'@" + key + ";'", "'" + value + "'");
+					// 再更新没有单引号的.
+					exp = exp.replace("@" + key + ";", value);
+				}
 
-					String pattern1 = "@" + key + ";";
-					String pattern2 = "@" + key;
-					String value = row.get(key).toString();
+				if (exp.contains("@" + key)) {
+					// 先替换有单引号的.
+					exp = exp.replace("'@" + key + "'", "'" + value + "'");
+					// 再更新没有单引号的.
+					exp = exp.replace("@" + key, value);
+				}
 
-					if (result.contains("@")) {
-						isHaveAt = true;
-						result = result.replace("'" + pattern1 + "'", "'" + value + "'")
-								.replace(pattern1, value)
-								.replace("'" + pattern2 + "'", "'" + value + "'")
-								.replace(pattern2, value);
-					} else {
-						return result;
-					}
+				// 不包含@则返回SQL语句
+				if (!exp.contains("@")) {
+					return exp;
 				}
 			}
+
+
 		}
 
 		if (exp.contains("@") && SystemConfig.isBSsystem() == true)
@@ -960,7 +1017,17 @@ public class Glo
 				{
 					continue;
 				}
-				exp = exp.replace("@" + key, ContextHolderUtils.getRequest().getParameter(key));
+				// 使用正则表达式匹配，确保不会误替换（例如 @key 不会替换 @keyName）
+				String pattern = "@" + Pattern.quote(key) + "(?![a-zA-Z0-9_])";
+				HttpServletRequest request = ContextHolderUtils.getRequest();
+				if (request == null) {
+					continue;
+				}
+				String paramValue = request.getParameter(key);
+				if (paramValue == null) {
+					continue;
+				}
+				exp = exp.replaceAll(pattern, paramValue);
 			}
 
 		}

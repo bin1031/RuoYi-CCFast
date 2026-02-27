@@ -163,8 +163,8 @@ public class SFTable extends EntityNoName
 		if (this.getSrcType().equals(bp.sys.DictSrcType.EnTable))
 		{
 			GEEntityNoNames ens = new GEEntityNoNames(this.getNo());
-			DataTable dt = ens.RetrieveAllToTable();
-			if (dt != null && dt.Rows.size() == 0)
+			ens.RetrieveAll("No");
+			if (ens.isEmpty())
 			{
 				if (this.getCodeStruct()== CodeStruct.NoName)
 				{
@@ -182,20 +182,11 @@ public class SFTable extends EntityNoName
 					sqls += " INSERT INTO " + this.getNo() + " (No,Name,ParentNo) VALUES ('102','CCC','100') ;";
 					DBAccess.RunSQLs(sqls);
 				}
-				dt = ens.RetrieveAllToTable();
+				ens.RetrieveAll("No");
 			}
 
-            if(SystemConfig.getAppCenterDBFieldCaseModel() != FieldCaseModel.None)
-            {
-                dt.Columns.get(0).ColumnName = "No";
-                dt.Columns.get(1).ColumnName = "Name";
-                if (dt.Columns.size()== 3)
-                {
-                    dt.Columns.get(2).ColumnName = "ParentNo";
-                }
-            }
 
-			return dt;
+			return ens.ToDataTableField();
 		}
 		//#endregion 实体类查询
 		///#region BP类
@@ -588,7 +579,7 @@ public class SFTable extends EntityNoName
 
 					dtl = new SFTableDtl();
 					dtl.setBH("003");
-					dtl.setName("Name 002");
+					dtl.setName("Name 003");
 					dtl.setMyPK(this.getNo() + "_" + dtl.getBH());
 					dtl.setFKSFTable(this.getNo());
 					dtl.Insert();
@@ -623,15 +614,12 @@ public class SFTable extends EntityNoName
 				dt = src.RunSQLReturnTable(sql);
 			}
 
-			if (SystemConfig.getAppCenterDBFieldCaseModel() != FieldCaseModel.None)
-			{
-				dt.Columns.get(0).ColumnName = "No";
-				dt.Columns.get(1).ColumnName = "Name";
-				if (dt.Columns.size()== 3)
-				{
-					dt.Columns.get(2).ColumnName = "ParentNo";
-				}
-			}
+            dt.Columns.get(0).ColumnName = "No";
+            dt.Columns.get(1).ColumnName = "Name";
+            if (dt.Columns.size()== 3)
+            {
+                dt.Columns.get(2).ColumnName = "ParentNo";
+            }
 			return dt;
 		}
 

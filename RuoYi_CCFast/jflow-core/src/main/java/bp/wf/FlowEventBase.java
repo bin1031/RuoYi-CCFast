@@ -671,12 +671,31 @@ public abstract class FlowEventBase
 				return this.FlowRollBackBefore();
 			case EventListFlow.FlowRollBackAfter: // 节点事件 - 回滚前事件.。
 				return this.FlowRollBackAfter();
+			case EventListNode.UnReturnBefore:
+				return this.UnReturnBefore();
+			case EventListNode.UnReturnAfter:
+				return this.UnReturnAfter();
 			default:
 				throw new RuntimeException("@没有判断的事件类型:" + eventType);
 		}
 
 			///#endregion 执行事件.
 	}
-
+	/**
+	 撤销退回之前
+	 @return
+	 */
+	public String UnReturnBefore()
+	{
+		return null;
+	}
+	/**
+	 撤销退回之后
+	 @return
+	 */
+	public String UnReturnAfter() throws Exception
+	{
+		return null;
+	}
 		///#endregion 基类方法.
 }

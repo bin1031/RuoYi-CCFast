@@ -660,11 +660,24 @@ public class FlowCheckError
 
 	 */
 	public final void CheckMode_SpecTable() throws Exception {
+		String msg = "";
 		for (Node nd : nds.ToJavaList())
 		{
 			if (nd.getItIsSubThread() == false)
 			{
 				continue;
+			}
+			if(nd.getHisRunModel() == RunModel.SubThreadSameWorkID || (nd.getHisRunModel()== RunModel.SubThreadUnSameWorkID && nd.getUSSWorkIDRole() == 1)){
+				//如果绑定的是单表单并且WhoIsPK=FID抛异常
+				if(nd.getHisFormType() == NodeFormType.RefOneFrmTree){
+					FrmNode frmNode = new FrmNode(nd.getNodeID(),nd.getNodeFrmID());
+					if(frmNode.getWhoIsPK() == WhoIsPK.FID){
+						frmNode.setWhoIsPK(WhoIsPK.OID);
+						frmNode.Update();
+						msg = "节点ID:" + nd.getNodeID() + " 名称:" + nd.getName() + "是同表单子线程或者是同表单子线程且异表单子线程WorkID生成规则的是按照接收人生成WorkID时表单权限，谁是主键只能是WorkID";
+						this.AddMsgWarning("表单权限", msg, nd);
+					}
+				}
 			}
 			MapData md = new MapData();
 			md.setNo("ND" + nd.getNodeID());

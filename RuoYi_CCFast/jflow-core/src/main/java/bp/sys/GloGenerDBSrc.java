@@ -1,9 +1,6 @@
 package bp.sys;
 
-import bp.da.DBAccess;
-import bp.da.DBType;
-import bp.da.DataTable;
-import bp.da.DataType;
+import bp.da.*;
 import bp.difference.SystemConfig;
 import bp.en.Row;
 import bp.tools.Json;
@@ -80,6 +77,8 @@ public class GloGenerDBSrc {
             ev.setSysPara(myrow);
             ev.Do();
             String str = ev.SucessInfo;
+            if(DataType.IsNullOrEmpty(str))
+                str = "";
             if (str.contains("err@") == true) {
                 throw new RuntimeException(str);
             }
@@ -97,6 +96,7 @@ public class GloGenerDBSrc {
 
             Object tempVar = enBuesss.DoIt();
             String val2 = tempVar instanceof String ? (String) tempVar : null;
+            if(DataType.IsNullOrEmpty(val2)) val2 = "";
             return val2;
         }
 
@@ -154,9 +154,41 @@ public class GloGenerDBSrc {
         }
 
         // 静态的数据.
-        if (en.getDoWay().equals("StaticData") == true) {
+        if (en.getDoWay().equals("StaticData")) {
             String doc = en.getDoc();
+            DataTable dt = new DataTable();
+            if(DataType.IsNullOrEmpty(doc))
+                return dt;
             data = Glo.DealSQLExpHT(doc, paras);
+            dt =  bp.tools.Json.ToDataTable(data);
+            if(dt.Rows.isEmpty())
+                return dt;
+            if((paras.containsKey("Key") ||  paras.containsKey("key") || paras.containsKey("KEY"))&& dt.Columns.size()>=3){
+                //默认第三个节点就是对key数据的过滤
+                String columnName = dt.Columns.get(2).ColumnName;
+                String val = "";
+                for (Object key : paras.keySet())
+                {
+                    if(key == null)
+                        continue;
+                    if(key.toString().toLowerCase().equals("key")){
+                        if(paras.get(key)==null || paras.get(key).toString().equals(""))
+                            continue;
+                        val = paras.get(key).toString();
+                        break;
+                    }
+                }
+                if(DataType.IsNullOrEmpty(val))
+                    return dt;
+                DataRow[] drs = dt.Select(columnName+"='"+val+"'");
+                DataTable dtt = dt.clone();
+                for(DataRow dr : drs){
+                    dtt.Rows.add(dr);
+                }
+                return dtt;
+            }
+
+            return bp.tools.Json.ToDataTable(data);
         }
         throw new Exception("err@没有判断的数据");
     }
@@ -219,15 +251,21 @@ public class GloGenerDBSrc {
     }
 
     private static String ExecGenerDBSrc_SFTableSearch_SelfWebApiPost(GenerDBSrc en, Hashtable paras) throws Exception {
-        String url = en.getDoc();
+        String url = en.GetValByKey("Url").toString();
         url = Glo.DealExp(url, paras);
 
         SFDBSrc src = new SFDBSrc(en.getDBSrc());
         url = src.getConnString() + "/" + url;
         url = url.replace("\\\\", "\\");
         url = url.replace("\\\\", "\\");
-        if (url.toLowerCase().indexOf("token") == -1)
-            url += "&Token=" + WebUser.getToken();
+
+        if (url.toLowerCase().indexOf("token") == -1) {
+            if (url.contains("?")) {
+                url += "&Token=" + WebUser.getToken();
+            } else {
+                url += "?a=b&Token=" + WebUser.getToken(); // 修改点：拼接 ?a=b
+            }
+        }
 
         String body = Glo.DealExp(en.getBodyDoc(), paras);
         String head = Glo.DealExp(en.getHeadDoc(), paras);
@@ -506,6 +544,20 @@ public class GloGenerDBSrc {
             }
         }
 
+        // 检查是 htmldtlval 条件表达式.
+        sql = "SELECT MyPK FROM GPM_WindowTemplateDtl WHERE MyPK='" + pkVal + "' ";
+        dt = DBAccess.RunSQLReturnTable(sql);
+        if (dt.Rows.size() == 1)
+        {
+            String myPK = dt.Rows.get(0).getValue("MyPK").toString();
+            en.setMyPK("WindowTemplateDtl." + myPK + "." + markID);
+            if (en.RetrieveFromDBSources() == 0)
+            {
+                en.SetValByKey("ObjModel", "WindowTemplateDtl"); //模式.
+                en.Insert();
+            }
+            return en;
+        }
         throw new RuntimeException("err@没有判断模式:PKVal:" + pkVal + ",DBModel:" + dbModel + ",MarkID:" + markID);
     }
 

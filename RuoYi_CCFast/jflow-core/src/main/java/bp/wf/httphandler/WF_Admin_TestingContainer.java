@@ -76,7 +76,7 @@ public class WF_Admin_TestingContainer extends bp.difference.handler.DirectoryPa
 		//流程引擎人员列表.
 		GenerWorkerLists gwls = new GenerWorkerLists(this.getWorkID());
 		gwls.Retrieve(GenerWorkerListAttr.WorkID, this.getWorkID(), GenerWorkerListAttr.RDT);
-		ds.Tables.add(gwls.ToDataTableField("WF_GenerWorkerlist"));
+		ds.Tables.add(gwls.ToDataTableField("WF_GenerWorkerList"));
 
 
 		//获得Track数据.

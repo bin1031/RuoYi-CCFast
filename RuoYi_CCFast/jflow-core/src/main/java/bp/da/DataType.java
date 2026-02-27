@@ -5,6 +5,7 @@ import java.math.BigDecimal;
 import java.net.HttpURLConnection;
 import java.net.MalformedURLException;
 import java.net.URL;
+import java.net.URLDecoder;
 import java.net.URLEncoder;
 import java.rmi.server.ExportException;
 import java.text.DateFormat;
@@ -753,16 +754,18 @@ public class DataType {
         Reader is = null;
         String line = "";
         String path = filePath.replace("\\","/");
+        // 处理路径中的URL编码字符（如 %e4%bd%8e 等）
+        path = decodeFilePath(path);
         boolean isRunJar = path.indexOf("DataUser/") != -1 && (path.indexOf("DataUser/Siganture/") != -1 || path.indexOf("DataUser/UploadFile/") != -1 ||
                 path.indexOf("DataUser/FlowDesc/") != -1 || path.indexOf("DataUser/Temp/") != -1
                 || path.indexOf("DataUser/JSLibData/") != -1 || path.indexOf("DataUser/InstancePacketOfData/") != -1) ? false : true;
         try {
             if (SystemConfig.isJarRun() && isRunJar) {
                 // jar包模式：使用ClassLoader读取资源
-                bp.da.Log.DebugWriteInfo("jar包模式读取文件: " + filePath);
-                ClassPathResource classPathResource = new ClassPathResource(filePath);
+                bp.da.Log.DebugWriteInfo("jar包模式读取文件: " + filePath + " (解码后: " + path + ")");
+                ClassPathResource classPathResource = new ClassPathResource(path);
                 if (!classPathResource.exists()) {
-                    throw new RuntimeException("jar包内资源文件不存在: " + filePath +
+                    throw new RuntimeException("jar包内资源文件不存在: " + path +
                             "\n请检查该文件是否已正确打包到jar包的resources目录中");
                 }
                 InputStream inputStream = classPathResource.getInputStream();
@@ -779,8 +782,8 @@ public class DataType {
                 return buffer.toString();
             } else {
                 // 非jar包模式或DataUser目录：使用传统文件IO
-                bp.da.Log.DebugWriteInfo("文件IO模式读取文件: " + filePath);
-                is = new InputStreamReader(new FileInputStream(filePath), codeType);
+                bp.da.Log.DebugWriteInfo("文件IO模式读取文件: " + filePath + " (解码后: " + path + ")");
+                is = new InputStreamReader(new FileInputStream(path), codeType);
                 in = new BufferedReader(is);
                 line = in.readLine();
                 StringBuffer content = new StringBuffer();
@@ -829,6 +832,39 @@ public class DataType {
         // 移除BOM和常见的不可见控制字符
         return str.replaceAll("[\\uFEFF\\u0000-\\u0008\\u000B\\u000C\\u000E-\\u001F\\u007F]", "")
                 .trim();
+    }
+
+    /**
+     * 解码文件路径中的URL编码字符
+     * 处理路径中包含URL编码字符（如 %e4%bd%8e 等）的情况
+     *
+     * @param filePath 原始文件路径
+     * @return 解码后的文件路径
+     */
+    private static String decodeFilePath(String filePath) {
+        if (filePath == null || filePath.isEmpty()) {
+            return filePath;
+        }
+        
+        try {
+            // 检查路径中是否包含URL编码字符（%XX格式）
+            if (filePath.contains("%")) {
+                // 对路径进行URL解码
+                // 注意：需要处理Windows路径分隔符，先替换为统一格式
+                String normalizedPath = filePath.replace("\\", "/");
+                String decodedPath = URLDecoder.decode(normalizedPath, "UTF-8");
+                // 如果是Windows系统，将路径分隔符还原
+                if (File.separator.equals("\\")) {
+                    decodedPath = decodedPath.replace("/", "\\");
+                }
+                return decodedPath;
+            }
+            return filePath;
+        } catch (Exception e) {
+            // 如果解码失败，记录日志但返回原路径
+            bp.da.Log.DebugWriteWarning("文件路径URL解码失败: " + filePath + ", 错误: " + e.getMessage());
+            return filePath;
+        }
     }
 
     public static boolean SaveAsFile(String filePath, String doc) {

@@ -1,0 +1,1 @@
+import{v as i}from"./entry/index-D1KiW6Ye-1772173619516.js";import"./vue-B_nnECRD.js";import"./antd-CUTIsBG-.js";const h=t=>{const{VITE_GLOB_API_URL:s}=i();return t.startsWith(s)||t.startsWith("http://")||t.startsWith("https://")||t.startsWith("/#/")};export{h as isHttpLink};

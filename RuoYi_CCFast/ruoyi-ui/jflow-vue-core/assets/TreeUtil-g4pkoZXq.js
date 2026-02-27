@@ -1,0 +1,1 @@
+class o{static ValidateTreeEntity(e){return["No","Name","ParentNo"].every(r=>e.some(t=>t.Key===r))?{hasError:!1,tips:""}:{hasError:!0,tips:"树实体必须包含 No、Name、ParentNo 三个字段，请检查实体定义！"}}}export{o as TreeUtil};

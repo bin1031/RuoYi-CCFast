@@ -97,7 +97,7 @@ public class Cond extends EntityMyPK
 			if(this.getNode().getItIsStartNode())
 				return WebUser.getNo();
 
-			String sql = "SELECT FK_Emp FROM WF_GenerWorkerlist WHERE FK_Node=" + this.getNodeID() + " AND WorkID=" + this.getWorkID();
+			String sql = "SELECT FK_Emp FROM WF_GenerWorkerList WHERE FK_Node=" + this.getNodeID() + " AND WorkID=" + this.getWorkID();
 			DataTable dt = DBAccess.RunSQLReturnTable(sql);
 			if(dt.Rows.size()==0)
 				return WebUser.getNo();
@@ -109,7 +109,7 @@ public class Cond extends EntityMyPK
 
 		if (specOperWay == SpecOperWay.SpecNodeOper.getValue())
 		{
-			String sql = "SELECT FK_Emp FROM WF_GenerWorkerlist WHERE FK_Node=" + this.getSpecOperPara() + " AND WorkID=" + this.getWorkID();
+			String sql = "SELECT FK_Emp FROM WF_GenerWorkerList WHERE FK_Node=" + this.getSpecOperPara() + " AND WorkID=" + this.getWorkID();
 			String fk_emp = DBAccess.RunSQLReturnStringIsNull(sql, null);
 			if (fk_emp == null)
 			{

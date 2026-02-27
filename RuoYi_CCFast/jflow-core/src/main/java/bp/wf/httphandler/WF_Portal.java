@@ -83,14 +83,14 @@ public class WF_Portal extends bp.difference.handler.DirectoryPageBase
 
 		String sql = "";
 		if (SystemConfig.getCCBPMRunModel() == CCBPMRunModel.Single)
-			sql = "SELECT a.No,a.Name FROM Port_Dept a,  Port_DeptEmp b WHERE a.No=b.FK_Dept AND b.FK_Emp ='" + WebUser.getNo() + "' ";
+			sql = "SELECT A.No,A.Name FROM Port_Dept A,  Port_DeptEmp B WHERE A.No=B.FK_Dept AND B.FK_Emp ='" + WebUser.getNo() + "' ";
 		else
 		{
 //			//更新组织结构.
 //			if (WebUser.getIsAdmin() == true)
-//				DBAccess.RunSQL("update port_deptemp d, port_dept p set d.OrgNo = p.OrgNo  where d.FK_Dept=p.no");
+//				DBAccess.RunSQL("update Port_DeptEmp d, port_dept p set d.OrgNo = p.OrgNo  where d.FK_Dept=p.no");
 
-			sql = "SELECT a.No,a.Name, c.No AS OrgNo,c.Name AS OrgName  FROM Port_Dept a, Port_DeptEmp b, Port_Org c WHERE a.No=b.FK_Dept AND c.No=a.OrgNo AND b.FK_Emp ='" + WebUser.getNo() + "' ";
+			sql = "SELECT A.No,A.Name, C.No AS OrgNo,C.Name AS OrgName  FROM Port_Dept A, Port_DeptEmp B, Port_Org C WHERE A.No=B.FK_Dept AND C.No=A.OrgNo AND B.FK_Emp ='" + WebUser.getNo() + "' ";
 		}
 
 
@@ -1183,9 +1183,9 @@ public class WF_Portal extends bp.difference.handler.DirectoryPageBase
         String dbstr = SystemConfig.getAppCenterDBVarStr();
 
         if (DataType.IsNullOrEmpty(msgType) == true || msgType.equals("Info") == true) {
-            ps.SQL = "SELECT a.MyPK, a.EmailTitle,a.EmailDoc,a.EmailSta, a.RDT,a.Sender,B.Name as SenderName, a.AtPara,a.MsgType,a.IsRead,b.Name,a.WorkID,A.SendTo FROM Sys_SMS a, Port_Emp b WHERE a.SendTo=" + dbstr + "SendTo and a.Sender = b.No ORDER BY IsRead ";
+            ps.SQL = "SELECT A.MyPK, A.EmailTitle,A.EmailDoc,A.EmailSta, A.RDT,A.Sender,B.Name AS SenderName, A.AtPara,A.MsgType,A.IsRead,B.Name,A.WorkID,A.SendTo FROM Sys_SMS A, Port_Emp B WHERE A.SendTo=" + dbstr + "SendTo AND A.Sender = B.No ORDER BY A.IsRead ";
         } else {
-            ps.SQL = "SELECT a.MyPK, a.EmailTitle,a.EmailDoc,a.EmailSta, a.RDT,a.Sender,B.Name as SenderName, a.AtPara,a.MsgType,a.IsRead,b.Name,a.WorkID,A.SendTo FROM Sys_SMS a, Port_Emp b WHERE a.SendTo=" + dbstr + "SendTo AND A.MsgType=" + dbstr + "MsgType  AND a.Sender = b.No ORDER BY IsRead ";
+            ps.SQL = "SELECT A.MyPK, A.EmailTitle,A.EmailDoc,A.EmailSta, A.RDT,A.Sender,B.Name AS SenderName, A.AtPara,A.MsgType,A.IsRead,B.Name,A.WorkID,A.SendTo FROM Sys_SMS A, Port_Emp B WHERE A.SendTo=" + dbstr + "SendTo AND A.MsgType=" + dbstr + "MsgType  AND A.Sender = B.No ORDER BY A.IsRead ";
             ps.Add("MsgType", msgType);
         }
 

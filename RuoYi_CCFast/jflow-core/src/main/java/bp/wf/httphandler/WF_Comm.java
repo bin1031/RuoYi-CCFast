@@ -4000,7 +4000,8 @@ aaa	 @return
 			Hashtable paraHt = null;
 			if (DataType.IsNullOrEmpty(param) == false)
 			{
-				paraHt = new Hashtable();
+				if(paraHt == null)
+					paraHt = new Hashtable();
 				String[] items = param.split(",");
 				for(String item : items)
 				{
@@ -4012,7 +4013,6 @@ aaa	 @return
 					paraHt.put(strs[0], strs[1]);
 				}
 			}
-
 			Hashtable colHt = null;
 			if(DataType.IsNullOrEmpty(colName) == false)
 			{
@@ -4046,13 +4046,20 @@ aaa	 @return
 					ens.RetrieveAll();
 				else
 				{
+					Attrs attrs = en.getEnMap().getAttrs();
 					boolean isFirst = true;
 					QueryObject qo = new QueryObject(ens);
 					for(Object key : paraHt.keySet())
 					{
+						if(key == null)
+							continue;
+						String item = key.toString();
+						if(DataType.IsNullOrEmpty(item))
+							continue;
 						if (isFirst == false)
 							qo.addAnd();
-						qo.AddWhere(key.toString(),paraHt.get(key));
+						if(attrs.contains(item))
+							qo.AddWhere(item,paraHt.get(key));
 						isFirst = false;
 					}
 					qo.DoQuery();
@@ -4076,16 +4083,30 @@ aaa	 @return
 			}
 			if (remark.equals("En"))
 			{
-				if (DataType.IsNullOrEmpty(param))
+				if((paraHt == null || paraHt.size() == 0) && ht!=null) paraHt = ht;
+				if (paraHt == null || paraHt.size() == 0)
 					throw new Exception("err@设置有问题,获取单个数据时没传参数:" + sql);
 
 				boolean isFirst = true;
 				QueryObject qo = new QueryObject(en);
+				Attrs attrs = en.getEnMap().getAttrs();
 				for(Object key : paraHt.keySet())
 				{
+					if(key == null)
+						continue;
+					String item = key.toString();
+					if(DataType.IsNullOrEmpty(item))
+						continue;
 					if (isFirst == false)
 						qo.addAnd();
-					qo.AddWhere(key.toString(), paraHt.get(key));
+
+					if (item.toLowerCase().equals("key"))
+						qo.AddWhere(en.getPK(),  paraHt.get(key));
+					else{
+						if(attrs.contains(item))
+							qo.AddWhere(item, paraHt.get(key));
+					}
+
 					isFirst = false;
 				}
 				qo.DoQuery();
@@ -4107,13 +4128,18 @@ aaa	 @return
 
 		//判断是否是标记,没有空格.
 		String tag = sql.split("@")[0];
+		Paras ps = null;
 		if (tag.contains(" ") == false && tag.contains(".")==false)
-			sql = bp.da.SQLManager.GenerSQLByMark(sql, ht);
-
+			ps = bp.da.SQLManager.GenerSQLByMark(sql, ht);
+		else {
+			ps = new Paras();
+			ps.SQL = sql;
+		}
+		sql = ps.SQL;
 		if(DataType.IsNullOrEmpty(sql))
 			return "err@通过标记获取SQL失败，SQL=[" + sql + "] , SQLTag=[" + tag + "]";
 
-		if (DataType.IsNullOrEmpty(sql) == false && sql.trim().toUpperCase().startsWith("SELECT") == false)
+		if (ps!=null && DataType.IsNullOrEmpty(sql) == false && sql.trim().toUpperCase().startsWith("SELECT") == false)
 		{
 			if (SystemConfig.GetValByKeyInt("SQLSafeLevel", 0) == 0)
 				return "err@非法执行，系统设置了安全等级.";
@@ -4139,11 +4165,12 @@ aaa	 @return
 		if (Objects.equals(null, sql) || Objects.equals("", sql)) {
 			return "err@查询sql为空";
 		}
+		ps.SQL = sql;
 		if (DataType.IsNullOrEmpty(dbSrc) == false && dbSrc.equals("local") == false) {
 			SFDBSrc sfdb = new SFDBSrc(dbSrc);
-			dt = sfdb.RunSQLReturnTable(sql);
+			dt = sfdb.RunSQLReturnTable(ps.SQL,ps);
 		} else {
-			dt = DBAccess.RunSQLReturnTable(sql);
+			dt = DBAccess.RunSQLReturnTable(ps);
 		}
 		//判断是否包含Port_Emp中的pass
 		String passField = "";
@@ -4448,6 +4475,23 @@ aaa	 @return
 		ht.put("Roles", WebUser.getRoles());
 		ht.put("RootNo", WebUser.getRootNo());
 		ht.put("FWCPostion", WebUser.getFWCPostion());
+		ht.put("ToolBarPosition", WebUser.getToolBarPosition());
+		
+		// 获取FrmStyle字段（表单样式）
+		int frmStyle = 0;
+		try {
+			if (!DataType.IsNullOrEmpty(WebUser.getNo())) {
+				String sql = "SELECT FrmStyle FROM WF_Emp WHERE No='" + WebUser.getNo() + "'";
+				String frmStyleStr = DBAccess.RunSQLReturnStringIsNull(sql, "0");
+				if (!DataType.IsNullOrEmpty(frmStyleStr)) {
+					frmStyle = Integer.parseInt(frmStyleStr);
+				}
+			}
+		} catch (Exception ex) {
+			// 如果获取失败，使用默认值0
+			frmStyle = 0;
+		}
+		ht.put("FrmStyle", frmStyle);
 
 		if (WebUser.getIsAuthorize()) {
 			ht.put("IsAuthorize", "1");
@@ -5086,7 +5130,7 @@ aaa	 @return
 				{
 					Map fkMap = attr.getHisFKEn().getEnMap();
 					String refText = fkMap.getPhysicsTable() + "_" + attr.getKey() + "." + fkMap.GetFieldByKey(attr.getUIRefKeyText());
-					selectSQL += refText + "  AS " + key + "Text" + ",";
+					selectSQL += refText + "  AS \"" + key + "Text\",";
 					groupBySQL += refText + ",";
 					continue;
 				}

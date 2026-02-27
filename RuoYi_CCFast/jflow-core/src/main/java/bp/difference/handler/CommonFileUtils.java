@@ -8,7 +8,6 @@ import java.util.List;
 
 import javax.servlet.http.HttpServletRequest;
 
-import org.apache.commons.fileupload.servlet.ServletFileUpload;
 import org.springframework.web.multipart.MultipartFile;
 import org.springframework.web.multipart.MultipartHttpServletRequest;
 import org.springframework.web.multipart.support.StandardMultipartHttpServletRequest;
@@ -120,7 +119,8 @@ public class CommonFileUtils {
 	 */
 	public static MultipartHttpServletRequest getMultipartHttpServletRequest(HttpServletRequest request) {
 		MultipartHttpServletRequest mrequest = null;
-		if(ServletFileUpload.isMultipartContent(request)) {
+		String contentType = request.getContentType();
+		if (contentType != null && contentType.indexOf("multipart/form-data") != -1) {
 			if(request instanceof MultipartHttpServletRequest) {
 				mrequest = (MultipartHttpServletRequest) request;
 			}else{

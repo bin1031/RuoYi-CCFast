@@ -18,7 +18,10 @@ public class Test {
 //        md5log();
 //        encodeSign();
 //        fs();
-        date2();
+//        date2();
+      float a=  Float.parseFloat("6752828.450000");
+        System.out.println(a);
+
 
     }
     //密码

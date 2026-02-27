@@ -90,7 +90,7 @@ public class FrmEvents extends EntitiesMyPK
 		AtPara ap = new AtPara(atPara);
 		Hashtable ht = en.getRow();
 		if (ht.containsKey("WorkID") == false)
-			ht.put("WorkID", en.getPKVal());
+			ht.put("WorkID", ap.GetValIntByKey("WorkID"));
 
 		if (DataType.IsNullOrEmpty(nev.getFlowNo()) == false && ht.containsKey("FlowNo") == false)
 			ht.put("FlowNo", nev.getFlowNo());

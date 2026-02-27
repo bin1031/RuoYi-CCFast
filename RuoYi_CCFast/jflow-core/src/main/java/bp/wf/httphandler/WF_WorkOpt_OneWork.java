@@ -259,7 +259,7 @@ public class WF_WorkOpt_OneWork extends bp.difference.handler.DirectoryPageBase 
                 }
             }
             ds.Tables.add(nd.ToDataTableField("WF_Node"));
-            ds.Tables.add(gwls.ToDataTableField("WF_GenerWorkerlist"));
+            ds.Tables.add(gwls.ToDataTableField("WF_GenerWorkerList"));
         }
 
         //把节点审核配置信息.
@@ -269,6 +269,16 @@ public class WF_WorkOpt_OneWork extends bp.difference.handler.DirectoryPageBase 
         //获取启动的子流程信息
         SubFlows subFlows = new SubFlows(this.getFlowNo());
         ds.Tables.add(subFlows.ToDataTableField("WF_SubFlow"));
+
+        //获取退回信息的附件
+        FrmAttachmentDBs athDBs = new FrmAttachmentDBs();
+        QueryObject obj_Ath = new QueryObject(athDBs);
+        obj_Ath.AddWhere(FrmAttachmentDBAttr.NoOfObj,  "AthReturn");
+        obj_Ath.addAnd();
+        obj_Ath.AddWhere(FrmAttachmentDBAttr.RefPKVal, this.getWorkIDStr());
+        obj_Ath.addOrderBy(FrmAttachmentDBAttr.RDT);
+        obj_Ath.DoQuery();
+        ds.Tables.add(athDBs.ToDataTableField("WF_Ath"));
 
         //返回结果.
         return bp.tools.Json.ToJson(ds);
@@ -356,7 +366,7 @@ public class WF_WorkOpt_OneWork extends bp.difference.handler.DirectoryPageBase 
             case KingBaseR3:
             case KingBaseR6:
             case GBASE8CByOracle:
-                currNode = "SELECT FK_Node FROM (SELECT  FK_Node FROM WF_GenerWorkerlist WHERE FK_Emp='" + WebUser.getNo() + "' AND WorkID=" + this.getWorkID() + "  Order by RDT DESC ) WHERE rownum=1";
+                currNode = "SELECT FK_Node FROM (SELECT  FK_Node FROM WF_GenerWorkerList WHERE FK_Emp='" + WebUser.getNo() + "' AND WorkID=" + this.getWorkID() + "  Order by RDT DESC ) WHERE rownum=1";
                 break;
             case MySQL:
             case PostgreSQL:
@@ -364,10 +374,10 @@ public class WF_WorkOpt_OneWork extends bp.difference.handler.DirectoryPageBase 
             case HGDB:
             case GBASE8CByMySQL:
             case GBASE8A:
-                currNode = "SELECT  FK_Node FROM WF_GenerWorkerlist WHERE FK_Emp='" + WebUser.getNo() + "' AND WorkID=" + this.getWorkID() + "  Order by RDT DESC LIMIT 1";
+                currNode = "SELECT  FK_Node FROM WF_GenerWorkerList WHERE FK_Emp='" + WebUser.getNo() + "' AND WorkID=" + this.getWorkID() + "  Order by RDT DESC LIMIT 1";
                 break;
             case MSSQL:
-                currNode = "SELECT TOP 1 FK_Node FROM WF_GenerWorkerlist WHERE FK_Emp='" + WebUser.getNo() + "' AND WorkID=" + this.getWorkID() + " Order by RDT DESC";
+                currNode = "SELECT TOP 1 FK_Node FROM WF_GenerWorkerList WHERE FK_Emp='" + WebUser.getNo() + "' AND WorkID=" + this.getWorkID() + " Order by RDT DESC";
                 break;
             default:
                 break;
@@ -529,7 +539,7 @@ public class WF_WorkOpt_OneWork extends bp.difference.handler.DirectoryPageBase 
 
 
                 //是否可以调整工时
-                sql = "SELECT CHRole \"CHRole\" From WF_GenerWorkerlist G,WF_Node N Where G.FK_Node=N.NodeID AND N.CHRole!=0 AND WorkID=" + this.getWorkID() + " AND FK_Emp='" + WebUser.getNo() + "'";
+                sql = "SELECT CHRole \"CHRole\" From WF_GenerWorkerList G,WF_Node N Where G.FK_Node=N.NodeID AND N.CHRole!=0 AND WorkID=" + this.getWorkID() + " AND FK_Emp='" + WebUser.getNo() + "'";
                 DataTable dt = DBAccess.RunSQLReturnTable(sql);
                 if (dt.Rows.size() > 0) {
                     for (DataRow dr : dt.Rows) {
@@ -748,21 +758,21 @@ public class WF_WorkOpt_OneWork extends bp.difference.handler.DirectoryPageBase 
             if (dt.Rows.size() > 0) {
                 int actionType = Integer.parseInt(dt.Rows.get(0).getValue("ActionType").toString());
                 if (actionType == ActionType.Return.getValue() || actionType == ActionType.UnSend.getValue()) {
-                    if (dt.Rows.size() > 1) {
-                        dt.Rows.remove(1);
-                        dt.Rows.remove(0);
-                    } else {
-                        dt.Rows.remove(0);
-                    }
+//                    if (dt.Rows.size() > 1) {
+//                        dt.Rows.remove(1);
+//                        dt.Rows.remove(0);
+//                    } else {
+//                        dt.Rows.remove(0);
+//                    }
                     newdt = dt;
                 } else if (dt.Rows.size() > 1 && (Integer.parseInt(dt.Rows.get(1).getValue("ActionType").toString()) == ActionType.Return.getValue() || Integer.parseInt(dt.Rows.get(1).getValue("ActionType").toString()) == ActionType.UnSend.getValue())) {
-                    //删除已发送的节点，
-                    if (dt.Rows.size() > 3) {
-                        dt.Rows.remove(1);
-                        dt.Rows.remove(1);
-                    } else {
-                        dt.Rows.remove(1);
-                    }
+//                    //删除已发送的节点，
+//                    if (dt.Rows.size() > 3) {
+//                        dt.Rows.remove(1);
+//                        dt.Rows.remove(1);
+//                    } else {
+//                        dt.Rows.remove(1);
+//                    }
 
                     String fk_node = "";
                     if (dt.Rows.get(0).getValue("NDFrom").equals(dt.Rows.get(0).getValue("NDTo"))) {
@@ -806,7 +816,7 @@ public class WF_WorkOpt_OneWork extends bp.difference.handler.DirectoryPageBase 
                 qo.AddWhere(GenerWorkerListAttr.WorkID, id);
                 qo.DoQuery();
 
-                DataTable dtGwls = gwls.ToDataTableField("WF_GenerWorkerlist");
+                DataTable dtGwls = gwls.ToDataTableField("WF_GenerWorkerList");
                 ds.Tables.add(dtGwls);
             }
 
@@ -1022,7 +1032,7 @@ public class WF_WorkOpt_OneWork extends bp.difference.handler.DirectoryPageBase 
                 ds.Tables.add(dt);
 
                 //获取节点处理人数据，及处理/查看信息
-                sql = "SELECT wgw.FK_Emp as \"FK_Emp\",wgw.FK_Node as \"FK_Node\",wgw.EmpName as \"FK_EmpText\",wgw.RDT as \"RDT\",wgw.IsRead as \"IsRead\",wgw.IsPass as \"IsPass\" FROM WF_GenerWorkerlist wgw WHERE wgw.WorkID = " + workid + (fid == 0 ? (" OR FID=" + workid) : (" OR WorkID=" + fid + " OR FID=" + fid));
+                sql = "SELECT wgw.FK_Emp as \"FK_Emp\",wgw.FK_Node as \"FK_Node\",wgw.EmpName as \"FK_EmpText\",wgw.RDT as \"RDT\",wgw.IsRead as \"IsRead\",wgw.IsPass as \"IsPass\" FROM WF_GenerWorkerList wgw WHERE wgw.WorkID = " + workid + (fid == 0 ? (" OR FID=" + workid) : (" OR WorkID=" + fid + " OR FID=" + fid));
                 dt = DBAccess.RunSQLReturnTable(sql);
                 dt.TableName = "DISPOSE";
                 ds.Tables.add(dt);
@@ -1044,7 +1054,7 @@ public class WF_WorkOpt_OneWork extends bp.difference.handler.DirectoryPageBase 
                     qo.DoQuery();
 
 
-                    DataTable dtGwls = gwls.ToDataTableField("WF_GenerWorkerlist");
+                    DataTable dtGwls = gwls.ToDataTableField("WF_GenerWorkerList");
                     ds.Tables.add(dtGwls);
                     dt = GetRunNodes(dtt,gwf,gwls);
                     dt.TableName = "Nodes";
@@ -1251,7 +1261,7 @@ public class WF_WorkOpt_OneWork extends bp.difference.handler.DirectoryPageBase 
         nodeIDs+=GetFutureCCNodes(nd,rptGe,nodeIDs);
         while (nd.getItIsEndNode()==false)
         {
-            //参考FullSA.java中图片1代码然后结合上下文获取到分流点到合流点运行的到的节点集合
+            //参考FullSA.java中图片1代码然后结合上下文获取到分流点到合流点运行的到的节点集合，轨迹图中显示接收人的代码，如果慢可以先注释掉
             if(nd.getHisRunModel() == RunModel.FL || nd.getHisRunModel() == RunModel.FHL){
                 //如果是分流或分合流节点，获取所有下一个节点
                 Nodes toNodes = Func_GenerNextStepNodes(nd, rptGe, this.getWebUser());
@@ -1686,7 +1696,7 @@ public class WF_WorkOpt_OneWork extends bp.difference.handler.DirectoryPageBase 
                 ds.Tables.add(dt);
 
                 //获取节点处理人数据，及处理/查看信息
-                sql = "SELECT wgw.FK_Emp as \"FK_Emp\",wgw.FK_Node as \"FK_Node\",wgw.EmpName as \"EmpName\",wgw.RDT as \"RDT\",wgw.IsRead as \"IsRead\",wgw.IsPass as \"IsPass\" FROM WF_GenerWorkerlist wgw WHERE wgw.WorkID = " + workid + (fid == 0 ? (" OR FID=" + workid) : (" OR WorkID=" + fid + " OR FID=" + fid));
+                sql = "SELECT wgw.FK_Emp as \"FK_Emp\",wgw.FK_Node as \"FK_Node\",wgw.EmpName as \"EmpName\",wgw.RDT as \"RDT\",wgw.IsRead as \"IsRead\",wgw.IsPass as \"IsPass\" FROM WF_GenerWorkerList wgw WHERE wgw.WorkID = " + workid + (fid == 0 ? (" OR FID=" + workid) : (" OR WorkID=" + fid + " OR FID=" + fid));
                 dt = DBAccess.RunSQLReturnTable(sql);
                 dt.TableName = "DISPOSE";
                 ds.Tables.add(dt);

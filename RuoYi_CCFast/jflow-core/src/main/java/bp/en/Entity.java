@@ -3645,13 +3645,32 @@ public abstract class Entity extends EnObj implements Serializable
 						}
 						continue;
 					case DataType.AppInt:
-						if(attr.getDefaultVal() == null)
+						if(attr.getDefaultVal() == null || attr.getDefaultVal().toString().trim().isEmpty())
 							sfdbSrc.RunSQL("ALTER TABLE " + this.getEnMap().getPhysicsTable() + " ADD " + attr.getField() + " INT DEFAULT NULL");
-						else
-							sfdbSrc.RunSQL("ALTER TABLE " + this.getEnMap().getPhysicsTable() + " ADD " + attr.getField() + " INT DEFAULT '" + attr.getDefaultVal() + "' NULL");
+						else {
+							// 修复：INT类型的DEFAULT值不使用引号
+							try {
+								String defaultValStr = attr.getDefaultVal().toString().trim();
+								Integer.parseInt(defaultValStr);
+								sfdbSrc.RunSQL("ALTER TABLE " + this.getEnMap().getPhysicsTable() + " ADD " + attr.getField() + " INT DEFAULT " + defaultValStr + " NULL");
+							} catch (NumberFormatException e) {
+								sfdbSrc.RunSQL("ALTER TABLE " + this.getEnMap().getPhysicsTable() + " ADD " + attr.getField() + " INT DEFAULT NULL");
+							}
+						}
 						continue;
 					case DataType.AppBoolean:
-						sfdbSrc.RunSQL("ALTER TABLE " + this.getEnMap().getPhysicsTable() + " ADD " + attr.getField() + " INT DEFAULT '" + attr.getDefaultVal() + "' NULL");
+						// 修复：INT类型的DEFAULT值不使用引号
+						if(attr.getDefaultVal() == null || attr.getDefaultVal().toString().trim().isEmpty())
+							sfdbSrc.RunSQL("ALTER TABLE " + this.getEnMap().getPhysicsTable() + " ADD " + attr.getField() + " INT DEFAULT NULL");
+						else {
+							try {
+								String defaultValStr = attr.getDefaultVal().toString().trim();
+								Integer.parseInt(defaultValStr);
+								sfdbSrc.RunSQL("ALTER TABLE " + this.getEnMap().getPhysicsTable() + " ADD " + attr.getField() + " INT DEFAULT " + defaultValStr + " NULL");
+							} catch (NumberFormatException e) {
+								sfdbSrc.RunSQL("ALTER TABLE " + this.getEnMap().getPhysicsTable() + " ADD " + attr.getField() + " INT DEFAULT NULL");
+							}
+						}
 						continue;
 					case DataType.AppFloat:
 					case DataType.AppMoney:
@@ -3948,14 +3967,33 @@ public abstract class Entity extends EnObj implements Serializable
 						sfdbSrc.RunSQL("COMMENT ON COLUMN " + this.getEnMap().getPhysicsTable() + "." + attr.getField() + " IS '" + attr.getDesc() + "';");
 						continue;
 					case DataType.AppInt:
-						if(attr.getDefaultVal() == null)
-							sfdbSrc.RunSQL("ALTER TABLE " + this.getEnMap().getPhysicsTable() + " ADD " + attr.getField() + " INT DEFAULT  NULL");
-						else
-							sfdbSrc.RunSQL("ALTER TABLE " + this.getEnMap().getPhysicsTable() + " ADD " + attr.getField() + " INT DEFAULT '" + attr.getDefaultVal() + "' NULL");
+						if(attr.getDefaultVal() == null || attr.getDefaultVal().toString().trim().isEmpty())
+							sfdbSrc.RunSQL("ALTER TABLE " + this.getEnMap().getPhysicsTable() + " ADD " + attr.getField() + " INT DEFAULT NULL");
+						else {
+							// 修复：INT类型的DEFAULT值不使用引号
+							try {
+								String defaultValStr = attr.getDefaultVal().toString().trim();
+								Integer.parseInt(defaultValStr);
+								sfdbSrc.RunSQL("ALTER TABLE " + this.getEnMap().getPhysicsTable() + " ADD " + attr.getField() + " INT DEFAULT " + defaultValStr + " NULL");
+							} catch (NumberFormatException e) {
+								sfdbSrc.RunSQL("ALTER TABLE " + this.getEnMap().getPhysicsTable() + " ADD " + attr.getField() + " INT DEFAULT NULL");
+							}
+						}
 						sfdbSrc.RunSQL("COMMENT ON COLUMN " + this.getEnMap().getPhysicsTable() + "." + attr.getField() + " IS '" + attr.getDesc() + "';");
 						continue;
 					case DataType.AppBoolean:
-						sfdbSrc.RunSQL("ALTER TABLE " + this.getEnMap().getPhysicsTable() + " ADD " + attr.getField() + " INT DEFAULT '" + attr.getDefaultVal() + "' NULL");
+						// 修复：INT类型的DEFAULT值不使用引号
+						if(attr.getDefaultVal() == null || attr.getDefaultVal().toString().trim().isEmpty())
+							sfdbSrc.RunSQL("ALTER TABLE " + this.getEnMap().getPhysicsTable() + " ADD " + attr.getField() + " INT DEFAULT NULL");
+						else {
+							try {
+								String defaultValStr = attr.getDefaultVal().toString().trim();
+								Integer.parseInt(defaultValStr);
+								sfdbSrc.RunSQL("ALTER TABLE " + this.getEnMap().getPhysicsTable() + " ADD " + attr.getField() + " INT DEFAULT " + defaultValStr + " NULL");
+							} catch (NumberFormatException e) {
+								sfdbSrc.RunSQL("ALTER TABLE " + this.getEnMap().getPhysicsTable() + " ADD " + attr.getField() + " INT DEFAULT NULL");
+							}
+						}
 						sfdbSrc.RunSQL("COMMENT ON COLUMN " + this.getEnMap().getPhysicsTable() + "." + attr.getField() + " IS '" + attr.getDesc() + "';");
 						continue;
 					case DataType.AppFloat:
@@ -4283,6 +4321,7 @@ public abstract class Entity extends EnObj implements Serializable
 			return;
 		}
 		//检查是否有对应的主键.
+		Cache.ClearCache(this.toString());
 		String pk = this.getPK();
 		if (pk.contains(",") == false && enMap.getAttrs().contains(pk) == false)
 		{
@@ -4589,10 +4628,18 @@ public abstract class Entity extends EnObj implements Serializable
 					break;
 				case DataType.AppInt:
 				case DataType.AppBoolean:
-					if( attr.getDefaultVal() == null)
-						sfdbSrc.RunSQL("ALTER TABLE " + this.getEnMap().getPhysicsTable() + " ADD " + attr.getField() + " INT DEFAULT  NULL COMMENT '" + attr.getDesc() + "'");
-					else
-						sfdbSrc.RunSQL("ALTER TABLE " + this.getEnMap().getPhysicsTable() + " ADD " + attr.getField() + " INT DEFAULT '" + attr.getDefaultVal() + "' NULL COMMENT '" + attr.getDesc() + "'");
+					if( attr.getDefaultVal() == null || attr.getDefaultVal().toString().trim().isEmpty())
+						sfdbSrc.RunSQL("ALTER TABLE " + this.getEnMap().getPhysicsTable() + " ADD " + attr.getField() + " INT DEFAULT NULL COMMENT '" + attr.getDesc() + "'");
+					else {
+						// 修复：INT类型的DEFAULT值不使用引号
+						try {
+							String defaultValStr = attr.getDefaultVal().toString().trim();
+							Integer.parseInt(defaultValStr);
+							sfdbSrc.RunSQL("ALTER TABLE " + this.getEnMap().getPhysicsTable() + " ADD " + attr.getField() + " INT DEFAULT " + defaultValStr + " NULL COMMENT '" + attr.getDesc() + "'");
+						} catch (NumberFormatException e) {
+							sfdbSrc.RunSQL("ALTER TABLE " + this.getEnMap().getPhysicsTable() + " ADD " + attr.getField() + " INT DEFAULT NULL COMMENT '" + attr.getDesc() + "'");
+						}
+					}
 					break;
 				/*case DataType.AppFloat:
 					if( attr.getDefaultVal() == null)
@@ -4656,10 +4703,19 @@ public abstract class Entity extends EnObj implements Serializable
 			//字符类型转数字
 			if(attr.getMyDataType() == DataType.AppInt || attr.getMyDataType() == DataType.AppBoolean){
 				if(dc.DataType != Integer.class){
-					if(attr.getDefaultVal() == null)
-						sfdbSrc.RunSQL("ALTER TABLE " + this.getEnMap().getPhysicsTable() + " MODIFY " + attr.getField() + " INT DEFAULT  NULL COMMENT '" + attr.getDesc() + "'");
-					else
-						sfdbSrc.RunSQL("ALTER TABLE " + this.getEnMap().getPhysicsTable() + " MODIFY " + attr.getField() + " INT DEFAULT '" + attr.getDefaultVal() + "' NULL COMMENT '" + attr.getDesc() + "'");
+					if(attr.getDefaultVal() == null || attr.getDefaultVal().toString().trim().isEmpty())
+						sfdbSrc.RunSQL("ALTER TABLE " + this.getEnMap().getPhysicsTable() + " MODIFY " + attr.getField() + " INT DEFAULT NULL COMMENT '" + attr.getDesc() + "'");
+					else {
+						// 修复：INT类型的DEFAULT值不使用引号，需要验证是否为有效整数
+						try {
+							String defaultValStr = attr.getDefaultVal().toString().trim();
+							Integer.parseInt(defaultValStr);
+							sfdbSrc.RunSQL("ALTER TABLE " + this.getEnMap().getPhysicsTable() + " MODIFY " + attr.getField() + " INT DEFAULT " + defaultValStr + " NULL COMMENT '" + attr.getDesc() + "'");
+						} catch (NumberFormatException e) {
+							// 如果不是有效整数，使用NULL作为默认值
+							sfdbSrc.RunSQL("ALTER TABLE " + this.getEnMap().getPhysicsTable() + " MODIFY " + attr.getField() + " INT DEFAULT NULL COMMENT '" + attr.getDesc() + "'");
+						}
+					}
 				}
 				continue;
 			}
@@ -4852,12 +4908,6 @@ public abstract class Entity extends EnObj implements Serializable
 				continue;
 			}
 
-			//if (fields.contains(attr.getKey().ToUpper() + ",") == true)
-			//    continue;
-
-			//if (fields.contains(","+attr.getKey().ToUpper()) == true)
-			//    continue;
-
 			if (attr.getKey().equals("AID"))
 			{
 				/* 自动增长列 */
@@ -4876,20 +4926,40 @@ public abstract class Entity extends EnObj implements Serializable
 					{
 						len = 200;
 					}
+					if (len > 4000) len = 4000;
 					sfdbSrc.RunSQL("ALTER TABLE " + this.getEnMap().getPhysicsTable() + " ADD " + attr.getField() + " VARCHAR(" + len + ") DEFAULT '" + attr.getDefaultVal() + "' NULL");
 					break;
 				case DataType.AppInt:
 				case DataType.AppBoolean:
 					if (attr.getItIsPK() == true)
 					{
-						sfdbSrc.RunSQL("ALTER TABLE " + this.getEnMap().getPhysicsTable() + " ADD " + attr.getField() + " INT DEFAULT '" + attr.getDefaultVal() + "' NOT NULL");
+						// 修复：INT类型的DEFAULT值不使用引号
+						if(attr.getDefaultVal() == null || attr.getDefaultVal().toString().trim().isEmpty())
+							sfdbSrc.RunSQL("ALTER TABLE " + this.getEnMap().getPhysicsTable() + " ADD " + attr.getField() + " INT DEFAULT 0 NOT NULL");
+						else {
+							try {
+								String defaultValStr = attr.getDefaultVal().toString().trim();
+								Integer.parseInt(defaultValStr);
+								sfdbSrc.RunSQL("ALTER TABLE " + this.getEnMap().getPhysicsTable() + " ADD " + attr.getField() + " INT DEFAULT " + defaultValStr + " NOT NULL");
+							} catch (NumberFormatException e) {
+								sfdbSrc.RunSQL("ALTER TABLE " + this.getEnMap().getPhysicsTable() + " ADD " + attr.getField() + " INT DEFAULT 0 NOT NULL");
+							}
+						}
 					}
 					else
 					{
-						if(attr.getDefaultVal() == null)
-							sfdbSrc.RunSQL("ALTER TABLE " + this.getEnMap().getPhysicsTable() + " ADD " + attr.getField() + " INT DEFAULT   NULL");
-						else
-							sfdbSrc.RunSQL("ALTER TABLE " + this.getEnMap().getPhysicsTable() + " ADD " + attr.getField() + " INT DEFAULT '" + attr.getDefaultVal() + "'   NULL");
+						if(attr.getDefaultVal() == null || attr.getDefaultVal().toString().trim().isEmpty())
+							sfdbSrc.RunSQL("ALTER TABLE " + this.getEnMap().getPhysicsTable() + " ADD " + attr.getField() + " INT DEFAULT NULL");
+						else {
+							// 修复：INT类型的DEFAULT值不使用引号
+							try {
+								String defaultValStr = attr.getDefaultVal().toString().trim();
+								Integer.parseInt(defaultValStr);
+								sfdbSrc.RunSQL("ALTER TABLE " + this.getEnMap().getPhysicsTable() + " ADD " + attr.getField() + " INT DEFAULT " + defaultValStr + " NULL");
+							} catch (NumberFormatException e) {
+								sfdbSrc.RunSQL("ALTER TABLE " + this.getEnMap().getPhysicsTable() + " ADD " + attr.getField() + " INT DEFAULT NULL");
+							}
+						}
 					}
 					break;
 				case DataType.AppFloat:
@@ -4932,12 +5002,12 @@ public abstract class Entity extends EnObj implements Serializable
 			{
 				continue;
 			}
-
+			long len=0;
 			for (DataRow dr : dt.Rows)
 			{
-				//this.RunSQL("alter table " + dr["OWNER") + "." + this.getEnMap().getPhysicsTable()Ext + " modify " + attr.getField() + " varchar2(" + attr.getMaxLength() + ")");
-
-				sfdbSrc.RunSQL("alter table " + this.getEnMap().getPhysicsTableExt() + " modify " + attr.getField() + " varchar2(" + attr.getMaxLength() + ")");
+				len = attr.getMaxLength();
+				if (len > 4000) len = 4000;
+				sfdbSrc.RunSQL("alter table " + this.getEnMap().getPhysicsTableExt() + " modify " + attr.getField() + " varchar2(" + len + ")");
 
 			}
 		}
@@ -5089,14 +5159,33 @@ public abstract class Entity extends EnObj implements Serializable
 				case DataType.AppBoolean:
 					if (attr.getItIsPK() == true)
 					{
-						sfdbSrc.RunSQL("ALTER TABLE " + this.getEnMap().getPhysicsTable() + " ADD " + attr.getField() + " INT DEFAULT '" + attr.getDefaultVal() + "' NOT NULL");
+						// 修复：INT类型的DEFAULT值不使用引号
+						if(attr.getDefaultVal() == null || attr.getDefaultVal().toString().trim().isEmpty())
+							sfdbSrc.RunSQL("ALTER TABLE " + this.getEnMap().getPhysicsTable() + " ADD " + attr.getField() + " INT DEFAULT 0 NOT NULL");
+						else {
+							try {
+								String defaultValStr = attr.getDefaultVal().toString().trim();
+								Integer.parseInt(defaultValStr);
+								sfdbSrc.RunSQL("ALTER TABLE " + this.getEnMap().getPhysicsTable() + " ADD " + attr.getField() + " INT DEFAULT " + defaultValStr + " NOT NULL");
+							} catch (NumberFormatException e) {
+								sfdbSrc.RunSQL("ALTER TABLE " + this.getEnMap().getPhysicsTable() + " ADD " + attr.getField() + " INT DEFAULT 0 NOT NULL");
+							}
+						}
 					}
 					else
 					{
-						if(attr.getDefaultVal() == null)
-							sfdbSrc.RunSQL("ALTER TABLE " + this.getEnMap().getPhysicsTable() + " ADD " + attr.getField() + " INT DEFAULT    NULL");
-						else
-							sfdbSrc.RunSQL("ALTER TABLE " + this.getEnMap().getPhysicsTable() + " ADD " + attr.getField() + " INT DEFAULT '" + attr.getDefaultVal() + "'   NULL");
+						if(attr.getDefaultVal() == null || attr.getDefaultVal().toString().trim().isEmpty())
+							sfdbSrc.RunSQL("ALTER TABLE " + this.getEnMap().getPhysicsTable() + " ADD " + attr.getField() + " INT DEFAULT NULL");
+						else {
+							// 修复：INT类型的DEFAULT值不使用引号
+							try {
+								String defaultValStr = attr.getDefaultVal().toString().trim();
+								Integer.parseInt(defaultValStr);
+								sfdbSrc.RunSQL("ALTER TABLE " + this.getEnMap().getPhysicsTable() + " ADD " + attr.getField() + " INT DEFAULT " + defaultValStr + " NULL");
+							} catch (NumberFormatException e) {
+								sfdbSrc.RunSQL("ALTER TABLE " + this.getEnMap().getPhysicsTable() + " ADD " + attr.getField() + " INT DEFAULT NULL");
+							}
+						}
 					}
 					break;
 				case DataType.AppFloat:

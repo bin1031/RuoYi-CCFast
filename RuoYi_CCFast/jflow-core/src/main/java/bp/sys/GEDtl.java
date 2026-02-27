@@ -224,8 +224,8 @@ public class GEDtl extends EntityOID
 		{
 			return false;
 		}
-
-		this.setRec(bp.web.WebUser.getNo());
+		if(DataType.IsNullOrEmpty(this.getRec()))
+			this.setRec(bp.web.WebUser.getNo());
 		if(DataType.IsNullOrEmpty(this.getRDT())){
 			if(attrDT!=null)
 				this.setRDT(DataType.getCurrentDateByFormart(attrDT.getFormatText()));

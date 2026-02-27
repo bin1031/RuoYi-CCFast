@@ -279,7 +279,20 @@ public class GERpt extends bp.en.EntityOID
 		Attrs attrs = fromEn.getEnMap().getAttrs();
 		for (Attr attr : attrs)
 		{
-			if (Objects.equals(attr.getKey(), WorkAttr.Rec) || Objects.equals(attr.getKey(), WorkAttr.FID) || Objects.equals(attr.getKey(), WorkAttr.OID) || Objects.equals(attr.getKey(), WorkAttr.Emps) || Objects.equals(attr.getKey(), GERptAttr.AtPara) || Objects.equals(attr.getKey(), GERptAttr.BillNo) || Objects.equals(attr.getKey(), GERptAttr.FID) || Objects.equals(attr.getKey(), GERptAttr.FK_Dept) || Objects.equals(attr.getKey(), GERptAttr.FK_NY) || Objects.equals(attr.getKey(), GERptAttr.FlowDaySpan) || Objects.equals(attr.getKey(), GERptAttr.FlowEmps) || Objects.equals(attr.getKey(), GERptAttr.FlowEnder) || Objects.equals(attr.getKey(), GERptAttr.FlowEnderRDT) || Objects.equals(attr.getKey(), GERptAttr.FlowEndNode) || Objects.equals(attr.getKey(), GERptAttr.FlowStarter) || Objects.equals(attr.getKey(), GERptAttr.GuestName) || Objects.equals(attr.getKey(), GERptAttr.GuestNo) || Objects.equals(attr.getKey(), GERptAttr.GUID) || Objects.equals(attr.getKey(), GERptAttr.PEmp) || Objects.equals(attr.getKey(), GERptAttr.PFlowNo) || Objects.equals(attr.getKey(), GERptAttr.PNodeID) || Objects.equals(attr.getKey(), GERptAttr.PWorkID) || Objects.equals(attr.getKey(), GERptAttr.Title) || Objects.equals(attr.getKey(), GERptAttr.PrjNo) || Objects.equals(attr.getKey(), GERptAttr.PrjName) || Objects.equals(attr.getKey(), "No") || Objects.equals(attr.getKey(), "Name"))
+			if (Objects.equals(attr.getKey(), WorkAttr.Rec) || Objects.equals(attr.getKey(), WorkAttr.FID) ||
+					Objects.equals(attr.getKey(), WorkAttr.OID) || Objects.equals(attr.getKey(), WorkAttr.Emps) ||
+					Objects.equals(attr.getKey(), GERptAttr.AtPara) || Objects.equals(attr.getKey(), GERptAttr.BillNo) ||
+					Objects.equals(attr.getKey(), GERptAttr.FID) || Objects.equals(attr.getKey(), GERptAttr.FK_Dept) ||
+					Objects.equals(attr.getKey(), GERptAttr.FK_NY) || Objects.equals(attr.getKey(), GERptAttr.FlowDaySpan) ||
+					Objects.equals(attr.getKey(), GERptAttr.FlowEmps) || Objects.equals(attr.getKey(), GERptAttr.FlowEnder) ||
+					Objects.equals(attr.getKey(), GERptAttr.FlowEnderRDT) || Objects.equals(attr.getKey(), GERptAttr.FlowEndNode) ||
+					Objects.equals(attr.getKey(), GERptAttr.FlowStarter) || Objects.equals(attr.getKey(), GERptAttr.GuestName) ||
+					Objects.equals(attr.getKey(), GERptAttr.GuestNo) || Objects.equals(attr.getKey(), GERptAttr.GUID) ||
+					Objects.equals(attr.getKey(), GERptAttr.PEmp) || Objects.equals(attr.getKey(), GERptAttr.PFlowNo) ||
+					Objects.equals(attr.getKey(), GERptAttr.PNodeID) || Objects.equals(attr.getKey(), GERptAttr.PWorkID) ||
+					Objects.equals(attr.getKey(), GERptAttr.Title) || Objects.equals(attr.getKey(), GERptAttr.PrjNo) ||
+					Objects.equals(attr.getKey(), GERptAttr.PrjName) || Objects.equals(attr.getKey(), "No") ||
+					Objects.equals(attr.getKey(), "Name") || Objects.equals(attr.getKey(), "RDT") )
 			{
 				continue;
 			}

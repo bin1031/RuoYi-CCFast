@@ -1,5 +1,8 @@
 package bp.wf;
 
+import bp.ccbill.template.Method;
+import bp.ccbill.template.MethodAttr;
+import bp.ccbill.template.Methods;
 import bp.da.*;
 import bp.difference.handler.CommonUtils;
 import bp.web.*;
@@ -697,7 +700,8 @@ public class CCFormAPI extends Dev2Interface
 			if (DataType.IsNullOrEmpty(dtl.getOrderBySQLExp()) == false) {
 				qo.addOrderByExp(dtl.getOrderBySQLExp());
 			}else{
-				qo.addOrderBy("OID,Idx");
+				//增加排序，按照 Idx 字段排序（从0开始）
+				qo.addOrderBy("Idx");
 			}
 
 			//从表
@@ -1647,6 +1651,12 @@ public class CCFormAPI extends Dev2Interface
 			frmRBs.Retrieve(FrmAttachmentAttr.FK_MapData, dtl.getNo());
 			return frmRBs.ToDataTableField("Sys_FrmRB");
 		}, "Sys_FrmRB"));
+		tasks.add(AsyncTaskHelper.createTrackedTask(() -> {
+			Methods methods = new Methods();
+			methods.Retrieve(MethodAttr.FrmID, dtl.getNo());
+			return methods.ToDataTableField("Frm_Method");
+		}, "Frm_Method"));
+
 		long totalStart = System.currentTimeMillis();
 		List<Future<DataTable>> futures = null;
 		boolean hasTimeoutOrCancellation = false;
@@ -1853,7 +1863,7 @@ public class CCFormAPI extends Dev2Interface
 					String dtlStr = DBAccess.GetBigTextFromDB("Sys_FrmDBVer", "MyPK", ver.getMyPK(), "FrmDtlDB");
 					DataSet dtlDS = bp.tools.Json.ToDataSet(dtlStr);
 					dtDtl = dtlDS.GetTableByName(dtl.getNo());
-					if(dtDtl == null) dtDtl = dtlDS.GetTableByName(dtl.getAlias());
+					if(dtDtl == null || dtDtl.Rows.size()==0) dtDtl = dtlDS.GetTableByName(dtl.getAlias());
 				}
 			}else{
 				dtDtl = GetDtlInfo(dtl, en, dtlRefPKVal);
@@ -2030,6 +2040,7 @@ public class CCFormAPI extends Dev2Interface
 					qo.AddWhere(dtl.getDtlOpenField(), dtlRefPKVal);
 					break;
 				case ForWorkIDAndSpecEmpNo: // 按工作ID来控制
+				case ForFIDAndSpecEmpNo:
 					qo.AddWhere(dtl.getDtlOpenField(), dtlRefPKVal);
 					qo.addAnd();
 					String attr = dtl.getDtlOpenPara();
@@ -2069,8 +2080,8 @@ public class CCFormAPI extends Dev2Interface
 			}
 			else
 			{
-				//增加排序.
-				qo.addOrderBy("OID,Idx");
+				//增加排序，按照 Idx 字段排序（从0开始）
+				qo.addOrderBy("Idx");
 			}
 			int pageSize = dtl.GetParaInt("PageSize");
 			if(pageSize == 0)
@@ -2250,8 +2261,8 @@ public class CCFormAPI extends Dev2Interface
 			}
 			else
 			{
-				//增加排序.
-				qo.addOrderBy("Idx,OID");
+				//增加排序，按照 Idx 字段排序（从0开始）
+				qo.addOrderBy("Idx");
 			}
 		}
 		return qo;

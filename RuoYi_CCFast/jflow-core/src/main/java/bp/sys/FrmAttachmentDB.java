@@ -568,24 +568,36 @@ public class FrmAttachmentDB extends EntityMyPK {
         try {
             switch (frmAth.getAthSaveWay()) {
                 case IISServer: //保存到服务器
-                    String savePath = frmAth.getSaveTo() + "/" + this.getRefPKVal();
-                    savePath = savePath.replace("\\\\", "/");
-                    //if (savePath.contains(bp.difference.SystemConfig.getPathOfWebApp()) == false)
-                    //	savePath = bp.difference.SystemConfig.getPathOfWebApp() + savePath;
-                    try {
-
-                        File fileInfo = new File(savePath);
+                    String realSaveTo = "";
+                    if (frmAth.getFrmID().equals("TS.Sys.Printer.LabelTemplate"))
+                    {
+                        realSaveTo = SystemConfig.getPathOfELabel();
+                        File fileInfo = new File(realSaveTo);
                         if (fileInfo.exists() == false)
                             fileInfo.mkdirs();
-                    } catch (Exception ex) {
-                        throw new Exception("err@创建路径出现错误，可能是没有权限或者路径配置有问题:" + savePath + "@异常信息:" + ex.getMessage());
-                    }
-                    String realSaveTo = savePath + "/" + this.getMyPK() + "." + this.getFileExts();
-                    realSaveTo = realSaveTo.replace("~", "-").replace("'", "-").replace("*", "-");
-                    if (fileEncrypt == true)
-                        AesEncodeUtil.encryptFile(fileFullPath, realSaveTo);
-                    else
+                        realSaveTo += this.getFileName();
                         Files.copy(Paths.get(fileFullPath), Paths.get(realSaveTo), StandardCopyOption.COPY_ATTRIBUTES, StandardCopyOption.REPLACE_EXISTING);
+                    }else{
+                        String savePath = frmAth.getSaveTo() + "/" + this.getRefPKVal();
+                        savePath = savePath.replace("\\\\", "/");
+                        //if (savePath.contains(bp.difference.SystemConfig.getPathOfWebApp()) == false)
+                        //	savePath = bp.difference.SystemConfig.getPathOfWebApp() + savePath;
+                        try {
+
+                            File fileInfo = new File(savePath);
+                            if (fileInfo.exists() == false)
+                                fileInfo.mkdirs();
+                        } catch (Exception ex) {
+                            throw new Exception("err@创建路径出现错误，可能是没有权限或者路径配置有问题:" + savePath + "@异常信息:" + ex.getMessage());
+                        }
+                        realSaveTo = savePath + "/" + this.getMyPK() + "." + this.getFileExts();
+                        realSaveTo = realSaveTo.replace("~", "-").replace("'", "-").replace("*", "-");
+                        if (fileEncrypt == true)
+                            AesEncodeUtil.encryptFile(fileFullPath, realSaveTo);
+                        else
+                            Files.copy(Paths.get(fileFullPath), Paths.get(realSaveTo), StandardCopyOption.COPY_ATTRIBUTES, StandardCopyOption.REPLACE_EXISTING);
+                    }
+
                     this.setFileFullName(realSaveTo);
                     break;
                 case FTPServer://保存到FTP服务器

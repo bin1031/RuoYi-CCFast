@@ -1,0 +1,6 @@
+var m=Object.defineProperty;var y=(e,a,t)=>a in e?m(e,a,{enumerable:!0,configurable:!0,writable:!0,value:t}):e[a]=t;var o=(e,a,t)=>y(e,typeof a!="symbol"?a+"":a,t);var l=(e,a,t)=>new Promise((s,r)=>{var h=i=>{try{p(t.next(i))}catch(n){r(n)}},c=i=>{try{p(t.throw(i))}catch(n){r(n)}},p=i=>i.done?s(i.value):Promise.resolve(i.value).then(h,c);p((t=t.apply(e,a)).next())});import{y as g}from"./entry/index-D1KiW6Ye-1772173619516.js";import{M as k,a as D}from"./MapExt-BqYiDMSK.js";import{PageBaseGroupEdit as _}from"./PageBaseGroupEdit-XA5NiGIs.js";import"./vue-B_nnECRD.js";import"./antd-CUTIsBG-.js";import"./Help-D0bDMZWg.js";class A extends _{constructor(){super("GPE_DataFieldLinkWeek");o(this,"Desc0",`
+  #### 禁用周联动计算
+  `);o(this,"Desc1",`
+  #### 启用周联动计算设置
+  - 对文本字段获取周次。
+  `);this.PageTitle="日期联动获取周次"}Init(){return l(this,null,function*(){this.entity=new k,this.KeyOfEn=D.DoWay,yield this.entity.InitDataForMapAttr("DataFieldLinkWeek",this.GetRequestVal("PKVal")),this.AddGroup("A","求周次"),this.Blank("0","禁用",this.Desc0),this.SingleDDLSQL("1","选择文本字段",D.Tag,this.Desc0,g.SQLOfGpeSearchKey(this.entity.FK_MapData),!1)})}BtnClick(t,s,r){}AfterSave(t,s){return l(this,null,function*(){})}}export{A as GPE_DataFieldLinkWeek};

@@ -1,13 +1,11 @@
 package bp.wf;
-
-import bp.en.*; import bp.en.Map;
+import bp.difference.SystemConfig;
+import bp.en.*;
 import bp.da.*;
 import bp.port.*;
 import bp.web.*;
 import bp.sys.*;
-import bp.wf.data.*;
 import bp.wf.template.*;
-import bp.*;
 import java.time.*;
 import java.util.Date;
 
@@ -89,11 +87,11 @@ public class WorkReturn
 	 @param returnInfo 退回原因
 	*/
 
-	public WorkReturn(String fk_flow, long workID, long fid, int currNodeID, int returnToNodeID, String returnToEmp, boolean isBackTrack, String returnInfo) throws Exception {
-		this(fk_flow, workID, fid, currNodeID, returnToNodeID, returnToEmp, isBackTrack, returnInfo, null);
+	public WorkReturn(String fk_flow, long workID, long fid,long pworkid, int currNodeID, int returnToNodeID, String returnToEmp, boolean isBackTrack, String returnInfo) throws Exception {
+		this(fk_flow, workID, fid,pworkid, currNodeID, returnToNodeID, returnToEmp, isBackTrack, returnInfo, null);
 	}
 
-	public WorkReturn(String fk_flow, long workID, long fid, int currNodeID, int returnToNodeID, String returnToEmp, boolean isBackTrack, String returnInfo, String pageData) throws Exception {
+	public WorkReturn(String fk_flow, long workID, long fid,long pworkid, int currNodeID, int returnToNodeID, String returnToEmp, boolean isBackTrack, String returnInfo, String pageData) throws Exception {
 		this.HisNode = new Node(currNodeID);
 
 		//如果退回的节点为0,就求出可以退回的唯一节点.
@@ -128,7 +126,11 @@ public class WorkReturn
 		this.HisWork = this.HisNode.getHisWork();
 
 		this.getHisWork().setOID(workID);
-		this.getHisWork().RetrieveFromDBSources();
+		int i = this.getHisWork().RetrieveFromDBSources();
+		if(i == 0 && pworkid!=0 && fid==0){
+			this.getHisWork().setOID(pworkid);
+			this.getHisWork().RetrieveFromDBSources();
+		}
 
 		//退回工作
 		this.ReurnToWork = this.ReturnToNode.getHisWork();
@@ -147,7 +149,7 @@ public class WorkReturn
 	private void DeleteSpanNodesGenerWorkerListData() throws Exception {
 		if (this.IsBackTrack == true)
 		{
-			String sql = "UPDATE  WF_GenerWorkerlist SET IsPass=1,IsRead=1,RDT='" + DataType.getCurrentDateTimess() + "' WHERE  FK_Emp='" + WebUser.getNo() + "' AND  WorkID=" + this.WorkID + " AND FK_Node=" + this.HisNode.getNodeID();
+			String sql = "UPDATE  WF_GenerWorkerList SET IsPass=1,IsRead=1,RDT='" + DataType.getCurrentDateTimess() + "' WHERE  FK_Emp='" + WebUser.getNo() + "' AND  WorkID=" + this.WorkID + " AND FK_Node=" + this.HisNode.getNodeID();
 			int i = DBAccess.RunSQL(sql);
 			if (i == 0)
 			{
@@ -162,7 +164,7 @@ public class WorkReturn
 		// 删除FH, 不管是否有这笔数据.
 		ps.clear();
 
-		/*如果不是退回并原路返回，就需要清除 两个节点之间的数据, 包括WF_GenerWorkerlist的数据.*/
+		/*如果不是退回并原路返回，就需要清除 两个节点之间的数据, 包括WF_GenerWorkerList的数据.*/
 		if (this.ReturnToNode.getItIsStartNode() == true)
 		{
 			//删除抄送信息
@@ -179,7 +181,7 @@ public class WorkReturn
 
 			/*如果退回到了开始的节点，就删除出开始节点以外的数据，不要删除节点表单数据，这样会导致流程轨迹打不开.*/
 			ps.clear();
-			ps.SQL = new StringBuilder("DELETE FROM WF_GenerWorkerlist WHERE FK_Node!=")
+			ps.SQL = new StringBuilder("DELETE FROM WF_GenerWorkerList WHERE FK_Node!=")
 				.append(dbStr)
 				.append("FK_Node AND (WorkID=")
 				.append(dbStr)
@@ -219,7 +221,7 @@ public class WorkReturn
 
 			ps.clear();
 			//2025-11-18 现在出现节点跳转时,处理时间和退回节点的时间一致,导致WF_GenerWorkerList数据误删除,处理方式判断是不是有中间节点
-			ps.SQL = "SELECT ActionType,NDFrom,RDT FROM ND" + Integer.parseInt(this.HisNode.getFlowNo()) + "Track WHERE   RDT >=" + dbStr + "RDT AND (WorkID=" + dbStr + "WorkID OR FID=" + dbStr + "FID) AND NDFrom NOT IN(SELECT NDFrom FROM ND" + Integer.parseInt(this.HisNode.getFlowNo()) + "Track WHERE   RDT <" + dbStr + "RDT And ActionType IN (" + ActionType.Forward.getValue() + "," + ActionType.ForwardFL.getValue() + "," + ActionType.ForwardHL.getValue() + ") AND (WorkID=" + dbStr + "WorkID OR FID=" + dbStr + "FID)) ORDER BY RDT ";
+			ps.SQL = "SELECT ActionType,NDFrom,RDT,FID,WorkID FROM ND" + Integer.parseInt(this.HisNode.getFlowNo()) + "Track WHERE   RDT >=" + dbStr + "RDT AND (WorkID=" + dbStr + "WorkID OR FID=" + dbStr + "FID)  ORDER BY RDT ";
 			ps.Add("RDT", rdt, false);
 			ps.Add("WorkID", this.WorkID);
 			ps.Add("FID", this.WorkID);
@@ -227,21 +229,24 @@ public class WorkReturn
 
 			for (DataRow dr : dt.Rows)
 			{
-				ActionType at = ActionType.forValue(Integer.parseInt(dr.getValue("ActionType").toString()));
-				int nodeid = Integer.parseInt(dr.getValue("NDFrom").toString());
+				ActionType at = ActionType.forValue(Integer.parseInt(dr.getValue(0).toString()));
+				int nodeid = Integer.parseInt(dr.getValue(1).toString());
+				long fid = Long.parseLong(dr.getValue(3).toString());
+				long workid = Long.parseLong(dr.getValue(4).toString());
 				if (nodeid == this.ReturnToNode.getNodeID())
 					continue;
 				//退回没有中间节点
 				if(DataType.IsNullOrEmpty(this.getSpanNodes()) && nodeid!=this.ReturnToNode.getNodeID())
 					continue;
-
 				//退回有中间节点,但是不包含当前节点也continue
-				if(DataType.IsNullOrEmpty(this.getSpanNodes())==false && this.getSpanNodes().contains(nodeid+","))
+				if(DataType.IsNullOrEmpty(this.getSpanNodes())==false && this.getSpanNodes().contains(nodeid+",")==false && workid == this.WorkID)
 					continue;
+				//中间可能有子线程，也需要删除
+
 
 				//删除中间的节点.
 				ps.clear();
-				ps.SQL = new StringBuilder("DELETE FROM WF_GenerWorkerlist WHERE FK_Node=")
+				ps.SQL = new StringBuilder("DELETE FROM WF_GenerWorkerList WHERE FK_Node=")
 					.append(dbStr)
 					.append("FK_Node AND (WorkID=")
 					.append(dbStr)
@@ -279,7 +284,7 @@ public class WorkReturn
 
 		//删除当前节点的数据.
 		ps.clear();
-		ps.SQL = "DELETE FROM WF_GenerWorkerlist WHERE FK_Node=" + dbStr + "FK_Node AND (WorkID=" + dbStr + "WorkID1 OR FID=" + dbStr + "WorkID2) ";
+		ps.SQL = "DELETE FROM WF_GenerWorkerList WHERE FK_Node=" + dbStr + "FK_Node AND (WorkID=" + dbStr + "WorkID1 OR FID=" + dbStr + "WorkID2) ";
 		ps.Add("FK_Node", this.HisNode.getNodeID());
 		ps.Add("WorkID1", this.WorkID);
 		ps.Add("WorkID2", this.WorkID);
@@ -289,6 +294,95 @@ public class WorkReturn
 		DBAccess.RunSQL("DELETE FROM WF_WorkOpt WHERE WorkID="+this.WorkID+" AND NodeID="+this.HisNode.getNodeID());
 		//  String sql = "SELECT * FROM ND" + int.Parse(this.HisNode.getFlowNo()) + "Track WHERE  NDTo='"+this.ReturnToNode.getNodeID()+" AND WorkID="+this.WorkID;
 		//  ActionType
+	}
+
+	private DataTable GetHasRunNodes() throws Exception {
+		DataTable dt = null;
+		String sql="";
+		GenerWorkFlow gwf = new GenerWorkFlow(this.WorkID);
+		String nodeIDs=String.valueOf(gwf.getNodeID());
+		//判断当前的流程实例的状态是退回状态且原路返回
+		if (gwf.getWFState() == WFState.ReturnSta && gwf.GetParaInt("IsBackTracking", 0) == 1) {
+			//获取跳过的节点
+			String trackTable = new StringBuilder("ND").append(Integer.parseInt(gwf.getFlowNo())).append("Track").toString();
+			String dbStr = bp.difference.SystemConfig.getAppCenterDBVarStr();
+			sql = new StringBuilder("SELECT RDT From ")
+					.append(trackTable)
+					.append(" WHERE NDFrom=")
+					.append(gwf.getNodeID())
+					.append(" AND WorkID=")
+					.append(gwf.getWorkID())
+					.append(" AND ActionType IN(1,26) Order By RDT DESC")
+					.toString();
+			DataTable dtt = DBAccess.RunSQLReturnTable(sql);
+			if (dtt.Rows.size() >= 1) {
+				String rdt = dtt.Rows.get(0).getValue(0).toString();
+				Paras ps = new Paras();
+				ps.SQL = new StringBuilder("SELECT NDFrom FROM ")
+						.append(trackTable)
+						.append(" WHERE   RDT >=")
+						.append(dbStr)
+						.append("RDT AND (WorkID=")
+						.append(dbStr)
+						.append("WorkID OR FID=")
+						.append(dbStr)
+						.append("FID) AND NDFrom NOT IN(SELECT NDFrom FROM ")
+						.append(trackTable)
+						.append(" WHERE   RDT <")
+						.append(dbStr)
+						.append("RDT And ActionType IN (")
+						.append(ActionType.Forward.getValue())
+						.append(",")
+						.append(ActionType.ForwardFL.getValue())
+						.append(",")
+						.append(ActionType.ForwardHL.getValue())
+						.append(") AND (WorkID=")
+						.append(dbStr)
+						.append("WorkID OR FID=")
+						.append(dbStr)
+						.append("FID)) ORDER BY RDT ")
+						.toString();
+				ps.Add("RDT", rdt, false);
+				ps.Add("WorkID", gwf.getWorkID());
+				ps.Add("FID", gwf.getWorkID());
+				dtt = DBAccess.RunSQLReturnTable(ps);
+				for (DataRow dr : dtt.Rows) {
+					nodeIDs += dr.getValue(0) + ",";
+				}
+				nodeIDs = nodeIDs.substring(0, nodeIDs.length() - 1);
+			}
+		}
+		if (this.HisNode.getItIsHL() || this.HisNode.getItIsFLHL()) {
+			/*如果当前点是分流，或者是分合流，就不按退回规则计算了。*/
+			sql = "SELECT A.FK_Node AS No,A.NodeName AS Name, A.FK_Emp AS Rec, A.EmpName AS RecName, B.IsBackTracking,A.Rdt FROM WF_GenerWorkerList A, WF_Node B WHERE A.FK_Node=B.NodeID AND A.FID=" + gwf.getFID() + " AND A.WorkID=" + this.WorkID + " AND A.FK_Node!=" + gwf.getNodeID() + " AND A.IsPass=1 ORDER BY RDT DESC ";
+			dt = DBAccess.RunSQLReturnTable(sql);
+			if (SystemConfig.getAppCenterDBFieldCaseModel() == FieldCaseModel.UpperCase) {
+				dt.Columns.get("NO").ColumnName = "No";
+				dt.Columns.get("NAME").ColumnName = "Name";
+				dt.Columns.get("REC").ColumnName = "Rec";
+				dt.Columns.get("RECNAME").ColumnName = "RecName";
+				dt.Columns.get("ISBACKTRACKING").ColumnName = "IsBackTracking";
+				dt.Columns.get("RDT").ColumnName = "Rdt";
+			}
+			if (SystemConfig.getAppCenterDBFieldCaseModel() == FieldCaseModel.Lowercase) {
+				dt.Columns.get("no").ColumnName = "No";
+				dt.Columns.get("name").ColumnName = "Name";
+				dt.Columns.get("rec").ColumnName = "Rec";
+				dt.Columns.get("recname").ColumnName = "RecName";
+				dt.Columns.get("isbacktracking").ColumnName = "IsBackTracking";
+				dt.Columns.get("rdt").ColumnName = "Rdt";
+			}
+			return dt;
+		}
+
+		if (this.HisNode.getTodolistModel() == TodolistModel.Order) {
+			sql = "SELECT A.FK_Node AS No,A.NodeName AS Name, A.FK_Emp AS Rec, A.EmpName AS RecName, B.IsBackTracking, A.AtPara,A.Rdt FROM WF_GenerWorkerList A, WF_Node B WHERE A.FK_Node=B.NodeID AND ((A.WorkID=" + this.WorkID + " OR A.FID="+this.WorkID+") AND A.IsEnable=1 AND A.IsPass=1 AND A.FK_Node!=" + gwf.getNodeID() + ") OR (A.FK_Node=" + gwf.getNodeID() + " AND A.IsPass <0)  ORDER BY A.RDT DESC";
+		} else {
+			sql = "SELECT A.FK_Node AS No,A.NodeName AS Name, A.FK_Emp AS Rec, A.EmpName AS RecName, B.IsBackTracking, A.AtPara,A.Rdt FROM WF_GenerWorkerList A,WF_Node B WHERE A.FK_Node=B.NodeID AND (A.WorkID=" + this.WorkID + " OR A.FID="+this.WorkID+") AND A.IsEnable=1 AND A.IsPass=1 AND A.FK_Node NOT IN(" + nodeIDs + ") AND A.AtPara NOT LIKE '%@IsHuiQian=1%' ORDER BY A.RDT DESC";
+		}
+
+		dt = DBAccess.RunSQLReturnTable(sql);
+		return dt;
 	}
 	/**
 	 队列节点上一个人退回另外一个人.
@@ -352,14 +446,14 @@ public class WorkReturn
 		DBAccess.RunSQL(ps);
 
 		ps = new Paras();
-		ps.SQL = "UPDATE WF_GenerWorkerlist SET IsPass=0,IsRead=0 WHERE FK_Node=" + dbStr + "FK_Node AND WorkID=" + dbStr + "WorkID AND FK_Emp=" + dbStr + "FK_Emp ";
+		ps.SQL = "UPDATE WF_GenerWorkerList SET IsPass=0,IsRead=0 WHERE FK_Node=" + dbStr + "FK_Node AND WorkID=" + dbStr + "WorkID AND FK_Emp=" + dbStr + "FK_Emp ";
 		ps.Add("FK_Node", this.ReturnToNode.getNodeID());
 		ps.Add("WorkID", this.WorkID);
 		ps.Add("FK_Emp", this.ReturnToEmp, false);
 		DBAccess.RunSQL(ps);
 
 		ps = new Paras();
-		ps.SQL = "UPDATE WF_GenerWorkerlist SET IsPass=1000,IsRead=0 WHERE FK_Node=" + dbStr + "FK_Node AND WorkID=" + dbStr + "WorkID AND FK_Emp=" + dbStr + "FK_Emp ";
+		ps.SQL = "UPDATE WF_GenerWorkerList SET IsPass=1000,IsRead=0 WHERE FK_Node=" + dbStr + "FK_Node AND WorkID=" + dbStr + "WorkID AND FK_Emp=" + dbStr + "FK_Emp ";
 		ps.Add("FK_Node", this.HisNode.getNodeID());
 		ps.Add("WorkID", this.WorkID);
 		ps.Add("FK_Emp", WebUser.getNo(), false);
@@ -716,7 +810,7 @@ public class WorkReturn
 		if (isNeedDeleteSpanNodes)
 		{
 			//获得可以退回的节点，这个节点是有顺序的.
-			DataTable dt = bp.wf.Dev2Interface.DB_GenerWillReturnNodes(this.WorkID);
+			DataTable dt = GetHasRunNodes();
 			boolean isDelBegin = false;
 			String nodes="";
 			for(int i=dt.Rows.size()-1;i>0;i--)
@@ -989,6 +1083,8 @@ public class WorkReturn
 		if (gwls.size() == 1)
 		{
 			gwl = gwls.get(0) instanceof GenerWorkerList ? (GenerWorkerList)gwls.get(0) : null;
+			if(gwl.GetParaBoolen("IsSkip",false))
+				throw new RuntimeException("err@子线程不能退回到分流点,当前节点是跳转节点");
 			gwl.setItIsPass(false); // 显示待办, 这个是合流节点的工作人员.
 			gwl.setItIsRead(false);
 			gwl.Update();
@@ -1058,6 +1154,7 @@ public class WorkReturn
 		GenerWorkFlow mainGwf = new GenerWorkFlow(gwf.getFID());
 		//mainGwf.WFState = WFState.ReturnSta;
 		mainGwf.setNodeID(this.ReturnToNode.getNodeID());
+		mainGwf.setNodeName(this.ReturnToNode.getName());
 		mainGwf.Update();
 
 		//找到当前的工作数据.
@@ -1242,8 +1339,24 @@ public class WorkReturn
 				{
 					DBAccess.RunSQL("DELETE FROM ND" + item.getNodeID() + " WHERE OID=" + item.getWorkID());
 				}
+                //若果绑定了表单，则删除表单数据
+				FrmNodes fns = new FrmNodes();
+				fns.Retrieve(FrmNodeAttr.FK_Node, item.getNodeID(), null);
+				for (FrmNode fn : fns.ToJavaList())
+				{
+					GEEntityOID ge = new GEEntityOID(fn.getFrmID());
+					int count= 0 ;
+					if(fn.getWhoIsPK() == WhoIsPK.OID)
+						count=ge.Retrieve(ge.getPK(),item.getWorkID());
+					if(fn.getWhoIsPK() == WhoIsPK.FID)
+						count=ge.Retrieve(ge.getPK(),item.getFID());
+					if(count>0)
+					{
+						ge.Delete();
+					}
+				}
 
-				DBAccess.RunSQL("DELETE FROM WF_GenerWorkerlist WHERE FID=" + this.WorkID + " AND FK_Node=" + item.getNodeID());
+				DBAccess.RunSQL("DELETE FROM WF_GenerWorkerList WHERE FID=" + this.WorkID + " AND FK_Node=" + item.getNodeID());
 			}
 
 			//删除流程控制数据。
@@ -1450,7 +1563,7 @@ public class WorkReturn
 			//rw.IsBackTracking = true; /*如果是共享，顺序，协作模式，都必须是退回并原路返回.*/
 
 			// 需要更新当前人待办的状态, 把1000作为特殊标记，让其发送时可以找到他.
-			String sql = "UPDATE WF_GenerWorkerlist SET IsPass=1000 WHERE FK_Node=" + this.HisNode.getNodeID() + " AND WorkID=" + this.WorkID + " AND FK_Emp='" + WebUser.getNo() + "'";
+			String sql = "UPDATE WF_GenerWorkerList SET IsPass=1000 WHERE FK_Node=" + this.HisNode.getNodeID() + " AND WorkID=" + this.WorkID + " AND FK_Emp='" + WebUser.getNo() + "'";
 			if (DBAccess.RunSQL(sql) == 0 && 1 == 2)
 			{
 				throw new RuntimeException("@退回错误,没有找到要更新的目标数据.技术信息:" + sql);
@@ -1630,7 +1743,7 @@ public class WorkReturn
 
 
 			/*说明:已经删除该节点数据。*/
-			DBAccess.RunSQL("DELETE FROM WF_GenerWorkerlist WHERE (WorkID=" + dbStr + "WorkID1 OR FID=" + dbStr + "WorkID2 ) AND FK_Node=" + dbStr + "FK_Node", "WorkID1", this.WorkID, "WorkID2", this.WorkID, "FK_Node", nd.getNodeID());
+			DBAccess.RunSQL("DELETE FROM WF_GenerWorkerList WHERE (WorkID=" + dbStr + "WorkID1 OR FID=" + dbStr + "WorkID2 ) AND FK_Node=" + dbStr + "FK_Node", "WorkID1", this.WorkID, "WorkID2", this.WorkID, "FK_Node", nd.getNodeID());
 
 			if (nd.getItIsFL())
 			{
@@ -1672,7 +1785,7 @@ public class WorkReturn
 				}
 
 				DBAccess.RunSQL("DELETE FROM WF_GenerWorkFlow WHERE FID=" + dbStr + "WorkID", "WorkID", this.WorkID);
-				DBAccess.RunSQL("DELETE FROM WF_GenerWorkerlist WHERE FID=" + dbStr + "WorkID", "WorkID", this.WorkID);
+				DBAccess.RunSQL("DELETE FROM WF_GenerWorkerList WHERE FID=" + dbStr + "WorkID", "WorkID", this.WorkID);
 			}
 			DeleteToNodesData(nd.getHisToNodes());
 		}
@@ -1680,7 +1793,7 @@ public class WorkReturn
 	private WorkNode DoReturnSubFlow(int backtoNodeID, String msg, boolean isHiden) throws Exception {
 		Node nd = new Node(backtoNodeID);
 		ps = new Paras();
-		ps.SQL = "DELETE  FROM WF_GenerWorkerlist WHERE FK_Node=" + dbStr + "FK_Node AND WorkID=" + dbStr + "WorkID  AND FID=" + dbStr + "FID";
+		ps.SQL = "DELETE  FROM WF_GenerWorkerList WHERE FK_Node=" + dbStr + "FK_Node AND WorkID=" + dbStr + "WorkID  AND FID=" + dbStr + "FID";
 		ps.Add("FK_Node", backtoNodeID);
 		ps.Add("WorkID", this.getHisWork().getOID());
 		ps.Add("FID", this.getHisWork().getFID());
@@ -1688,7 +1801,7 @@ public class WorkReturn
 
 		// 找出分合流点处理的人员.
 		ps = new Paras();
-		ps.SQL = "SELECT FK_Emp FROM WF_GenerWorkerlist WHERE FK_Node=" + dbStr + "FK_Node AND WorkID=" + dbStr + "FID";
+		ps.SQL = "SELECT FK_Emp FROM WF_GenerWorkerList WHERE FK_Node=" + dbStr + "FK_Node AND WorkID=" + dbStr + "FID";
 		ps.Add("FID", this.getHisWork().getFID());
 		ps.Add("FK_Node", backtoNodeID);
 		DataTable dt = DBAccess.RunSQLReturnTable(ps);
@@ -1730,7 +1843,7 @@ public class WorkReturn
 		ps = new Paras();
 		ps.Add("FK_Node", backtoNodeID);
 		ps.Add("WorkID", this.getHisWork().getOID());
-		ps.SQL = "UPDATE WF_GenerWorkerlist SET IsPass=3 WHERE FK_Node=" + dbStr + "FK_Node AND WorkID=" + dbStr + "WorkID";
+		ps.SQL = "UPDATE WF_GenerWorkerList SET IsPass=3 WHERE FK_Node=" + dbStr + "FK_Node AND WorkID=" + dbStr + "WorkID";
 		DBAccess.RunSQL(ps);
 
 		/* 如果是隐性退回。*/

@@ -5,6 +5,7 @@ import bp.ccbill.template.DBRoleAttr;
 import bp.ccbill.template.DBRoles;
 import bp.da.*;
 import bp.difference.handler.CommonFileUtils;
+import bp.pub.RTFEngine;
 import bp.sys.SysEnum;
 import bp.sys.SysEnums;
 import bp.tools.AesEncodeUtil;
@@ -249,6 +250,118 @@ public class WF_CommTS extends bp.difference.handler.DirectoryPageBase
 //			DBAccess.RunSQL(sql);
 //		}
 //		return "执行成功.";
+	}
+
+
+	public final String Entity_UploadRTFTemplate() throws Exception {
+		HttpServletRequest request = ContextHolderUtils.getRequest();
+		float size = CommonFileUtils.getFilesSize(request, "file");
+		if (size == 0) {
+			return "err@请选择要上传的模板文件。";
+		}
+		
+		String className = this.GetRequestVal("className");
+		if (DataType.IsNullOrEmpty(className)) {
+			return "err@实体类名不能为空。";
+		}
+		
+		String saveDir = SystemConfig.getPathOfDataUser() + "UploadFile/RTF/";
+		File dir = new File(saveDir);
+		if (!dir.exists()) {
+			dir.mkdirs();
+		}
+		
+		String fileName = className + ".rtf";
+		CommonFileUtils.upload(request, "file", new File(saveDir + fileName));
+		
+		return "上传成功";
+	}
+
+	public final String Entity_GetRTFTemplateStatus() throws Exception {
+		String className = this.GetRequestVal("className");
+		if (DataType.IsNullOrEmpty(className)) {
+			return "err@className is empty";
+		}
+
+		String templateName = className + ".rtf";
+		String templatePath = bp.difference.SystemConfig.getPathOfDataUser() + "UploadFile/RTF/" + templateName;
+
+		File file = new File(templatePath);
+		if (file.exists()) {
+			return "1";
+		}
+		return "0";
+	}
+
+	public final String Entity_Print() throws Exception {
+		String className = this.GetRequestVal("className");
+		String pkVal = this.GetRequestVal("pkVal");
+		String subDtlsStr = this.GetRequestVal("subDtls");
+		String printType = this.GetRequestVal("printType");
+
+		if(StringUtils.isNotBlank(printType) && printType.equals("RTF")) {
+			if (DataType.IsNullOrEmpty(className) || DataType.IsNullOrEmpty(pkVal)) {
+				return "err@className or pkVal is empty";
+			}
+			bp.pub.RTFPrintUtil util = new bp.pub.RTFPrintUtil();
+			return util.createDocByEntity(className, pkVal, subDtlsStr);
+		}
+
+		return "err@请指定打印类型";
+	}
+
+	private Entity RetrieveMainEntityByPK(String classID, String pk, String pkVal) throws Exception {
+		if ("No".equals(pk))
+		{
+			TSEntityNoName en = new TSEntityNoName(classID);
+			en.setNo(pkVal);
+			if (en.RetrieveFromDBSources() == 0)
+			{
+				return null;
+			}
+			return en;
+		}
+		if ("MyPK".equals(pk))
+		{
+			TSEntityMyPK en = new TSEntityMyPK(classID);
+			en.setMyPK(pkVal);
+			if (en.RetrieveFromDBSources() == 0)
+			{
+				return null;
+			}
+			return en;
+		}
+		if ("OID".equals(pk))
+		{
+			TSEntityOID en = new TSEntityOID(classID);
+			en.setOID(Integer.parseInt(pkVal));
+			if (en.RetrieveFromDBSources() == 0)
+			{
+				return null;
+			}
+			return en;
+		}
+		if ("WorkID".equals(pk))
+		{
+			TSEntityWorkID en = new TSEntityWorkID(classID);
+			en.setWorkID(Long.parseLong(pkVal));
+			if (en.RetrieveFromDBSources() == 0)
+			{
+				return null;
+			}
+			return en;
+		}
+		if ("NodeID".equals(pk))
+		{
+			TSEntityNodeID en = new TSEntityNodeID(classID);
+			en.setNodeID(Integer.parseInt(pkVal));
+			if (en.RetrieveFromDBSources() == 0)
+			{
+				return null;
+			}
+			return en;
+		}
+		throw new RuntimeException("err@不支持的PK类型:" + pk);
 	}
 
 		///#endregion 页面类.
@@ -1074,6 +1187,47 @@ public class WF_CommTS extends bp.difference.handler.DirectoryPageBase
 			TSEntitiesOID ens = new TSEntitiesOID(this.getClassID());
 			bp.wf.httphandler.WF_Comm hand = new WF_Comm();
 			return hand.Entities_Init_Ext(ens, ens.getNewEntity(), this.getParas());
+		}
+
+
+		throw new RuntimeException("err@没有判断的 entity 类型. Entities_Retrieve ");
+	}
+
+	public final String Entities_RetrieveCond() throws Exception {
+		if (this.getPK().equals("No"))
+		{
+			TSEntitiesNoName ens = new TSEntitiesNoName(this.getClassID());
+			bp.wf.httphandler.WF_Comm hand = new WF_Comm();
+			return hand.Entities_RetrieveCond_Ext(ens,  this.getParas());
+		}
+
+		if (this.getPK().equals("MyPK"))
+		{
+			TSEntitiesMyPK ens = new TSEntitiesMyPK(this.getClassID());
+			bp.wf.httphandler.WF_Comm hand = new WF_Comm();
+			return hand.Entities_RetrieveCond_Ext(ens,  this.getParas());
+		}
+
+		if (this.getPK().equals("NodeID"))
+		{
+			TSEntitiesNodeID ens = new TSEntitiesNodeID(this.getClassID());
+			bp.wf.httphandler.WF_Comm hand = new WF_Comm();
+			return hand.Entities_RetrieveCond_Ext(ens, this.getParas());
+		}
+
+
+		if (this.getPK().equals("WorkID"))
+		{
+			TSEntitiesWorkID ens = new TSEntitiesWorkID(this.getClassID());
+			bp.wf.httphandler.WF_Comm hand = new WF_Comm();
+			return hand.Entities_RetrieveCond_Ext(ens, this.getParas());
+		}
+
+		if (this.getPK().equals("OID"))
+		{
+			TSEntitiesOID ens = new TSEntitiesOID(this.getClassID());
+			bp.wf.httphandler.WF_Comm hand = new WF_Comm();
+			return hand.Entities_RetrieveCond_Ext(ens,  this.getParas());
 		}
 
 
@@ -1993,6 +2147,12 @@ public class WF_CommTS extends bp.difference.handler.DirectoryPageBase
 			ht.put("IsExp",CheckDBRole(dbRoles)?1:0);
 		else
 			ht.put("IsExp",2);
+
+		dbRoles.Retrieve(DBRoleAttr.FrmID,this.getEnName(),DBRoleAttr.DBRole,"Print",DBRoleAttr.IsEnable,1);
+		if(dbRoles.size()>0)
+			ht.put("IsPrint",CheckDBRole(dbRoles)?1:0);
+		else
+			ht.put("IsPrint",2);
 
 		return bp.tools.Json.ToJson(ht);
 

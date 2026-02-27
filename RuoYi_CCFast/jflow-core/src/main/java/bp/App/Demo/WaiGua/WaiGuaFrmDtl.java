@@ -6,7 +6,7 @@ import bp.sys.base.FormEventBaseDtl;
 /**
  * 实体中从表外挂
  * 1. getFormDtlMark()   从表编号，多个用逗号分隔
- * 2.网页端对应从表基本属性的绑定事件类中可以看到自动进行了绑定此类，特别注意：需要在网页端再次点击保存一下
+ * 2.网页端对应从表基本属性的编程选项卡中点击右上角保存按钮后才会在编程选项卡中看到绑定的类
  */
 public class WaiGuaFrmDtl extends FormEventBaseDtl {
     @Override

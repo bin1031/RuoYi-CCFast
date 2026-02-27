@@ -178,7 +178,7 @@ public class OrgEmpCRUD {
                 // 更新角色.
                 DataTable dt = null;
                 if (postName != null && !postName.isEmpty()) {
-                    dt = DBAccess.RunSQLReturnTable("select * from port_station where name ='" + postName + "'");
+                    dt = DBAccess.RunSQLReturnTable("select * from Port_Station where name ='" + postName + "'");
                 }
                 if (dt != null && dt.Rows.size() > 0) {
                     st.setNo(dt.Rows.get(0).getValue("No").toString());

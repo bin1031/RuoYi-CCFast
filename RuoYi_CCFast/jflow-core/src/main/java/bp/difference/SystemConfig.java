@@ -414,10 +414,14 @@ public class SystemConfig {
                 // 获取 META-INF/resources 目录的 URL，DataUser及其他文件夹都在这个目录下
                 URL resourceUrl = SystemConfig.class.getClassLoader()
                         .getResource("META-INF/resources");
-                String path="";
+                String path = "";
                 if (resourceUrl != null) {
-                    path= resourceUrl.getPath();
-                    if(path.startsWith("/")) path = path.substring(1);
+                    path = resourceUrl.getPath();
+                    // Windows 下路径类似于 /C:/xxx，需要去掉开头的 '/'
+                    // *nix/macOS 下则应保留开头的 '/'，否则会变成相对路径导致 FileNotFound
+                    if (path.matches("^/[a-zA-Z]:/.*")) {
+                        path = path.substring(1);
+                    }
                 } else {
                     throw new RuntimeException("未找到 META-INF/resources 目录");
                 }
@@ -522,6 +526,12 @@ public class SystemConfig {
             return getPhysicalPath() + SystemConfig.getAppSettings().get("DataUserDirPath").toString() + "DataUser/";
     }
 
+    public static String getPathOfELabel() {
+        if (SystemConfig.isJarRun() == false)
+            return getPathOfWebApp() + SystemConfig.getAppSettings().get("DataUserDirPath").toString() + "ELabel/";
+        else
+            return getPhysicalPath() + SystemConfig.getAppSettings().get("DataUserDirPath").toString() + "ELabel/";
+    }
     /**
      * 存储打印模板的路径
      * 路径 DataUser/CyclostyleFile/

@@ -2,17 +2,14 @@ package bp.wf;
 
 import bp.ccbill.BillState;
 import bp.ccbill.GenerBill;
-import bp.en.*; import bp.en.Map;
+import bp.en.*;
 import bp.web.*;
 import bp.da.*;
 import bp.port.*;
 import bp.sys.*;
 import bp.wf.template.*;
-import bp.wf.data.*;
 import bp.difference.*;
-import bp.*;
 import java.util.*;
-import java.time.*;
 import java.math.*;
 
 /**
@@ -168,7 +165,7 @@ public class WorkFlow
 			DBAccess.RunSQL(sql);
 
 			//删除他的工作者，不让其有待办.
-			sql = "DELETE FROM WF_GenerWorkerlist WHERE WorkID=" + this.getWorkID();
+			sql = "DELETE FROM WF_GenerWorkerList WHERE WorkID=" + this.getWorkID();
 			DBAccess.RunSQL(sql);
 
 			//设置产生的工作流程为.
@@ -177,6 +174,19 @@ public class WorkFlow
 
 			//调用结束后事件.
 			ExecEvent.DoFlow(EventListFlow.AfterFlowDel, wn, null);
+
+			//判断是否是单据绑定流程发起审批
+			boolean isBillCheckFlow = gwf.GetParaBoolen("BillCheckFlow",false);
+			if(isBillCheckFlow){
+				//删除GenerBill信息
+				String frmID = gwf.GetParaString("BillFrmID");
+				GEEntityOID en = new GEEntityOID(frmID,gwf.getWorkID());
+				en.SetValByKey("BillState",BillState.Delete.getValue());
+				en.Update();
+				GenerBill bill = new GenerBill(gwf.getWorkID());
+				bill.setBillState(BillState.Delete);
+				bill.Update();
+			}
 
 		}
 		catch (RuntimeException ex)
@@ -277,7 +287,7 @@ public class WorkFlow
 
 			//删除它的工作.
 			DBAccess.RunSQL("DELETE FROM WF_GenerWorkFlow WHERE (WorkID=" + workID + " OR FID=" + workID + " ) AND FK_Flow='" + flowNo + "'");
-			DBAccess.RunSQL("DELETE FROM WF_GenerWorkerlist WHERE (WorkID=" + workID + " OR FID=" + workID + " ) AND FK_Flow='" + flowNo + "'");
+			DBAccess.RunSQL("DELETE FROM WF_GenerWorkerList WHERE (WorkID=" + workID + " OR FID=" + workID + " ) AND FK_Flow='" + flowNo + "'");
 
 			//删除所有节点上的数据.
 			Nodes nds = fl.getHisNodes();
@@ -395,7 +405,7 @@ public class WorkFlow
 
 			//删除它的工作.
 			DBAccess.RunSQL("DELETE FROM WF_GenerWorkFlow WHERE (WorkID=" + this.getWorkID() + " ) AND FK_Flow='" + this.getHisFlow().getNo() + "'");
-			DBAccess.RunSQL("DELETE FROM WF_GenerWorkerlist WHERE (WorkID=" + this.getWorkID() + " ) AND FK_Flow='" + this.getHisFlow().getNo() + "'");
+			DBAccess.RunSQL("DELETE FROM WF_GenerWorkerList WHERE (WorkID=" + this.getWorkID() + " ) AND FK_Flow='" + this.getHisFlow().getNo() + "'");
 
 			if (!Objects.equals(msg, ""))
 			{
@@ -421,7 +431,7 @@ public class WorkFlow
 			/*
 			 * 取出来获取停留点,没有获取到说明没有任何子线程到达合流点的位置.
 			 */
-			sql = "SELECT FK_Node FROM WF_GenerWorkerlist WHERE WorkID=" + this.getFID() + " AND IsPass=3";
+			sql = "SELECT FK_Node FROM WF_GenerWorkerList WHERE WorkID=" + this.getFID() + " AND IsPass=3";
 			int fk_node = DBAccess.RunSQLReturnValInt(sql, 0);
 			if (fk_node != 0)
 			{
@@ -440,9 +450,9 @@ public class WorkFlow
 
 
 						///#region 处理完成率
-					sql = "SELECT COUNT(*) AS Num FROM WF_GenerWorkerlist WHERE FK_Node=" + priNode.getNodeID() + " AND FID=" + this.getFID() + " AND IsPass=1";
+					sql = "SELECT COUNT(*) AS Num FROM WF_GenerWorkerList WHERE FK_Node=" + priNode.getNodeID() + " AND FID=" + this.getFID() + " AND IsPass=1";
 					BigDecimal ok = new BigDecimal(DBAccess.RunSQLReturnValInt(sql));
-					sql = "SELECT COUNT(*) AS Num FROM WF_GenerWorkerlist WHERE FK_Node=" + priNode.getNodeID() + " AND FID=" + this.getFID();
+					sql = "SELECT COUNT(*) AS Num FROM WF_GenerWorkerList WHERE FK_Node=" + priNode.getNodeID() + " AND FID=" + this.getFID();
 					BigDecimal all = new BigDecimal(DBAccess.RunSQLReturnValInt(sql));
 					if (all.compareTo(BigDecimal.ZERO) == 0)
 					{
@@ -457,7 +467,7 @@ public class WorkFlow
 					if (nextNode.getPassRate().compareTo(passRate) <= 0)
 					{
 						/*说明全部的人员都完成了，就让合流点显示它。*/
-						DBAccess.RunSQL("UPDATE WF_GenerWorkerlist SET IsPass=0  WHERE IsPass=3  AND WorkID=" + this.getFID() + " AND FK_Node=" + fk_node);
+						DBAccess.RunSQL("UPDATE WF_GenerWorkerList SET IsPass=0  WHERE IsPass=3  AND WorkID=" + this.getFID() + " AND FK_Node=" + fk_node);
 					}
 
 						///#endregion 处理完成率
@@ -475,7 +485,7 @@ public class WorkFlow
 						break;
 					default:
 						/*** 解决删除最后一个子流程时要把干流程也要删除。*/
-						//sql = "SELECT COUNT(*) AS Num FROM WF_GenerWorkerlist WHERE FK_Node=" +this.HisGenerWorkFlow +" AND FID=" + this.FID;
+						//sql = "SELECT COUNT(*) AS Num FROM WF_GenerWorkerList WHERE FK_Node=" +this.HisGenerWorkFlow +" AND FID=" + this.FID;
 						//int num = DBAccess.RunSQLReturnValInt(sql);
 						//if (num == 0)
 						//{
@@ -524,7 +534,7 @@ public class WorkFlow
 			if (gwf.getIsOver()==false)
 			{
 				WorkFlow wf = new WorkFlow(workid);
-				//发送退回消息
+				//发送删除消息
 				PushMsgs pms1 = new PushMsgs();
 				pms1.Retrieve(PushMsgAttr.FlowNo, fl.getNo(), PushMsgAttr.EventNo, EventListFlow.AfterFlowDel, null);
 				Node node = new Node(gwf.getNodeID());
@@ -538,6 +548,13 @@ public class WorkFlow
 				}
 
 				wf.DoDeleteWorkFlowByReal(isDelSubFlow);
+				//判断是否是单据绑定流程发起审批
+				boolean isBillCheckFlow = gwf.GetParaBoolen("BillCheckFlow",false);
+				if(isBillCheckFlow){
+					//删除GenerBill信息
+					GenerBill bill = new GenerBill(gwf.getWorkID());
+					bill.Delete();
+				}
 				return;
 			}
 		}
@@ -600,7 +617,7 @@ public class WorkFlow
 
 		//删除它的工作.
 		DBAccess.RunSQL("DELETE FROM WF_GenerWorkFlow WHERE (WorkID=" + workid + " OR FID=" + workid + " ) AND FK_Flow='" + gwf.getFlowNo() + "'");
-		DBAccess.RunSQL("DELETE FROM WF_GenerWorkerlist WHERE (WorkID=" + workid + " OR FID=" + workid + " ) AND FK_Flow='" + gwf.getFlowNo() + "'");
+		DBAccess.RunSQL("DELETE FROM WF_GenerWorkerList WHERE (WorkID=" + workid + " OR FID=" + workid + " ) AND FK_Flow='" + gwf.getFlowNo() + "'");
 
 		//删除所有节点上的数据.
 		Nodes nodes = new Nodes(gwf.getFlowNo()); // this.HisFlow.HisNodes;
@@ -690,7 +707,7 @@ public class WorkFlow
 
 			//删除它的工作.
 			DBAccess.RunSQL("DELETE FROM WF_GenerWorkFlow WHERE WorkID=" + this.getWorkID());
-			DBAccess.RunSQL("DELETE FROM WF_GenerWorkerlist WHERE WorkID=" + this.getWorkID());
+			DBAccess.RunSQL("DELETE FROM WF_GenerWorkerList WHERE WorkID=" + this.getWorkID());
 
 			if (!Objects.equals(msg, ""))
 			{
@@ -727,7 +744,7 @@ public class WorkFlow
 			 * 取出来获取停留点,没有获取到说明没有任何子线程到达合流点的位置.
 			 */
 
-			sql = "SELECT FK_Node FROM WF_GenerWorkerlist WHERE WorkID=" + this.getFID() + " AND IsPass=3";
+			sql = "SELECT FK_Node FROM WF_GenerWorkerList WHERE WorkID=" + this.getFID() + " AND IsPass=3";
 			int fk_node = DBAccess.RunSQLReturnValInt(sql, 0);
 			if (fk_node != 0)
 			{
@@ -746,9 +763,9 @@ public class WorkFlow
 
 
 						///#region 处理完成率
-					sql = "SELECT COUNT(*) AS Num FROM WF_GenerWorkerlist WHERE FK_Node=" + priNode.getNodeID() + " AND FID=" + this.getFID() + " AND IsPass=1";
+					sql = "SELECT COUNT(*) AS Num FROM WF_GenerWorkerList WHERE FK_Node=" + priNode.getNodeID() + " AND FID=" + this.getFID() + " AND IsPass=1";
 					BigDecimal ok = new BigDecimal(DBAccess.RunSQLReturnValInt(sql));
-					sql = "SELECT COUNT(*) AS Num FROM WF_GenerWorkerlist WHERE FK_Node=" + priNode.getNodeID() + " AND FID=" + this.getFID();
+					sql = "SELECT COUNT(*) AS Num FROM WF_GenerWorkerList WHERE FK_Node=" + priNode.getNodeID() + " AND FID=" + this.getFID();
 					BigDecimal all = new BigDecimal(DBAccess.RunSQLReturnValInt(sql));
 					if (all.compareTo(BigDecimal.ZERO) == 0)
 					{
@@ -763,7 +780,7 @@ public class WorkFlow
 					if (nextNode.getPassRate().compareTo(passRate) <= 0)
 					{
 						/* 说明: 全部的人员都完成了，就让合流点显示它。*/
-						DBAccess.RunSQL("UPDATE WF_GenerWorkerlist SET IsPass=0  WHERE IsPass=3  AND WorkID=" + this.getFID() + " AND FK_Node=" + fk_node);
+						DBAccess.RunSQL("UPDATE WF_GenerWorkerList SET IsPass=0  WHERE IsPass=3  AND WorkID=" + this.getFID() + " AND FK_Node=" + fk_node);
 					}
 
 						///#endregion 处理完成率
@@ -781,7 +798,7 @@ public class WorkFlow
 						break;
 					default:
 						/*** 解决删除最后一个子流程时要把干流程也要删除。*/
-						//sql = "SELECT COUNT(*) AS Num FROM WF_GenerWorkerlist WHERE FK_Node=" +this.HisGenerWorkFlow +" AND FID=" + this.FID;
+						//sql = "SELECT COUNT(*) AS Num FROM WF_GenerWorkerList WHERE FK_Node=" +this.HisGenerWorkFlow +" AND FID=" + this.FID;
 						//int num = DBAccess.RunSQLReturnValInt(sql);
 						//if (num == 0)
 						//{
@@ -808,8 +825,8 @@ public class WorkFlow
 		 * 1.首先要找到.
 		 * 2.xxxx.
 		 */
-		//  String sql = "SELECT COUNT(*) FROM WF_GenerWorkerlist WHERE FK_Node=";
-		String mysql = "SELECT COUNT(*)  as Num FROM WF_GenerWorkerlist WHERE IsPass=0 AND FID=" + this.getFID();
+		//  String sql = "SELECT COUNT(*) FROM WF_GenerWorkerList WHERE FK_Node=";
+		String mysql = "SELECT COUNT(*)  as Num FROM WF_GenerWorkerList WHERE IsPass=0 AND FID=" + this.getFID();
 		int num = DBAccess.RunSQLReturnValInt(mysql);
 		if (num == 0)
 		{
@@ -828,7 +845,7 @@ public class WorkFlow
 					 *
 					 * 就要检查他是否有代办.
 					 */
-					mysql = "SELECT COUNT(*)  as Num FROM WF_GenerWorkerlist WHERE IsPass=0 AND FK_Node=" + gwfMain.getNodeID();
+					mysql = "SELECT COUNT(*)  as Num FROM WF_GenerWorkerList WHERE IsPass=0 AND FK_Node=" + gwfMain.getNodeID();
 					num = DBAccess.RunSQLReturnValInt(mysql);
 					if (num == 0)
 					{
@@ -836,7 +853,7 @@ public class WorkFlow
 						 * 这种情况，就需要让当前分流节点产生待办.
 						 */
 
-						mysql = "SELECT FK_Node FROM WF_GenerWorkerlist WHERE FID=0 AND WorkID=" + gwfMain.getWorkID() + " ORDER BY RDT DESC ";
+						mysql = "SELECT FK_Node FROM WF_GenerWorkerList WHERE FID=0 AND WorkID=" + gwfMain.getWorkID() + " ORDER BY RDT DESC ";
 						int fenLiuNodeID = DBAccess.RunSQLReturnValInt(mysql);
 
 						Node nd = new Node(fenLiuNodeID);
@@ -948,7 +965,7 @@ public class WorkFlow
 
 			//删除它的工作.
 			DBAccess.RunSQL("DELETE FROM WF_GenerWorkFlow WHERE (WorkID=" + this.getWorkID() + " OR FID=" + this.getWorkID() + " ) AND FK_Flow='" + this.getHisFlow().getNo() + "'");
-			DBAccess.RunSQL("DELETE FROM WF_GenerWorkerlist WHERE (WorkID=" + this.getWorkID() + " OR FID=" + this.getWorkID() + " ) AND FK_Flow='" + this.getHisFlow().getNo() + "'");
+			DBAccess.RunSQL("DELETE FROM WF_GenerWorkerList WHERE (WorkID=" + this.getWorkID() + " OR FID=" + this.getWorkID() + " ) AND FK_Flow='" + this.getHisFlow().getNo() + "'");
 
 			//删除所有节点上的数据.
 			Nodes nds = this.getHisFlow().getHisNodes();
@@ -1004,7 +1021,7 @@ public class WorkFlow
 			/*
 			 * 取出来获取停留点,没有获取到说明没有任何子线程到达合流点的位置.
 			 */
-			sql = "SELECT FK_Node FROM WF_GenerWorkerlist WHERE WorkID=" + wn.getHisWork().getFID() + " AND IsPass=3";
+			sql = "SELECT FK_Node FROM WF_GenerWorkerList WHERE WorkID=" + wn.getHisWork().getFID() + " AND IsPass=3";
 			int fk_node = DBAccess.RunSQLReturnValInt(sql, 0);
 			if (fk_node != 0)
 			{
@@ -1023,9 +1040,9 @@ public class WorkFlow
 
 
 						///#region 处理完成率
-					sql = "SELECT COUNT(*) AS Num FROM WF_GenerWorkerlist WHERE FK_Node=" + priNode.getNodeID() + " AND FID=" + wn.getHisWork().getFID() + " AND IsPass=1";
+					sql = "SELECT COUNT(*) AS Num FROM WF_GenerWorkerList WHERE FK_Node=" + priNode.getNodeID() + " AND FID=" + wn.getHisWork().getFID() + " AND IsPass=1";
 					BigDecimal ok = new BigDecimal(DBAccess.RunSQLReturnValInt(sql));
-					sql = "SELECT COUNT(*) AS Num FROM WF_GenerWorkerlist WHERE FK_Node=" + priNode.getNodeID() + " AND FID=" + wn.getHisWork().getFID();
+					sql = "SELECT COUNT(*) AS Num FROM WF_GenerWorkerList WHERE FK_Node=" + priNode.getNodeID() + " AND FID=" + wn.getHisWork().getFID();
 					BigDecimal all = new BigDecimal(DBAccess.RunSQLReturnValInt(sql));
 					if (all.compareTo(BigDecimal.ZERO) == 0)
 					{
@@ -1040,7 +1057,7 @@ public class WorkFlow
 					if (nextNode.getPassRate().compareTo(passRate) <= 0)
 					{
 						/*说明全部的人员都完成了，就让合流点显示它。*/
-						DBAccess.RunSQL("UPDATE WF_GenerWorkerlist SET IsPass=0  WHERE IsPass=3  AND WorkID=" + wn.getHisWork().getFID() + " AND FK_Node=" + fk_node);
+						DBAccess.RunSQL("UPDATE WF_GenerWorkerList SET IsPass=0  WHERE IsPass=3  AND WorkID=" + wn.getHisWork().getFID() + " AND FK_Node=" + fk_node);
 					}
 
 						///#endregion 处理完成率
@@ -1058,7 +1075,7 @@ public class WorkFlow
 						break;
 					default:
 						/* 解决删除最后一个子流程时要把干流程也要删除。*/
-						sql = "SELECT COUNT(*) AS Num FROM WF_GenerWorkerlist WHERE FK_Node=" + wn.getHisNode().getNodeID() + " AND FID=" + wn.getHisWork().getFID();
+						sql = "SELECT COUNT(*) AS Num FROM WF_GenerWorkerList WHERE FK_Node=" + wn.getHisNode().getNodeID() + " AND FID=" + wn.getHisWork().getFID();
 						int num = DBAccess.RunSQLReturnValInt(sql);
 						if (num == 0)
 						{
@@ -1235,7 +1252,7 @@ public class WorkFlow
 				throw new RuntimeException("@不应该的错误。");
 			case 1:
 				DBAccess.RunSQL("DELETE FROM WF_GenerWorkFlow  WHERE FID=" + gwf.getFID() + " OR WorkID=" + gwf.getFID());
-				DBAccess.RunSQL("DELETE FROM WF_GenerWorkerlist WHERE FID=" + gwf.getFID() + " OR WorkID=" + gwf.getFID());
+				DBAccess.RunSQL("DELETE FROM WF_GenerWorkerList WHERE FID=" + gwf.getFID() + " OR WorkID=" + gwf.getFID());
 
 				Work wk = this.getHisFlow().getHisStartNode().getHisWork();
 				wk.setOID(gwf.getFID());
@@ -1244,7 +1261,7 @@ public class WorkFlow
 				return "@当前的工作已经完成，该流程上所有的工作都已经完成。";
 			default:
 				DBAccess.RunSQL("UPDATE WF_GenerWorkFlow SET WFState=1 WHERE WorkID=" + this.getWorkID());
-				DBAccess.RunSQL("UPDATE WF_GenerWorkerlist SET IsPass=1 WHERE WorkID=" + this.getWorkID());
+				DBAccess.RunSQL("UPDATE WF_GenerWorkerList SET IsPass=1 WHERE WorkID=" + this.getWorkID());
 				return "@当前的工作已经完成。";
 		}
 	}
@@ -1258,9 +1275,9 @@ public class WorkFlow
 		Node nd = new Node(gwf.getNodeID());
 
 		//DBAccess.RunSQL("DELETE FROM WF_GenerWorkFlow   WHERE WorkID=" + this.WorkID);
-		DBAccess.RunSQL("DELETE FROM WF_GenerWorkerlist WHERE WorkID=" + this.getWorkID());
+		DBAccess.RunSQL("DELETE FROM WF_GenerWorkerList WHERE WorkID=" + this.getWorkID());
 
-		String sql = "SELECT count(*) FROM WF_GenerWorkerlist WHERE  FID=" + this.getFID();
+		String sql = "SELECT count(*) FROM WF_GenerWorkerList WHERE  FID=" + this.getFID();
 		int num = DBAccess.RunSQLReturnValInt(sql);
 		if (DBAccess.RunSQLReturnValInt(sql) == 0)
 		{
@@ -1398,7 +1415,7 @@ public class WorkFlow
 
 		// 清除工作者.
 		ps = new Paras();
-		ps.SQL = new StringBuilder("DELETE FROM WF_GenerWorkerlist WHERE WorkID=")
+		ps.SQL = new StringBuilder("DELETE FROM WF_GenerWorkerList WHERE WorkID=")
 			.append(dbstr)
 			.append("WorkID1 OR FID=")
 			.append(dbstr)
@@ -1683,14 +1700,14 @@ public class WorkFlow
 		Node nd = new Node(this.getHisGenerWorkFlow().getNodeID());
 		if(nd.getTodolistModel() == TodolistModel.Order || nd.getTodolistModel() == TodolistModel.Teamup || nd.getTodolistModel() == TodolistModel.TeamupGroupLeader){
 			ps = new Paras();
-			ps.SQL = "UPDATE WF_GenerWorkerlist SET IsPass=" + dbstr + "IsPass WHERE WorkID=" + dbstr + "WorkID AND FK_Node=" + this.getHisGenerWorkFlow().getNodeID()+" AND FK_Emp="+dbstr+"FK_Emp";
+			ps.SQL = "UPDATE WF_GenerWorkerList SET IsPass=" + dbstr + "IsPass WHERE WorkID=" + dbstr + "WorkID AND FK_Node=" + this.getHisGenerWorkFlow().getNodeID()+" AND FK_Emp="+dbstr+"FK_Emp";
 			ps.Add(GenerWorkerListAttr.IsPass, 9);
 			ps.Add(GenerWorkerListAttr.WorkID, this.getWorkID());
 			ps.Add(GenerWorkerListAttr.FK_Emp, WebUser.getNo());
 			DBAccess.RunSQL(ps);
 		}else{
 			ps = new Paras();
-			ps.SQL = "UPDATE WF_GenerWorkerlist SET IsPass=" + dbstr + "IsPass WHERE WorkID=" + dbstr + "WorkID AND FK_Node=" + this.getHisGenerWorkFlow().getNodeID();
+			ps.SQL = "UPDATE WF_GenerWorkerList SET IsPass=" + dbstr + "IsPass WHERE WorkID=" + dbstr + "WorkID AND FK_Node=" + this.getHisGenerWorkFlow().getNodeID();
 			ps.Add(GenerWorkerListAttr.IsPass, 9);
 			ps.Add(GenerWorkerListAttr.WorkID, this.getWorkID());
 			DBAccess.RunSQL(ps);
@@ -1765,14 +1782,14 @@ public class WorkFlow
 		Node nd = new Node(this.getHisGenerWorkFlow().getNodeID());
 		if(nd.getTodolistModel() == TodolistModel.Order || nd.getTodolistModel() == TodolistModel.Teamup || nd.getTodolistModel() == TodolistModel.TeamupGroupLeader){
 			ps = new Paras();
-			ps.SQL = "UPDATE WF_GenerWorkerlist SET IsPass=" + dbstr + "IsPass WHERE WorkID=" + dbstr + "WorkID AND FK_Node=" + this.getHisGenerWorkFlow().getNodeID()+" AND FK_Emp="+dbstr+"FK_Emp";
+			ps.SQL = "UPDATE WF_GenerWorkerList SET IsPass=" + dbstr + "IsPass WHERE WorkID=" + dbstr + "WorkID AND FK_Node=" + this.getHisGenerWorkFlow().getNodeID()+" AND FK_Emp="+dbstr+"FK_Emp";
 			ps.Add(GenerWorkerListAttr.IsPass, 0);
 			ps.Add(GenerWorkerListAttr.WorkID, this.getWorkID());
 			ps.Add(GenerWorkerListAttr.FK_Emp, WebUser.getNo());
 			DBAccess.RunSQL(ps);
 		}else{
 			ps = new Paras();
-			ps.SQL = "UPDATE WF_GenerWorkerlist SET IsPass=" + dbstr + "IsPass WHERE WorkID=" + dbstr + "WorkID AND FK_Node=" + this.getHisGenerWorkFlow().getNodeID();
+			ps.SQL = "UPDATE WF_GenerWorkerList SET IsPass=" + dbstr + "IsPass WHERE WorkID=" + dbstr + "WorkID AND FK_Node=" + this.getHisGenerWorkFlow().getNodeID();
 			ps.Add(GenerWorkerListAttr.IsPass, 0);
 			ps.Add(GenerWorkerListAttr.WorkID, this.getWorkID());
 			DBAccess.RunSQL(ps);
@@ -2126,7 +2143,7 @@ public class WorkFlow
 		String checker = this.getHisGenerWorkFlow().GetParaString("HungupChecker");
 
 		//删除领导审核的数据.
-		DBAccess.RunSQL("DELETE FROM WF_GenerWorkerlist WHERE FK_Node=" + this.getHisGenerWorkFlow().getNodeID() + " AND FK_Emp='" + checker + "' AND WorkID=" + this.getHisGenerWorkFlow().getWorkID());
+		DBAccess.RunSQL("DELETE FROM WF_GenerWorkerList WHERE FK_Node=" + this.getHisGenerWorkFlow().getNodeID() + " AND FK_Emp='" + checker + "' AND WorkID=" + this.getHisGenerWorkFlow().getWorkID());
 
 		this.getHisGenerWorkFlow().setHungupTime(DataType.getCurrentDateTime());
 		this.getHisGenerWorkFlow().setWFState(WFState.Runing);
@@ -2267,7 +2284,7 @@ public class WorkFlow
 		if (way == 1)
 		{
 			String relDT = this.getHisGenerWorkFlow().GetParaString("HungupRelDate");
-			DBAccess.RunSQL("UPDATE WF_GenerWorkerlist SET SDT='" + relDT + "' WHERE WorkID=" + this.getWorkID() + " AND FK_Node=" + this.getHisGenerWorkFlow().getNodeID());
+			DBAccess.RunSQL("UPDATE WF_GenerWorkerList SET SDT='" + relDT + "' WHERE WorkID=" + this.getWorkID() + " AND FK_Node=" + this.getHisGenerWorkFlow().getNodeID());
 		}
 		//删除当前的待办.
 		GenerWorkerList gwl = new GenerWorkerList();
@@ -2306,7 +2323,7 @@ public class WorkFlow
 
 		// 更新工作者的挂起时间。
 		ps = new Paras();
-		ps.SQL = "UPDATE WF_GenerWorkerlist SET  DTOfUnHungup=" + dbstr + "DTOfUnHungup WHERE FK_Node=" + dbstr + "FK_Node AND WorkID=" + dbstr + "WorkID";
+		ps.SQL = "UPDATE WF_GenerWorkerList SET  DTOfUnHungup=" + dbstr + "DTOfUnHungup WHERE FK_Node=" + dbstr + "FK_Node AND WorkID=" + dbstr + "WorkID";
 	    ps.Add(GenerWorkerListAttr.DTOfUnHungup, DataType.getCurrentDateTime(), false);
 	    ps.Add(GenerWorkerListAttr.FK_Node, this.getHisGenerWorkFlow().getNodeID());
 	    ps.Add(GenerWorkFlowAttr.WorkID, this.getWorkID());
@@ -2347,7 +2364,7 @@ public class WorkFlow
 
 		// 更新工作者的挂起时间。
 		ps = new Paras();
-		ps.SQL = "UPDATE WF_GenerWorkerlist SET  DTOfUnHungup=" + dbstr + "DTOfUnHungup WHERE FK_Node=" + dbstr + "FK_Node AND WorkID=" + dbstr + "WorkID";
+		ps.SQL = "UPDATE WF_GenerWorkerList SET  DTOfUnHungup=" + dbstr + "DTOfUnHungup WHERE FK_Node=" + dbstr + "FK_Node AND WorkID=" + dbstr + "WorkID";
 	    ps.Add(GenerWorkerListAttr.DTOfUnHungup, DataType.getCurrentDateTime(), false);
 	    ps.Add(GenerWorkerListAttr.FK_Node, this.getHisGenerWorkFlow().getNodeID());
 	    ps.Add(GenerWorkFlowAttr.WorkID, this.getWorkID());

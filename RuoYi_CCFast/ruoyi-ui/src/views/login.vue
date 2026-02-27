@@ -234,7 +234,8 @@ export default {
           }
           this.$store.dispatch("Login", this.loginForm).then(() => {
             this.$router.push({ path: this.redirect || "/" }).catch(()=>{});
-          }).catch(() => {
+          }).catch((e) => {
+            console.log(e)
             this.loading = false;
             if (this.captchaEnabled) {
               this.getCode();

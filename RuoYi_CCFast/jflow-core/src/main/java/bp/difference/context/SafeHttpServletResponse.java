@@ -34,7 +34,17 @@ public class SafeHttpServletResponse extends HttpServletResponseWrapper {
         } else {
             Log.DefaultLogWriteLineError("Attempt to add invalid header value: "+name+"="+value);
 
-            super.addHeader(name, "secure-default");
+            // 对于Content-Type等特殊头部，使用有效的默认值
+            if ("Content-Type".equalsIgnoreCase(name)) {
+                // 如果Content-Type无效，使用application/json作为默认值
+                super.addHeader(name, "application/json;charset=UTF-8");
+            } else if ("Content-Disposition".equalsIgnoreCase(name)) {
+                // Content-Disposition如果无效，不添加
+                // 不添加无效的header
+            } else {
+                // 对于其他header，如果值为null或无效，不添加该header
+                // 不添加无效的header，避免使用"secure-default"导致MIME类型解析错误
+            }
         }
     }
 

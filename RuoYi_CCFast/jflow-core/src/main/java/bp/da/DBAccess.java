@@ -926,6 +926,7 @@ public class DBAccess {
 
 	/**
 	 * 生成 GenerOIDByGUID.
+	 * 建议使用 GenerOIDByGUIDWithCollisionCheck(String tableName) 方法以避免碰撞。
 	 *
 	 * @return
 	 */
@@ -938,6 +939,55 @@ public class DBAccess {
 			i = -i;
 		}
 		return i;
+	}
+
+	/**
+	 * 生成 GenerOIDByGUID，带碰撞检测和重试机制。
+	 * 通过检查指定表中是否已存在该 OID 来避免碰撞。
+	 * 
+	 * @param tableName 要检查的表名（如 "ND123"），如果为 null 或空字符串则不进行碰撞检测
+	 * @return 生成的唯一 OID
+	 */
+	public static int GenerOIDByGUIDWithCollisionCheck(String tableName) {
+		final int MAX_RETRIES = 10; // 最大重试次数
+		int retries = 0;
+		
+		while (retries < MAX_RETRIES) {
+			int oid = GenerOIDByGUID();
+			
+			// 如果未提供表名，则不进行碰撞检测（保持向后兼容）
+			if (tableName == null || tableName.trim().isEmpty()) {
+				return oid;
+			}
+			
+			// 检查该 OID 是否在指定表中已存在
+			try {
+				String sql = "SELECT OID FROM " + tableName.trim() + " WHERE OID=" + oid;
+				if (!IsExits(sql)) {
+					// OID 不存在，返回
+					return oid;
+				}
+				// OID 已存在，继续重试
+				retries++;
+			} catch (Exception e) {
+				// 如果表不存在或其他错误，记录日志但继续重试
+				// 避免因为表不存在而阻塞 OID 生成
+				if (retries == 0) {
+					Log.DefaultLogWriteLineWarning("检查 OID 碰撞时出错，表名：" + tableName + "，错误：" + e.getMessage());
+				}
+				// 如果表不存在，直接返回生成的 OID（可能是新表）
+				String errorMsg = e.getMessage();
+				if (errorMsg != null && (errorMsg.contains("不存在") || errorMsg.contains("does not exist"))) {
+					return oid;
+				}
+				retries++;
+			}
+		}
+		
+		// 如果重试次数达到上限仍未找到唯一 OID，记录警告并返回最后一次生成的 OID
+		// 这种情况虽然概率极低，但理论上仍可能发生
+		Log.DefaultLogWriteLineWarning("GenerOIDByGUIDWithCollisionCheck 达到最大重试次数，可能存在碰撞风险，表名：" + tableName);
+		return GenerOIDByGUID();
 	}
 
 	/**
@@ -3475,7 +3525,7 @@ public class DBAccess {
 			}
 		}catch (Exception ex)
 		{
-			throw new Exception("err@判断对象是否存在出现错误,请检查数据库设置不能区分大消息,参考:https://gitee.com/opencc/JFlow/wikis/pages/preview?sort_id=9400758&doc_id=31094, 详细信息:" + ex.getMessage());
+			throw new Exception("err@判断对象是否存在出现错误,请检查数据库设置不能区分大小写,参考:https://gitee.com/opencc/JFlow/wikis/pages/preview?sort_id=9400758&doc_id=31094, 详细信息:" + ex.getMessage());
 		}
 	}
 
@@ -3665,13 +3715,20 @@ public class DBAccess {
 		switch (SystemConfig.getAppCenterDBType()) {
 			case Oracle:
 				//判断是否有索引
-				sql="SELECT index_name FROM user_indexes WHERE table_name = '"+table+"';";
+				sql="SELECT index_name FROM user_indexes WHERE table_name = '"+table+"'";
 				DataTable dt = DBAccess.RunSQLReturnTable(sql);
 				if(dt.Rows.size()!=0){
 					String indexName = dt.Rows.get(0).getValue(0).toString();
 					DBAccess.RunSQL("DROP INDEX "+indexName);
 				}
-				sql = "ALTER TABLE " + table + " MODIFY (" + fieldName + "  BIGINT)";
+				//创建新字段
+				DBAccess.RunSQL("ALTER TABLE " + table + " ADD (MyPK_NEW NUMBER(19))");
+				//把数据转到新字段
+				DBAccess.RunSQL("UPDATE " + table + " SET MyPK_NEW = " + fieldName);
+				//删除旧字段
+				DBAccess.RunSQL("ALTER TABLE " + table + " DROP COLUMN " + fieldName);
+				//把新字段改成旧字段
+				DBAccess.RunSQL("ALTER TABLE " +table+" RENAME COLUMN MyPK_NEW TO "+ fieldName);
 				break;
             case DM:
                 sql = "ALTER TABLE " + table + " MODIFY (" + fieldName + "  BIGINT)";
@@ -4911,6 +4968,50 @@ public class DBAccess {
 				return; //@处理并发的问题.
 			throw ex;
 		}
+	}
+	/**
+	 * 修改表的名字
+	 * @param oldTable 旧表名称
+	 * @param newTableName 新表名称
+	 */
+	public static void renameTable(String oldTable, String newTableName) throws Exception {
+		if (oldTable.equals(newTableName)) {
+			return;
+		}
+
+		if (!DBAccess.IsExitsObject(oldTable)) {
+			return;
+		}
+
+		if (DBAccess.IsExitsObject(newTableName)) {
+			return;
+		}
+
+		String sql = "";
+		DBType dbType = SystemConfig.getAppCenterDBType();
+
+		switch (dbType) {
+			case Oracle:
+			case KingBaseR3:
+			case KingBaseR6:
+			case KingBaseR8:
+			case PostgreSQL:
+			case HGDB:
+			case GBASE8CByOracle:
+				sql = "ALTER TABLE " + oldTable + " RENAME TO " + newTableName;
+				break;
+			case MSSQL:
+				sql = "EXEC sp_rename '" + oldTable + "','" + newTableName + "','OBJECT'";
+				break;
+			case MySQL:
+			case DM:
+				sql = "RENAME TABLE " + oldTable + " TO " + newTableName;
+				break;
+			default:
+				throw new Exception("err@RenameTable不支持的数据库类型." + dbType);
+		}
+
+		DBAccess.RunSQL(sql);
 	}
 	public static void RenameTableField(String table, String oldfield, String newfield) throws Exception {
 		if (oldfield.equals(newfield) == true)

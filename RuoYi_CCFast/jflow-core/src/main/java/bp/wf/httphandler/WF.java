@@ -1586,7 +1586,7 @@ public class WF extends bp.difference.handler.DirectoryPageBase
 	public final String HuiQianList_Init()
 	{
 		String sql = "SELECT A.WorkID, A.Title,A.FK_Flow, A.FlowName, A.Starter, A.StarterName, A.Sender, A.Sender,A.FK_Node,A.NodeName,A.SDTOfNode,A.TodoEmps";
-		sql += " FROM WF_GenerWorkFlow A, WF_GenerWorkerlist B ";
+		sql += " FROM WF_GenerWorkFlow A, WF_GenerWorkerList B ";
 		sql += " WHERE A.WorkID=B.WorkID and a.FK_Node=b.FK_Node ";
 		sql += " AND (B.IsPass=90 OR A.AtPara LIKE '%HuiQianZhuChiRen=" + WebUser.getNo() + "%') ";
 		sql = new StringBuilder(sql).append(" AND B.FK_Emp=").append(SystemConfig.getAppCenterDBVarStr()).append("FK_Emp").toString();
@@ -1691,6 +1691,43 @@ public class WF extends bp.difference.handler.DirectoryPageBase
                     ps.SQL += " AND OID IN (" + workIDs + ")";
                 }
 				DataTable dt = DBAccess.RunSQLReturnTable(ps);
+                // 兼容PGSQL 大小写问题
+                if (SystemConfig.getAppCenterDBFieldCaseModel() != FieldCaseModel.None)
+                {
+                    dt.Columns.get("billno").ColumnName = "BillNo";
+                    dt.Columns.get("oid").ColumnName = "OID";
+                    dt.Columns.get("fid").ColumnName = "FID";
+                    dt.Columns.get("rdt").ColumnName = "RDT";
+                    dt.Columns.get("rec").ColumnName = "Rec";
+                    dt.Columns.get("emps").ColumnName = "Emps";
+                    dt.Columns.get("fk_dept").ColumnName = "FK_Dept";
+                    dt.Columns.get("fk_deptname").ColumnName = "FK_DeptName";
+                    dt.Columns.get("atpara").ColumnName = "AtPara";
+                    dt.Columns.get("title").ColumnName = "Title";
+                    dt.Columns.get("fk_ny").ColumnName = "FK_NY";
+                    dt.Columns.get("sqr").ColumnName = "SQR";
+                    dt.Columns.get("sqrq").ColumnName = "SQRQ";
+                    dt.Columns.get("sqdept").ColumnName = "SQDept";
+                    dt.Columns.get("wfstate").ColumnName = "WFState";
+                    dt.Columns.get("wfsta").ColumnName = "WFSta";
+                    dt.Columns.get("flowemps").ColumnName = "FlowEmps";
+                    dt.Columns.get("flowstarter").ColumnName = "FlowStarter";
+                    dt.Columns.get("flowstartdt").ColumnName = "FlowStartDT";
+                    dt.Columns.get("flowender").ColumnName = "FlowEnder";
+                    dt.Columns.get("flowenderdt").ColumnName = "FlowEnderRDT";
+                    dt.Columns.get("flowendnode").ColumnName = "FlowEndNode";
+                    dt.Columns.get("flowdayspan").ColumnName = "FlowDaySpan";
+                    dt.Columns.get("pflowno").ColumnName = "PFlowNo";
+                    dt.Columns.get("pnodeid").ColumnName = "PNodeID";
+                    dt.Columns.get("pworkid").ColumnName = "PWorkID";
+                    dt.Columns.get("pemp").ColumnName = "PEmp";
+                    dt.Columns.get("guid").ColumnName = "GUID";
+                    dt.Columns.get("prjno").ColumnName = "PrjNo";
+                    dt.Columns.get("prjname").ColumnName = "PrjName";
+                    dt.Columns.get("neirong").ColumnName = "NeiRong";
+                    dt.Columns.get("workid").ColumnName = "WorkID";
+                    dt.Columns.get("fk_flow").ColumnName = "FK_Flow";
+                }
 				dt.setTableName("MainData");
 				ds.Tables.add(dt);
 				//获取枚举值
@@ -1710,7 +1747,7 @@ public class WF extends bp.difference.handler.DirectoryPageBase
 	public final String TeamupList_Init()
 	{
 		String sql = "SELECT A.WorkID, A.Title,A.FK_Flow, A.FlowName, A.Starter, A.StarterName, A.Sender, A.Sender,A.FK_Node,A.NodeName,A.SDTOfNode,A.TodoEmps";
-		sql += " FROM WF_GenerWorkFlow A, WF_GenerWorkerlist B, WF_Node C ";
+		sql += " FROM WF_GenerWorkFlow A, WF_GenerWorkerList B, WF_Node C ";
 		sql += " WHERE A.WorkID=B.WorkID and a.FK_Node=b.FK_Node AND A.FK_Node=C.NodeID AND C.TodolistModel=1 ";
 		sql = new StringBuilder(sql).append(" AND B.IsPass=0 AND B.FK_Emp=").append(SystemConfig.getAppCenterDBVarStr()).append("FK_Emp").toString();
 		//   sql += " AND B.IsPass=0 AND B.FK_Emp=" + bp.difference.SystemConfig.getAppCenterDBVarStr() + "FK_Emp";
@@ -1762,7 +1799,7 @@ public class WF extends bp.difference.handler.DirectoryPageBase
 	public final String HuiQianAdderList_Init()
 	{
 		String sql = "SELECT A.WorkID, A.Title,A.FK_Flow, A.FlowName, A.Starter, A.StarterName, A.Sender, A.Sender,A.FK_Node,A.NodeName,A.SDTOfNode,A.TodoEmps";
-		sql += " FROM WF_GenerWorkFlow A, WF_GenerWorkerlist B, WF_Node C ";
+		sql += " FROM WF_GenerWorkFlow A, WF_GenerWorkerList B, WF_Node C ";
 		sql = new StringBuilder(sql).append(" WHERE A.WorkID=B.WorkID and a.FK_Node=b.FK_Node AND B.IsPass=0 AND B.FK_Emp=").append(SystemConfig.getAppCenterDBVarStr()).append("FK_Emp").toString();
 		sql += " AND B.AtPara LIKE '%IsHuiQian=1%' ";
 		sql += " AND A.FK_Node=C.NodeID ";
@@ -2319,7 +2356,7 @@ public class WF extends bp.difference.handler.DirectoryPageBase
 		int pageSize = 6; // int.Parse(pageSizeStr);
 
 		String pageIdxStr = this.GetRequestVal("PageIdx");
-		if (pageIdxStr == null)
+		if (DataType.IsNullOrEmpty(pageIdxStr))
 		{
 			pageIdxStr = "1";
 		}
@@ -3047,6 +3084,8 @@ public class WF extends bp.difference.handler.DirectoryPageBase
 		{
 			return "url@Draft.htm?FK_Flow=" + this.getFlowNo();
 		}
+
+
 		//请求流程查询。
 		if (this.getDoWhat().equals(DoWhatList.FlowSearch) == true)
 		{
@@ -3135,6 +3174,8 @@ public class WF extends bp.difference.handler.DirectoryPageBase
 		//数据大屏
 		String PageID = this.GetRequestVal("PageID");
 		String Edit = this.GetRequestVal("Edit");
+
+        String FK_SFTable = this.GetRequestVal("FK_SFTable");
 
 		//高代码 FixedUrl
 		String FixedUrl = this.GetRequestVal("FixedUrl");
@@ -3604,6 +3645,12 @@ public class WF extends bp.difference.handler.DirectoryPageBase
 		//新建组件 GPN
 		if (this.getDoWhat().equals(DoWhatList.GPN) == true)
 			return "url@/WF/Comm/UIEntity/GroupPageNew.htm?EnName="+ enName +"&SortNo=" + sortNo +"&No=" + WebUser.getNo() + "&Token=" + token;
+
+        if (this.getDoWhat().equals(DoWhatList.SFTableNoName) == true)
+            return "url@/WF/Comm/SFTable/SFTableNoName.htm?FK_SFTable=" + FK_SFTable  + "&Token=" + token;
+
+        if (this.getDoWhat().equals(DoWhatList.SFTableTree) == true)
+            return "url@/WF/Comm/SFTable/SFTableTree.htm?FK_SFTable=" + FK_SFTable + "&Token=" + token;
 
 		//我的关注
 		if (this.getDoWhat().equals(DoWhatList.MyFocus) == true)

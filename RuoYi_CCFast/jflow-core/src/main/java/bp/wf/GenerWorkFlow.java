@@ -1013,17 +1013,17 @@ public class GenerWorkFlow extends Entity
 			case KingBaseR3:
 			case KingBaseR6:
 			case GBASE8CByOracle:
-				DBAccess.RunSQL("DELETE FROM WF_GenerWorkerlist WHERE WorkID in  ( select WorkID from WF_GenerWorkerlist WHERE WorkID not in (select WorkID from WF_GenerWorkFlow) )");
+				DBAccess.RunSQL("DELETE FROM WF_GenerWorkerList WHERE WorkID in  ( select WorkID from WF_GenerWorkerList WHERE WorkID not in (select WorkID from WF_GenerWorkFlow) )");
 				break;
 			case MySQL:
 			case GBASE8CByMySQL:
 			case GBASE8A:
-				DBAccess.RunSQL("DELETE A FROM WF_GenerWorkerlist A, WF_GenerWorkerlist B WHERE A.WorkID = B.WorkID And B.WorkID Not IN(select WorkID from WF_GenerWorkFlow)");
+				DBAccess.RunSQL("DELETE A FROM WF_GenerWorkerList A, WF_GenerWorkerList B WHERE A.WorkID = B.WorkID And B.WorkID Not IN(select WorkID from WF_GenerWorkFlow)");
 				break;
 			case PostgreSQL:
 			case UX:
 			case HGDB:
-				DBAccess.RunSQL("DELETE FROM WF_GenerWorkerlist A USING WF_GenerWorkerlist B WHERE A.WorkID = B.WorkID And B.WorkID Not IN(select WorkID from WF_GenerWorkFlow)");
+				DBAccess.RunSQL("DELETE FROM WF_GenerWorkerList A USING WF_GenerWorkerList B WHERE A.WorkID = B.WorkID And B.WorkID Not IN(select WorkID from WF_GenerWorkFlow)");
 				break;
 			default:
 				break;
@@ -1101,7 +1101,7 @@ public class GenerWorkFlow extends Entity
 			return "没有发现异常。";
 		}
 
-		String sql = "SELECT FK_Node FROM WF_GenerWorkerlist WHERE WORKID='" + this.getWorkID() + "' ORDER BY FK_Node desc";
+		String sql = "SELECT FK_Node FROM WF_GenerWorkerList WHERE WORKID='" + this.getWorkID() + "' ORDER BY FK_Node desc";
 		DataTable dt = DBAccess.RunSQLReturnTable(sql);
 		if (dt.Rows.size() == 0)
 		{

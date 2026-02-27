@@ -286,15 +286,15 @@ public class SelectAccper extends EntityMyPK
 			boolean isHavePathName = DBAccess.IsExitsTableCol("Port_Dept", "NameOfpath");
 			if (isHavePathName == true)
 			{
-				this.setDeptName(DBAccess.RunSQLReturnStringIsNull("select a.NameOfPath from port_dept a,Port_Emp b where a.No=b.fk_dept and b.no='" + this.getEmpNo() + "'", "无"));
+				this.setDeptName(DBAccess.RunSQLReturnStringIsNull("select a.NameOfPath from Port_Dept a,Port_Emp b where a.No=b.fk_dept and b.no='" + this.getEmpNo() + "'", "无"));
 				if (Objects.equals(this.getDeptName(), "无"))
 				{
-					this.setDeptName(DBAccess.RunSQLReturnStringIsNull("select a.name from port_dept a,Port_Emp b where a.No=b.fk_dept and b.no='" + this.getEmpNo() + "'", "无"));
+					this.setDeptName(DBAccess.RunSQLReturnStringIsNull("select a.name from Port_Dept a,Port_Emp b where a.No=b.fk_dept and b.no='" + this.getEmpNo() + "'", "无"));
 				}
 			}
 			else
 			{
-				this.setDeptName(DBAccess.RunSQLReturnStringIsNull("select a.name from port_dept a,Port_Emp b where a.No=b.fk_dept and b.no='" + this.getEmpNo() + "'", "无"));
+				this.setDeptName(DBAccess.RunSQLReturnStringIsNull("select a.name from Port_Dept a,Port_Emp b where a.No=b.fk_dept and b.no='" + this.getEmpNo() + "'", "无"));
 			}
 		}
 

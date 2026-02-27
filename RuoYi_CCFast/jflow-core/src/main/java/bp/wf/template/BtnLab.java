@@ -315,6 +315,12 @@ public class BtnLab extends Entity
 		return this.GetValIntByKey(BtnAttr.DelEnable);
 	}
 	/**
+	 退回时是否显示删除按钮
+	*/
+	public final boolean getDelShowOnReturn()  {
+		return this.GetValBooleanByKey(BtnAttr.DelShowOnReturn);
+	}
+	/**
 	 结束流程
 	*/
 	public final String getEndFlowLab()  {
@@ -817,7 +823,9 @@ public class BtnLab extends Entity
 
 		map.AddTBString(BtnAttr.DelLab, "删除", "删除按钮标签", true, false, 0, 50, 10);
 		map.AddDDLSysEnum(BtnAttr.DelEnable, 0, "删除规则", true, true, BtnAttr.DelEnable);
-		map.SetHelperUrl(BtnAttr.DelLab, "https://gitee.com/opencc/JFlow/wikis/pages/preview?sort_id=3979834&doc_id=31094"); //增加帮助.
+		map.SetHelperUrl(BtnAttr.DelEnable, "https://gitee.com/opencc/JFlow/wikis/pages/preview?sort_id=3979834&doc_id=31094"); //增加帮助.
+		map.AddBoolean(BtnAttr.DelShowOnReturn, false, "退回时隐藏删除按钮", true, true);
+		map.SetHelperAlert(BtnAttr.DelShowOnReturn, "当启用删除按钮时，默认情况下即使流程处于退回状态也会显示删除按钮。勾选此选项后，流程退回时将隐藏删除按钮。");
 
 		map.AddTBString(BtnAttr.EndFlowLab, "结束流程", "结束流程按钮标签", true, false, 0, 50, 10);
 		map.AddBoolean(BtnAttr.EndFlowEnable, false, "是否启用", true, true);
@@ -1010,7 +1018,7 @@ public class BtnLab extends Entity
 		map.AddDDLSysEnum("TZWorkerRole", 0, "调整规则", true, true, BtnAttr.NextRole, "@0=禁用@1=可移除计算的处理人@2=不可移除计算的处理人", false);
 
 		map.AddTBString(BtnAttr.PreplaceWokerLab, "预置处理人", "预置处理人", true, false, 0, 20, 10);
-		map.AddDDLSysEnum(BtnAttr.PreplaceWokerEnable, 2, "规则", true, true, "PreplaceWokerEnable", "@0=不启用@1=单独启用@2=发送前打开@3=发送于单独启用");
+		map.AddDDLSysEnum(BtnAttr.PreplaceWokerEnable, 0, "规则", true, true, "PreplaceWokerEnable", "@0=不启用@1=单独启用@2=发送前打开@3=发送于单独启用");
 
 
 		map.AddGroupAttr("查看器按钮权限", "");

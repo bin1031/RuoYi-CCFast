@@ -279,7 +279,7 @@ public class MapAttr extends EntityMyPK
 								attr.setDefValType(this.GetValIntByKey("ExtDefVal"));
 							if(DataType.IsNullOrEmpty(extDefVal) ==false && extDefVal.equals("SQL"))
 								attr.setDefValType(3);
-							if (DataType.IsNullOrEmpty(extDefVal) == false && extDefVal.equals("DefVal"))
+							if (DataType.IsNullOrEmpty(extDefVal) == false && (extDefVal.equals("DefVal") || extDefVal.equals("RichDefVal")))
 							{
 								attr.setDefaultVal(this.getDefVal());
 								attr.setDefValType(4);
@@ -1119,7 +1119,7 @@ public class MapAttr extends EntityMyPK
 			if (this.getKeyOfEn().equals("OID") || this.getKeyOfEn().equals("No"))
 				return "字段[" + this.getName() + "-" + this.getKeyOfEn() + "]是主键,不能变更类型";
 			//如果是字符型字段转换成int、float、double、boolean、money 需要获取存储表中改字段的数据，判断是否存在不是数值型的字段
-			if(oldMyDataType == DataType.AppString){
+			if(oldMyDataType == DataType.AppString && DBAccess.IsExitsTableCol(md.getPTable(), this.getKeyOfEn())){
 				DataTable dt = DBAccess.RunSQLReturnTable("SELECT "+this.getKeyOfEn()+" From "+md.getPTable());
 				if(dt.Rows.size()!=0){
 					if(fieldConvertType == DataType.AppInt || fieldConvertType == DataType.AppFloat || fieldConvertType == DataType.AppDouble ||fieldConvertType == DataType.AppMoney || fieldConvertType == DataType.AppBoolean){
@@ -1705,6 +1705,7 @@ public class MapAttr extends EntityMyPK
 			ath.setMyPK(this.getMyPK());
 			ath.Delete();
 		}
+
 		super.afterDelete();
 	}
 }

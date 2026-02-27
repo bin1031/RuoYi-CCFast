@@ -1,0 +1,1 @@
+import{d as e,a0 as t,a1 as o,a4 as s}from"./vue-B_nnECRD.js";import{aX as c}from"./entry/index-D1KiW6Ye-1772173619516.js";import"./antd-CUTIsBG-.js";const n={class:"tag-node"},r=e({__name:"TagNode",props:{label:{type:String,default:""}},setup(a){return(p,_)=>(t(),o("div",n,s(a.label),1))}}),m=c(r,[["__scopeId","data-v-51846c4c"]]);export{m as default};

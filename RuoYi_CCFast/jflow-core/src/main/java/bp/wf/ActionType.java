@@ -159,6 +159,10 @@ public enum ActionType
 	 */
 	RecDtlUpdate(36),
 	/**
+	 * 撤销退回
+	 */
+	UnReturn(37),
+	/**
 	 信息
 	*/
 	Info(100);

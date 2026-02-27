@@ -460,11 +460,11 @@ public class Org extends EntityNoName {
         ///#region 删除无效的数据.
         String sqls = "";
         if (DBAccess.IsView("Port_DeptEmp") == false) {
-            sqls += "@DELETE FROM Port_DeptEmp WHERE FK_Dept not in (select no from port_dept)";
+            sqls += "@DELETE FROM Port_DeptEmp WHERE FK_Dept not in (select no from Port_Dept)";
             sqls += "@DELETE FROM Port_DeptEmp WHERE FK_Emp not in (select no from Port_Emp)";
         }
         if (DBAccess.IsView("Port_DeptEmpStation") == false) {
-            sqls += "@DELETE FROM Port_DeptEmpStation WHERE FK_Dept not in (select no from port_dept)";
+            sqls += "@DELETE FROM Port_DeptEmpStation WHERE FK_Dept not in (select no from Port_Dept)";
             sqls += "@DELETE FROM Port_DeptEmpStation WHERE FK_Emp not in (select no from Port_Emp)";
             sqls += "@DELETE FROM Port_DeptEmpStation WHERE FK_Station not in (select no from port_Station)";
         }

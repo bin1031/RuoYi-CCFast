@@ -126,4 +126,11 @@ public class DoWhatList
 	 * 自定义链接
 	 */
 	public static final String SelfUrl = "SelfUrl";
+
+
+    /**
+     * 字典
+     */
+    public static final String SFTableNoName = "SFTableNoName";
+    public static final String SFTableTree = "SFTableTree";
 }

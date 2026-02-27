@@ -118,4 +118,6 @@ public class MenuAttr extends EntityTreeAttr
 	public static final String TagInt2 = "TagInt2";
 	public static final String TagInt3 = "TagInt3";
 
+	public static final String AsLevel1Menu = "AsLevel1Menu";
+
 }

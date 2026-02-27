@@ -56,95 +56,68 @@ public class EntityDBAccess
 		String sql = en.getSQLCache().GetUpdateSQL(en, keys);
 		try
 		{
-			switch (en.getEnDBType())
-			{
-				case MSSQL:
-				case Oracle:
-				case DM:
-				case KingBaseR3:
-				case KingBaseR6:
-				case MySQL:
-				case PostgreSQL:
-				case HGDB:
-				case GBASE8CByOracle:
-				case GBASE8CByMySQL:
-				case GBASE8A:
-					if(sfdbSrc!=null)
-						return sfdbSrc.RunSQL(sql,paras);
-					return DBAccess.RunSQL(sql, paras);
-				case Informix:
-					return DBAccess.RunSQL(en.getSQLCache().GetUpdateSQL(en, keys), SqlBuilder.GenerParas_Update_Informix(en, keys));
-				case Access:
-					return DBAccess.RunSQL(SqlBuilder.UpdateOfMSAccess(en, keys));
-				default:
-					if (keys != null)
-					{
-						Paras ps = new Paras();
-						Paras myps = SqlBuilder.GenerParas(en, keys);
-						for (Para p : myps)
-						{
-							for (String s : keys)
-							{
-								if (p.ParaName.equals(s))
-								{
-									ps.Add(p);
-									break;
-								}
-							}
-						}
-						if(sfdbSrc!=null)
-							return sfdbSrc.RunSQL(en.getSQLCache().GetUpdateSQL(en, keys), ps);
-						return DBAccess.RunSQL(en.getSQLCache().GetUpdateSQL(en, keys), ps);
-					}
-					else
-					{
-						if(sfdbSrc!=null)
-							return sfdbSrc.RunSQL(en.getSQLCache().GetUpdateSQL(en, keys), SqlBuilder.GenerParas(en, keys));
-						return DBAccess.RunSQL(en.getSQLCache().GetUpdateSQL(en, keys), SqlBuilder.GenerParas(en, keys));
-					}
-
-			}
+			return UpdateExt(en,keys,sfdbSrc,paras,sql);
 		}
 		catch (RuntimeException ex)
 		{
-			if (SystemConfig.isDebug())
-			{
-				en.CheckPhysicsTable();
-			}
-			throw ex;
+			en.CheckPhysicsTable();
+			return UpdateExt(en,keys,sfdbSrc,paras,sql);
 		}
 	}
 
-	public static int RetrieveV2(Entity en, String sql, Paras paras) throws Exception
-	{
-		DataTable dt = new DataTable();
-		String dbSrcNo = en.getEnMap().getDBSrc();
-		if(DataType.IsNullOrEmpty(dbSrcNo)==true || dbSrcNo.equals("local"))
-			dt = DBAccess.RunSQLReturnTable(sql, paras);
-		else
-			dt = en.getHisDBSrc().RunSQLReturnTable(sql, paras);
-		/*switch (en.getEnMap().getEnDBUrl().getDBUrlType())
+
+	public static int UpdateExt(Entity en, String[] keys,SFDBSrc sfdbSrc,Paras paras, String sql) throws Exception {
+		switch (en.getEnDBType())
 		{
-			case AppCenterDSN:
-
-				dt = sfDBSrc.RunSQLReturnTable(sql, paras);
-				break;
-
+			case MSSQL:
+			case Oracle:
+			case DM:
+			case KingBaseR3:
+			case KingBaseR6:
+			case MySQL:
+			case PostgreSQL:
+			case HGDB:
+			case GBASE8CByOracle:
+			case GBASE8CByMySQL:
+			case GBASE8A:
+				if(sfdbSrc!=null)
+					return sfdbSrc.RunSQL(sql,paras);
+				return DBAccess.RunSQL(sql, paras);
+			case Informix:
+				return DBAccess.RunSQL(en.getSQLCache().GetUpdateSQL(en, keys), SqlBuilder.GenerParas_Update_Informix(en, keys));
+			case Access:
+				return DBAccess.RunSQL(SqlBuilder.UpdateOfMSAccess(en, keys));
 			default:
-				throw new RuntimeException("@没有设置DB类型。");
+				if (keys != null)
+				{
+					Paras ps = new Paras();
+					Paras myps = SqlBuilder.GenerParas(en, keys);
+					for (Para p : myps)
+					{
+						for (String s : keys)
+						{
+							if (p.ParaName.equals(s))
+							{
+								ps.Add(p);
+								break;
+							}
+						}
+					}
+					if(sfdbSrc!=null)
+						return sfdbSrc.RunSQL(en.getSQLCache().GetUpdateSQL(en, keys), ps);
+					return DBAccess.RunSQL(en.getSQLCache().GetUpdateSQL(en, keys), ps);
+				}
+				else
+				{
+					if(sfdbSrc!=null)
+						return sfdbSrc.RunSQL(en.getSQLCache().GetUpdateSQL(en, keys), SqlBuilder.GenerParas(en, keys));
+					return DBAccess.RunSQL(en.getSQLCache().GetUpdateSQL(en, keys), SqlBuilder.GenerParas(en, keys));
+				}
+
 		}
-*/
-
-
-		if (dt.Rows.size() == 0)
-			return 0;
-
-		Attrs attrs = en.getEnMap().getAttrs();
-		EntityDBAccess.fullDate(dt, en, attrs,en.getEnMap(),0);
-		int num = dt.Rows.size();
-		dt.Clear();
-		return num;
 	}
+
+
 	public static int Retrieve(Entity en, String sql, Paras paras) throws Exception
 	{
 		DataTable dt = new DataTable();
@@ -153,17 +126,6 @@ public class EntityDBAccess
 			dt = DBAccess.RunSQLReturnTable(sql, paras);
 		else
 			dt = en.getHisDBSrc().RunSQLReturnTable(sql, paras);
-		/*switch (en.getEnMap().getEnDBUrl().getDBUrlType())
-		{
-			case AppCenterDSN:
-
-				dt = sfDBSrc.RunSQLReturnTable(sql, paras);
-				break;
-
-			default:
-				throw new RuntimeException("@没有设置DB类型。");
-		}
-*/
 
 
 		if (dt.Rows.size() == 0)
@@ -187,16 +149,6 @@ public class EntityDBAccess
 		try
 		{
 			DataTable dt = en.getHisDBSrc().RunSQLReturnTable(sql);
-
-			/*switch (en.getEnMap().getEnDBUrl().getDBUrlType())
-			{
-				case AppCenterDSN:
-					dt = DBAccess.RunSQLReturnTable(sql);
-					break;
-
-				default:
-					throw new RuntimeException("@没有设置DB类型。");
-			}*/
 
 			if (dt.Rows.size() == 0)
 			{

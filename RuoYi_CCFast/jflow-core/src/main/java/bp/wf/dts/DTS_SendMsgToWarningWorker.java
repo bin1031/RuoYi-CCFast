@@ -52,7 +52,7 @@ public class DTS_SendMsgToWarningWorker extends Method
 	public Object Do() throws Exception {
 
 		/*查找一天预警1次的消息记录，并执行推送。*/
-		String sql = "SELECT A.WorkID, A.Title, A.FlowName, A.TodoSta, B.FK_Emp, b.EmpName, C.WAlertWay  FROM WF_GenerWorkFlow A, WF_GenerWorkerlist B, WF_Node C  ";
+		String sql = "SELECT A.WorkID, A.Title, A.FlowName, A.TodoSta, B.FK_Emp, b.EmpName, C.WAlertWay  FROM WF_GenerWorkFlow A, WF_GenerWorkerList B, WF_Node C  ";
 		sql += " WHERE A.WorkID=B.WorkID AND A.FK_Node=C.NodeID AND a.TodoSta=1 AND ( C.WAlertRole=1 OR C.WAlertRole=2 ) ";
 		DataTable dt = DBAccess.RunSQLReturnTable(sql);
 		for (DataRow dr : dt.Rows)

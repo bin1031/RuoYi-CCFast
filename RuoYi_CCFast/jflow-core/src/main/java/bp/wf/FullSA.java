@@ -5,26 +5,28 @@ import bp.web.WebUser;
 import bp.wf.template.*;
 import bp.port.*;
 import java.util.Date;
+import java.util.LinkedList;
+import java.util.Queue;
 
 /**
  计算未来处理人
-*/
+ */
 public class FullSA
 {
 
-		///#region 方法.
+	///#region 方法.
 	/**
 	 计算两个时间点.
 
 	 @param sa
 	 @param nd
-	*/
+	 */
 	private void InitDT(SelectAccper sa, Node nd) throws Exception {
 		//计算上一个时间的发送点.
 		if (this.LastTimeDot == null)
 		{
 			Paras ps = new Paras();
-			ps.SQL = "SELECT SDT FROM WF_GenerWorkerlist WHERE WorkID=" + ps.getDBStr() + "WorkID AND FK_Node=" + ps.getDBStr() + "FK_Node";
+			ps.SQL = "SELECT SDT FROM WF_GenerWorkerList WHERE WorkID=" + ps.getDBStr() + "WorkID AND FK_Node=" + ps.getDBStr() + "FK_Node";
 			ps.Add("WorkID", this.HisCurrWorkNode.getWorkID());
 			ps.Add("FK_Node", nd.getNodeID());
 			DataTable dt = DBAccess.RunSQLReturnTable(ps);
@@ -50,18 +52,18 @@ public class FullSA
 	}
 	/**
 	 当前节点应该完成的日期.
-	*/
+	 */
 	private String LastTimeDot = null;
 	/**
 	 工作Node.
-	*/
+	 */
 	public WorkNode HisCurrWorkNode = null;
 
-		///#endregion 方法.
+	///#endregion 方法.
 
 	/**
 	 自动计算未来处理人（该方法在发送成功后执行.）
-	*/
+	 */
 	public FullSA()
 	{
 	}
@@ -74,7 +76,7 @@ public class FullSA
 	 自动计算未来处理人（该方法在发送成功后执行.）
 
 	 @param currWorkNode 执行的WorkNode
-	*/
+	 */
 	public final void DoIt2023(WorkNode currWorkNode) throws Exception {
 		//如果当前不需要计算未来处理人.
 		if (currWorkNode.getHisFlow().getItIsFullSA() == false && currWorkNode.ItIsSkip == false)
@@ -143,105 +145,138 @@ public class FullSA
 	}
 
 	/**
-	 处理到达的节点.
-	*/
+	 节点处理任务信息（用于迭代优化）
+	 */
+	private static class NodeTask {
+		WorkNode currWN;
+		Node toNd;
+		WebUserCopy webUser;
+		String nodeType;
+
+		NodeTask(WorkNode currWN, Node toNd, WebUserCopy webUser, String nodeType) {
+			this.currWN = currWN;
+			this.toNd = toNd;
+			this.webUser = webUser;
+			this.nodeType = nodeType;
+		}
+	}
+
+	/**
+	 处理到达的节点（迭代优化版本，避免深度递归）
+	 */
 	public final void InitToNode(WorkNode currWN, Node toNd, WebUserCopy webUser,String nodeType) throws Exception {
+		// 使用队列替代递归，避免栈溢出和性能问题
+		Queue<NodeTask> taskQueue = new LinkedList<>();
+		taskQueue.offer(new NodeTask(currWN, toNd, webUser, nodeType));
 
-		//工作节点.
-		WorkNode town = new WorkNode(this.wk, toNd);
-		town.setWebUser(webUser); //更改身份.
+		while (!taskQueue.isEmpty()) {
+			NodeTask task = taskQueue.poll();
+			WorkNode currentWN = task.currWN;
+			Node targetNd = task.toNd;
+			WebUserCopy currentWebUser = task.webUser;
+			String currentNodeType = task.nodeType;
 
-		town.rptGe = this.geRpt; //设置变量.
-		town.setHisGenerWorkFlow(this.gwf);
-
-		//开始找人.
-		FindWorker fw = new FindWorker();
-		fw.setWebUser(webUser); //设置实体.
-		fw.currWn = currWN;
-		Node toNode = town.getHisNode();
-		TodolistModel todolistModel = currWN.getHisNode().getTodolistModel();
-		DataTable dt = null;
-
-		try
-		{
-			dt = fw.DoIt(currWN.getHisFlow(), currWN, town,true);
-		}
-		catch(Exception ex)
-		{
-			if (ex.getMessage().contains("@没有找到可接受的工作人员") == true)
-				dt = new DataTable();
-			else if (ex.getMessage().contains("url@") == false)
-				throw new Exception(ex.getMessage());
-			else dt = new DataTable();
-
-		}
-
-
-		if (dt == null)
-		{
-			throw new RuntimeException(bp.wf.Glo.multilingual("@没有找到接收人.", "WorkNode", "not_found_receiver"));
-		}
-		SelectAccper sa = new SelectAccper();
-		if(dt.Rows.size()!=0){
-			//删除可能有的数据.
-			DBAccess.RunSQL("DELETE FROM WF_SelectAccper WHERE WorkID=" + this.WorkID + " AND FK_Node =" + toNode.getNodeID());
-			//把人员保存进去.
-			String empNo=",";
-			for (DataRow dr : dt.Rows)
-			{
-				String no = dr.getValue(0).toString();
-				String name = "";
-				if (dt.Columns.size()== 2)
-				{
-					name = dr.getValue(1).toString();
-				}
-				if(empNo.contains(","+no+","))
-					continue;
-				empNo+=no+",";
-				sa = new SelectAccper();
-				sa.setEmpNo(no);
-				sa.setEmpName(name);
-				sa.setNodeID(toNd.getNodeID());
-				sa.setNodeName(toNd.getName());
-				sa.setNodeIdx(toNd.getStep()); //步骤.
-
-				sa.setWorkID(this.WorkID);
-				sa.setInfo("无");
-				sa.setAccType(0);
-				sa.ResetPK();
-				if (sa.getIsExits())
-				{
-					continue;
-				}
-				//计算接受任务时间与应该完成任务时间.
-				InitDT(sa, toNode);
-				sa.SetPara("IsFullSA", 0);//IsFullSA是否是计算出的处理人，0表示是，1表示否
-				sa.Insert();
+			// 如果到达最后一个节点，跳过处理
+			if (targetNd.getItIsEndNode()) {
+				continue;
 			}
 
-		}else{
-			SelectAccpers sas = new SelectAccpers();
-			sas.Retrieve("WorkID",this.WorkID,"FK_Node",toNode.getNodeID());
-			if(sas.size()>0)
-				sa = (SelectAccper)sas.get(0);
-		}
-		//定义变量.
-		WebUserCopy myWebUser = new WebUserCopy();
-		if (DataType.IsNullOrEmpty(sa.getEmpNo()) == true)
-			sa.setEmpNo(webUser.getNo());
-		myWebUser.LoadEmpNo(sa.getEmpNo());
+			//工作节点.
+			WorkNode town = new WorkNode(this.wk, targetNd);
+			town.setWebUser(currentWebUser); //更改身份.
 
-		//执行抄送.
-		WorkCC cc = new WorkCC(town, myWebUser);
-		cc.DoCC("FullSA"); //执行抄送动作.
-		//判断当前节点是否启用流程完成条件
-		if (town.getHisNode().getCondsOfFlowComplete().stream().count() >= 1
-				&& town.getHisNode().getCondsOfFlowComplete().GenerResult(this.geRpt, town.getWebUser())){
-			return;
-		}
-		if (toNd.getItIsEndNode() == false)
-		{
-			if(nodeType.equals("CommonNode")){
+			town.rptGe = this.geRpt; //设置变量.
+			town.setHisGenerWorkFlow(this.gwf);
+
+			//开始找人.
+			FindWorker fw = new FindWorker();
+			fw.setWebUser(currentWebUser); //设置实体.
+			fw.currWn = currentWN;
+			Node toNode = town.getHisNode();
+			TodolistModel todolistModel = currentWN.getHisNode().getTodolistModel();
+			DataTable dt = null;
+
+			try
+			{
+				dt = fw.DoIt(currentWN.getHisFlow(), currentWN, town,true);
+			}
+			catch(Exception ex)
+			{
+				if (ex.getMessage().contains("@没有找到可接受的工作人员") == true)
+					dt = new DataTable();
+				else if (ex.getMessage().contains("url@") == false)
+					throw new Exception(ex.getMessage());
+				else dt = new DataTable();
+
+			}
+
+
+			if (dt == null)
+			{
+				throw new RuntimeException(bp.wf.Glo.multilingual("@没有找到接收人.", "WorkNode", "not_found_receiver"));
+			}
+			SelectAccper sa = new SelectAccper();
+			if(dt.Rows.size()!=0){
+				//删除可能有的数据.
+				DBAccess.RunSQL("DELETE FROM WF_SelectAccper WHERE WorkID=" + this.WorkID + " AND FK_Node =" + toNode.getNodeID());
+				//把人员保存进去.
+				String empNo=",";
+				for (DataRow dr : dt.Rows)
+				{
+					String no = dr.getValue(0).toString();
+					String name = "";
+					if (dt.Columns.size()== 2)
+					{
+						name = dr.getValue(1).toString();
+					}
+					if(empNo.contains(","+no+","))
+						continue;
+					empNo+=no+",";
+					sa = new SelectAccper();
+					sa.setEmpNo(no);
+					sa.setEmpName(name);
+					sa.setNodeID(targetNd.getNodeID());
+					sa.setNodeName(targetNd.getName());
+					sa.setNodeIdx(targetNd.getStep()); //步骤.
+
+					sa.setWorkID(this.WorkID);
+					sa.setInfo("无");
+					sa.setAccType(0);
+					sa.ResetPK();
+					if (sa.getIsExits())
+					{
+						continue;
+					}
+					//计算接受任务时间与应该完成任务时间.
+					InitDT(sa, toNode);
+					sa.SetPara("IsFullSA", 0);//IsFullSA是否是计算出的处理人，0表示是，1表示否
+					sa.Insert();
+				}
+
+			}else{
+				SelectAccpers sas = new SelectAccpers();
+				sas.Retrieve("WorkID",this.WorkID,"FK_Node",toNode.getNodeID());
+				if(sas.size()>0)
+					sa = (SelectAccper)sas.get(0);
+			}
+			//定义变量.
+			WebUserCopy myWebUser = new WebUserCopy();
+			if (DataType.IsNullOrEmpty(sa.getEmpNo()) == true)
+				sa.setEmpNo(currentWebUser.getNo());
+			myWebUser.LoadEmpNo(sa.getEmpNo());
+
+			//执行抄送.
+			WorkCC cc = new WorkCC(town, myWebUser);
+			cc.DoCC("FullSA"); //执行抄送动作.
+			//判断当前节点是否启用流程完成条件
+			if (town.getHisNode().getCondsOfFlowComplete().stream().count() >= 1
+					&& town.getHisNode().getCondsOfFlowComplete().GenerResult(this.geRpt, town.getWebUser())){
+				continue;
+			}
+
+			// 将下一个节点加入队列，而不是递归调用
+			// 注意：targetNd 已经在第180行检查过，这里直接处理下一个节点
+			if(currentNodeType.equals("CommonNode")){
 				//计算获得到达的节点.
 				int toNodeToID = 0;
 				Node toNodeTo = null;
@@ -275,17 +310,20 @@ public class FullSA
 						toNodeTo = town.NodeSend_GenerNextStepNode_Ext(toNode);
 					}
 				}
-				//递归调用.
-				InitToNode(town, toNodeTo, myWebUser,nodeType);
+				// 将下一个节点任务加入队列
+				if (toNodeTo != null && !toNodeTo.getItIsEndNode()) {
+					taskQueue.offer(new NodeTask(town, toNodeTo, myWebUser, currentNodeType));
+				}
 			}else{
 				Nodes toNodes = toNode.getHisToNodes();
 
-				//调用到达node.
-				for (Node toNodeTo : toNodes.ToJavaList())
-					InitToNode(town, toNodeTo, myWebUser,nodeType);
-
+				// 将所有下一个节点任务加入队列
+				for (Node toNodeTo : toNodes.ToJavaList()) {
+					if (!toNodeTo.getItIsEndNode()) {
+						taskQueue.offer(new NodeTask(town, toNodeTo, myWebUser, currentNodeType));
+					}
+				}
 			}
-
 		}
 	}
 

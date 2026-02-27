@@ -50,7 +50,7 @@ public class Tool_RepairTodoList extends Method
 	*/
 	@Override
 	public Object Do() throws Exception {
-		String sql = "SELECT WORKID FROM WF_GenerWorkFlow A WHERE WFSta <>1 AND WFState =2  AND WorkID Not IN (Select WorkID From WF_GenerWorkerlist) ORDER BY RDT desc";
+		String sql = "SELECT WORKID FROM WF_GenerWorkFlow A WHERE WFSta <>1 AND WFState =2  AND WorkID Not IN (Select WorkID From WF_GenerWorkerList) ORDER BY RDT desc";
 		DataTable dt = DBAccess.RunSQLReturnTable(sql);
 
 		String msg = "";
@@ -60,7 +60,7 @@ public class Tool_RepairTodoList extends Method
 			GenerWorkFlow gwf = new GenerWorkFlow(workid);
 			String todoEmps = gwf.getTodoEmps();
 			// 如果不存在待办，则增加待办
-			sql = "SELECT *  From WF_GenerWorkerlist WHERE WORKID=" + workid + " AND instr('" + todoEmps + "',FK_Emp)>0  AND IsPass=0";
+			sql = "SELECT *  From WF_GenerWorkerList WHERE WORKID=" + workid + " AND instr('" + todoEmps + "',FK_Emp)>0  AND IsPass=0";
 			if (DBAccess.RunSQLReturnCOUNT(sql) > 0)
 			{
 				continue;

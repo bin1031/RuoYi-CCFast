@@ -138,6 +138,12 @@
     "filePath": "src/CCFast/CCBill/DBList/GL_FieldsORM.ts"
   },
   {
+    "classId": "GL_SubFrms",
+    "pageTitle": "父子表单",
+    "className": "GL_SubFrms",
+    "filePath": "src/CCFast/CCBill/FrmEntityNoName/GL_SubFrms.ts"
+  },
+  {
     "classId": "GL_BillFocus",
     "pageTitle": "我的关注(收藏)",
     "className": "GL_BillFocus",
@@ -210,6 +216,30 @@
     "filePath": "src/CCFast/CCBill/WorkOpt/GL_Track.ts"
   },
   {
+    "classId": "GL_PrjComplete",
+    "pageTitle": "工程已完成",
+    "className": "GL_PrjComplete",
+    "filePath": "src/CCFast/CCPrj/GenerList/GL_PrjComplete.ts"
+  },
+  {
+    "classId": "GL_PrjRuning",
+    "pageTitle": "工程在途",
+    "className": "GL_PrjRuning",
+    "filePath": "src/CCFast/CCPrj/GenerList/GL_PrjRuning.ts"
+  },
+  {
+    "classId": "GL_PrjStart",
+    "pageTitle": "发起工程",
+    "className": "GL_PrjStart",
+    "filePath": "src/CCFast/CCPrj/GenerList/GL_PrjStart.ts"
+  },
+  {
+    "classId": "GL_PrjTodolist",
+    "pageTitle": "工程待办",
+    "className": "GL_PrjTodolist",
+    "filePath": "src/CCFast/CCPrj/GenerList/GL_PrjTodolist.ts"
+  },
+  {
     "classId": "GL_DBGenerList",
     "pageTitle": "不分页视图",
     "className": "GL_DBGenerList",
@@ -243,13 +273,13 @@
     "classId": "GL_BatchFlow",
     "pageTitle": "流程设计",
     "className": "GL_BatchFlow",
-    "filePath": "src/WF/Admin/FlowDesigner/GL_BatchFlow.ts"
+    "filePath": "src/WF/Admin/FlowDesignerV2/models/GL_BatchFlow.ts"
   },
   {
     "classId": "GL_FlowCheckInfo",
     "pageTitle": "流程检查",
     "className": "GL_FlowCheckInfo",
-    "filePath": "src/WF/Admin/FlowDesigner/GL_FlowCheckInfo.ts"
+    "filePath": "src/WF/Admin/FlowDesignerV2/models/GL_FlowCheckInfo.ts"
   },
   {
     "classId": "GL_Online",
@@ -418,6 +448,12 @@
     "pageTitle": "我发起的催办",
     "className": "GL_MyStarPressWork",
     "filePath": "src/WF/GenerList/GL_MyStarPressWork.ts"
+  },
+  {
+    "classId": "GL_NodeTodolist",
+    "pageTitle": "流水线待办",
+    "className": "GL_NodeTodolist",
+    "filePath": "src/WF/GenerList/GL_NodeTodolist.ts"
   },
   {
     "classId": "GL_RecentStart",

@@ -313,6 +313,11 @@ public class WindowTemplate extends EntityNoName
 		map.AddTBInt("DtlW", 0, "宽度", true, false);
 		map.AddTBInt("DtlH", 0, "高度", true, false);
 
+		//#region 详情定义. 2026
+		map.AddTBString("TargetModel", null, "详情模式:ViewNoPage/Rpt2DLowCode", true, false, 0, 100, 200); //ViewNoPage
+		map.AddTBString("TargetEnName", null, "关联的实体类", true, false, 0, 100, 200); //WinTarget_CeShi111
+        // #endregion 详情定义.
+
 		this.set_enMap(map);
 		return this.get_enMap();
 	}

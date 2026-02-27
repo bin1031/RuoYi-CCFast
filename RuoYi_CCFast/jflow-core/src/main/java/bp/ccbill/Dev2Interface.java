@@ -287,6 +287,21 @@ public class Dev2Interface
 			rpt.Copy(htParas);
 		}
 
+		boolean isIsLoadPriData = fb.GetValBooleanByKey("IsLoadPriData",false);
+		if (isIsLoadPriData){
+			/* 如果需要从上一个实例上copy数据. */
+			String sql = "SELECT OID FROM " + fb.getPTable() + " WHERE Starter='" + WebUser.getNo() + "' AND OID!=" + gb.getWorkID() + " AND BillState>0 ORDER BY RDT DESC";
+			SFDBSrc sfdbSrc = rpt.getHisDBSrc();
+			String workidPri = sfdbSrc.RunSQLReturnString(sql, "0");
+			if(workidPri.equals("0")==false){
+				GERpt en = new GERpt(frmID);
+				en.setOID(Long.parseLong(workidPri));
+				en.RetrieveFromDBSources();
+				rpt.Copy(en);
+				BillOrEntiyNoName_CopyData(frmID,workidPri,String.valueOf(gb.getWorkID()));
+			}
+		}
+
 		//更新基础的数据到表单表.
 		// rpt = new BP.WF.GERpt(frmID);
 		rpt.SetValByKey("BillState", gb.getBillState().getValue());
@@ -311,6 +326,8 @@ public class Dev2Interface
 
 		rpt.setOID(gb.getWorkID());
 		rpt.InsertAsOID(gb.getWorkID());
+
+
 
 		bp.ccbill.Dev2Interface.WriteTrack(frmID,fb.getName(), String.valueOf(rpt.getOID()), FrmActionType.Create, "创建记录");
 
@@ -436,8 +453,90 @@ public class Dev2Interface
 			MyEntityNoName_SaveExt(rpt.GetValStrByKey("No"),md,dsDtls,dsAths);
 		}
 
+		boolean isIsLoadPriData = fb.GetValBooleanByKey("IsLoadPriData",false);
+		if (isIsLoadPriData){
+			/* 如果需要从上一个实例上copy数据. */
+			String sql = "SELECT No FROM " + fb.getPTable() + " WHERE RecNo='" + WebUser.getNo() + "' AND No!=" +rpt.getNo() + " AND EntityState>0 ORDER BY RDT DESC";
+			SFDBSrc sfdbSrc = rpt.getHisDBSrc();
+			String noPri = sfdbSrc.RunSQLReturnString(sql, "0");
+			if(noPri.equals("0")==false){
+				GEEntityNoName en = new GEEntityNoName(frmID);
+				en.setNo(noPri);
+				en.RetrieveFromDBSources();
+				for (Attr attr : rpt.getEnMap().getAttrs())
+				{
+					Object obj = en.GetValByKey(attr.getKey());
+					if (obj == null)
+						continue;
+					if (Objects.equals(attr.getKey(), "No") || Objects.equals(attr.getKey(), "EntityState") || Objects.equals(attr.getKey(), "RDT") )
+						continue;
+					rpt.SetValByKey(attr.getKey(), obj);
+				}
+				rpt.SetValByKey("EntityState", 0);
+				rpt.Update();
+				BillOrEntiyNoName_CopyData(frmID,noPri,rpt.getNo());
+				//
+			}
+		}
+
+
 		Dev2Interface.WriteTrack(frmID,fb.getName(), rpt.getNo(), FrmActionType.Create, "创建记录");
 		return rpt.getNo();
+	}
+
+
+	/**
+	 单据/实体赋值上一笔数据
+	 @param frmID
+	 @param fromPKVal
+	 @param toPKVal
+	 */
+	private static void BillOrEntiyNoName_CopyData(String frmID, String fromPKVal, String toPKVal) throws Exception {
+
+		MapDtls mapDtls = new MapDtls();
+		mapDtls.Retrieve(MapDtlAttr.FK_MapData,frmID);
+		///#region  复制从表信息.
+		FrmAttachmentDBs athDBs = null;
+		for (MapDtl dtl : mapDtls.ToJavaList())
+		{
+			//获取明细数据。
+			GEDtls gedtls = new GEDtls(dtl.getNo());
+			gedtls.Retrieve(GEDtlAttr.RefPK, fromPKVal,GEDtlAttr.OID);
+
+			for (GEDtl gedtl : gedtls.ToJavaList())
+			{
+				GEDtl dtCopy = new GEDtl(dtl.getNo());
+				dtCopy.Copy(gedtl);
+				dtCopy.setRefPK(toPKVal);
+				dtCopy.InsertAsOID(DBAccess.GenerOID(dtl.getPTable()));
+				//从表存在字段附件
+				athDBs = new FrmAttachmentDBs(dtl.getNo(), String.valueOf(gedtl.getOID()));
+				if (!athDBs.isEmpty())
+				{
+					for (FrmAttachmentDB athDB : athDBs.ToJavaList())
+					{
+						FrmAttachmentDB athDB_N = new FrmAttachmentDB();
+						athDB_N.Copy(athDB);
+						athDB_N.setRefPKVal( String.valueOf(dtCopy.getOID()));
+						athDB_N.setMyPK(DBAccess.GenerGUID());
+						athDB_N.DirectInsert();
+					}
+				}
+
+			}
+		}
+
+		///#region  复制附件信息
+		//获得当前流程数节点数据.
+		athDBs = new FrmAttachmentDBs(frmID, fromPKVal);
+		for (FrmAttachmentDB athDB : athDBs.ToJavaList())
+		{
+			FrmAttachmentDB athDB_N = new FrmAttachmentDB();
+			athDB_N.Copy(athDB);
+			athDB_N.setRefPKVal(toPKVal);
+			athDB_N.setMyPK(DBAccess.GenerGUID());
+			athDB_N.DirectInsert();
+		}
 	}
 
 	public static String MyEntityNoName_Save(String frmID, String no,Hashtable ht,DataSet dsDtls, DataSet dsAths) throws Exception {
@@ -1384,11 +1483,11 @@ public class Dev2Interface
 			gb.Update();
 
 			//@0=待办@1=未开始@2=已通过@3=退回
-			String sql = "UPDATE FRM_GenerWorker SET PassSta=1 WHERE WorkID=" + workID + " AND Idx > 0";
+			String sql = "UPDATE Frm_GenerWorker SET PassSta=1 WHERE WorkID=" + workID + " AND Idx > 0";
 			DBAccess.RunSQL(sql);
 
 			//设置待办.
-			sql = "UPDATE FRM_GenerWorker SET PassSta=0 WHERE WorkID=" + workID + " AND Idx = 0";
+			sql = "UPDATE Frm_GenerWorker SET PassSta=0 WHERE WorkID=" + workID + " AND Idx = 0";
 			DBAccess.RunSQL(sql);
 
 			bp.ccbill.Dev2Interface.WriteTrack(gb.getFrmID(), gb.getFrmName(), String.valueOf(workID), "ReturnWork", "退回", info2);
@@ -1481,7 +1580,7 @@ public class Dev2Interface
 		if (lists.size() == 0)
 		{
 			//删除所有的数据, 保留：不然回滚以后找不到人.
-			//DBAccess.RunSQL("DELETE FROM FRM_GenerWorker WHERE WorkID=" + workID);
+			//DBAccess.RunSQL("DELETE FROM Frm_GenerWorker WHERE WorkID=" + workID);
 
 			wk.setEmpNo(gb.getStarter());
 			wk.setEmpName(gb.getStarterName());
@@ -1698,7 +1797,7 @@ public class Dev2Interface
 		if (lists.size() == 0)
 		{
 			//删除所有的数据, 保留：不然回滚以后找不到人.
-			//DBAccess.RunSQL("DELETE FROM FRM_GenerWorker WHERE WorkID=" + workID);
+			//DBAccess.RunSQL("DELETE FROM Frm_GenerWorker WHERE WorkID=" + workID);
 
 			wk.setEmpNo(gb.getStarter());
 			wk.setEmpName(gb.getStarterName());
@@ -1752,7 +1851,7 @@ public class Dev2Interface
 		//gb.CurrCheckerNos = "";
 		//gb.CurrCheckerNames = "";
 		//gb.Update();
-		//DBAccess.RunSQL("DELETE FROM FRM_GenerWorker WHERE WorkID=" + workID);
+		//DBAccess.RunSQL("DELETE FROM Frm_GenerWorker WHERE WorkID=" + workID);
 
 		////执行更新单据状态.
 		//BP.WF.GERpt myrpt = new BP.WF.GERpt(gb.FrmID, workID);
@@ -1884,7 +1983,7 @@ public class Dev2Interface
 			gb.setCurrCheckerNos("");
 			gb.setCurrCheckerNames( "");
 			gb.Update();
-			DBAccess.RunSQL("DELETE FROM FRM_GenerWorker WHERE WorkID=" + workID);
+			DBAccess.RunSQL("DELETE FROM Frm_GenerWorker WHERE WorkID=" + workID);
 
 			//执行更新单据状态.
 			bp.wf.GERpt myrpt = new bp.wf.GERpt(gb.getFrmID(), workID);
@@ -3137,8 +3236,8 @@ public class Dev2Interface
 		String sql = "";
 		sql = "SELECT A.BillNo, A.WorkID,A.Title,A.FrmID,A.FrmName,A.Starter,A.StarterName,A.RDT,B.EmpNo,B.EmpName,B.DeptNo,B.DeptName,B.Idx,A.BillState,A.AtPara,";
 		sql += " A.RDT,A.Sender,A.SendDT,A.SDTOfNode,B.RDT AS ADT ";
-		sql += " FROM Frm_GenerBill A, FRM_GenerWorker B ";
-		sql += " WHERE a.WorkID=B.WorkID AND (B.PassSta=3 OR B.PassSta=5 OR B.PassSta=0 ) ";
+		sql += " FROM Frm_GenerBill A, Frm_GenerWorker B ";
+		sql += " WHERE A.WorkID=B.WorkID AND (B.PassSta=3 OR B.PassSta=5 OR B.PassSta=0 ) ";
 		sql += " AND B.EmpNo='" + empNo + "'";  //5=退回，3=审核中,0=待办审核中.
 		if (DataType.IsNullOrEmpty(frmID) == false)
 			sql += " AND B.FrmID='" + frmID + "'";

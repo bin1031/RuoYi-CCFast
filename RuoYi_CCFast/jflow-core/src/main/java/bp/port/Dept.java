@@ -36,6 +36,13 @@ public class Dept extends EntityTree
 	public final void setNameOfPath(String value){
 		this.SetValByKey(DeptAttr.NameOfPath, value);
 	}
+
+	public final String getNoOfPath()  {
+		return this.GetValStrByKey(DeptAttr.NoOfPath);
+	}
+	public final void setNoOfPath(String value){
+		this.SetValByKey(DeptAttr.NoOfPath, value);
+	}
 	public final String getLeader()  {
 		return this.GetValStrByKey(DeptAttr.Leader);
 	}
@@ -90,6 +97,7 @@ public class Dept extends EntityTree
 		map.AddTBStringPK(DeptAttr.No, null, "编号", true, false, 1, 50, 20);
 		map.AddTBString(DeptAttr.Name, null, "名称", true, false, 0, 100, 30);
 		map.AddTBString(DeptAttr.NameOfPath, null, "部门路径", true, false, 0, 100, 30);
+		map.AddTBString(DeptAttr.NoOfPath, null, "部门路径", true, false, 0, 100, 30);
 
 		map.AddTBString(DeptAttr.ParentNo, null, "父节点编号", true, true, 0, 100, 30);
 		map.AddTBString(DeptAttr.OrgNo, null, "OrgNo", true, true, 0, 50, 30);
@@ -233,12 +241,14 @@ public class Dept extends EntityTree
 	*/
 	public final void GenerNameOfPath() throws Exception {
 		String name = this.getName();
+		String no = this.getNo();
 		String pathSeparator = "\\"; // 使用反斜杠作为路径分隔符
-
+		String noPathSeparator = ",";
 		//根目录不再处理
 		if (this.getItIsRoot() == true)
 		{
 			this.setNameOfPath(name);
+			this.setNoOfPath(","+no+",");
 			this.DirectUpdate();
 			// 更新根部门的人员路径
 			this.updateEmployeesDeptPath(this.getNo(), name);
@@ -253,6 +263,7 @@ public class Dept extends EntityTree
 		{
 			// 父部门不存在，只设置当前部门名称
 			this.setNameOfPath(name);
+			this.setNoOfPath(","+no+",");
 			this.DirectUpdate();
 			this.updateEmployeesDeptPath(this.getNo(), name);
 			return;
@@ -280,6 +291,7 @@ public class Dept extends EntityTree
 			visited.add(dept.getNo());
 
 			name = dept.getName() + pathSeparator + name;
+			no = dept.getNo() + noPathSeparator + no+",";
 			
 			String parentNo = dept.getParentNo();
 			if (DataType.IsNullOrEmpty(parentNo))
@@ -297,7 +309,10 @@ public class Dept extends EntityTree
 		
 		//根目录
 		name = dept.getName() + pathSeparator + name;
+		if(no.endsWith(",") == false) no =no +",";
+		no = "," + dept.getNo() + noPathSeparator + no;
 		this.setNameOfPath(name);
+		this.setNoOfPath(no);
 		this.DirectUpdate();
 
 		// 更新当前部门的人员路径

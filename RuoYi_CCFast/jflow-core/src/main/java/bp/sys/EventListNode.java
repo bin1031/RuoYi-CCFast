@@ -110,6 +110,14 @@ public class EventListNode
 	public static final String NodeHuiQianDelte="NodeHuiQianDelte";
 
 	public static final String RebackOverFlow="RebackOverFlow";
+	/**
+	 当节点撤销退回前
+	 */
+	public static final String UnReturnBefore = "UnReturnBefore";
+	/**
+	 当节点撤销退回后
+	 */
+	public static final String UnReturnAfter = "UnReturnAfter";
 
 		///#endregion 节点事件
 }

@@ -325,7 +325,7 @@ public class OverrideEvent {
                     String[] str = sourceId.split("_");
 
                     //查询本系统中，是否存在当前节点、当前流程、当前处理人的待办
-                    DataTable dt = bp.da.DBAccess.RunSQLReturnTable("select * from wf_empworks where workid='" + gwf.getWorkID() + "' and fk_emp='" + empStr + "'");
+                    DataTable dt = bp.da.DBAccess.RunSQLReturnTable("select * from WF_EmpWorks where workid='" + gwf.getWorkID() + "' and fk_emp='" + empStr + "'");
 
                     //如果人员帐号相同、workid相同、流程编号相同、节点id相同、本系统中不存在待办，说明已经完成，执行删除
                     if ((str[0].equals(empStr) && str[1].equals(String.valueOf(gwf.getWorkID()))
@@ -517,7 +517,69 @@ public class OverrideEvent {
             }
         }
     }
+    /**
+     * 企业微信发送消息提醒
+     * @userNo  接收人No
+     * @info    接收信息
+     * @return
+     * @throws Exception
+     */
+    public static void SendToWeiXin(String sendTo,String title,String info) throws Exception {
+        //检查配置项是否完整
+        if (!CheckWeiXinConfig()) {
+            bp.da.Log.DebugWriteError("err@检测到您的企业微信相关配置项 [" + checkMsg.toString() + "] 没有配置，请您在jflow.properties配置文件中进行配置");
+            return;
+        }
+        String agentId = SystemConfig.getWX_AgentID();
+        String corpId = SystemConfig.getWX_CorpID();
+        String appSecret = SystemConfig.getWX_AppSecret();
+        String messageUrl = SystemConfig.getWX_MessageUrl();
+        if(DataType.IsNullOrEmpty(sendTo)){
+            bp.da.Log.DebugWriteError("err@没有获取到SendTo参数，数据：" + info);
+            return;
+        }
+        //微信企业号
+        if (!DataType.IsNullOrEmpty(agentId)) {
+            //第一步，先获取token
+            String url = "https://qyapi.weixin.qq.com/cgi-bin/gettoken?corpid=" + corpId + "&corpsecret=" + appSecret;
+            String json = HttpClientUtil.doGet(url);
+            JSONObject jsonObject = JSONObject.fromObject(json);
 
+            if (jsonObject.getString("errcode").equals("0")) {
+                //第二步，组装消息体
+                String reddirectUrl = "";
+                //文本卡片消息参数说明请参考： https://developer.work.weixin.qq.com/document/path/90236
+                String msgBody = "{" +
+                        "   \"touser\" : \"" + sendTo + "\"," +
+                        "   \"msgtype\" : \"textcard\"," +
+                        "   \"agentid\" : \"" + agentId + "\"," +
+                        "   \"textcard\" : {" +
+                        "            \"title\" : "+title+"," +
+                        "            \"description\" : \"<div class='gray'>" + DataType.getCurrentDateTime() + "</div> <div class='normal'>" + info + "</div>\"" +
+//                        "            \"url\" : \"" + reddirectUrl + "\"," +
+//                        "                        \"btntxt\":\"查看详情\"" +
+                        "   }," +
+                        "   \"enable_id_trans\": 0," +
+                        "   \"enable_duplicate_check\": 0," +
+                        "   \"duplicate_check_interval\": 1800" +
+                        "}";
+
+                //第三步，执行消息推送
+                String access_token = jsonObject.getString("access_token");
+                url = "https://qyapi.weixin.qq.com/cgi-bin/message/send?debug=1&access_token=" + access_token;
+
+                String jsonData = bp.tools.PubGlo.HttpPostConnect(url, msgBody, "POST", true);
+                jsonObject = JSONObject.fromObject(jsonData);
+                if (jsonObject.getInt("errcode") != 0) {
+                    bp.da.Log.DebugWriteError("执行企业微信消息推送的URL：[" + url + "]");
+                    bp.da.Log.DebugWriteError("企业微信消息推送的请求Body：[" + msgBody + "]");
+                    bp.da.Log.DebugWriteError("企业微信消息推送失败，错误码：[" + jsonObject.getInt("errcode") + "]，\n\r\t错误信息：[" + jsonObject.getString("errmsg") + "]");
+                } else {
+                    bp.da.Log.DebugWriteInfo("企业微信消息推送成功，返回信息：" + jsonObject);
+                }
+            }
+        }
+    }
     /**
      * 流程事件-总体拦截器.
      *

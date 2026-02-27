@@ -102,7 +102,7 @@ public class Node extends Entity
 	 @return
 	 @exception Exception
 	*/
-	public final String ARDeptModelDeptsSQL(long workID) throws Exception {
+	public final String ARDeptModelDeptsSQL(long workID,Work wk) throws Exception {
 		String sql = "";
 		String ARDeptPara = this.getARDeptPara(); //参数.
 		String ARDeptModel = this.GetParaString("ARDeptModel");
@@ -139,10 +139,25 @@ public class Node extends Entity
 			case 21: //字段(参数)值是人员编号-所有部门
 			case 22: //字段(参数)值是部门编号.
 				Flow fl = new Flow(this.getFlowNo());
-				String ptable = fl.getPTable();
 				MapAttr attr = new MapAttr(ARDeptPara);
-				String mysql = "SELECT " + attr.getKeyOfEn() + " FROM " + fl.getPTable() + " WHERE OID=" + workID;
-				String val = DBAccess.RunSQLReturnString(mysql); //获得字段值.
+				String mapDataNo = attr.getFrmID();
+				String mysql="";
+				String val = "";
+				if(mapDataNo.equals("ND"+Integer.parseInt(fl.getNo())+"Rpt")){
+					mysql = "SELECT " + attr.getKeyOfEn() + " FROM " + fl.getPTable() + " WHERE OID=" + workID;
+					val = DBAccess.RunSQLReturnString(mysql);
+				}else{
+					if(wk!=null){
+						val = wk.GetValStringByKey(attr.getKeyOfEn());
+					}else{
+						MapData mapData = new MapData(mapDataNo);
+						mysql = "SELECT " + attr.getKeyOfEn() + " FROM " + mapData.getPTable() + " WHERE OID=" + workID;
+						val = DBAccess.RunSQLReturnString(mysql);
+					}
+
+				}
+
+				//获得字段值.
 				if (this.getARDeptModel() == 20)
 				{
 					sql = "SELECT FK_Dept FROM Port_Emp WHERE No='" + val + "'";
@@ -653,7 +668,14 @@ public class Node extends Entity
 		return ens instanceof FrmEvents ? (FrmEvents)ens : null;
 	}
 
-
+	/**
+	 获得事件
+	 */
+	public final FrmEvents getFrmEventsByFromID(String ToNode) throws Exception {
+		FrmEvents ens = (FrmEvents) this.GetEntitiesAttrFromAutoNumCache(new FrmEvents(),
+				FrmEventAttr.RefPKVal, ToNode, null, null, null);
+		return ens instanceof FrmEvents ? (FrmEvents)ens : null;
+	}
 		///#endregion
 
 
@@ -1269,10 +1291,10 @@ public class Node extends Entity
 	*/
 	public final int getTimeLimit() throws Exception
 	{
-		return (int)this.GetValFloatByKey(NodeAttr.TimeLimit);
+		return this.GetParaInt("TimeLimit", 0);
 	}
 	public final void setTimeLimit(int value){
-		this.SetValByKey(NodeAttr.TimeLimit, value);
+        this.SetPara("TimeLimit", value);
 	}
 	/**
 	 限期小时
@@ -2768,7 +2790,7 @@ public class Node extends Entity
 		//    }
 		//}
 		// 判断是否可以被删除.
-		num = DBAccess.RunSQLReturnValInt("SELECT COUNT(*) FROM WF_GenerWorkerlist WHERE FK_Node=" + this.getNodeID() + " AND IsPass=0 ");
+		num = DBAccess.RunSQLReturnValInt("SELECT COUNT(*) FROM WF_GenerWorkerList WHERE FK_Node=" + this.getNodeID() + " AND IsPass=0 ");
 		if (num != 0)
 		{
 			throw new RuntimeException("@该节点[" + this.getNodeID() + "," + this.getName() + "]有待办工作存在，您不能删除它.");

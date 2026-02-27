@@ -405,6 +405,41 @@ public abstract class DirectoryPageBase {
 		}
 		return urlExt;
 	}
+
+	public final Hashtable<String, String> getRequestParasHT() {
+		Hashtable<String, String> ht = new Hashtable<>();
+
+		// 获取所有参数名
+		Enumeration<String> paramNames = this.getRequest().getParameterNames();
+		while (paramNames.hasMoreElements()) {
+			String key = paramNames.nextElement();
+			if (key == null || key.equals("") || key.contains("=") == false) {
+				continue;
+			}
+
+			// 过滤特定键
+			if (key.equals("1") || key.equals("t") || key.equals("T")) {
+				continue;
+			}
+
+			if (key.equals("1=1")) {
+				continue;
+			}
+			String value = this.getRequest().getParameter(key);
+			if (value != null && !value.trim().isEmpty()) {
+				try {
+					// URL解码
+					String decodedValue = URLDecoder.decode(value);
+					ht.put(key, decodedValue);
+				} catch (Exception e) {
+					// 解码失败时使用原始值
+					ht.put(key, value);
+				}
+			}
+		}
+
+		return ht;
+	}
 	public final String getRequestParasOfAll() {
 		String urlExt = "";
 		String rawUrl = this.getRequest().getQueryString();

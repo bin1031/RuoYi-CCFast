@@ -375,6 +375,8 @@ public class WF_MyFlow extends bp.difference.handler.DirectoryPageBase {
                     url+="?1=1";
                 return "url@" + url + this.getRequestParasOfAll() + "&WorkID="
                             + workid;
+            case ByQRCodeLine:
+                return "url@" + hostRun + "WorkOpt/StartGuide/StartGuide_StartByQRCodeLine.htm?FK_Flow=" + this.getCurrFlow().getNo();
             case BySystemUrlOneEntity:
                 return "url@" + hostRun
                         + "WorkOpt/StartGuide_GuideEntities.htm?StartGuideWay=BySystemUrlOneEntity&WorkID=" + workid
@@ -1524,14 +1526,24 @@ public class WF_MyFlow extends bp.difference.handler.DirectoryPageBase {
                 dt.Rows.add(dr);
             }
 
-            // 退回时不添加删除按钮
-            if (btnLab.getDeleteEnable() != 0 && gwf.getWFState() != WFState.ReturnSta) {
-                dr = dt.NewRow();
-                dr.setValue("No", "Delete");
-                dr.setValue("Name", btnLab.getDeleteLab());
-                dr.setValue("Oper", "");
-                dt.Rows.add(dr);
-
+            // 删除按钮显示逻辑：默认显示，勾选配置后退回时隐藏
+            boolean shouldShowDelete = btnLab.getDeleteEnable() != 0;
+            if (shouldShowDelete) {
+                // 如果流程处于退回状态，检查是否配置了退回时隐藏删除按钮
+                if (gwf.getWFState() == WFState.ReturnSta) {
+                    // 如果配置了退回时隐藏删除按钮，则不显示
+                    if (btnLab.getDelShowOnReturn()) {
+                        shouldShowDelete = false;
+                    }
+                }
+                // 显示删除按钮
+                if (shouldShowDelete) {
+                    dr = dt.NewRow();
+                    dr.setValue("No", "Delete");
+                    dr.setValue("Name", btnLab.getDeleteLab());
+                    dr.setValue("Oper", "");
+                    dt.Rows.add(dr);
+                }
             }
             if (btnLab.GetValBooleanByKey(BtnAttr.CanCelEnable) == true)
             {
@@ -1635,6 +1647,8 @@ public class WF_MyFlow extends bp.difference.handler.DirectoryPageBase {
             // }
 
             // 需要翻译.
+            Flow flow = new Flow(gwf.getFlowNo());
+            this.setCurrFlow(flow);
             if (this.getCurrFlow().getItIsResetData() == true && this.getCurrND().getItIsStartNode()) {
                 /* 启用了数据重置功能 */
                 dr = dt.NewRow();
@@ -3587,7 +3601,7 @@ public class WF_MyFlow extends bp.difference.handler.DirectoryPageBase {
         Nodes nds = nd.getHisToNodes();
         ds.Tables.add(nds.ToDataTableField("WF_ThreadNode"));
         // 发起子流程的workIds;
-        DataTable dt = DBAccess.RunSQLReturnTable("SELECT DISTINCT(WorkID) FROM WF_GenerWorkerlist WHERE FID="
+        DataTable dt = DBAccess.RunSQLReturnTable("SELECT DISTINCT(WorkID) FROM WF_GenerWorkerList WHERE FID="
                 + this.getFID() + " AND FK_Node=" + this.getNodeID() + " AND IsPass IN(0,-2)");
         if (dt.Rows.size() == 0) {
             return "url@MyFlow";
@@ -3615,7 +3629,7 @@ public class WF_MyFlow extends bp.difference.handler.DirectoryPageBase {
         qo.addAnd();
         qo.AddWhere(GenerWorkerListAttr.FID, this.getFID());
         qo.DoQuery();
-        ds.Tables.add(gwls.ToDataTableField("WF_GenerWorkerlist"));
+        ds.Tables.add(gwls.ToDataTableField("WF_GenerWorkerList"));
 
         if (nd.getHisRunModel() == RunModel.FL || nd.getHisRunModel() == RunModel.FHL) {
             // 获取退回信息
@@ -3676,12 +3690,12 @@ public class WF_MyFlow extends bp.difference.handler.DirectoryPageBase {
                 "删除子线程");
 
         // 发起子线程的数量
-        int threadCount = DBAccess.RunSQLReturnValInt("SELECT Count(*) FROM WF_GenerWorkerlist WHERE FID="
+        int threadCount = DBAccess.RunSQLReturnValInt("SELECT Count(*) FROM WF_GenerWorkerList WHERE FID="
                 + fgwf.getWorkID() + " AND FK_Node=" + this.getNodeID() + " AND IsPass IN(0,-2)");
         // 发起的子线程已经全部取消，
         if (threadCount == 0) {
             Paras ps = new Paras();
-            ps.SQL = "UPDATE WF_GenerWorkerlist SET IsPass=0 WHERE FK_Node=" + SystemConfig.getAppCenterDBVarStr()
+            ps.SQL = "UPDATE WF_GenerWorkerList SET IsPass=0 WHERE FK_Node=" + SystemConfig.getAppCenterDBVarStr()
                     + "FK_Node AND WorkID=" + SystemConfig.getAppCenterDBVarStr() + "WorkID AND FK_Emp="
                     + SystemConfig.getAppCenterDBVarStr() + "FK_Emp";
             ps.Add("FK_Node", fgwf.getNodeID());
@@ -3695,7 +3709,7 @@ public class WF_MyFlow extends bp.difference.handler.DirectoryPageBase {
         }
 
         // 获取子线程对应的合流节点
-        String sql = "SELECT DISTINCT(FK_Node) FROM WF_GenerWorkerlist WHERE WorkID=" + gwf.getFID() + " AND IsPass=3";
+        String sql = "SELECT DISTINCT(FK_Node) FROM WF_GenerWorkerList WHERE WorkID=" + gwf.getFID() + " AND IsPass=3";
         int hlNodeID = DBAccess.RunSQLReturnValInt(sql, 0);
         if (hlNodeID == 0 && threadCount != 0) {
             return "删除成功";
@@ -3710,13 +3724,13 @@ public class WF_MyFlow extends bp.difference.handler.DirectoryPageBase {
         if (nd.getPassRate().compareTo(passRate) <= 0) {
             // 分流点的待办改成已办
             Paras ps = new Paras();
-            ps.SQL = "UPDATE WF_GenerWorkerlist SET IsPass=1 WHERE FK_Node=" + SystemConfig.getAppCenterDBVarStr()
+            ps.SQL = "UPDATE WF_GenerWorkerList SET IsPass=1 WHERE FK_Node=" + SystemConfig.getAppCenterDBVarStr()
                     + "FK_Node AND WorkID=" + SystemConfig.getAppCenterDBVarStr() + "WorkID";
             ps.Add("FK_Node", fgwf.getNodeID());
             ps.Add("WorkID", fgwf.getWorkID());
             /* 这时已经通过,可以让主线程看到待办. */
             ps = new Paras();
-            ps.SQL = "UPDATE WF_GenerWorkerlist SET IsPass=0 WHERE FK_Node=" + SystemConfig.getAppCenterDBVarStr()
+            ps.SQL = "UPDATE WF_GenerWorkerList SET IsPass=0 WHERE FK_Node=" + SystemConfig.getAppCenterDBVarStr()
                     + "FK_Node AND WorkID=" + SystemConfig.getAppCenterDBVarStr() + "WorkID";
             ps.Add("FK_Node", nd.getNodeID());
             ps.Add("WorkID", fgwf.getWorkID());
@@ -3825,7 +3839,7 @@ public class WF_MyFlow extends bp.difference.handler.DirectoryPageBase {
         // 删除上一个节点的数据。
         for (Node ndNext : nd.getHisToNodes().ToJavaList()) {
             i = DBAccess.RunSQL(
-                    "DELETE FROM WF_GenerWorkerlist WHERE FID=" + this.getFID() + " AND FK_Node=" + ndNext.getNodeID());
+                    "DELETE FROM WF_GenerWorkerList WHERE FID=" + this.getFID() + " AND FK_Node=" + ndNext.getNodeID());
             if (i == 0) {
                 continue;
             }
@@ -3877,7 +3891,7 @@ public class WF_MyFlow extends bp.difference.handler.DirectoryPageBase {
             gwfSubFlow.setStarterName(WebUser.getName());
             gwfSubFlow.Update();
             // 把草稿移交给当前人员. - 更新工作人员列表.
-            DBAccess.RunSQL("UPDATE WF_GenerWorkerlist SET FK_Emp='" + WebUser.getNo() + "',EmpName='"
+            DBAccess.RunSQL("UPDATE WF_GenerWorkerList SET FK_Emp='" + WebUser.getNo() + "',EmpName='"
                     + WebUser.getName() + "' WHERE WorkID=" + gwfSubFlow.getWorkID());
             // 更新track表.
             // DBAccess.RunSQL("UPDATE ND"+int.Parse(gwfSubFlow.FK_Flow) +"Track SET

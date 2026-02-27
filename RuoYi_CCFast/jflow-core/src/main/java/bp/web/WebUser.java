@@ -1388,6 +1388,31 @@ public class WebUser {
         setItemValue("FWCPostion", value);
     }
 
+    /**
+     * 工具栏位置（top/bottom）
+     */
+    public static String getToolBarPosition() {
+        String val = getItemValue("ToolBarPosition");
+        if (DataType.IsNullOrEmpty(val)) {
+            if (WebUser.getNo() == null) {
+                throw new RuntimeException("@err-006 OrgName 登录信息丢失，或者在 CCBPMRunModel=0 的模式下不能读取该节点.");
+            }
+
+            String userNo = WebUser.getNo();
+            if (bp.difference.SystemConfig.getCCBPMRunModel() == CCBPMRunModel.SAAS)
+                userNo = WebUser.getOrgNo()+ "_" + userNo;
+            val = DBAccess.RunSQLReturnString("SELECT AtPara FROM WF_Emp WHERE No='" + userNo + "'");
+            bp.da.AtPara atPara = new bp.da.AtPara(val);
+            val = atPara.GetValStrByKey("ToolBarPosition");
+            setItemValue("ToolBarPosition", val);
+        }
+        if (DataType.IsNullOrEmpty(val))
+            val = "top";
+        return val;
+    }
+    public static void setToolBarPosition(String value) throws Exception {
+        setItemValue("ToolBarPosition", value);
+    }
 
     /**
      * 手机号

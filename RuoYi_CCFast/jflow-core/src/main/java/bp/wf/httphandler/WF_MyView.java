@@ -274,7 +274,7 @@ public class WF_MyView extends bp.difference.handler.DirectoryPageBase
 
 
 				///#region 根据流程权限控制规则获取可以操作的按钮功能
-			String sql = "SELECT A.PowerFlag,A.EmpNo,A.EmpName FROM WF_PowerModel A WHERE PowerCtrlType =1" + " UNION " + "SELECT A.PowerFlag,B." + bp.sys.base.Glo.getUserNo() + ",B.Name FROM WF_PowerModel A, Port_Emp B, Port_Deptempstation C WHERE A.PowerCtrlType = 0 AND B.No=C.FK_Emp AND A.StaNo = C.FK_Station";
+			String sql = "SELECT A.PowerFlag,A.EmpNo,A.EmpName FROM WF_PowerModel A WHERE PowerCtrlType =1" + " UNION " + "SELECT A.PowerFlag,B." + bp.sys.base.Glo.getUserNo() + ",B.Name FROM WF_PowerModel A, Port_Emp B, Port_DeptEmpStation C WHERE A.PowerCtrlType = 0 AND B.No=C.FK_Emp AND A.StaNo = C.FK_Station";
 			sql = "SELECT PowerFlag From(" + sql + ")D WHERE  D.EmpNo='" + WebUser.getNo() + "'";
 
 			String powers = DBAccess.RunSQLReturnStringIsNull(sql, "");
@@ -345,12 +345,13 @@ public class WF_MyView extends bp.difference.handler.DirectoryPageBase
 							+ " OR ActionType=" + ActionType.ForwardFL.getValue() 
 							+ " OR ActionType=" + ActionType.ForwardHL.getValue() 
 							+ " OR ActionType=" + ActionType.ForwardAskfor.getValue() + ")"
+
 							+ " ORDER BY RDT DESC";
 						int prevNodeID = DBAccess.RunSQLReturnValInt(sql, 0);
 						
 						if (prevNodeID > 0) {
 							// 检查当前用户是否在上一步节点处理过
-							sql = "SELECT COUNT(*) FROM WF_GenerWorkerlist WHERE FK_Emp='" + WebUser.getNo() 
+							sql = "SELECT COUNT(*) FROM WF_GenerWorkerList WHERE FK_Emp='" + WebUser.getNo() 
 								+ "' AND FK_Node=" + prevNodeID 
 								+ " AND WorkID=" + this.getWorkID() 
 								+ " AND IsPass=1 AND IsEnable=1";
@@ -376,7 +377,7 @@ public class WF_MyView extends bp.difference.handler.DirectoryPageBase
 						// 检查用户是否在上一步节点处理过，或者是流程发起人（开始节点）
 						boolean hasPrevNodePermission = false;
 						if (prevNodeID > 0) {
-							sql = "SELECT COUNT(*) FROM WF_GenerWorkerlist WHERE FK_Emp='" + WebUser.getNo() 
+							sql = "SELECT COUNT(*) FROM WF_GenerWorkerList WHERE FK_Emp='" + WebUser.getNo() 
 								+ "' AND FK_Node=" + prevNodeID 
 								+ " AND WorkID=" + this.getWorkID() 
 								+ " AND IsPass=1 AND IsEnable=1";
@@ -393,7 +394,7 @@ public class WF_MyView extends bp.difference.handler.DirectoryPageBase
 					// 指定的节点可以撤销
 					else if (cancelRole == CancelRole.SpecNodes) {
 						// 查询用户处理过的节点
-						sql = "SELECT FK_Node FROM WF_GenerWorkerlist WHERE FK_Emp='" + WebUser.getNo() 
+						sql = "SELECT FK_Node FROM WF_GenerWorkerList WHERE FK_Emp='" + WebUser.getNo() 
 							+ "' AND IsPass=1 AND IsEnable=1 AND WorkID=" + this.getWorkID() 
 							+ " ORDER BY CDT DESC";
 						int userProcessedNodeID = DBAccess.RunSQLReturnValInt(sql, 0);
@@ -420,7 +421,7 @@ public class WF_MyView extends bp.difference.handler.DirectoryPageBase
 					
 					// 如果满足条件，添加撤销按钮
 					if (canShowUnSendBtn) {
-						sql = "SELECT WorkID,FK_Emp,FK_Node,WhoExeIt From WF_GenerWorkerlist WHERE FK_Emp='" + WebUser.getNo() + "' AND ((IsPass=0 AND WhoExeIt=1) OR IsPass=1) AND IsEnable=1 AND WorkID=" + this.getWorkID();
+						sql = "SELECT WorkID,FK_Emp,FK_Node,WhoExeIt From WF_GenerWorkerList WHERE FK_Emp='" + WebUser.getNo() + "' AND ((IsPass=0 AND WhoExeIt=1) OR IsPass=1) AND IsEnable=1 AND WorkID=" + this.getWorkID();
 						DataTable dtt = DBAccess.RunSQLReturnTable(sql);
 						
 						dr = dt.NewRow();
@@ -475,7 +476,39 @@ public class WF_MyView extends bp.difference.handler.DirectoryPageBase
 
 						dt.Rows.add(dr);
 					}
-
+					break;
+				case ReturnSta: //退回状态时,增加撤销
+					//当前节点是退回状态，并且是当前人员退回的才可以撤销退回
+					String trackTable = "ND" + Integer.parseInt(gwf.getFlowNo()) + "Track";
+					sql = "SELECT EmpFrom,NDFrom FROM " + trackTable + " WHERE WorkID=" + this.getWorkID()
+							+ " AND NDTo=" + gwf.getNodeID()
+							+ " AND ( ActionType=" + ActionType.Return.getValue()
+							+ " OR ActionType=" + ActionType.ReturnAndBackWay.getValue() + ")"
+							+ " ORDER BY RDT DESC";
+					DataTable dtt = DBAccess.RunSQLReturnTable(sql);
+					if(dtt.Rows.size() == 0)
+						break;
+					if(dtt.Rows.size() >0){
+						DataRow drr = dtt.Rows.get(0);
+						if(drr.getValue("NDFrom") == null || drr.getValue("EmpFrom")==null)
+							break;
+						String empNo = drr.getValue("EmpFrom").toString();
+						int nodeID = Integer.parseInt(drr.getValue("NDFrom").toString());
+						//如果是合流点退回到分流点则不能执行撤销退回
+						if(this.getCurrND().getHisRunModel() == RunModel.FL || this.getCurrND().getHisRunModel() == RunModel.FHL){
+							Node node = new Node(nodeID);
+							if(node.getHisRunModel() == RunModel.HL || node.getHisRunModel() == RunModel.FHL)
+								break;
+						}
+						//增加撤销退回按钮
+						if(DataType.IsNullOrEmpty(empNo) == false && empNo.equals(WebUser.getNo()) == true){
+							dr = dt.NewRow();
+							dr.setValue("No", "UnReturn");
+							dr.setValue("Name", "撤销");
+							dr.setValue("Oper", drr.getValue("NDFrom").toString());
+							dt.Rows.add(dr);
+						}
+					}
 					break;
 				default:
 					break;
@@ -788,7 +821,7 @@ public class WF_MyView extends bp.difference.handler.DirectoryPageBase
 				case KingBaseR3:
 				case KingBaseR6:
 				case GBASE8CByOracle:
-					currNode = "SELECT FK_Node FROM (SELECT  FK_Node FROM WF_GenerWorkerlist WHERE FK_Emp='" + WebUser.getNo() + "' AND WorkID="+this.getWorkID()+" AND IsPass=1 Order by RDT DESC ) WHERE rownum=1";
+					currNode = "SELECT FK_Node FROM (SELECT  FK_Node FROM WF_GenerWorkerList WHERE FK_Emp='" + WebUser.getNo() + "' AND WorkID="+this.getWorkID()+" AND IsPass=1 Order by RDT DESC ) WHERE rownum=1";
 					break;
 				case MySQL:
 				case PostgreSQL:
@@ -796,13 +829,13 @@ public class WF_MyView extends bp.difference.handler.DirectoryPageBase
 				case HGDB:
 				case GBASE8CByMySQL:
 				case GBASE8A:
-					currNode = "SELECT  FK_Node FROM WF_GenerWorkerlist WHERE FK_Emp='" + WebUser.getNo() + "' AND WorkID="+this.getWorkID()+" AND IsPass=1 Order by RDT DESC LIMIT 1";
+					currNode = "SELECT  FK_Node FROM WF_GenerWorkerList WHERE FK_Emp='" + WebUser.getNo() + "' AND WorkID="+this.getWorkID()+" AND IsPass=1 Order by RDT DESC LIMIT 1";
 					break;
 				case MSSQL:
-					currNode = "SELECT TOP 1 FK_Node FROM WF_GenerWorkerlist WHERE FK_Emp='" + WebUser.getNo() + "' AND WorkID="+this.getWorkID()+" AND IsPass=1 Order by RDT DESC";
+					currNode = "SELECT TOP 1 FK_Node FROM WF_GenerWorkerList WHERE FK_Emp='" + WebUser.getNo() + "' AND WorkID="+this.getWorkID()+" AND IsPass=1 Order by RDT DESC";
 					break;
 				default:
-					currNode = "SELECT  FK_Node FROM WF_GenerWorkerlist WHERE FK_Emp='" + WebUser.getNo() + "' AND WorkID="+this.getWorkID()+" AND IsPass=1 Order by RDT DESC";
+					currNode = "SELECT  FK_Node FROM WF_GenerWorkerList WHERE FK_Emp='" + WebUser.getNo() + "' AND WorkID="+this.getWorkID()+" AND IsPass=1 Order by RDT DESC";
 					break;
 			}
 			unSendToNode = DBAccess.RunSQLReturnValInt(currNode,0);
@@ -820,6 +853,25 @@ public class WF_MyView extends bp.difference.handler.DirectoryPageBase
 			return msg;
 		}
 		catch (RuntimeException ex)
+		{
+			return "err@" + ex.getMessage();
+		}
+	}
+
+	/**
+	 * 撤销退回
+	 * @return
+	 */
+	public final String MyView_UnReturn(){
+		int unReturnToNode = this.GetRequestValInt("UnReturnToNode");
+		if(unReturnToNode == 0)
+			return "err@没有可以撤销退回的节点";
+		try
+		{
+			String msg = Dev2Interface.Flow_DoUnReturn(this.getFlowNo(), this.getWorkID(), unReturnToNode, this.getFID());
+			return msg;
+		}
+		catch (Exception ex)
 		{
 			return "err@" + ex.getMessage();
 		}
@@ -975,8 +1027,8 @@ public class WF_MyView extends bp.difference.handler.DirectoryPageBase
 				return handler.MyFlow_Init();
 			}
 		}
-
-		if (gwf.getFID() == 0 && gwf.getIsOver()==false && gwf.getWFState()!=WFState.Delete && toDoEmps.contains(";" + WebUser.getNo() + ",") && isReadonly == false)
+		//增加待办节点和当前节点的校验，放在发送消息时链接1，链接2， 待办已到链接2，数据不可以编辑，但是点击链接1时数据被编辑了
+		if (gwf.getFID() == 0 && gwf.getIsOver()==false && gwf.getWFState()!=WFState.Delete && toDoEmps.contains(";" + WebUser.getNo() + ",") && isReadonly == false && gwf.getNodeID() == this.getNodeID())
 		{
 			WF_MyFlow handler = new WF_MyFlow();
 			handler.isMyView=true;

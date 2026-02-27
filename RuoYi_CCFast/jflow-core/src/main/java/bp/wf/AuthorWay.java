@@ -6,18 +6,19 @@ package bp.wf;
 */
 public enum AuthorWay
 {
-	/** 
-	 不授权
-	*/
-	None(0),
+
 	/** 
 	 全部授权
 	*/
-	All(1),
+	All(0),
 	/** 
 	 指定流程授权
 	*/
-	SpecFlows(2);
+	SpecFlows(1),
+	/**
+	 指定流程授权+部门
+	 */
+	SpecFlowsDept(2);
 
 	public static final int SIZE = java.lang.Integer.SIZE;
 

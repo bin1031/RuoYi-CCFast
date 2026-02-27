@@ -1839,7 +1839,7 @@ public class TemplateGlo
 			String strID = "";
 			if (String.valueOf(idx).length() == 3 || String.valueOf(idx).length() == 2)
 			{
-				strID = flowNo + String.valueOf(idx);
+				strID = flowNo + idx;
 				nd.setNodeID(Integer.valueOf(strID));
 			}
 			else
@@ -1946,27 +1946,6 @@ public class TemplateGlo
 		}
 		nd.setFlowNo(flowNo);
 		nd.Insert();
-
-		//为创建节点设置默认值   部分方法
-		String file = SystemConfig.getPathOfDataUser() + "XML/DefaultNewNodeAttr.xml";
-		DataSet ds = new DataSet();
-
-		if (1 == 2 && (new File(file)).isFile() == true)
-		{
-			ds.readXml(file);
-
-			NodeExt ndExt = new NodeExt(nd.getNodeID());
-			DataTable dt = ds.Tables.get(0);
-			for (DataColumn dc : dt.Columns)
-			{
-				nd.SetValByKey(dc.ColumnName, dt.Rows.get(0).getValue(dc.ColumnName));
-				ndExt.SetValByKey(dc.ColumnName, dt.Rows.get(0).getValue(dc.ColumnName));
-			}
-
-			ndExt.setFlowNo(flowNo);
-			ndExt.setNodeID(nodeID);
-			ndExt.DirectUpdate();
-		}
 
 		nd.setFWCVer(1); //设置为2019版本. 2018版是1个节点1个人,仅仅显示1个意见.
 		nd.setNodeID(nodeID);
@@ -2703,7 +2682,6 @@ public class TemplateGlo
 			}
 
 			/*给初始值*/
-			//this.Paras = "@StartNodeX=10@StartNodeY=15@EndNodeX=40@EndNodeY=10";
 			flow.setParas( "@StartNodeX=200@StartNodeY=50@EndNodeX=200@EndNodeY=350");
 
 			flow.setNo(flow.GenerNewNoByKey(FlowAttr.No, null));
@@ -2712,9 +2690,6 @@ public class TemplateGlo
 			{
 				flow.setName("新建流程" + flow.getNo()); //新建流程.
 			}
-
-			//if (flow.getIsExits( true)
-			//    throw new Exception("err@系统出现自动生成的流程编号重复.");
 
 			if (Glo.getCCBPMRunModel() != CCBPMRunModel.Single)
 			{
@@ -2726,22 +2701,11 @@ public class TemplateGlo
 			// 设置创建人，创建日期.
 			flow.SetValByKey(FlowAttr.CreateDate, DataType.getCurrentDateTime());
 			flow.SetValByKey(FlowAttr.Creater, WebUser.getNo());
-			// flow.SetValByKey("Icon", "icon-people");
-			flow.SetValByKey("ICON", "icon-people"); //图标.
+			// 随机选择一个前端可用的流程图标
+			String icon = FlowIconConfig.getRandomFlowIcon();
+			flow.SetValByKey("Icon", icon);
 
-			//flow.TitleRole
 			flow.Insert();
-
-			////如果是集团模式下.
-			//if (bp.wf.Glo.getCCBPMRunModel() == CCBPMRunModel.GroupInc)
-			//{
-			//    // 记录创建人.
-			//    FlowExt fe = new FlowExt(flow.getNo());
-			//    fe.DesignerNo = bp.web.WebUser.getNo();
-			//    fe.DesignerName = bp.web.WebUser.getName();
-			//    fe.DesignTime = DataType.getCurrentDateTime();
-			//    fe.DirectUpdate();
-			//}
 
 			Node nd = new Node();
 			nd.setNodeID(Integer.parseInt(flow.getNo() + "01"));
@@ -2789,7 +2753,6 @@ public class TemplateGlo
 			String sql = "UPDATE WF_Node SET DelEnable=1 WHERE NodeID=" + nd.getNodeID();
 			DBAccess.RunSQL(sql);
 
-			//nd.getHisWork().CheckPhysicsTable();  去掉，检查的时候会执行.
 			CreatePushMsg(nd);
 
 			//通用的人员选择器.
@@ -2798,33 +2761,11 @@ public class TemplateGlo
 			select.Update();
 
 			nd = new Node();
-
-			//为创建节点设置默认值
-			String fileNewNode = SystemConfig.getPathOfDataUser() + "XML/DefaultNewNodeAttr.xml";
-			if ((new File(fileNewNode)).isFile() == true && 1 == 2)
-			{
-				DataSet myds = new DataSet();
-				myds.readXml(fileNewNode);
-				DataTable dt = myds.Tables.get(0);
-				for (DataColumn dc : dt.Columns)
-				{
-					nd.SetValByKey(dc.ColumnName, dt.Rows.get(0).getValue(dc.ColumnName));
-				}
-			}
-			else
-			{
-				nd.setHisNodePosType(NodePosType.Mid);
-				nd.setHisNodeWorkType(NodeWorkType.Work);
-				nd.setX(200);
-				nd.setY(250);
-				nd.setIcon("审核");
-				nd.setNodePosType(NodePosType.End);
-
-				//增加了两个默认值值 . 2016.11.15. 目的是让创建的节点，就可以使用.
-				nd.setCondModel(DirCondModel.ByDDLSelected); //默认的发送方向.
-				nd.setHisDeliveryWay(DeliveryWay.BySelected); //上一步发送人来选择.
-				nd.setFormType(NodeFormType.FoolForm); //设置为经典表单.
-			}
+			// 为第二个节点设置默认值
+            nd.setHisNodePosType(NodePosType.Mid);
+            nd.setHisNodeWorkType(NodeWorkType.Work);
+            nd.setIcon("审核");
+            nd.setNodePosType(NodePosType.End);
 
 			nd.setNodeID(Integer.parseInt(flow.getNo() + "02"));
 			nd.setName("Node 2"); // "结束节点";
@@ -2843,7 +2784,6 @@ public class TemplateGlo
 			nd.setMark(flow.getNo() + "02");
 			nd.Insert();
 			nd.CreateMap();
-			//nd.getHisWork().CheckPhysicsTable(); //去掉，检查的时候会执行.
 			CreatePushMsg(nd);
 
 			//通用的人员选择器.
@@ -2855,19 +2795,6 @@ public class TemplateGlo
 			md.setNo("ND" + Integer.parseInt(flow.getNo()) + "Rpt");
 			md.setName(flow.getName());
 			md.Save();
-
-			// 装载模版.
-			String file = SystemConfig.getPathOfDataUser() + "XML/TempleteSheetOfStartNode.xml";
-			if ((new File(file)).isFile() == true && 1 == 2)
-			{
-				//throw new Exception("@开始节点表单模版丢失" + file);
-				/*如果存在开始节点表单模版*/
-				DataSet ds = new DataSet();
-				ds.readXml(file);
-
-				String nodeID = "ND" + Integer.parseInt(flow.getNo() + "01");
-				MapData.ImpMapData(nodeID, ds);
-			}
 
 			//加载默认字段.
 			if (1 == 1)
@@ -2958,10 +2885,13 @@ public class TemplateGlo
 		//flowExt.DirectSave();
 
 		//创建连线
+		Node toNode =  new Node(Integer.parseInt(flow.getNo()) + "02");
+		toNode.Retrieve();
 		Direction drToNode = new Direction();
 		drToNode.setFlowNo(flow.getNo());
 		drToNode.setNode(Integer.parseInt(Integer.parseInt(flow.getNo()) + "01"));
 		drToNode.setToNode(Integer.parseInt(Integer.parseInt(flow.getNo()) + "02"));
+		drToNode.SetValByKey("ToNodeName", toNode.getName());
 		drToNode.Save();
 
 		//增加方向.

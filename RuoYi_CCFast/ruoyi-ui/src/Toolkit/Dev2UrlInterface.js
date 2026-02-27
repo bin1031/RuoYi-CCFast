@@ -172,6 +172,12 @@ export function RptBlueView(No){
   const url = `${goviewhost}#/chart/preview/${No}`;
   return url;
 }
+//内置字典
+export function SFTableView(dowhat,frmid){
+  const host = AppConfig.AppCenterHost
+  const url =  `${host}/#/WF/Port?DoWhat=${dowhat}&FK_SFTable=${frmid}&token=${getJFlowToken()}`
+  return url;
+}
   /*************************************  流程页面接口  ******************************/
 
   /**

@@ -100,7 +100,7 @@ public class GenerCH extends Method
 					}
 
 					//标题.
-					String title = DBAccess.RunSQLReturnStringIsNull("select title from wf_generworkflow where workid=" + workid, "");
+					String title = DBAccess.RunSQLReturnStringIsNull("select title from WF_GenerWorkFlow where workid=" + workid, "");
 
 					////调用他.
 					//Glo.InitCH2017(nd.getHisFlow(), nd, workid, fid, title, priRDT, sdt,

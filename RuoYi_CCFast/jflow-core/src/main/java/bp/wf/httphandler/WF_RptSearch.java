@@ -48,7 +48,7 @@ public class WF_RptSearch extends bp.difference.handler.DirectoryPageBase
 
 		//待办.
 		ps = new Paras();
-		ps.SQL = new StringBuilder("select FK_Flow, FlowName,Count(WorkID) as Num FROM wf_empworks  WHERE FK_Emp=")
+		ps.SQL = new StringBuilder("select FK_Flow, FlowName,Count(WorkID) as Num FROM WF_EmpWorks  WHERE FK_Emp=")
 			.append(SystemConfig.getAppCenterDBVarStr())
 			.append("FK_Emp GROUP BY FK_Flow, FlowName ")
 			.toString();

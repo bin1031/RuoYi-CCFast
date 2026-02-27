@@ -203,5 +203,10 @@ public class MapDataAttr extends EntityNoNameAttr
 	/// VSTO模板文件
 	/// </summary>
 	public static final String VSTOExcelFile = "VSTOExcelFile";
+
+	/**
+	 是否自动装载上一笔数据？
+	 */
+	public static final String IsLoadPriData = "IsLoadPriData";
 		///#endregion 参数属性.
 }

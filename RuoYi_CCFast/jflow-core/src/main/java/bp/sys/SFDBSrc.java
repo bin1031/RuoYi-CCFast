@@ -511,13 +511,23 @@ public class SFDBSrc extends EntityNoName
 				}catch(ClassNotFoundException e){
 					Log.DebugWriteError("找不到驱动程序类 ，加载驱动失败！"+e.getMessage());
 				}
+				// 兼容性参数：可在连接串里通过 Encrypt/TrustServerCertificate/LoginTimeout 覆盖
+				String trustServerCertificate = ht.get("TrustServerCertificate") == null ? null : ht.get("TrustServerCertificate").toString();
+
+				if (DataType.IsNullOrEmpty(trustServerCertificate))
+				{
+					trustServerCertificate = "true";
+				}
 				//使用实例链接
 				if(ip.contains("\\")){
 					port="";
 				}else{
                     port=":"+port;
 				}
-				url="jdbc:sqlserver://" + ip+port+";databaseName="+dbname+";useLOBs=false";
+				url="jdbc:sqlserver://" + ip+port
+						+ ";databaseName=" + dbname
+						+ ";trustServerCertificate=" + trustServerCertificate
+						+ ";useLOBs=false";
 				break;
 			case DBSrcType.Oracle:
 				try{

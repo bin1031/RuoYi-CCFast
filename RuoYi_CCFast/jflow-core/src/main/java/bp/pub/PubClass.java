@@ -75,14 +75,8 @@ public class PubClass
 		}
 		return fd;
 	}
-	private static String _KeyFields = null;
-	public static String getKeyFields() throws Exception {
-		if (_KeyFields == null)
-		{
-            String filePath = SystemConfig.getPathOfData() + "Sys/FieldKeys.txt";
-            _KeyFields = bp.da.DataType.ReadTextFile(filePath);
-		}
-		return _KeyFields;
+	public static String getKeyFields()  {
+		return ",release,declare,key,select,from,delete,update,insert,into,go,to,goto,where,order,by,use,user,function,produce,talbe,colmen,rows,";
 	}
 	public static boolean IsNum(String str)
 	{

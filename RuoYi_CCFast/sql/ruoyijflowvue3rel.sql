@@ -48288,7 +48288,7 @@ INSERT INTO `wf_workopt` VALUES ('zhoutianjiao_8002_8003_724', 724, 8002, 8003, 
 -- View structure for port_dept
 -- ----------------------------
 DROP VIEW IF EXISTS `port_dept`;
-CREATE ALGORITHM = UNDEFINED SQL SECURITY DEFINER VIEW `port_dept` AS select `d`.`dept_id` AS `No`,`d`.`dept_name` AS `Name`,'' AS `NameOfPath`,`d`.`parent_id` AS `ParentNo`,'' AS `Idx`,'' AS `OrgNo`,`d`.`leader` AS `Leader`,`u`.`nick_name` AS `LeaderT`,'' AS `DeptType`,`d`.`specer` AS `specer` from (`sys_dept` `d` join `sys_user` `u`) where ((`d`.`leader` = `u`.`user_name`) and (`d`.`status` = 0) and (`d`.`del_flag` = 0));
+CREATE ALGORITHM = UNDEFINED SQL SECURITY DEFINER VIEW `port_dept` AS select `d`.`dept_id` AS `No`,`d`.`dept_name` AS `Name`,'' AS `NameOfPath`,`d`.`parent_id` AS `ParentNo`,'' AS `Idx`,'' AS `OrgNo`,`d`.`leader` AS `Leader`,`u`.`nick_name` AS `LeaderT`,'' AS `DeptType`,`d`.`specer` AS `specer`,'' AS `noofpath` from (`sys_dept` `d` join `sys_user` `u`) where ((`d`.`leader` = `u`.`user_name`) and (`d`.`status` = 0) and (`d`.`del_flag` = 0));
 
 -- ----------------------------
 -- View structure for port_deptemp

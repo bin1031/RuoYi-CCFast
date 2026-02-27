@@ -2295,7 +2295,7 @@ public class DevelopAPI extends HttpHandlerBase {
         if (DataType.IsNullOrEmpty(empStrs) == true)
             return Return_Info(500,"增加会签人失败","您没有选择人员");
         try{
-            return Return_Info(200,"增加会签人成功",  Dev2Interface.Node_HuiQian_AddEmps(workID,huiQianType, empStrs));
+            return Return_Info(200,"增加会签人成功",  Dev2Interface.Node_HuiQian_AddEmps(workID,huiQianType, empStrs,""));
         }catch(Exception e){
             return Return_Info(500,"增加会签人失败",e.getMessage());
         }

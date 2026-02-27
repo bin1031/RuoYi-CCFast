@@ -241,6 +241,7 @@ import {
       // SearchBillView:'分页视图',
       // GLDBView:'列表视图',
       // TreeEnsDBView:'左树右表视图'
+      // SFTable:'字典'
     const frmID = menuRow.FrmID;
     const No = menuRow.No;
     switch(menuModel) {
@@ -290,6 +291,13 @@ import {
       case 'RptBlue':
         const Tag1 = menuRow.Tag1;
         return `{"action":"RptBlue","frmid":"${Tag1}"}`;
+      case 'SFTable':
+        const UrlExt2=menuRow.UrlExt;
+        const FK_SFTable=UrlExt2.split("=")[1];
+        if(UrlExt2.indexOf("SFTableTree")>=0){
+          return `{"action":"SFTableTree","frmid":"${FK_SFTable}"}`;
+        }
+        return `{"action":"SFTableNoName","frmid":"${FK_SFTable}"}`;
       default:
         return '';
     }

@@ -476,6 +476,17 @@ public class Cache  implements Serializable {
         else
             getMapCacheTS().put(clName, map);
 
+        //清一下实体的缓存
+        try {
+            Entity en = ClassFactory.GetEn(clName);
+            if(en!=null){
+                ClearCache(clName);
+                en.CheckPhysicsTable();
+            }
+        } catch (Exception e) {
+            throw new RuntimeException(e);
+        }
+
         return true;
     }
 

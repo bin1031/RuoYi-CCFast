@@ -183,7 +183,7 @@ public class Dev2InterfaceGuest
 		DBAccess.RunSQL(ps);
 
 		ps = new Paras();
-		ps.SQL = new StringBuilder("DELETE FROM WF_GenerWorkerlist  WHERE WorkID=")
+		ps.SQL = new StringBuilder("DELETE FROM WF_GenerWorkerList  WHERE WorkID=")
 			.append(dbstr)
 			.append("WorkID1 OR FID=")
 			.append(dbstr)
@@ -377,7 +377,7 @@ public class Dev2InterfaceGuest
 	 获取未完成的流程(也称为在途流程:我参与的但是此流程未完成)
 
 	 @param fk_flow 流程编号
-	 @return 返回从数据视图WF_GenerWorkflow查询出来的数据.
+	 @return 返回从数据视图WF_GenerWorkFlow查询出来的数据.
 	*/
 
 	public static DataTable DB_GenerRuning(String fk_flow)
@@ -402,11 +402,11 @@ public class Dev2InterfaceGuest
 
 		if (DataType.IsNullOrEmpty(fk_flow))
 		{
-			sql = "SELECT a.* FROM WF_GenerWorkFlow A, WF_GenerWorkerlist B WHERE A.WorkID=B.WorkID AND B.FK_Emp='" + WebUser.getNo() + "' AND B.IsEnable=1 AND B.IsPass=1 AND A.GuestNo='" + guestNo + "' ";
+			sql = "SELECT a.* FROM WF_GenerWorkFlow A, WF_GenerWorkerList B WHERE A.WorkID=B.WorkID AND B.FK_Emp='" + WebUser.getNo() + "' AND B.IsEnable=1 AND B.IsPass=1 AND A.GuestNo='" + guestNo + "' ";
 		}
 		else
 		{
-			sql = "SELECT a.* FROM WF_GenerWorkFlow A, WF_GenerWorkerlist B WHERE A.FK_Flow='" + fk_flow + "'  AND A.WorkID=B.WorkID AND B.FK_Emp='" + WebUser.getNo() + "' AND B.IsEnable=1 AND B.IsPass=1  AND A.GuestNo='" + guestNo + "'";
+			sql = "SELECT a.* FROM WF_GenerWorkFlow A, WF_GenerWorkerList B WHERE A.FK_Flow='" + fk_flow + "'  AND A.WorkID=B.WorkID AND B.FK_Emp='" + WebUser.getNo() + "' AND B.IsEnable=1 AND B.IsPass=1  AND A.GuestNo='" + guestNo + "'";
 		}
 
 		return DBAccess.RunSQLReturnTable(sql);
@@ -477,7 +477,7 @@ public class Dev2InterfaceGuest
 
 		String dbstr = bp.difference.SystemConfig.getAppCenterDBVarStr();
 		Paras ps = new Paras();
-		ps.SQL = new StringBuilder("UPDATE WF_GenerWorkerlist SET GuestNo=")
+		ps.SQL = new StringBuilder("UPDATE WF_GenerWorkerList SET GuestNo=")
 			.append(dbstr)
 			.append("GuestNo, GuestName=")
 			.append(dbstr)

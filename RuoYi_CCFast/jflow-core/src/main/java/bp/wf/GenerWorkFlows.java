@@ -18,7 +18,7 @@ public class GenerWorkFlows extends Entities
 	*/
 	public static DataTable QuByFlowAndEmp(String flowNo, int empId)
 	{
-		String sql = "SELECT a.WorkID FROM WF_GenerWorkFlow a, WF_GenerWorkerlist b WHERE a.WorkID=b.WorkID   AND b.FK_Node=a.FK_Node  AND b.FK_Emp='" + String.valueOf(empId) + "' AND a.FK_Flow='" + flowNo + "'";
+		String sql = "SELECT a.WorkID FROM WF_GenerWorkFlow a, WF_GenerWorkerList b WHERE a.WorkID=b.WorkID   AND b.FK_Node=a.FK_Node  AND b.FK_Emp='" + String.valueOf(empId) + "' AND a.FK_Flow='" + flowNo + "'";
 		return DBAccess.RunSQLReturnTable(sql);
 	}
 

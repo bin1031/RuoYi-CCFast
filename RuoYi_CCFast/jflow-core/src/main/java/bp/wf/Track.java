@@ -225,6 +225,10 @@ public class Track extends bp.en.Entity
 				return "调整";
 			case GovDoc:
 				return "公文";
+			case UnReturn:
+				return "撤销退回";
+			case RecMainUpdate:
+				return "篡改主表数据";
 			default:
 				return "信息" + at;
 		}
@@ -581,7 +585,10 @@ public class Track extends bp.en.Entity
 		//把frm日志写入到数据里.
 		if (this.FrmDB != null)
 		{
-			if (this.getHisActionType() == ActionType.SubThreadForward || this.getHisActionType() == ActionType.StartChildenFlow || this.getHisActionType() == ActionType.Start || this.getHisActionType() == ActionType.Forward || this.getHisActionType() == ActionType.SubThreadForward || this.getHisActionType() == ActionType.ForwardHL || this.getHisActionType() == ActionType.FlowOver)
+			if (this.getHisActionType() == ActionType.SubThreadForward || this.getHisActionType() == ActionType.StartChildenFlow
+					|| this.getHisActionType() == ActionType.Start || this.getHisActionType() == ActionType.Forward
+					|| this.getHisActionType() == ActionType.SubThreadForward || this.getHisActionType() == ActionType.ForwardHL
+					|| this.getHisActionType() == ActionType.FlowOver || this.getHisActionType() == ActionType.RecMainUpdate)
 			{
 
 				Flow fl = new Flow(this.FlowNo);
@@ -622,7 +629,7 @@ public class Track extends bp.en.Entity
 		if (this.getHisActionType() == ActionType.Start || this.getHisActionType() == ActionType.StartChildenFlow)
 		{
 			Paras ps = new Paras();
-			ps.SQL = "UPDATE WF_GenerWorkerlist SET RDT=" + bp.difference.SystemConfig.getAppCenterDBVarStr() + "RDT WHERE WorkID=" + bp.difference.SystemConfig.getAppCenterDBVarStr() + "WorkID ";
+			ps.SQL = "UPDATE WF_GenerWorkerList SET RDT=" + bp.difference.SystemConfig.getAppCenterDBVarStr() + "RDT WHERE WorkID=" + bp.difference.SystemConfig.getAppCenterDBVarStr() + "WorkID ";
 			ps.Add("RDT", this.getRDT(), false);
 			ps.Add("WorkID", this.getWorkID());
 			DBAccess.RunSQL(ps);

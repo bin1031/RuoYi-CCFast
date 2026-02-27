@@ -149,7 +149,7 @@ public class WorkNodePlus
 				IsEnable = "0";
 			}
 		   // sqls += " (" + wl.WorkID + ", '" + wl.EmpNo + "', " + wl.getNodeID() + ", " + wl.Idx + ", '"+wl.GetValByKey("AtPara")+"', "+ IsEnable + "),";
-			sqls += "INSERT INTO WF_GenerWorkerlist (WorkID,FK_Emp,FK_Node,Idx,AtPara,IsEnable,WhoExeIt) VALUES(" + wl.getWorkID() + ",'" + wl.getEmpNo() + "'," + wl.getNodeID() + "," + wl.getIdx() + ",'" + wl.GetValByKey("AtPara") + "'," + IsEnable + "," + town.getHisNode().getWhoExeIt() + ") ;";
+			sqls += "INSERT INTO WF_GenerWorkerList (WorkID,FK_Emp,FK_Node,Idx,AtPara,IsEnable,WhoExeIt) VALUES(" + wl.getWorkID() + ",'" + wl.getEmpNo() + "'," + wl.getNodeID() + "," + wl.getIdx() + ",'" + wl.GetValByKey("AtPara") + "'," + IsEnable + "," + town.getHisNode().getWhoExeIt() + ") ;";
 			if (workids.contains("," + wl.getWorkID() + ",") == false)
 			{
 				workids += wl.getWorkID() + ",";
@@ -179,7 +179,7 @@ public class WorkNodePlus
 		}
 
 		//更新基础数据.
-		String sql = "UPDATE WF_GenerWorkerlist SET Sender='" + sender + "',DTOfWarning='" + DataType.SysDateTimeFormat(dtOfWarning) + "' ";
+		String sql = "UPDATE WF_GenerWorkerList SET Sender='" + sender + "',DTOfWarning='" + DataType.SysDateTimeFormat(dtOfWarning) + "' ";
 		sql += ",SDT='" + sdt + "'";
 		sql += ",FK_Flow='" + currWN.getHisFlow().getNo() + "'";
 		sql += ",RDT='" + DataType.getCurrentDateTimess() + "'";
@@ -197,12 +197,12 @@ public class WorkNodePlus
 			case PostgreSQL:
 			case HGDB:
 				if (SystemConfig.getCCBPMRunModel()==CCBPMRunModel.SAAS) {
-					updateSQL = " UPDATE WF_GenerWorkerlist SET FK_Dept = Port_Emp.FK_Dept,EmpName =Port_Emp.Name  FROM Port_Emp ";
-					updateSQL += " WHERE Port_Emp.UserID = WF_GenerWorkerlist.FK_Emp AND WorkID IN(" + workids + ") AND FK_Node = " + toNodeId;
+					updateSQL = " UPDATE WF_GenerWorkerList SET FK_Dept = Port_Emp.FK_Dept,EmpName =Port_Emp.Name  FROM Port_Emp ";
+					updateSQL += " WHERE Port_Emp.UserID = WF_GenerWorkerList.FK_Emp AND WorkID IN(" + workids + ") AND FK_Node = " + toNodeId;
 				}else
 				{
-					updateSQL = " UPDATE WF_GenerWorkerlist SET FK_Dept = Port_Emp.FK_Dept,EmpName =Port_Emp.Name  FROM Port_Emp ";
-					updateSQL += " WHERE Port_Emp.No = WF_GenerWorkerlist.FK_Emp AND WorkID IN(" + workids + ") AND FK_Node = " + toNodeId;
+					updateSQL = " UPDATE WF_GenerWorkerList SET FK_Dept = Port_Emp.FK_Dept,EmpName =Port_Emp.Name  FROM Port_Emp ";
+					updateSQL += " WHERE Port_Emp.No = WF_GenerWorkerList.FK_Emp AND WorkID IN(" + workids + ") AND FK_Node = " + toNodeId;
 				}
 				break;
 			case KingBaseR6:
@@ -210,25 +210,25 @@ public class WorkNodePlus
 			case DM:
 			case GBASE8CByOracle:
 				if (SystemConfig.getCCBPMRunModel()==CCBPMRunModel.SAAS) {
-					updateSQL = "UPDATE WF_GenerWorkerlist E SET (FK_Dept,EmpName)=(SELECT U.FK_Dept,U.Name FROM Port_Emp U WHERE E.FK_Emp=U.UserID AND WorkID IN(" + workids + ") AND FK_Node =" + toNodeId + ") WHERE WorkID IN(" + workids + ") AND FK_Node =" + toNodeId;
+					updateSQL = "UPDATE WF_GenerWorkerList E SET (FK_Dept,EmpName)=(SELECT U.FK_Dept,U.Name FROM Port_Emp U WHERE E.FK_Emp=U.UserID AND WorkID IN(" + workids + ") AND FK_Node =" + toNodeId + ") WHERE WorkID IN(" + workids + ") AND FK_Node =" + toNodeId;
 				}else
 				{
-					updateSQL = "UPDATE WF_GenerWorkerlist E SET (FK_Dept,EmpName)=(SELECT U.FK_Dept,U.Name FROM Port_Emp U WHERE E.FK_Emp=U.No AND WorkID IN(" + workids + ") AND FK_Node =" + toNodeId + ") WHERE WorkID IN(" + workids + ") AND FK_Node =" + toNodeId;
+					updateSQL = "UPDATE WF_GenerWorkerList E SET (FK_Dept,EmpName)=(SELECT U.FK_Dept,U.Name FROM Port_Emp U WHERE E.FK_Emp=U.No AND WorkID IN(" + workids + ") AND FK_Node =" + toNodeId + ") WHERE WorkID IN(" + workids + ") AND FK_Node =" + toNodeId;
 				}
 				break;
 			default:
 				if (SystemConfig.getCCBPMRunModel()==CCBPMRunModel.SAAS) {
-					updateSQL = "UPDATE WF_GenerWorkerlist gl LEFT join Port_Emp emp on gl.FK_Emp = emp.UserID set gl.FK_Dept = emp.FK_Dept, gl.EmpName = emp.Name WHERE  WorkID IN(" + workids + ") AND FK_Node = " + toNodeId;
+					updateSQL = "UPDATE WF_GenerWorkerList gl LEFT join Port_Emp emp on gl.FK_Emp = emp.UserID set gl.FK_Dept = emp.FK_Dept, gl.EmpName = emp.Name WHERE  WorkID IN(" + workids + ") AND FK_Node = " + toNodeId;
 				}else
 				{
-					updateSQL = "UPDATE WF_GenerWorkerlist gl LEFT join Port_Emp emp on gl.FK_Emp = emp.No set gl.FK_Dept = emp.FK_Dept, gl.EmpName = emp.Name WHERE  WorkID IN(" + workids + ") AND FK_Node = " + toNodeId;
+					updateSQL = "UPDATE WF_GenerWorkerList gl LEFT join Port_Emp emp on gl.FK_Emp = emp.No set gl.FK_Dept = emp.FK_Dept, gl.EmpName = emp.Name WHERE  WorkID IN(" + workids + ") AND FK_Node = " + toNodeId;
 				}
 				break;
 		}
 		DBAccess.RunSQL(updateSQL);
 
 		//// 可以不删除.
-		String deleteSQL = "DELETE FROM WF_GenerWorkerlist WHERE FK_Emp IS NULL OR FK_Emp=''";
+		String deleteSQL = "DELETE FROM WF_GenerWorkerList WHERE FK_Emp IS NULL OR FK_Emp=''";
 		DBAccess.RunSQL(deleteSQL);
 
 		//查询出数据.
@@ -585,7 +585,7 @@ public class WorkNodePlus
 			gwfSubFlow.setStarterName(WebUser.getName());
 			gwfSubFlow.Update();
 			//把草稿移交给当前人员. - 更新工作人员列表.
-			DBAccess.RunSQL("UPDATE WF_GenerWorkerlist SET FK_Emp='" + WebUser.getNo() + "',EmpName='" + WebUser.getName() + "' WHERE WorkID=" + gwfSubFlow.getWorkID());
+			DBAccess.RunSQL("UPDATE WF_GenerWorkerList SET FK_Emp='" + WebUser.getNo() + "',EmpName='" + WebUser.getName() + "' WHERE WorkID=" + gwfSubFlow.getWorkID());
 			//更新track表.
 			//DBAccess.RunSQL("UPDATE ND"+int.Parse(gwfSubFlow.FK_Flow) +"Track SET FK_Emp='" + WebUser.getNo() + "',FK_EmpText='" + WebUser.getName() + "' WHERE WorkID=" + gwfSubFlow.WorkID);
 
@@ -1141,7 +1141,7 @@ public class WorkNodePlus
 			}
 
 			//获得要删除的人员.
-			String sql = " SELECT FK_Emp,EmpName FROM WF_GenerWorkerlist WHERE ";
+			String sql = " SELECT FK_Emp,EmpName FROM WF_GenerWorkerList WHERE ";
 			sql += " WorkID=" + gwf.getWorkID() + " AND FK_Node=" + gwf.getNodeID() + " AND IsPass=0 ";
 			sql += " AND FK_Emp IN (" + sqlUnion + ")";
 
@@ -1156,7 +1156,7 @@ public class WorkNodePlus
 				}
 				String empName = dt.Rows.get(i).getValue(1).toString();
 				emps+=empNo+","+empName+"@";
-				sql = "UPDATE WF_GenerWorkerlist SET IsPass=1 WHERE WorkID=" + gwf.getWorkID() + " AND FK_Node=" + gwf.getNodeID() + " AND FK_Emp='" + empNo + "'";
+				sql = "UPDATE WF_GenerWorkerList SET IsPass=1 WHERE WorkID=" + gwf.getWorkID() + " AND FK_Node=" + gwf.getNodeID() + " AND FK_Emp='" + empNo + "'";
 				DBAccess.RunSQL(sql);
 			}
 		}
@@ -1164,6 +1164,8 @@ public class WorkNodePlus
 		//按照角色删除,同角色的人员.
 		if (nd.getGenerWorkerListDelRole() == 2)
 		{
+			//获取当前节点的接收人规则
+			DeliveryWay deliveryWay = nd.getHisDeliveryWay(); // 接收人规则类型
 			//1. 求出来: 当前人员的角色集合与节点角色集合的交集， 表示：当前人员用这些角色做了这个节点的事情.
 			//获得当前节点使用的岗位, 首先从临时的变量里找（动态的获取的）,没有就到 NodeStation 里找.
 			String temp = gwf.GetParaString("NodeStas" + gwf.getNodeID(), ""); //这个变量是上一个节点通过字段选择出来的.
@@ -1174,18 +1176,34 @@ public class WorkNodePlus
 			}
 			else
 			{
-				DataTable dtStas = DBAccess.RunSQLReturnTable("SELECT FK_Station FROM WF_NodeStation WHERE FK_Node=" + nd.getNodeID());
-				if (dtStas.Rows.size() == 0)
-				{
-					throw new RuntimeException("err@执行按照岗位删除人员待办出现错误，没有找到节点" + nd.getNodeID() + "-" + nd.getName() + ",绑定的岗位.");
-				}
-
 				String strs = "";
-				for (DataRow dr : dtStas.Rows)
-				{
-					strs += ",'" + dr.getValue(0).toString() + "'";
+
+				//与角色有关的规则,从WF_NodeStation里获取
+				if(deliveryWay==DeliveryWay.ByStation || deliveryWay==DeliveryWay.ByStationOnly|| deliveryWay==DeliveryWay.ByStationForPrj
+						|| deliveryWay==DeliveryWay.ByStationSpecDepts|| deliveryWay==DeliveryWay.ByStationSpecStas
+						|| deliveryWay==DeliveryWay.ByDeptAndStation ){
+					DataTable dtStas = DBAccess.RunSQLReturnTable("SELECT FK_Station FROM WF_NodeStation WHERE FK_Node=" + nd.getNodeID());
+					if (dtStas.Rows.size() == 0)
+					{
+						throw new RuntimeException("err@执行按照岗位删除人员待办出现错误，没有找到节点" + nd.getNodeID() + "-" + nd.getName() + ",绑定的岗位.");
+					}
+					for (DataRow dr : dtStas.Rows)
+					{
+						strs += ",'" + dr.getValue(0).toString() + "'";
+					}
+					stasSQLIn = strs.substring(1);
+				}else{ //获取当前登录人所有角色
+					//获取当前登录人的所有角色
+					Stations currentUserStations = WebUser.getHisStations();
+					for (Station station : currentUserStations.ToJavaList())
+					{
+						strs += ",'" + station.getNo() + "'";
+					}
+					if (!DataType.IsNullOrEmpty(strs))
+					{
+						stasSQLIn = strs.substring(1); // 去掉开头的逗号
+					}
 				}
-				stasSQLIn = strs.substring(1);
 			}
 			if (DataType.IsNullOrEmpty(stasSQLIn) == true)
 			{
@@ -1229,16 +1247,26 @@ public class WorkNodePlus
 				DataTable dtGroupUser = DBAccess.RunSQLReturnTable(sqlGroupUser);
 
 				// 判断  sqlGroupMy  >= sqlGroupUser  是否包含,如果包含，就是删除对象.
-				boolean isCanDel = true;
-				for (DataRow dr : dtGroupUser.Rows)
-				{
-					String staNo = "'" + dr.getValue(0).toString() + "'";
-					if (stasGroupMy.contains(staNo) == false)
+				//与角色有关的规则,从WF_NodeStation里获取
+				boolean isCanDel = false;
+				if(deliveryWay==DeliveryWay.ByStation || deliveryWay==DeliveryWay.ByStationOnly|| deliveryWay==DeliveryWay.ByStationForPrj
+						|| deliveryWay==DeliveryWay.ByStationSpecDepts|| deliveryWay==DeliveryWay.ByStationSpecStas
+						|| deliveryWay==DeliveryWay.ByDeptAndStation ){
+					isCanDel = true;
+					for (DataRow dr : dtGroupUser.Rows)
 					{
-						isCanDel = false;
+						String staNo = "'" + dr.getValue(0).toString() + "'";
+						if (stasGroupMy.contains(staNo) == false)
+						{
+							isCanDel = false;
+						}
+					}
+				}else{
+					for (DataRow dr : dtGroupUser.Rows)
+					{
+						isCanDel = true;
 					}
 				}
-
 				//符合删除的条件.
 				if (isCanDel == true)
 				{
@@ -1247,13 +1275,14 @@ public class WorkNodePlus
 					item.Update();
 					emps+=item.getEmpNo()+","+item.getEmpName()+"@";
 				}
+
 			}
 
 			// 地瓜土豆问题.
 
 				///#region 3 检查同角色的人员是否有交集: 潘茄的人,马铃薯的人，都分别审批了，需要删除 潘茄+马铃薯角色的人.
 			// 3.1 找出来处理人中，用到人角色集合， 就是说已经消耗掉的角色集合.
-			String sql = "SELECT B.FK_Station,A.FK_Emp FROM WF_GenerWorkerlist A, Port_DeptEmpStation B ";
+			String sql = "SELECT B.FK_Station,A.FK_Emp FROM WF_GenerWorkerList A, Port_DeptEmpStation B ";
 			sql += " WHERE A.FK_Emp=B.FK_Emp AND B.FK_Station IN (" + stasSQLIn + ") AND A.WorkID=" + gwf.getWorkID() + " AND A.FK_Node=" + nd.getNodeID();
 			sql += " AND (A.IsPass=1 OR A.FK_Emp='" + WebUser.getNo() + "') ";
 
@@ -1405,7 +1434,7 @@ public class WorkNodePlus
 				askForSta = AskforHelpSta.AfterDealSend;
 
 				// 更新workerlist, 设置所有人员的状态为已经处理的状态,让它走到下一步骤去.
-				DBAccess.RunSQL("UPDATE WF_GenerWorkerlist SET IsPass=1 WHERE FK_Node=" + wn.getHisNode().getNodeID() + " AND WorkID=" + wn.getWorkID());
+				DBAccess.RunSQL("UPDATE WF_GenerWorkerList SET IsPass=1 WHERE FK_Node=" + wn.getHisNode().getNodeID() + " AND WorkID=" + wn.getWorkID());
 
 				//写入日志.
 				wn.AddToTrack(ActionType.ForwardAskfor, item.getEmpNo(), item.getEmpName(), wn.getHisNode().getNodeID(), wn.getHisNode().getName(), bp.wf.Glo.multilingual("加签后向下发送，直接发送给下一步处理人。", "WorkNode", "send_to_next"));
@@ -1421,7 +1450,7 @@ public class WorkNodePlus
 				askForSta = AskforHelpSta.AfterDealSendByWorker;
 
 				// 更新workerlist, 设置所有人员的状态为已经处理的状态.
-				DBAccess.RunSQL("UPDATE WF_GenerWorkerlist SET IsPass=1 WHERE FK_Node=" + wn.getHisNode().getNodeID() + " AND WorkID=" + wn.getWorkID());
+				DBAccess.RunSQL("UPDATE WF_GenerWorkerList SET IsPass=1 WHERE FK_Node=" + wn.getHisNode().getNodeID() + " AND WorkID=" + wn.getWorkID());
 
 				// 把发起加签人员的状态更新过来，让他可见待办工作.
 				item.setPassInt(0);
@@ -1486,7 +1515,7 @@ public class WorkNodePlus
 		/*   如果是合流点 检查当前是否是合流点如果是，则检查分流上的子线程是否完成。*/
 		/*检查是否有子线程没有结束*/
 		Paras ps = new Paras();
-		ps.SQL = "SELECT WorkID,FK_Emp,EmpName,NodeName FROM WF_GenerWorkerlist WHERE FID=" + ps.getDBStr() + "FID AND IsPass=0 AND IsEnable=1";
+		ps.SQL = "SELECT WorkID,FK_Emp,EmpName,NodeName FROM WF_GenerWorkerList WHERE FID=" + ps.getDBStr() + "FID AND IsPass=0 AND IsEnable=1";
 		ps.Add(WorkAttr.FID, wn.getWorkID());
 
 		DataTable dtWL = DBAccess.RunSQLReturnTable(ps);
@@ -1607,7 +1636,7 @@ public class WorkNodePlus
 							String mysql = "SELECT COUNT(WorkID) as Num FROM WF_GenerWorkFlow WHERE PWorkID=" + gwf.getPWorkID() + " AND FK_Flow='" + wn.getHisFlow().getNo() + "' AND WFState !=3 ";
 							if (DBAccess.RunSQLReturnValInt(mysql, 0) == 0)
 							{
-								DBAccess.RunSQL("UPDATE WF_GenerWorkerlist SET IsPass=0 Where WorkID=" + pgwf.getWorkID() + " AND FK_Node=" + pgwf.getNodeID() + " AND IsPass=100");
+								DBAccess.RunSQL("UPDATE WF_GenerWorkerList SET IsPass=0 Where WorkID=" + pgwf.getWorkID() + " AND FK_Node=" + pgwf.getNodeID() + " AND IsPass=100");
 
 							}
 						}

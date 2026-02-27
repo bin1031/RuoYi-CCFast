@@ -43,7 +43,7 @@ public class WorkCheck
 		{
 			int newPK = Integer.parseInt(String.valueOf(this.WorkID)) + this.NodeID + Integer.parseInt(this.FlowNo);
 			String myPk = "";
-			String sql = "SELECT TOP 1 RDT FROM WF_GenerWorkerlist WHERE WorkID=%d AND FK_Node=%d AND FK_Flow='%s' ORDER BY RDT DESC";
+			String sql = "SELECT TOP 1 RDT FROM WF_GenerWorkerList WHERE WorkID=%d AND FK_Node=%d AND FK_Flow='%s' ORDER BY RDT DESC";
 			DataTable dt = DBAccess.RunSQLReturnTable(String.format(sql, this.WorkID, this.NodeID, this.FlowNo));
 			if (dt != null && dt.Rows.size() > 0)
 			{
@@ -70,7 +70,7 @@ public class WorkCheck
 		{
 			long newPK = Long.parseLong(String.valueOf(this.WorkID)) + this.NodeID + Long.parseLong(this.FlowNo);
 			String myPk = "";
-			String sql = "SELECT TOP 1 RDT FROM WF_GenerWorkerlist WHERE WorkID=%d AND FK_Node=%d AND FK_Flow='%s' ORDER BY RDT DESC";
+			String sql = "SELECT TOP 1 RDT FROM WF_GenerWorkerList WHERE WorkID=%d AND FK_Node=%d AND FK_Flow='%s' ORDER BY RDT DESC";
 
 
 			DataTable dt = DBAccess.RunSQLReturnTable(String.format(sql, this.WorkID, this.NodeID, this.FlowNo));

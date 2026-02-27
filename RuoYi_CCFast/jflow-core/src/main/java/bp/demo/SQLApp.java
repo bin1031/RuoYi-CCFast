@@ -89,7 +89,7 @@ public class SQLApp {
 		}
 		if (mark.startsWith("App_QmsAuditDeptManagerId") == true) {
 			// 获取部门经理
-			sql = "SELECT DISTINCT a.No,a.Name FROM port_emp a, port_deptempstation c WHERE a.No = c.FK_Emp AND c.FK_Dept = '" + key + "'";
+			sql = "SELECT DISTINCT a.No,a.Name FROM Port_Emp a, Port_DeptEmpStation c WHERE a.No = c.FK_Emp AND c.FK_Dept = '" + key + "'";
 			return sql;
 		}
 		if (mark.startsWith("App_QmsWTSortId") == true) {
@@ -104,7 +104,7 @@ public class SQLApp {
 		}
 		// if (mark.startsWith("App_QmsAuditSystemId") == true) {
 		// //获取体系管理员和代理体系管理员
-		// sql = "SELECT a.No,a.Name FROM port_emp a, port_deptempstation c WHERE a.No = c.FK_Emp AND c.FK_Dept = '1005'";
+		// sql = "SELECT a.No,a.Name FROM Port_Emp a, Port_DeptEmpStation c WHERE a.No = c.FK_Emp AND c.FK_Dept = '1005'";
 		// return sql;
 		// }
 		if (mark.startsWith("App_QmsPlanIdFull") == true) {
@@ -117,7 +117,7 @@ public class SQLApp {
 		}
 		// 获取人员信息
 		if (mark.startsWith("App_RenYuan") == true) {
-			return "select a.No,a.Name, c.Name as stationName from port_emp a ,port_deptempstation b ,port_station c  where a.no= b.FK_Emp and b.FK_Station = c.No";
+			return "select a.No,a.Name, c.Name as stationName from Port_Emp a ,Port_DeptEmpStation b ,Port_Station c  where a.no= b.FK_Emp and b.FK_Station = c.No";
 		}
 
 		// 获取8D
@@ -132,7 +132,7 @@ public class SQLApp {
 		}
 		// 行动项页面获取管理评审
 		if (mark.startsWith("App_QmsGlps") == true) {
-			sql = "SELECT OID AS No,YeWuDanHao AS Name,NianDu as 年度,PingShenHuiYiShiJian as 评审时间,PingShenHuiYiDiDian as 评审地点,pe.Name as 申请人 FROM nd16rpt ,port_emp pe WHERE WFState = 3 and SQR=pe.No  ORDER BY RDT DESC";
+			sql = "SELECT OID AS No,YeWuDanHao AS Name,NianDu as 年度,PingShenHuiYiShiJian as 评审时间,PingShenHuiYiDiDian as 评审地点,pe.Name as 申请人 FROM ND16Rpt ,Port_Emp pe WHERE WFState = 3 and SQR=pe.No  ORDER BY RDT DESC";
 			return sql;
 		}
 		throw new Exception("err@没有判断的SQL标记:" + mark);

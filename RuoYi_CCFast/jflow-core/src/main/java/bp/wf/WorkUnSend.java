@@ -148,7 +148,12 @@ public class WorkUnSend
 		work.setOID(this.WorkID);
 		work.setNodeID(nd.getNodeID());
 		work.SetValByKey("FK_Dept", WebUser.getDeptNo());
-		if (work.RetrieveFromDBSources() == 0)
+		int i = work.RetrieveFromDBSources();
+		if(i == 0 && gwf.getPWorkID()!=0){
+			work.setOID(gwf.getPWorkID());
+			i = work.RetrieveFromDBSources();
+		}
+		if (i == 0)
 		{
 			Log.DebugWriteError("@WorkID=" + this.WorkID + ",FK_Node=" + gwf.getNodeID() + ".不应该出现查询不出来工作."); // 没有找到当前的工作节点的数据，流程出现未知的异常。
 			work.setRec(WebUser.getNo());
@@ -198,7 +203,7 @@ public class WorkUnSend
 			String truckTable = "ND" + Integer.parseInt(wn.getHisNode().getFlowNo()) + "Track";
 
 			//获取到当前节点走过的节点 与 设定可撤销节点的交集
-			String sql = "SELECT DISTINCT(FK_Node) FROM  WF_GenerWorkerlist WHERE ";
+			String sql = "SELECT DISTINCT(FK_Node) FROM  WF_GenerWorkerList WHERE ";
 			sql += " FK_Node IN(SELECT CancelTO FROM WF_NodeCancel WHERE FK_Node=" + wn.getHisNode().getNodeID() + ") AND FK_Emp='" + WebUser.getNo() + "'";
 
 			String nds = DBAccess.RunSQLReturnString(sql);
@@ -303,14 +308,14 @@ public class WorkUnSend
 		if (cancelToNode.getItIsEnableTaskPool() && Glo.isEnableTaskPool())
 		{
 			//设置全部的人员不可用。
-			DBAccess.RunSQL("UPDATE WF_GenerWorkerlist SET IsPass=0,  IsEnable=-1 WHERE WorkID=" + this.WorkID + " AND FK_Node=" + gwf.getNodeID());
+			DBAccess.RunSQL("UPDATE WF_GenerWorkerList SET IsPass=0,  IsEnable=-1 WHERE WorkID=" + this.WorkID + " AND FK_Node=" + gwf.getNodeID());
 
 			//设置当前人员可用。
-			DBAccess.RunSQL("UPDATE WF_GenerWorkerlist SET IsPass=0,  IsEnable=1  WHERE WorkID=" + this.WorkID + " AND FK_Node=" + gwf.getNodeID() + " AND FK_Emp='" + WebUser.getNo() + "'");
+			DBAccess.RunSQL("UPDATE WF_GenerWorkerList SET IsPass=0,  IsEnable=1  WHERE WorkID=" + this.WorkID + " AND FK_Node=" + gwf.getNodeID() + " AND FK_Emp='" + WebUser.getNo() + "'");
 		}
 		else
 		{
-			DBAccess.RunSQL("UPDATE WF_GenerWorkerlist SET IsPass=0  WHERE WorkID=" + this.WorkID + " AND FK_Node=" + gwf.getNodeID());
+			DBAccess.RunSQL("UPDATE WF_GenerWorkerList SET IsPass=0  WHERE WorkID=" + this.WorkID + " AND FK_Node=" + gwf.getNodeID());
 		}
 
 		//更新当前节点，到rpt里面。
@@ -323,7 +328,7 @@ public class WorkUnSend
 		if (wn.getHisNode().getItIsStartNode())
 		{
 			DBAccess.RunSQL("DELETE FROM WF_GenerWorkFlow WHERE WorkID=" + this.WorkID);
-			DBAccess.RunSQL("DELETE FROM WF_GenerWorkerlist WHERE WorkID=" + this.WorkID + " AND FK_Node=" + nd.getNodeID());
+			DBAccess.RunSQL("DELETE FROM WF_GenerWorkerList WHERE WorkID=" + this.WorkID + " AND FK_Node=" + nd.getNodeID());
 		}
 
 		if (wn.getHisNode().getItIsEval())
@@ -391,7 +396,7 @@ public class WorkUnSend
 
 			///#region 计算完成率。
 		boolean isSetEnable = false; //是否关闭合流节点待办.
-		String mysql = "SELECT COUNT(DISTINCT WorkID) FROM WF_GenerWorkerlist WHERE FID=" + this.FID + " AND IsPass=1 AND FK_Node IN (SELECT Node FROM WF_Direction WHERE ToNode=" + wn.getHisNode().getNodeID() + ")";
+		String mysql = "SELECT COUNT(DISTINCT WorkID) FROM WF_GenerWorkerList WHERE FID=" + this.FID + " AND IsPass=1 AND FK_Node IN (SELECT Node FROM WF_Direction WHERE ToNode=" + wn.getHisNode().getNodeID() + ")";
 		int numOfPassed = DBAccess.RunSQLReturnValInt(mysql);
 
 		if (nd.getPassRate().compareTo(new BigDecimal("100")) == 0)
@@ -416,7 +421,7 @@ public class WorkUnSend
 		//是否关闭合流节点待办.
 		if (isSetEnable == true)
 		{
-			DBAccess.RunSQL("UPDATE WF_GenerWorkerlist SET IsPass=3 WHERE WorkID=" + this.FID + " AND  FK_Node=" + wn.getHisNode().getNodeID());
+			DBAccess.RunSQL("UPDATE WF_GenerWorkerList SET IsPass=3 WHERE WorkID=" + this.FID + " AND  FK_Node=" + wn.getHisNode().getNodeID());
 		}
 
 			///#endregion
@@ -531,7 +536,12 @@ public class WorkUnSend
 				{
 					return "err@流程运行错误：当不存在子线程时,改过程应该处于待办状态";
 				}
-
+				//增加撤销发送的操作
+				Work wk = nd.getHisWork();
+				wk.setOID(this.WorkID);
+				wk.setNodeID(nd.getNodeID());
+				WorkNode wn = new WorkNode(wk,nd);
+				wn.AddToTrack(ActionType.UnSend, WebUser.getNo(), WebUser.getName(), nd.getNodeID(), nd.getName(), "无");
 				String toEmps = "";
 				for (DataRow dr : dt.Rows)
 				{
@@ -569,7 +579,7 @@ public class WorkUnSend
 				gwf.setEmps(gwf.getEmps().replace("@"+WebUser.getNo()+","+WebUser.getName(),""));
 				gwf.Update();
 				//并且修改当前人员的待办
-				DBAccess.RunSQL("UPDATE WF_GenerWorkerlist SET IsPass=0 WHERE WorkID=" + this.WorkID + " AND FK_Node=" + gwf.getNodeID() + " AND FK_Emp='" + WebUser.getNo() + "'");
+				DBAccess.RunSQL("UPDATE WF_GenerWorkerList SET IsPass=0 WHERE WorkID=" + this.WorkID + " AND FK_Node=" + gwf.getNodeID() + " AND FK_Emp='" + WebUser.getNo() + "'");
 				return "撤销成功";
 			}
 		}
@@ -578,14 +588,14 @@ public class WorkUnSend
 		if (nd.getCancelDisWhenRead() == true)
 		{
 			//撤销到的节点是干流程节点/子线程撤销到子线程
-			int i = DBAccess.RunSQLReturnValInt("SELECT SUM(IsRead) AS Num FROM WF_GenerWorkerlist WHERE WorkID=" + this.WorkID + " AND FK_Node=" + gwf.getNodeID(), 0);
+			int i = DBAccess.RunSQLReturnValInt("SELECT SUM(IsRead) AS Num FROM WF_GenerWorkerList WHERE WorkID=" + this.WorkID + " AND FK_Node=" + gwf.getNodeID(), 0);
 			if (i >= 1)
 			{
 				return "err@当前待办已经有[" + i + "]个工作人员打开了该工作,您不能撤销.";
 			}
 
 			//干流节点撤销到子线程
-			i = DBAccess.RunSQLReturnValInt("SELECT SUM(IsRead) AS Num FROM WF_GenerWorkerlist WHERE WorkID=" + this.FID + " AND FK_Node=" + gwf.getNodeID(), 0);
+			i = DBAccess.RunSQLReturnValInt("SELECT SUM(IsRead) AS Num FROM WF_GenerWorkerList WHERE WorkID=" + this.FID + " AND FK_Node=" + gwf.getNodeID(), 0);
 			if (i >= 1)
 			{
 				return "err@当前待办已经有[" + i + "]个工作人员打开了该工作,您不能撤销.";
@@ -593,7 +603,7 @@ public class WorkUnSend
 		}
 
 		//对方已审批就不能撤销
-		int count = DBAccess.RunSQLReturnValInt("SELECT SUM(IsPass) AS Num FROM WF_GenerWorkerlist WHERE IsPass=1 AND (WorkID=" + this.WorkID + " OR WorkID="+this.FID+") AND FK_Node=" + gwf.getNodeID()+" AND FK_Emp!='"+WebUser.getNo()+"'", 0);
+		int count = DBAccess.RunSQLReturnValInt("SELECT SUM(IsPass) AS Num FROM WF_GenerWorkerList WHERE IsPass=1 AND (WorkID=" + this.WorkID + " OR WorkID="+this.FID+") AND FK_Node=" + gwf.getNodeID()+" AND FK_Emp!='"+WebUser.getNo()+"'", 0);
 		if (count >= 1)
 		{
 			return "err@当前待办已经有[" + count + "]个工作人员处理了该工作,您不能撤销.";
@@ -601,7 +611,7 @@ public class WorkUnSend
 
 
 			///#region 如果是越轨流程状态 .
-		String sql = "SELECT COUNT(*) AS Num FROM WF_GenerWorkerlist WHERE WorkID=" + this.WorkID + " AND IsPass=80";
+		String sql = "SELECT COUNT(*) AS Num FROM WF_GenerWorkerList WHERE WorkID=" + this.WorkID + " AND IsPass=80";
 		if (DBAccess.RunSQLReturnValInt(sql, 0) != 0)
 		{
 			//求出来越轨子流程workid并把它删除掉.
@@ -613,7 +623,7 @@ public class WorkUnSend
 			}
 
 			//执行回复当前节点待办..
-			sql = "UPDATE WF_GenerWorkerlist SET IsPass=0 WHERE IsPass=80 AND FK_Node=" + gwf.getNodeID() + " AND WorkID=" + this.WorkID;
+			sql = "UPDATE WF_GenerWorkerList SET IsPass=0 WHERE IsPass=80 AND FK_Node=" + gwf.getNodeID() + " AND WorkID=" + this.WorkID;
 			DBAccess.RunSQL(sql);
 
 			return "撤销延续流程执行成功，撤销到[" + gwf.getNodeName() + "],撤销给[" + gwf.getTodoEmps() + "]";
@@ -684,7 +694,7 @@ public class WorkUnSend
 
 			///#region 求的撤销的节点.
 		/* 查询出来. */
-		sql = "SELECT FK_Node FROM WF_GenerWorkerlist WHERE FK_Emp='" + WebUser.getNo() + "' AND IsPass=1 AND IsEnable=1 AND WorkID=" + this.WorkID + " ORDER BY CDT DESC ";
+		sql = "SELECT FK_Node FROM WF_GenerWorkerList WHERE FK_Emp='" + WebUser.getNo() + "' AND IsPass=1 AND IsEnable=1 AND WorkID=" + this.WorkID + " ORDER BY CDT DESC ";
 		int cancelToNodeID = DBAccess.RunSQLReturnValInt(sql, 0); //计算要撤销到的节点.
 		if (cancelToNodeID == 0)
 		{
@@ -801,7 +811,7 @@ public class WorkUnSend
 		if (cancelToNode.getHisRunModel() == RunModel.Ordinary && nd.getHisRunModel() == RunModel.HL && nd.getHisRunModel() == RunModel.FHL && nd.getHisRunModel() == RunModel.FL)
 		{
 			/* 检查一下是否还有没有完成的子线程，如果有就抛出不允许撤销的异常。 */
-			sql = "SELECT COUNT(*) as NUM FROM WF_GenerWorkerlist WHERE FID=" + this.WorkID + " AND IsPass=0";
+			sql = "SELECT COUNT(*) as NUM FROM WF_GenerWorkerList WHERE FID=" + this.WorkID + " AND IsPass=0";
 			if (DBAccess.RunSQLReturnValInt(sql) != 0)
 			{
 				return "err@不允许撤销，因为有未完成的子线程.";
@@ -898,14 +908,14 @@ public class WorkUnSend
 		if (cancelToNode.getItIsEnableTaskPool() && Glo.isEnableTaskPool())
 		{
 			//设置全部的人员不可用。
-			DBAccess.RunSQL("UPDATE WF_GenerWorkerlist SET IsPass=0,  IsEnable=-1 WHERE WorkID=" + this.WorkID + " AND FK_Node=" + gwf.getNodeID());
+			DBAccess.RunSQL("UPDATE WF_GenerWorkerList SET IsPass=0,  IsEnable=-1 WHERE WorkID=" + this.WorkID + " AND FK_Node=" + gwf.getNodeID());
 
 			//设置当前人员可用。
-			DBAccess.RunSQL("UPDATE WF_GenerWorkerlist SET IsPass=0,  IsEnable=1  WHERE WorkID=" + this.WorkID + " AND FK_Node=" + gwf.getNodeID() + " AND FK_Emp='" + WebUser.getNo() + "'");
+			DBAccess.RunSQL("UPDATE WF_GenerWorkerList SET IsPass=0,  IsEnable=1  WHERE WorkID=" + this.WorkID + " AND FK_Node=" + gwf.getNodeID() + " AND FK_Emp='" + WebUser.getNo() + "'");
 		}
 		else
 		{
-			DBAccess.RunSQL("UPDATE WF_GenerWorkerlist SET IsPass=0 WHERE WorkID=" + this.WorkID + " AND FK_Node=" + gwf.getNodeID() + " AND FK_Emp='" + WebUser.getNo() + "'");
+			DBAccess.RunSQL("UPDATE WF_GenerWorkerList SET IsPass=0 WHERE WorkID=" + this.WorkID + " AND FK_Node=" + gwf.getNodeID() + " AND FK_Emp='" + WebUser.getNo() + "'");
 		}
 
 		//更新当前节点，到rpt里面。
@@ -925,11 +935,11 @@ public class WorkUnSend
 		if (wn.getHisNode().getItIsStartNode())
 		{
 			DBAccess.RunSQL("DELETE FROM WF_GenerWorkFlow WHERE WorkID=" + this.WorkID);
-			DBAccess.RunSQL("DELETE FROM WF_GenerWorkerlist WHERE WorkID=" + this.WorkID + " AND FK_Node=" + nd.getNodeID());
+			DBAccess.RunSQL("DELETE FROM WF_GenerWorkerList WHERE WorkID=" + this.WorkID + " AND FK_Node=" + nd.getNodeID());
 		}
 		else
 		{
-			DBAccess.RunSQL("DELETE FROM WF_GenerWorkerlist WHERE WorkID=" + this.WorkID + " AND FK_Node=" + nd.getNodeID());
+			DBAccess.RunSQL("DELETE FROM WF_GenerWorkerList WHERE WorkID=" + this.WorkID + " AND FK_Node=" + nd.getNodeID());
 		}
 
 		//首先删除当前节点的,审核意见. 2020.06.11
@@ -953,7 +963,7 @@ public class WorkUnSend
 			WorkNode ppPri = wnOfCancelTo.GetPreviousWorkNode();
 			GenerWorkerList wl = new GenerWorkerList();
 			wl.Retrieve(GenerWorkerListAttr.FK_Node, wnOfCancelTo.getHisNode().getNodeID(), GenerWorkerListAttr.WorkID, this.WorkID);
-			// DBAccess.RunSQL("UPDATE WF_GenerWorkerlist SET IsPass=0 WHERE FK_Node=" + backtoNodeID + " AND WorkID=" + this.WorkID);
+			// DBAccess.RunSQL("UPDATE WF_GenerWorkerList SET IsPass=0 WHERE FK_Node=" + backtoNodeID + " AND WorkID=" + this.WorkID);
 			RememberMe rm = new RememberMe();
 			rm.Retrieve(RememberMeAttr.FK_Node, wnOfCancelTo.getHisNode().getNodeID(), RememberMeAttr.FK_Emp, ppPri.getHisWork().getRec());
 
@@ -1068,7 +1078,7 @@ public class WorkUnSend
 		//删除上一个节点的数据。
 		for (Node ndNext : nd.getHisToNodes().ToJavaList())
 		{
-			i = DBAccess.RunSQL("DELETE FROM WF_GenerWorkerlist WHERE FID=" + this.WorkID + " AND FK_Node=" + ndNext.getNodeID());
+			i = DBAccess.RunSQL("DELETE FROM WF_GenerWorkerList WHERE FID=" + this.WorkID + " AND FK_Node=" + ndNext.getNodeID());
 			if (i == 0)
 			{
 				continue;
@@ -1091,7 +1101,7 @@ public class WorkUnSend
 		}
 
 		//设置当前节点。
-		DBAccess.RunSQL("UPDATE WF_GenerWorkerlist SET IsPass=0 WHERE WorkID=" + this.WorkID + " AND FK_Node=" + gwf.getNodeID() + " AND IsPass=1");
+		DBAccess.RunSQL("UPDATE WF_GenerWorkerList SET IsPass=0 WHERE WorkID=" + this.WorkID + " AND FK_Node=" + gwf.getNodeID() + " AND IsPass=1");
 
 		// 设置当前节点的状态.
 		Node cNode = new Node(gwf.getNodeID());
@@ -1150,7 +1160,7 @@ public class WorkUnSend
 		//删除上一个节点的数据。
 		for (Node ndNext : nd.getHisToNodes().ToJavaList())
 		{
-			i = DBAccess.RunSQL("DELETE FROM WF_GenerWorkerlist WHERE FID=" + this.WorkID + " AND FK_Node=" + ndNext.getNodeID());
+			i = DBAccess.RunSQL("DELETE FROM WF_GenerWorkerList WHERE FID=" + this.WorkID + " AND FK_Node=" + ndNext.getNodeID());
 			if (i == 0)
 			{
 				continue;
@@ -1226,12 +1236,12 @@ public class WorkUnSend
 		gwf.setNodeName(wnPri.getHisNode().getName());
 		gwf.Update();
 
-		DBAccess.RunSQL("UPDATE WF_GenerWorkerlist SET IsPass=0 WHERE WorkID=" + this.WorkID + " AND FK_Node=" + gwf.getNodeID());
+		DBAccess.RunSQL("UPDATE WF_GenerWorkerList SET IsPass=0 WHERE WorkID=" + this.WorkID + " AND FK_Node=" + gwf.getNodeID());
 
 		//删除子线程的功能
 		for (Node ndNext : wnPri.getHisNode().getHisToNodes().ToJavaList())
 		{
-			i = DBAccess.RunSQL("DELETE FROM WF_GenerWorkerlist WHERE FID=" + this.WorkID + " AND FK_Node=" + ndNext.getNodeID());
+			i = DBAccess.RunSQL("DELETE FROM WF_GenerWorkerList WHERE FID=" + this.WorkID + " AND FK_Node=" + ndNext.getNodeID());
 			if (i == 0)
 			{
 				continue;
@@ -1331,7 +1341,7 @@ public class WorkUnSend
 		gwf.setNodeName(wnPri.getHisNode().getName());
 		gwf.Update();
 
-		DBAccess.RunSQL("UPDATE WF_GenerWorkerlist SET IsPass=0 WHERE WorkID=" + this.WorkID + " AND FK_Node=" + gwf.getNodeID());
+		DBAccess.RunSQL("UPDATE WF_GenerWorkerList SET IsPass=0 WHERE WorkID=" + this.WorkID + " AND FK_Node=" + gwf.getNodeID());
 		//ShiftWorks fws = new ShiftWorks();
 		//fws.Delete(ShiftWorkAttr.FK_Node, wn.getHisNode().getNodeID().ToString(), ShiftWorkAttr.WorkID, this.WorkID.ToString());
 
@@ -1339,16 +1349,16 @@ public class WorkUnSend
 			///#region 判断撤消的百分比条件的临界点条件
 		if (wn.getHisNode().getPassRate().compareTo(BigDecimal.ZERO) != 0)
 		{
-			BigDecimal all = new BigDecimal(DBAccess.RunSQLReturnValInt("SELECT COUNT(*) NUM FROM WF_GenerWorkerlist WHERE FID=" + this.FID + " AND FK_Node=" + wnPri.getHisNode().getNodeID()));
-			BigDecimal ok = new BigDecimal(DBAccess.RunSQLReturnValInt("SELECT COUNT(*) NUM FROM WF_GenerWorkerlist WHERE FID=" + this.FID + " AND IsPass=1 AND FK_Node=" + wnPri.getHisNode().getNodeID()));
+			BigDecimal all = new BigDecimal(DBAccess.RunSQLReturnValInt("SELECT COUNT(*) NUM FROM WF_GenerWorkerList WHERE FID=" + this.FID + " AND FK_Node=" + wnPri.getHisNode().getNodeID()));
+			BigDecimal ok = new BigDecimal(DBAccess.RunSQLReturnValInt("SELECT COUNT(*) NUM FROM WF_GenerWorkerList WHERE FID=" + this.FID + " AND IsPass=1 AND FK_Node=" + wnPri.getHisNode().getNodeID()));
 			BigDecimal rate = ok.divide(all.multiply(BigDecimal.valueOf(100)));
 			if (wn.getHisNode().getPassRate().compareTo(rate) <= 0)
 			{
-				DBAccess.RunSQL("UPDATE WF_GenerWorkerlist SET IsPass=0 WHERE FK_Node=" + wn.getHisNode().getNodeID() + " AND WorkID=" + this.FID);
+				DBAccess.RunSQL("UPDATE WF_GenerWorkerList SET IsPass=0 WHERE FK_Node=" + wn.getHisNode().getNodeID() + " AND WorkID=" + this.FID);
 			}
 			else
 			{
-				DBAccess.RunSQL("UPDATE WF_GenerWorkerlist SET IsPass=3 WHERE FK_Node=" + wn.getHisNode().getNodeID() + " AND WorkID=" + this.FID);
+				DBAccess.RunSQL("UPDATE WF_GenerWorkerList SET IsPass=3 WHERE FK_Node=" + wn.getHisNode().getNodeID() + " AND WorkID=" + this.FID);
 			}
 		}
 
@@ -1381,7 +1391,7 @@ public class WorkUnSend
 		// 删除FH, 不管是否有这笔数据.
 		ps.clear();
 
-		/*撤销到某个节点，就需要清除 两个节点之间的数据, 包括WF_GenerWorkerlist的数据.*/
+		/*撤销到某个节点，就需要清除 两个节点之间的数据, 包括WF_GenerWorkerList的数据.*/
 		if (unSendNode.getItIsStartNode() == true)
 		{
 			// 删除其子线程流程.
@@ -1395,7 +1405,7 @@ public class WorkUnSend
 
 			/*如果撤销到了开始的节点，就删除出开始节点以外的数据，不要删除节点表单数据，这样会导致流程轨迹打不开.*/
 			ps.clear();
-			ps.SQL = new StringBuilder("DELETE FROM WF_GenerWorkerlist WHERE FK_Node!=")
+			ps.SQL = new StringBuilder("DELETE FROM WF_GenerWorkerList WHERE FK_Node!=")
 				.append(dbStr)
 				.append("FK_Node AND (WorkID=")
 				.append(dbStr)
@@ -1446,7 +1456,7 @@ public class WorkUnSend
 
 				//删除中间的节点.
 				ps.clear();
-				ps.SQL = "DELETE FROM WF_GenerWorkerlist WHERE FK_Node=" + dbStr + "FK_Node AND (WorkID=" + dbStr + "WorkID1 OR FID=" + dbStr + "WorkID2) ";
+				ps.SQL = "DELETE FROM WF_GenerWorkerList WHERE FK_Node=" + dbStr + "FK_Node AND (WorkID=" + dbStr + "WorkID1 OR FID=" + dbStr + "WorkID2) ";
 				ps.Add("FK_Node", nodeid);
 				ps.Add("WorkID1", this.WorkID);
 				ps.Add("WorkID2", this.WorkID);
@@ -1465,7 +1475,7 @@ public class WorkUnSend
 
 		//删除当前节点的数据.
 		ps.clear();
-		ps.SQL = "DELETE FROM WF_GenerWorkerlist WHERE FK_Node=" + dbStr + "FK_Node AND (WorkID=" + dbStr + "WorkID1 OR FID=" + dbStr + "WorkID2) ";
+		ps.SQL = "DELETE FROM WF_GenerWorkerList WHERE FK_Node=" + dbStr + "FK_Node AND (WorkID=" + dbStr + "WorkID1 OR FID=" + dbStr + "WorkID2) ";
 		ps.Add("FK_Node", gwf.getNodeID());
 		ps.Add("WorkID1", this.WorkID);
 		ps.Add("WorkID2", this.WorkID);

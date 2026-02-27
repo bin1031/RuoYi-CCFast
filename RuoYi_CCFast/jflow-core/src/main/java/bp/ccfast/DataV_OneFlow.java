@@ -168,7 +168,7 @@ public class DataV_OneFlow extends DirectoryPageBase
         {
             orgExp = " AND OrgNo='" + WebUser.getOrgNo() + "'";
         }
-        String sql = "SELECT DeptName, COUNT(*) AS Num  FROM WF_GenerWorkflow WHERE DeptName!='' " + orgExp + " GROUP BY DeptName";
+        String sql = "SELECT DeptName, COUNT(*) AS Num  FROM WF_GenerWorkFlow WHERE DeptName!='' " + orgExp + " GROUP BY DeptName";
         return DBAccess.RunSQLReturnTableJson(sql);
     }
     public final String Admin_StartFlows()
@@ -178,7 +178,7 @@ public class DataV_OneFlow extends DirectoryPageBase
         {
             orgExp = " AND OrgNo='" + WebUser.getOrgNo() + "'";
         }
-        String sql = "SELECT FlowName, COUNT(*) AS Num  FROM WF_GenerWorkflow  WHERE FlowName!='' " + orgExp + "GROUP BY FlowName";
+        String sql = "SELECT FlowName, COUNT(*) AS Num  FROM WF_GenerWorkFlow  WHERE FlowName!='' " + orgExp + "GROUP BY FlowName";
         return DBAccess.RunSQLReturnTableJson(sql);
     }
     ///#endregion 管理员.

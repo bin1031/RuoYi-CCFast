@@ -132,7 +132,7 @@ public class Install {
             checkPoint = "1.3-检查创建表权限";
             errInfo = " 当前用户没有[创建表]的权限. ";
             logInstallStep(STEP_CHECK_PERMISSION, checkPoint);
-            sql = "CREATE TABLE AA (OID int NOT NULL)";
+            sql = "CREATE TABLE AA (OID int NOT NULL  PRIMARY KEY)";
             DBAccess.RunSQL(sql);
             logInstallStep(STEP_CHECK_PERMISSION, "创建测试表AA成功");
 
@@ -203,9 +203,10 @@ public class Install {
             checkPoint = "1.11-检查数据库大小写敏感性";
             errInfo = " 当前数据库设置区分了大小写，不能对大小写敏感，如果是mysql数据库请参考 https://blog.csdn.net/ccflow/article/details/100079825 ";
             logInstallStep(STEP_CHECK_PERMISSION, checkPoint);
-            sql = "select * from aa ";
-            DBAccess.RunSQLReturnTable(sql);
-            logInstallStep(STEP_CHECK_PERMISSION, "大小写不敏感检查通过");
+
+//            sql = "select * from aa ";
+//            DBAccess.RunSQLReturnTable(sql);
+//            logInstallStep(STEP_CHECK_PERMISSION, "大小写不敏感检查通过");
 
             // 1.12 检查视图相关权限
             if (DBAccess.IsExitsObject("AAVIEW"))

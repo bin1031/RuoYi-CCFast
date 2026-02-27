@@ -290,7 +290,7 @@ public class WF_WorkOpt extends bp.difference.handler.DirectoryPageBase
 	public final String GenerMsg_Init()
 	{
 		//生成消息的ID.
-		String sql = "SELECT RDT FROM WF_GenerWorkerlist WHERE IsPass=0 AND FK_Flow !='' AND FK_Emp='" + WebUser.getNo() + "' ORDER BY RDT DESC ";
+		String sql = "SELECT RDT FROM WF_GenerWorkerList WHERE IsPass=0 AND FK_Flow !='' AND FK_Emp='" + WebUser.getNo() + "' ORDER BY RDT DESC ";
 		DataTable dt = DBAccess.RunSQLReturnTable(sql);
 
 		Hashtable ht = new Hashtable();
@@ -1022,9 +1022,9 @@ public class WF_WorkOpt extends bp.difference.handler.DirectoryPageBase
 				}
 				if (isHaveWriteDB == true)
 				{
-					ps.SQL = new StringBuilder("SELECT MyPK,NDFrom,ActionType,EmpFrom,EmpFromT,RDT,Msg,WriteDB FROM ")
+					ps.SQL = new StringBuilder("SELECT MyPK,NDFrom,ActionType,EmpFrom,EmpFromT,RDT,Msg,Tag,FWCView,WriteDB FROM ")
 						.append(trackTable)
-						.append(" WHERE ActionType=")
+						.append(" A,WF_Node B WHERE A.NDFrom=B.NodeID AND ActionType=")
 						.append(SystemConfig.getAppCenterDBVarStr())
 						.append("ActionType AND WorkID=")
 						.append(SystemConfig.getAppCenterDBVarStr())
@@ -1033,9 +1033,9 @@ public class WF_WorkOpt extends bp.difference.handler.DirectoryPageBase
 				}
 				else
 				{
-					ps.SQL = new StringBuilder("SELECT MyPK,NDFrom,ActionType,EmpFrom,EmpFromT,RDT,Msg FROM ")
+					ps.SQL = new StringBuilder("SELECT MyPK,NDFrom,ActionType,EmpFrom,EmpFromT,RDT,Msg,Tag,FWCView FROM ")
 						.append(trackTable)
-						.append(" WHERE ActionType=")
+						.append(" A,WF_Node B WHERE A.NDFrom=B.NodeID AND ActionType=")
 						.append(SystemConfig.getAppCenterDBVarStr())
 						.append("ActionType AND WorkID=")
 						.append(SystemConfig.getAppCenterDBVarStr())
@@ -1054,9 +1054,11 @@ public class WF_WorkOpt extends bp.difference.handler.DirectoryPageBase
 					dt.Columns.get(4).ColumnName = "EmpFromT";
 					dt.Columns.get(5).ColumnName = "RDT";
 					dt.Columns.get(6).ColumnName = "Msg";
+					dt.Columns.get(7).ColumnName = "Tag";
+					dt.Columns.get(8).ColumnName = "FWCView";
 					if (isHaveWriteDB == true)
 					{
-						dt.Columns.get(7).ColumnName = "WriteDB";
+						dt.Columns.get(9).ColumnName = "WriteDB";
 					}
 				}
 
@@ -1282,9 +1284,9 @@ public class WF_WorkOpt extends bp.difference.handler.DirectoryPageBase
 					}
 					if (isHaveWriteDB == true)
 					{
-						ps.SQL = new StringBuilder("SELECT MyPK,NDFrom,ActionType,EmpFrom,EmpFromT,RDT,Msg,WriteDB FROM ")
+						ps.SQL = new StringBuilder("SELECT MyPK,NDFrom,ActionType,EmpFrom,EmpFromT,RDT,Msg,Tag,FWCView,WriteDB FROM ")
 							.append(trackTable)
-							.append(" WHERE ActionType=")
+							.append(" A,WF_Node B WHERE A.NDFrom=B.NodeID AND ActionType=")
 							.append(SystemConfig.getAppCenterDBVarStr())
 							.append("ActionType AND WorkID=")
 							.append(SystemConfig.getAppCenterDBVarStr())
@@ -1293,9 +1295,9 @@ public class WF_WorkOpt extends bp.difference.handler.DirectoryPageBase
 					}
 					else
 					{
-						ps.SQL = new StringBuilder("SELECT MyPK,NDFrom,ActionType,EmpFrom,EmpFromT,RDT,Msg FROM ")
+						ps.SQL = new StringBuilder("SELECT MyPK,NDFrom,ActionType,EmpFrom,EmpFromT,RDT,Msg,Tag,FWCView FROM ")
 							.append(trackTable)
-							.append(" WHERE ActionType=")
+							.append(" A,WF_Node B WHERE A.NDFrom=B.NodeID AND ActionType=")
 							.append(SystemConfig.getAppCenterDBVarStr())
 							.append("ActionType AND WorkID=")
 							.append(SystemConfig.getAppCenterDBVarStr())
@@ -1314,9 +1316,11 @@ public class WF_WorkOpt extends bp.difference.handler.DirectoryPageBase
 						dt.Columns.get(4).ColumnName = "EmpFromT";
 						dt.Columns.get(5).ColumnName = "RDT";
 						dt.Columns.get(6).ColumnName = "Msg";
+						dt.Columns.get(7).ColumnName = "Tag";
+						dt.Columns.get(8).ColumnName = "FWCView";
 						if (isHaveWriteDB == true)
 						{
-							dt.Columns.get(7).ColumnName = "WriteDB";
+							dt.Columns.get(9).ColumnName = "WriteDB";
 						}
 					}
 
@@ -2702,20 +2706,20 @@ public class WF_WorkOpt extends bp.difference.handler.DirectoryPageBase
 				{
 					if (SystemConfig.getCCBPMRunModel() == CCBPMRunModel.SAAS)
 					{
-						sql = "SELECT TOP 12 a.No as No,a.Name +'/'+b.Name as Name FROM Port_Emp a,Port_Dept b  WHERE a.OrgNo=" + WebUser.getOrgNo() + " AND (a.fk_dept=b.no) AND (a.No like '%" + emp + "%' OR a.NAME  LIKE '%" + emp + "%'  OR a.PinYin LIKE '%," + emp.toLowerCase() + "%') ";
+						sql = "SELECT TOP 12 A.No AS No,A.Name +'/'+B.Name AS Name FROM Port_Emp A,Port_Dept B  WHERE A.OrgNo=" + WebUser.getOrgNo() + " AND (A.FK_Dept=B.No) AND (A.No LIKE '%" + emp + "%' OR A.NAME  LIKE '%" + emp + "%'  OR A.PinYin LIKE '%," + emp.toLowerCase() + "%') ";
 					}
 					else
 					{
-						sql = "SELECT TOP 12 a.No,a.Name +'/'+b.Name as Name FROM Port_Emp a,Port_Dept b  WHERE  (a.FK_Dept=b.getNo()) and (a.No like '%" + emp + "%' OR a.NAME  LIKE '%" + emp + "%'  OR a.PinYin LIKE '%," + emp.toLowerCase() + "%') ";
+						sql = "SELECT TOP 12 A.No,A.Name +'/'+B.Name AS Name FROM Port_Emp A,Port_Dept B  WHERE  (A.FK_Dept=B.No) AND (A.No LIKE '%" + emp + "%' OR A.NAME  LIKE '%" + emp + "%'  OR A.PinYin LIKE '%," + emp.toLowerCase() + "%') ";
 					}
 				}
 				if (SystemConfig.getAppCenterDBType() == DBType.DM || SystemConfig.getAppCenterDBType() == DBType.Oracle || SystemConfig.getAppCenterDBType() == DBType.KingBaseR3 || SystemConfig.getAppCenterDBType() == DBType.KingBaseR6 || SystemConfig.getAppCenterDBType() == DBType.GBASE8CByOracle)
 				{
-					sql = "SELECT a.No,a.Name || '/' || b.name as Name FROM Port_Emp a,Port_Dept b  WHERE  (a.fk_dept=b.no) and (a.No like '%" + emp + "%' OR a.NAME  LIKE '%" + emp + "%'  OR a.PinYin LIKE '%," + emp.toLowerCase() + "%') AND rownum<=12 ";
+					sql = "SELECT A.No,A.Name || '/' || B.Name AS Name FROM Port_Emp A,Port_Dept B  WHERE  (A.FK_Dept=B.No) AND (A.No LIKE '%" + emp + "%' OR A.NAME  LIKE '%" + emp + "%'  OR A.PinYin LIKE '%," + emp.toLowerCase() + "%') AND ROWNUM<=12 ";
 				}
 				if (SystemConfig.getAppCenterDBType() == DBType.MySQL || SystemConfig.getAppCenterDBType() == DBType.PostgreSQL || SystemConfig.getAppCenterDBType() == DBType.HGDB || SystemConfig.getAppCenterDBType() == DBType.UX || SystemConfig.getAppCenterDBType() == DBType.GBASE8CByMySQL || SystemConfig.getAppCenterDBType() == DBType.GBASE8A)
 				{
-					sql = "SELECT a.No,CONCAT(a.Name,'/',b.name) as Name FROM Port_Emp a,Port_Dept b  WHERE  (a.fk_dept=b.no) and (a.No like '%" + emp + "%' OR a.NAME  LIKE '%" + emp + "%'  OR a.PinYin LIKE '%," + emp.toLowerCase() + "%') LIMIT 12";
+					sql = "SELECT A.No,CONCAT(A.Name,'/',B.Name) AS Name FROM Port_Emp A,Port_Dept B  WHERE  (A.FK_Dept=B.No) AND (A.No LIKE '%" + emp + "%' OR A.NAME  LIKE '%" + emp + "%'  OR A.PinYin LIKE '%," + emp.toLowerCase() + "%') LIMIT 12";
 				}
 
 			}
@@ -2725,26 +2729,26 @@ public class WF_WorkOpt extends bp.difference.handler.DirectoryPageBase
 				{
 					if (SystemConfig.getCCBPMRunModel() == CCBPMRunModel.SAAS)
 					{
-						sql = "SELECT TOP 12 a.No as No,a.Name +'/'+b.name as Name FROM Port_Emp a,Port_Dept b  WHERE A.OrgNo='" + WebUser.getOrgNo() + "' AND (a.fk_dept=b.no) and ( a.No like '%" + emp + "%' OR a.NAME  LIKE '%" + emp + "%'  OR a.PinYin LIKE '%," + emp.toLowerCase() + "%')";
+						sql = "SELECT TOP 12 A.No AS No,A.Name +'/'+B.Name AS Name FROM Port_Emp A,Port_Dept B  WHERE A.OrgNo='" + WebUser.getOrgNo() + "' AND (A.FK_Dept=B.No) AND ( A.No LIKE '%" + emp + "%' OR A.NAME  LIKE '%" + emp + "%'  OR A.PinYin LIKE '%," + emp.toLowerCase() + "%')";
 					}
 					else
 					{
-						sql = "SELECT TOP 12 a.No,a.Name +'/'+b.name as Name FROM Port_Emp a,Port_Dept b  WHERE  (a.fk_dept=b.no) and (a.No like '%" + emp + "%' OR a.NAME  LIKE '%" + emp + "%'  OR  a.PinYin LIKE '%," + emp.toLowerCase() + "%')";
+						sql = "SELECT TOP 12 A.No,A.Name +'/'+B.Name AS Name FROM Port_Emp A,Port_Dept B  WHERE  (A.FK_Dept=B.No) AND (A.No LIKE '%" + emp + "%' OR A.NAME  LIKE '%" + emp + "%'  OR  A.PinYin LIKE '%," + emp.toLowerCase() + "%')";
 					}
 				}
 				if (SystemConfig.getAppCenterDBType() == DBType.DM || SystemConfig.getAppCenterDBType() == DBType.Oracle || SystemConfig.getAppCenterDBType() == DBType.KingBaseR3 || SystemConfig.getAppCenterDBType() == DBType.KingBaseR6 || SystemConfig.getAppCenterDBType() == DBType.GBASE8CByOracle)
 				{
-					sql = "SELECT a.No,a.Name || '/' || b.name as Name FROM Port_Emp a,Port_Dept b  WHERE  (a.fk_dept=b.no) and ( a.No like '%" + emp + "%' OR a.NAME  LIKE '%" + emp + "%'  OR  a.PinYin LIKE '%," + emp.toLowerCase() + "%') AND rownum<=12 ";
+					sql = "SELECT A.No,A.Name || '/' || B.Name AS Name FROM Port_Emp A,Port_Dept B  WHERE  (A.FK_Dept=B.No) AND ( A.No LIKE '%" + emp + "%' OR A.NAME  LIKE '%" + emp + "%'  OR  A.PinYin LIKE '%," + emp.toLowerCase() + "%') AND ROWNUM<=12 ";
 				}
 				if (SystemConfig.getAppCenterDBType() == DBType.MySQL || SystemConfig.getAppCenterDBType() == DBType.PostgreSQL || SystemConfig.getAppCenterDBType() == DBType.HGDB || SystemConfig.getAppCenterDBType() == DBType.UX || SystemConfig.getAppCenterDBType() == DBType.GBASE8CByMySQL || SystemConfig.getAppCenterDBType() == DBType.GBASE8A)
 				{
 					if (SystemConfig.getCCBPMRunModel() != CCBPMRunModel.Single)
 					{
-						sql = "SELECT a.No,CONCAT(a.Name,'/',b.name) as Name FROM Port_Emp a,Port_Dept b  WHERE  A.OrgNo='" + WebUser.getOrgNo() + "' AND (a.fk_dept=b.no) and ( a.No like '%" + emp + "%' OR a.NAME  LIKE '%" + emp + "%'  OR  a.PinYin LIKE '%," + emp.toLowerCase() + "%' ) LIMIT 12";
+						sql = "SELECT A.No,CONCAT(A.Name,'/',B.Name) AS Name FROM Port_Emp A,Port_Dept B  WHERE  A.OrgNo='" + WebUser.getOrgNo() + "' AND (A.FK_Dept=B.No) AND ( A.No LIKE '%" + emp + "%' OR A.NAME  LIKE '%" + emp + "%'  OR  A.PinYin LIKE '%," + emp.toLowerCase() + "%' ) LIMIT 12";
 					}
 					else
 					{
-						sql = "SELECT a.No,CONCAT(a.Name,'/',b.name) as Name FROM Port_Emp a,Port_Dept b  WHERE  (a.fk_dept=b.no) and ( a.No like '%" + emp + "%' OR a.NAME  LIKE '%" + emp + "%'  OR  a.PinYin LIKE '%," + emp.toLowerCase() + "%' ) LIMIT 12";
+						sql = "SELECT A.No,CONCAT(A.Name,'/',B.Name) AS Name FROM Port_Emp A,Port_Dept B  WHERE  (A.FK_Dept=B.No) AND ( A.No LIKE '%" + emp + "%' OR A.NAME  LIKE '%" + emp + "%'  OR  A.PinYin LIKE '%," + emp.toLowerCase() + "%' ) LIMIT 12";
 					}
 				}
 
@@ -2756,27 +2760,27 @@ public class WF_WorkOpt extends bp.difference.handler.DirectoryPageBase
 			{
 				if (SystemConfig.getCCBPMRunModel() != CCBPMRunModel.Single)
 				{
-					sql = "SELECT TOP 12 a.No,a.Name +'/'+b.Name as Name FROM Port_Emp a,Port_Dept b  WHERE  a.OrgNo='" + WebUser.getOrgNo() + "'  AND (a.fk_dept=b.no) and (a.No like '%" + emp + "%' OR a.NAME  LIKE '%" + emp + "%')";
+					sql = "SELECT TOP 12 A.No,A.Name +'/'+B.Name AS Name FROM Port_Emp A,Port_Dept B  WHERE  A.OrgNo='" + WebUser.getOrgNo() + "'  AND (A.FK_Dept=B.No) AND (A.No LIKE '%" + emp + "%' OR A.NAME  LIKE '%" + emp + "%')";
 				}
 				else
 				{
-					sql = "SELECT TOP 12 a.No,a.Name +'/'+b.Name as Name FROM Port_Emp a,Port_Dept b  WHERE  (a.fk_dept=b.no) and (a.No like '%" + emp + "%' OR a.NAME  LIKE '%" + emp + "%')";
+					sql = "SELECT TOP 12 A.No,A.Name +'/'+B.Name AS Name FROM Port_Emp A,Port_Dept B  WHERE  (A.FK_Dept=B.No) AND (A.No LIKE '%" + emp + "%' OR A.NAME  LIKE '%" + emp + "%')";
 				}
 			}
 			if (SystemConfig.getAppCenterDBType() == DBType.DM || SystemConfig.getAppCenterDBType() == DBType.Oracle || SystemConfig.getAppCenterDBType() == DBType.KingBaseR3 || SystemConfig.getAppCenterDBType() == DBType.KingBaseR6 || SystemConfig.getAppCenterDBType() == DBType.GBASE8CByOracle)
 			{
-				sql = "SELECT a.No,a.Name || '/' || b.name as Name FROM Port_Emp a,Port_Dept b  WHERE  (a.fk_dept=b.no) and (a.No like '%" + emp + "%' OR a.NAME  LIKE '%" + emp + "%') and rownum<=12 ";
+				sql = "SELECT A.No,A.Name || '/' || B.Name AS Name FROM Port_Emp A,Port_Dept B  WHERE  (A.FK_Dept=B.No) AND (A.No LIKE '%" + emp + "%' OR A.NAME  LIKE '%" + emp + "%') AND ROWNUM<=12 ";
 			}
 			if (SystemConfig.getAppCenterDBType() == DBType.MySQL || SystemConfig.getAppCenterDBType() == DBType.PostgreSQL || SystemConfig.getAppCenterDBType() == DBType.HGDB || SystemConfig.getAppCenterDBType() == DBType.UX || SystemConfig.getAppCenterDBType() == DBType.GBASE8CByMySQL || SystemConfig.getAppCenterDBType() == DBType.GBASE8A)
 			{
 				//@lyc
 				if (SystemConfig.getCCBPMRunModel() == CCBPMRunModel.Single)
 				{
-					sql = "SELECT a.No,CONCAT(a.Name,'/',b.name) as Name FROM Port_Emp a,Port_Dept b  WHERE  (a.fk_dept=b.no) and (a.No like '%" + emp + "%' OR a.NAME  LIKE '%" + emp + "%') LIMIT 12";
+					sql = "SELECT A.No,CONCAT(A.Name,'/',B.Name) AS Name FROM Port_Emp A,Port_Dept B  WHERE  (A.FK_Dept=B.No) AND (A.No LIKE '%" + emp + "%' OR A.NAME  LIKE '%" + emp + "%') LIMIT 12";
 				}
 				else
 				{
-					sql = "SELECT a.No,CONCAT(a.Name,'/',b.name) as Name FROM Port_Emp a,Port_Dept b  WHERE  (a.fk_dept=b.no) and (a.No like '%" + emp + "%' OR a.NAME  LIKE '%" + emp + "%')  AND a.OrgNo='" + WebUser.getOrgNo() + "' LIMIT 12 ";
+					sql = "SELECT A.No,CONCAT(A.Name,'/',B.Name) AS Name FROM Port_Emp A,Port_Dept B  WHERE  (A.FK_Dept=B.No) AND (A.No LIKE '%" + emp + "%' OR A.NAME  LIKE '%" + emp + "%')  AND A.OrgNo='" + WebUser.getOrgNo() + "' LIMIT 12 ";
 				}
 			}
 		}
@@ -2843,7 +2847,7 @@ public class WF_WorkOpt extends bp.difference.handler.DirectoryPageBase
 	 @return
 	 */
 	public final String HuiQian_AddEmps() throws Exception {
-		return Dev2Interface.Node_HuiQian_AddEmps(this.getWorkID(), this.GetRequestVal("HuiQianType"), this.GetRequestVal("AddEmps"));
+		return Dev2Interface.Node_HuiQian_AddEmps(this.getWorkID(), this.GetRequestVal("HuiQianType"), this.GetRequestVal("AddEmps"),this.GetRequestVal("Auther"));
 	}
 
 	/**
@@ -2948,12 +2952,6 @@ public class WF_WorkOpt extends bp.difference.handler.DirectoryPageBase
 			return "err@登录信息丢失,请重新登录.";
 		}
 
-		//表单库审核组件流程编号为null的异常处理
-		if (DataType.IsNullOrEmpty(this.getFlowNo()) == true)
-		{
-			return "err@流程信息丢失,请联系管理员.";
-		}
-
 		DataSet ds = new DataSet();
 
 		GenerWorkFlow gwf = new GenerWorkFlow();
@@ -2968,14 +2966,14 @@ public class WF_WorkOpt extends bp.difference.handler.DirectoryPageBase
 		///#region 定义变量.
 
 		//查询审核意见的表名
-		String trackTable = "ND" + Integer.parseInt(this.getFlowNo()) + "Track";
+		String trackTable = "ND" + Integer.parseInt(gwf.getFlowNo()) + "Track";
 
 		//当前节点的审核信息
 		NodeWorkCheck wcDesc = new NodeWorkCheck(nodeID);
 
 		NodeWorkCheck frmWorkCheck = null;
 		FrmAttachmentDBs athDBs = null; //上传附件集合
-		Nodes nds = new Nodes(this.getFlowNo());
+		Nodes nds = new Nodes(gwf.getFlowNo());
 
 		Node nd = null;
 
@@ -3007,7 +3005,7 @@ public class WF_WorkOpt extends bp.difference.handler.DirectoryPageBase
 
 		//当前流程的审核组件的HuiQian
 		NodeWorkChecks fwcs = new NodeWorkChecks();
-		fwcs.Retrieve(NodeAttr.FK_Flow, this.getFlowNo(), NodeAttr.Step);
+		fwcs.Retrieve(NodeAttr.FK_Flow, gwf.getFlowNo(), NodeAttr.Step);
 		ds.Tables.add(wcDesc.ToDataTableField("WF_FrmWorkCheck"));
 
 
@@ -3063,11 +3061,11 @@ public class WF_WorkOpt extends bp.difference.handler.DirectoryPageBase
 		WorkCheck wc = null;
 		if (this.getFID() != 0)
 		{
-			wc = new WorkCheck(this.getFlowNo(), this.getNodeID(), this.getFID(), 0,wcDesc.GetValIntByKey("FWCTimeModel",0));
+			wc = new WorkCheck(gwf.getFlowNo(), this.getNodeID(), this.getFID(), 0,wcDesc.GetValIntByKey("FWCTimeModel",0));
 		}
 		else
 		{
-			wc = new WorkCheck(this.getFlowNo(), this.getNodeID(), this.getWorkID(), this.getFID(),wcDesc.GetValIntByKey("FWCTimeModel",0));
+			wc = new WorkCheck(gwf.getFlowNo(), this.getNodeID(), this.getWorkID(), this.getFID(),wcDesc.GetValIntByKey("FWCTimeModel",0));
 		}
 
 
@@ -3091,7 +3089,7 @@ public class WF_WorkOpt extends bp.difference.handler.DirectoryPageBase
 		if (gwf.getIsOver()==false)
 		{
 			Paras ps = new Paras();
-			ps.SQL = new StringBuilder("SELECT FK_Emp FROM WF_GenerWorkerlist WHERE WorkID=")
+			ps.SQL = new StringBuilder("SELECT FK_Emp FROM WF_GenerWorkerList WHERE WorkID=")
 				.append(SystemConfig.getAppCenterDBVarStr())
 				.append("WorkID AND IsPass=1 AND FK_Node=")
 				.append(SystemConfig.getAppCenterDBVarStr())
@@ -3175,7 +3173,7 @@ public class WF_WorkOpt extends bp.difference.handler.DirectoryPageBase
 
 				///#endregion 多人处理（协作，会签，队列）
 				//为false可能为子流程数据
-				if (String.valueOf(tk.getNDFrom()).startsWith(Integer.parseInt(this.getFlowNo()) + "") == true)
+				if (String.valueOf(tk.getNDFrom()).startsWith(Integer.parseInt(gwf.getFlowNo()) + "") == true)
 				{
 					//当前节点在后面设计被删除时也需要屏蔽
 					bp.en.Entity tempVar = nds.GetEntityByKey(tk.getNDFrom());
@@ -3224,7 +3222,7 @@ public class WF_WorkOpt extends bp.difference.handler.DirectoryPageBase
 						isExitTb_doc = false;
 						row.setValue("IsDoc", true);
 						isDoc = true;
-						row.setValue("Msg", Dev2Interface.GetCheckInfo(this.getFlowNo(), this.getWorkID(), this.getNodeID(), wcDesc.getFWCDefInfo()));
+						row.setValue("Msg", Dev2Interface.GetCheckInfo(gwf.getFlowNo(), this.getWorkID(), this.getNodeID(), wcDesc.getFWCDefInfo()));
 						tkDoc = tk;
 					}
 					else
@@ -3444,10 +3442,10 @@ public class WF_WorkOpt extends bp.difference.handler.DirectoryPageBase
 					row = rows[0];
 					row.setValue("IsDoc", true);
 
-					row.setValue("Msg", Dev2Interface.GetCheckInfo(this.getFlowNo(), this.getWorkID(), this.getNodeID(), wcDesc.getFWCDefInfo()));
+					row.setValue("Msg", Dev2Interface.GetCheckInfo(gwf.getFlowNo(), this.getWorkID(), this.getNodeID(), wcDesc.getFWCDefInfo()));
 					if (row.getValue("Msg").toString().equals(""))
 					{
-						row.setValue("RDT", Dev2Interface.GetCheckRDT(this.getFlowNo(), this.getWorkID(), this.getNodeID(), WebUser.getNo()));
+						row.setValue("RDT", Dev2Interface.GetCheckRDT(gwf.getFlowNo(), this.getWorkID(), this.getNodeID(), WebUser.getNo()));
 					}
 
 				}
@@ -3458,14 +3456,14 @@ public class WF_WorkOpt extends bp.difference.handler.DirectoryPageBase
 					row.setValue("NodeName", nd!=null?nd.getFWCNodeName():"");
 					row.setValue("IsDoc", true);
 					row.setValue("ParentNode", 0);
-					row.setValue("RDT", Dev2Interface.GetCheckRDT(this.getFlowNo(), this.getWorkID(), this.getNodeID(), WebUser.getNo()));
+					row.setValue("RDT", Dev2Interface.GetCheckRDT(gwf.getFlowNo(), this.getWorkID(), this.getNodeID(), WebUser.getNo()));
 
-					row.setValue("Msg", Dev2Interface.GetCheckInfo(this.getFlowNo(), this.getWorkID(), this.getNodeID(), wcDesc.getFWCDefInfo()));
+					row.setValue("Msg", Dev2Interface.GetCheckInfo(gwf.getFlowNo(), this.getWorkID(), this.getNodeID(), wcDesc.getFWCDefInfo()));
 					row.setValue("EmpFrom", WebUser.getNo());
 					row.setValue("EmpFromT", WebUser.getName());
 					row.setValue("DeptName", WebUser.getDeptName());
 					row.setValue("ActionType", ActionType.Forward.getValue());
-					row.setValue("Tag", Dev2Interface.GetCheckTag(this.getFlowNo(), this.getWorkID(), this.getNodeID(), WebUser.getNo()));
+					row.setValue("Tag", Dev2Interface.GetCheckTag(gwf.getFlowNo(), this.getWorkID(), this.getNodeID(), WebUser.getNo()));
 					tkDt.Rows.add(row);
 				}
 			}
@@ -3476,14 +3474,14 @@ public class WF_WorkOpt extends bp.difference.handler.DirectoryPageBase
 				row.setValue("NodeName", nd!=null?nd.getFWCNodeName():"");
 				row.setValue("IsDoc", true);
 				row.setValue("ParentNode", 0);
-				row.setValue("RDT", Dev2Interface.GetCheckRDT(this.getFlowNo(), this.getWorkID(), this.getNodeID(), WebUser.getNo()));
+				row.setValue("RDT", Dev2Interface.GetCheckRDT(gwf.getFlowNo(), this.getWorkID(), this.getNodeID(), WebUser.getNo()));
 
-				row.setValue("Msg", Dev2Interface.GetCheckInfo(this.getFlowNo(), this.getWorkID(), this.getNodeID(), wcDesc.getFWCDefInfo()));
+				row.setValue("Msg", Dev2Interface.GetCheckInfo(gwf.getFlowNo(), this.getWorkID(), this.getNodeID(), wcDesc.getFWCDefInfo()));
 				row.setValue("EmpFrom", WebUser.getNo());
 				row.setValue("EmpFromT", WebUser.getName());
 				row.setValue("DeptName", WebUser.getDeptName());
 				row.setValue("ActionType", ActionType.Forward.getValue());
-				row.setValue("Tag", Dev2Interface.GetCheckTag(this.getFlowNo(), this.getWorkID(), this.getNodeID(), WebUser.getNo()));
+				row.setValue("Tag", Dev2Interface.GetCheckTag(gwf.getFlowNo(), this.getWorkID(), this.getNodeID(), WebUser.getNo()));
 				if (wcDesc.getSigantureEnabel() == 5)
 				{
 					String sql = "Select MyPK From " + trackTable + "  WHERE ActionType=" + ActionType.WorkCheck.getValue() + " AND  NDFrom=" + this.getNodeID() + " AND WorkID=" + this.getWorkID() + " AND EmpFrom = '" + WebUser.getNo() + "'";
@@ -3600,7 +3598,7 @@ public class WF_WorkOpt extends bp.difference.handler.DirectoryPageBase
 		//如果有 SignType 列就获得签名信息.
 		if (Objects.equals(SystemConfig.getCustomerNo(), "TianYe"))
 		{
-			String tTable = "ND" + Integer.parseInt(this.getFlowNo()) + "Track";
+			String tTable = "ND" + Integer.parseInt(gwf.getFlowNo()) + "Track";
 			String sql = "SELECT distinct a.No, a.SignType, a.EleID FROM Port_Emp a, " + tTable + " b WHERE (A.No='" + WebUser.getNo() + "') OR B.ActionType=22 AND a.No=b.EmpFrom AND B.WorkID=" + this.getWorkID();
 
 			DataTable dtTrack = DBAccess.RunSQLReturnTable(sql);
@@ -3759,7 +3757,7 @@ public class WF_WorkOpt extends bp.difference.handler.DirectoryPageBase
 		if (gwf.getIsOver()==false  && gwf.getWFState().getValue() != 12)
 		{
 			//Paras ps = new Paras();
-			//ps.SQL = "SELECT FK_Emp FROM WF_GenerWorkerlist WHERE WorkID=" + SystemConfig.getAppCenterDBVarStr() + "WorkID AND IsPass=1 AND FK_Node=" + SystemConfig.getAppCenterDBVarStr() + "FK_Node  Order By RDT,CDT";
+			//ps.SQL = "SELECT FK_Emp FROM WF_GenerWorkerList WHERE WorkID=" + SystemConfig.getAppCenterDBVarStr() + "WorkID AND IsPass=1 AND FK_Node=" + SystemConfig.getAppCenterDBVarStr() + "FK_Node  Order By RDT,CDT";
 			//ps.Add("WorkID", this.WorkID);
 			//ps.Add("FK_Node", this.getNodeID());
 
@@ -3915,6 +3913,7 @@ public class WF_WorkOpt extends bp.difference.handler.DirectoryPageBase
 					case Skip:
 					case Order:
 					case Press: //催办信息
+					case UnReturn:
 						row = tkDt.NewRow();
 						row.setValue("MyPK", tk.getMyPK());
 						row.setValue("NodeID", tk.getNDFrom());
@@ -3936,9 +3935,14 @@ public class WF_WorkOpt extends bp.difference.handler.DirectoryPageBase
 
 						row.setValue("Msg", tk.getMsgHtml());
 
+						if(tk.getHisActionType() == ActionType.UnReturn){
+							row.setValue("EmpFrom", tk.getEmpTo() );
+							row.setValue("EmpFromT", tk.getEmpToT() );
+						}else{
+							row.setValue("EmpFrom", tk.getEmpFrom() );
+							row.setValue("EmpFromT", tk.getEmpFromT() );
+						}
 
-						row.setValue("EmpFrom", tk.getEmpFrom() );
-						row.setValue("EmpFromT", tk.getEmpFromT() );
 						//获取部门
 						String DeptName = "";
 						String[] Arrays = tk.getNodeData().split("[@]", -1);
@@ -4386,7 +4390,7 @@ public class WF_WorkOpt extends bp.difference.handler.DirectoryPageBase
 		if (gwf.getIsOver()==false)
 		{
 			Paras ps = new Paras();
-			ps.SQL = new StringBuilder("SELECT FK_Emp FROM WF_GenerWorkerlist WHERE WorkID=")
+			ps.SQL = new StringBuilder("SELECT FK_Emp FROM WF_GenerWorkerList WHERE WorkID=")
 				.append(SystemConfig.getAppCenterDBVarStr())
 				.append("WorkID AND IsPass=1 AND FK_Node=")
 				.append(SystemConfig.getAppCenterDBVarStr())
@@ -4493,6 +4497,7 @@ public class WF_WorkOpt extends bp.difference.handler.DirectoryPageBase
 				case Skip:
 				case FlowOver:
 				case UnSend:
+				case UnReturn:
 					if(actionType == ActionType.CC && tk.getNDFrom()!=tk.getNDTo()){
 						if (!nodes.toString().contains(tk.getNDTo() + ","))
 							nodes.append(tk.getNDTo()).append(",");
@@ -4551,6 +4556,7 @@ public class WF_WorkOpt extends bp.difference.handler.DirectoryPageBase
 				case RebackOverFlow:
 				case Adjust:
 				case UnSend:
+				case UnReturn:
 					if(tk.getNDFrom() == curNodeID && actionType != ActionType.Return && actionType != ActionType.ReturnAndBackWay)
 						curTrackEmpNos += tk.getEmpTo()+",";
 					row = tkDt.NewRow();
@@ -4574,6 +4580,7 @@ public class WF_WorkOpt extends bp.difference.handler.DirectoryPageBase
 					}
 					row.setValue("ParentNode", 0);
 					row.setValue("RDT", DataType.IsNullOrEmpty(tk.getRDT()) ? "" : tk.getNDFrom() == tk.getNDTo() && DataType.IsNullOrEmpty(tk.getMsg()) ? "" : tk.getRDT());
+
 					row.setValue("Msg", tk.getMsgHtml());
 
 					//获取部门
@@ -5137,14 +5144,14 @@ public class WF_WorkOpt extends bp.difference.handler.DirectoryPageBase
 		}
 
 		//在审核人打开后，申请人撤销，就不不能让其保存.(在途页面不做判断)
-		String sql = "SELECT FK_Node FROM WF_GenerWorkFlow WHERE WorkID=" + this.getWorkID();
-		if (DBAccess.RunSQLReturnValInt(sql) != this.getNodeID() && handlerName.indexOf("WF_MyView") == -1)
+        GenerWorkFlow gwf = new GenerWorkFlow(this.getWorkID());
+        if (gwf.getNodeID() != this.getNodeID() && handlerName.indexOf("WF_MyView") == -1)
 		{
 			return "err@当前工作已经被撤销或者已经移动到下一个节点您不能在执行审核.";
 		}
 
 		// 处理人大的需求，需要把审核意见写入到FlowNote里面去.
-		sql = "UPDATE WF_GenerWorkFlow SET FlowNote='" + msg + "' WHERE WorkID=" + this.getWorkID();
+		String sql = "UPDATE WF_GenerWorkFlow SET FlowNote='" + msg + "' WHERE WorkID=" + this.getWorkID();
 		DBAccess.RunSQL(sql);
 
 		// 判断是否是抄送?
@@ -5156,7 +5163,7 @@ public class WF_WorkOpt extends bp.difference.handler.DirectoryPageBase
 			//设置抄送状态 - 已经审核完毕.
 			Dev2Interface.Node_CC_SetSta(this.getNodeID(), this.getWorkID(), WebUser.getNo(), CCSta.CheckOver);
 
-			sql = "SELECT MyPK,RDT FROM ND" + Integer.parseInt(this.getFlowNo()) + "Track WHERE WorkID=" + this.getWorkID() + " AND NDFrom = " + this.getNodeID() + " AND ActionType = " + ActionType.WorkCheck.getValue() + " AND EmpFrom = '" + WebUser.getNo() + "'";
+			sql = "SELECT MyPK,RDT FROM ND" + Integer.parseInt(gwf.getFlowNo()) + "Track WHERE WorkID=" + this.getWorkID() + " AND NDFrom = " + this.getNodeID() + " AND ActionType = " + ActionType.WorkCheck.getValue() + " AND EmpFrom = '" + WebUser.getNo() + "'";
 			DataTable dtt = DBAccess.RunSQLReturnTable(sql, 1, 1, "MyPK", "RDT", "DESC");
 			//判断是不是签章
 			if (DataType.IsNullOrEmpty(writeStamp) == false)
@@ -5165,7 +5172,7 @@ public class WF_WorkOpt extends bp.difference.handler.DirectoryPageBase
 				String mypk = dtt.Rows.size() > 0 ? dtt.Rows.get(0).getValue("MyPK").toString() : "";
 				if (DataType.IsNullOrEmpty(mypk) == false)
 				{
-					DBAccess.SaveBigTextToDB(writeStamp, "ND" + Integer.parseInt(this.getFlowNo()) + "Track", "MyPK", mypk, "FrmDB");
+					DBAccess.SaveBigTextToDB(writeStamp, "ND" + Integer.parseInt(gwf.getFlowNo()) + "Track", "MyPK", mypk, "FrmDB");
 				}
 			}
 			return dtt.Rows.size() > 0 ? dtt.Rows.get(0).getValue("RDT").toString() : "";
@@ -5178,7 +5185,7 @@ public class WF_WorkOpt extends bp.difference.handler.DirectoryPageBase
 			//判断是否审核组件中"协作模式下操作员显示顺序”设置为"按照接受人员列表先后顺序(官职大小)"，删除原有的空审核信息
 			if (wcDesc.getFWCOrderModel() == FWCOrderModel.SqlAccepter)
 			{
-				sql = "DELETE FROM ND" + Integer.parseInt(this.getFlowNo()) + "Track WHERE WorkID = " + this.getWorkID() + " AND ActionType = " + ActionType.WorkCheck.getValue() + " AND NDFrom = " + this.getNodeID() + " AND NDTo = " + this.getNodeID() + " AND EmpFrom = '" + WebUser.getNo() + "'";
+				sql = "DELETE FROM ND" + Integer.parseInt(gwf.getFlowNo()) + "Track WHERE WorkID = " + this.getWorkID() + " AND ActionType = " + ActionType.WorkCheck.getValue() + " AND NDFrom = " + this.getNodeID() + " AND NDTo = " + this.getNodeID() + " AND EmpFrom = '" + WebUser.getNo() + "'";
 				DBAccess.RunSQL(sql);
 			}
 
@@ -5187,20 +5194,20 @@ public class WF_WorkOpt extends bp.difference.handler.DirectoryPageBase
 
 		if (wcDesc.getHisFrmWorkCheckType() == FWCType.DailyLog) //日志组件
 		{
-			Dev2Interface.WriteTrackDailyLog(this.getFlowNo(), this.getNodeID(), wcDesc.getName(), this.getWorkID(), this.getFID(), msg, wcDesc.getFWCOpLabel());
+			Dev2Interface.WriteTrackDailyLog(gwf.getFlowNo(), this.getNodeID(), wcDesc.getName(), this.getWorkID(), this.getFID(), msg, wcDesc.getFWCOpLabel());
 		}
 		if (wcDesc.getHisFrmWorkCheckType() == FWCType.WeekLog) //周报
 		{
-			Dev2Interface.WriteTrackWeekLog(this.getFlowNo(), this.getNodeID(), wcDesc.getName(), this.getWorkID(), this.getFID(), msg, wcDesc.getFWCOpLabel());
+			Dev2Interface.WriteTrackWeekLog(gwf.getFlowNo(), this.getNodeID(), wcDesc.getName(), this.getWorkID(), this.getFID(), msg, wcDesc.getFWCOpLabel());
 		}
 		if (wcDesc.getHisFrmWorkCheckType() == FWCType.MonthLog) //月报
 		{
-			Dev2Interface.WriteTrackMonthLog(this.getFlowNo(), this.getNodeID(), wcDesc.getName(), this.getWorkID(), this.getFID(), msg, wcDesc.getFWCOpLabel());
+			Dev2Interface.WriteTrackMonthLog(gwf.getFlowNo(), this.getNodeID(), wcDesc.getName(), this.getWorkID(), this.getFID(), msg, wcDesc.getFWCOpLabel());
 		}
 
 		///#endregion
 
-		sql = "SELECT MyPK,RDT FROM ND" + Integer.parseInt(this.getFlowNo()) + "Track WHERE WorkID=" + this.getWorkID() + " AND NDFrom = " + this.getNodeID() + " AND ActionType = " + ActionType.WorkCheck.getValue() + " AND EmpFrom = '" + WebUser.getNo() + "'";
+		sql = "SELECT MyPK,RDT FROM ND" + Integer.parseInt(gwf.getFlowNo()) + "Track WHERE WorkID=" + this.getWorkID() + " AND NDFrom = " + this.getNodeID() + " AND ActionType = " + ActionType.WorkCheck.getValue() + " AND EmpFrom = '" + WebUser.getNo() + "'";
 		DataTable dt = DBAccess.RunSQLReturnTable(sql, 1, 1, "MyPK", "RDT", "DESC");
 		//判断是不是签章
 		if (DataType.IsNullOrEmpty(writeStamp) == false)
@@ -5209,7 +5216,7 @@ public class WF_WorkOpt extends bp.difference.handler.DirectoryPageBase
 			String mypk = dt.Rows.size() > 0 ? dt.Rows.get(0).getValue("MyPK").toString() : "";
 			if (DataType.IsNullOrEmpty(mypk) == false)
 			{
-				DBAccess.SaveBigTextToDB(writeStamp, "ND" + Integer.parseInt(this.getFlowNo()) + "Track", "MyPK", mypk, "FrmDB");
+				DBAccess.SaveBigTextToDB(writeStamp, "ND" + Integer.parseInt(gwf.getFlowNo()) + "Track", "MyPK", mypk, "FrmDB");
 			}
 		}
 
@@ -5256,10 +5263,10 @@ public class WF_WorkOpt extends bp.difference.handler.DirectoryPageBase
 		switch (lab.getJumpWayEnum())
 		{
 			case Previous:
-				sql = "SELECT NodeID,Name FROM WF_Node WHERE NodeID IN (SELECT FK_Node FROM WF_GenerWorkerlist WHERE WorkID=" + this.getWorkID() + " )";
+				sql = "SELECT NodeID,Name FROM WF_Node WHERE NodeID IN (SELECT FK_Node FROM WF_GenerWorkerList WHERE WorkID=" + this.getWorkID() + " )";
 				break;
 			case Next:
-				sql = "SELECT NodeID,Name FROM WF_Node WHERE NodeID NOT IN (SELECT FK_Node FROM WF_GenerWorkerlist WHERE WorkID=" + this.getWorkID() + " ) AND FK_Flow='" + this.getFlowNo() + "'";
+				sql = "SELECT NodeID,Name FROM WF_Node WHERE NodeID NOT IN (SELECT FK_Node FROM WF_GenerWorkerList WHERE WorkID=" + this.getWorkID() + " ) AND FK_Flow='" + this.getFlowNo() + "'";
 				break;
 			case AnyNode:
 				sql = "SELECT NodeID,Name FROM WF_Node WHERE FK_Flow='" + this.getFlowNo() + "' ORDER BY STEP";
@@ -5727,10 +5734,10 @@ public class WF_WorkOpt extends bp.difference.handler.DirectoryPageBase
 
 		if (SystemConfig.getCCBPMRunModel() == CCBPMRunModel.SAAS)
 		{
-			sql = "SELECT distinct CONCAT('Emp_',A.No ) AS No, A.Name, '" + fk_dept + "' as FK_Dept, a.Idx FROM Port_Emp A LEFT JOIN Port_DeptEmp B  ON A.No=B.FK_Emp WHERE A.FK_Dept='" + fk_dept + "' OR B.FK_Dept='" + fk_dept + "' ";
+			sql = "SELECT distinct CONCAT('Emp_',A.No ) AS No, A.Name, '" + fk_dept + "' as FK_Dept, A.Idx FROM Port_Emp A LEFT JOIN Port_DeptEmp B  ON A.No=B.FK_Emp WHERE A.FK_Dept='" + fk_dept + "' OR B.FK_Dept='" + fk_dept + "' ";
 			if (SystemConfig.getAppCenterDBType() == DBType.MSSQL)
 			{
-				sql = "SELECT distinct 'Emp_'+A.No AS No, A.Name, '" + fk_dept + "' as FK_Dept, a.Idx FROM Port_Emp A LEFT JOIN Port_DeptEmp B  ON A.No=B.FK_Emp WHERE A.FK_Dept='" + fk_dept + "' OR B.FK_Dept='" + fk_dept + "' ";
+				sql = "SELECT distinct 'Emp_'+A.No AS No, A.Name, '" + fk_dept + "' as FK_Dept, A.Idx FROM Port_Emp A LEFT JOIN Port_DeptEmp B  ON A.No=B.FK_Emp WHERE A.FK_Dept='" + fk_dept + "' OR B.FK_Dept='" + fk_dept + "' ";
 			}
 			sql += " ORDER BY A.Idx ";
 		}
@@ -5746,7 +5753,7 @@ public class WF_WorkOpt extends bp.difference.handler.DirectoryPageBase
 			{
 				sql = "SELECT  'Emp_'+ No AS No, Name, FK_Dept,Idx FROM Port_Emp WHERE FK_Dept='" + fk_dept + "'";
 				sql += " UNION ";
-				sql += "SELECT  'Emp_'+ A.No AS No,A.Name, '" + fk_dept + "' as FK_Dept, a.Idx FROM Port_Emp A ,Port_DeptEmp B  WHERE A.No=B.FK_Emp AND B.FK_Dept='" + fk_dept + "' ";
+				sql += "SELECT  'Emp_'+ A.No AS No,A.Name, '" + fk_dept + "' as FK_Dept, A.Idx FROM Port_Emp A ,Port_DeptEmp B  WHERE A.No=B.FK_Emp AND B.FK_Dept='" + fk_dept + "' ";
 			}
 			sql = "SELECT Distinct * FROM (" + sql + ")A Order By Idx";
 		}
@@ -5942,7 +5949,9 @@ public class WF_WorkOpt extends bp.difference.handler.DirectoryPageBase
 			wk.setOID(this.getWorkID());
 			wk.Retrieve();
 		}catch(Exception e){
-			wk.setOID(this.getPWorkID());
+			if (nd.getHisRunModel() == RunModel.SubThreadUnSameWorkID && nd.getUSSWorkIDRole() == 0)
+				wk.setOID(this.getFID());
+			else wk.setOID(this.getPWorkID());
 			wk.Retrieve();
 		}
 
@@ -6162,16 +6171,15 @@ public class WF_WorkOpt extends bp.difference.handler.DirectoryPageBase
 		}
 
 		String emps = this.GetRequestVal("SelectEmps");
-		String ahther = this.GetRequestVal("Auther");
 
-		return Accepter_SendExt(this.getWorkID(), toNodeID, emps, ahther);
+		return Accepter_SendExt(this.getWorkID(), toNodeID, emps);
 	}
 	/**
 	 执行保存并发送.
 
 	 @return 返回发送的结果.
 	 */
-	private String Accepter_SendExt(long workid, int toNodeID, String selectEmps, String Auther)
+	private String Accepter_SendExt(long workid, int toNodeID, String selectEmps)
 	{
 		try
 		{
@@ -6192,13 +6200,11 @@ public class WF_WorkOpt extends bp.difference.handler.DirectoryPageBase
 			String auther = this.GetRequestVal("Auther");
 			if (DataType.IsNullOrEmpty(auther) == false)
 			{
-				//  bp.web.WebUser.getIsAuthorize() = true;
 				WebUser.setAuth(auther);
 				WebUser.setAuthName(DBAccess.RunSQLReturnString("SELECT Name FROM Port_Emp WHERE No='" + auther + "'"));
 			}
 			else
 			{
-				// bp.web.WebUser.getIsAuthorize() = true;
 				WebUser.setAuth("");
 				WebUser.setAuthName(""); // BP.DA.DBAccess.RunSQLReturnString("SELECT Name FROM Port_Emp WHERE No='" + auther + "'");
 			}
@@ -6208,7 +6214,8 @@ public class WF_WorkOpt extends bp.difference.handler.DirectoryPageBase
 
 			//执行发送.
 			SendReturnObjs objs = Dev2Interface.Node_SendWork(gwf.getFlowNo(), workid, toNodeID, selectEmps);
-
+			WebUser.setAuth("");
+			WebUser.setAuthName("");
 			String msg = objs.ToMsgOfHtml();
 
 			///#region 处理授权
@@ -6839,7 +6846,7 @@ public class WF_WorkOpt extends bp.difference.handler.DirectoryPageBase
 			gwln.setEmpName(WebUser.getName());
 			gwls.AddEntity(gwln);
 		}
-		ds.Tables.add(gwls.ToDataTableField("WF_GenerWorkerlist"));
+		ds.Tables.add(gwls.ToDataTableField("WF_GenerWorkerList"));
 
 		SelectAccpers accpers = new SelectAccpers();
 		accpers.Retrieve("WorkID", this.getWorkID(), "FK_Node");
@@ -6936,7 +6943,7 @@ public class WF_WorkOpt extends bp.difference.handler.DirectoryPageBase
 			gwln.setEmpName(WebUser.getName());
 			gwls.AddEntity(gwln);
 		}
-		ds.Tables.add(gwls.ToDataTableField("WF_GenerWorkerlist"));
+		ds.Tables.add(gwls.ToDataTableField("WF_GenerWorkerList"));
         ///#region 执行计算未来处理人.
 
 		Work wk = currNode.getHisWork();
@@ -6993,7 +7000,7 @@ public class WF_WorkOpt extends bp.difference.handler.DirectoryPageBase
 			gwln.setEmpName(WebUser.getName());
 			gwls.AddEntity(gwln);
 		}
-		ds.Tables.add(gwls.ToDataTableField("WF_GenerWorkerlist"));
+		ds.Tables.add(gwls.ToDataTableField("WF_GenerWorkerList"));
 
 		//设置的手工运行的流转信息.
 		TransferCustoms tcs = new TransferCustoms(this.getWorkID());
@@ -7077,7 +7084,7 @@ public class WF_WorkOpt extends bp.difference.handler.DirectoryPageBase
 		//获取处理信息的列表
 		GenerWorkerLists gwls = new GenerWorkerLists();
 		gwls.Retrieve(GenerWorkerListAttr.FK_Flow, this.getFlowNo(), GenerWorkerListAttr.WorkID, this.getWorkID(), GenerWorkerListAttr.RDT);
-		DataTable dt = gwls.ToDataTableField("WF_GenerWorkerlist");
+		DataTable dt = gwls.ToDataTableField("WF_GenerWorkerList");
 		ds.Tables.add(dt);
 
 		//获取流程信息
@@ -7615,7 +7622,7 @@ public class WF_WorkOpt extends bp.difference.handler.DirectoryPageBase
 		if (subFlow.getSubFlowHidTodolist() == true)
 		{
 			//发送子流程后不显示父流程待办，设置父流程已经的待办已经处理 100
-			DBAccess.RunSQL("UPDATE WF_GenerWorkerlist SET IsPass=100 Where WorkID=" + this.getWorkID() + " AND FK_Node=" + this.getFK_Node());
+			DBAccess.RunSQL("UPDATE WF_GenerWorkerList SET IsPass=100 Where WorkID=" + this.getWorkID() + " AND FK_Node=" + this.getFK_Node());
 
 		}
 		return "发起子流程成功";
@@ -7686,7 +7693,7 @@ public class WF_WorkOpt extends bp.difference.handler.DirectoryPageBase
 		String pTableOfSubFlow = DBAccess.RunSQLReturnString(sql);
 
 		DBAccess.RunSQL("DELETE FROM WF_GenerWorkFlow WHERE WorkID=" + this.getWorkID());
-		DBAccess.RunSQL("DELETE FROM WF_GenerWorkerlist WHERE WorkID=" + this.getWorkID());
+		DBAccess.RunSQL("DELETE FROM WF_GenerWorkerList WHERE WorkID=" + this.getWorkID());
 		DBAccess.RunSQL("DELETE FROM " + pTableOfSubFlow + " WHERE OID=" + this.getWorkID());
 		return "删除成功";
 	}
@@ -7702,10 +7709,10 @@ public class WF_WorkOpt extends bp.difference.handler.DirectoryPageBase
 			case   CanNotJump: //不跳转
 				break;
 			case   Previous: //向前跳转
-				sql = "SELECT NodeID,Name FROM WF_Node WHERE NodeID IN (SELECT FK_Node FROM WF_GenerWorkerlist WHERE WorkID=" + this.getWorkID() + " )";
+				sql = "SELECT NodeID,Name FROM WF_Node WHERE NodeID IN (SELECT FK_Node FROM WF_GenerWorkerList WHERE WorkID=" + this.getWorkID() + " )";
 				break;
 			case   Next: //向后跳转
-				sql = "SELECT NodeID,Name FROM WF_Node WHERE NodeID NOT IN (SELECT FK_Node FROM WF_GenerWorkerlist WHERE WorkID=" + this.getWorkID() + " ) AND FK_Flow='" + this.getFlowNo() + "'";
+				sql = "SELECT NodeID,Name FROM WF_Node WHERE NodeID NOT IN (SELECT FK_Node FROM WF_GenerWorkerList WHERE WorkID=" + this.getWorkID() + " ) AND FK_Flow='" + this.getFlowNo() + "'";
 				break;
 			case   AnyNode: //任意节点
 				sql = "SELECT NodeID,Name FROM WF_Node WHERE FK_Flow='" + this.getFlowNo() + "' ORDER BY STEP";
@@ -7879,7 +7886,7 @@ public class WF_WorkOpt extends bp.difference.handler.DirectoryPageBase
 		}
 
 		//执行发送:
-		String sendStr = this.Accepter_SendExt(workOpt.getWorkID(), workOpt.getToNodeID(), emps, "");
+		String sendStr = this.Accepter_SendExt(workOpt.getWorkID(), workOpt.getToNodeID(), emps);
 
 		//写入小纸条.
 		if (DataType.IsNullOrEmpty(workOpt.getSendNote()) == false)

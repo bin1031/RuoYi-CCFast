@@ -311,6 +311,12 @@ public class ExecEvent
 
 			///#region 执行事件.
 		FrmEvents fes = wn.getHisNode().getFrmEvents(); //获得当前的事件.
+		//撤销前，撤销后 事件 根据fromNodeId 处理, 这2种事件 需要在后边的节点加事件，现在改成当前节点也支持处理.
+		if(doType.equals(EventListNode.UndoneAfter)||doType.equals(EventListNode.UndoneBefore)){
+			AtPara ap = new AtPara(atPara);
+			FrmEvents	fnodefes = wn.getHisNode().getFrmEventsByFromID(ap.GetValStrByKey("ToNode"));
+			fes.addAll(fnodefes);
+		}
 		if (!fes.isEmpty())
 		{
 			// 2019-08-27 取消节点事件 zl
@@ -325,7 +331,6 @@ public class ExecEvent
 				msg = msg1;
 			}
 		}
-
 			///#endregion 执行事件.
 
 

@@ -25,7 +25,7 @@ import {
   FixedUrl_Search,
   DataVUrl_Search,
   LcUrl_Search,
-  LcUrl_SelfUrl, GLDBViewUrl_SelfUrl, TreeEnsDBViewUrl_SelfUrl, SearchBillViewUrl_SelfUrl, RptBlueView
+  LcUrl_SelfUrl, GLDBViewUrl_SelfUrl, TreeEnsDBViewUrl_SelfUrl, SearchBillViewUrl_SelfUrl, RptBlueView, SFTableView
 } from '@/Toolkit/Dev2UrlInterface';
 import {getRequestParams} from "@/utils/index";
 export default {
@@ -138,6 +138,12 @@ export default {
           break;
         case 'rptblue':  //蓝色大屏
           this.url = RptBlueView(frmid)
+          break;
+        case 'sftabletree':  //内置字典tree类型
+          this.url = SFTableView('SFTableTree', frmid)
+          break;
+        case 'sftablenoname':  //内置字典
+          this.url = SFTableView('SFTableNoName',frmid)
           break;
         default:
           alert('暂不支持此菜单敬请期待!');

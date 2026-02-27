@@ -245,17 +245,15 @@ public class MakeForm2Html
 		}
 		DataSet ds = new DataSet();
 		boolean isHaveFWC = false;
-		sb.append("<div class='card-body'>");
-		sb.append("<form>");
+		sb.append("<table style='width:100%;border-collapse:collapse;'>");
 		for (GroupField gf : gfs.ToJavaList())
 		{
 			//输出标题.
-			sb.append("<div class='form-section'>");
 			if ( ! gf.getCtrlType().equals("Ath") && gf.getCtrlType().equals("FWC") == false)
 			{
-				sb.append("<div class='section-title'>");
-				sb.append("<i class='fas fa-file-alt'></i>" + gf.getLab() );
-				sb.append(" </div>");
+				sb.append("<tr>");
+				sb.append("<th colspan=4><b>" + gf.getLab() + "</b></th>");
+				sb.append("</tr>");
 			}
 
 			///#region 输出字段.
@@ -265,6 +263,9 @@ public class MakeForm2Html
 					ds.Tables.add(en.ToDataTableField("MainTable"));
 				boolean isDropTR = true;
 				String html = "";
+				// 添加table标签开始，包裹在tr/td中
+				sb.append("<tr><td colspan=4>");
+				html += "<table style='width:100%;border-collapse:collapse;'>";
 				for (MapAttr attr : mapAttrs.ToJavaList())
 				{
 					//1.处理隐藏字段，如果是不可见并且是启用的就隐藏. 2.处理分组数据，非当前分组的数据不输出
@@ -529,7 +530,10 @@ public class MakeForm2Html
 						continue;
 					}
 				}
+				// 添加table标签结束
+				html += "</table>";
 				sb.append(html); //增加到里面.
+				sb.append("</td></tr>");
 				continue;
 			}
 			///#endregion 输出字段.

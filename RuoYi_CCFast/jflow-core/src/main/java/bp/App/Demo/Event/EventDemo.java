@@ -1,11 +1,10 @@
 package bp.App.Demo.Event;
 
+import bp.da.DBAccess;
 import bp.sys.*;
 import bp.sys.base.EventBase;
 import bp.web.WebUser;
-import bp.wf.GERpt;
-import bp.wf.GenerWorkFlow;
-import bp.wf.SendReturnObjs;
+import bp.wf.*;
 
 import java.util.Hashtable;
 
@@ -30,14 +29,14 @@ public class EventDemo extends EventBase {
     @Override
     public void Do() {
         try {
-            //当前人账号类似
-            String no= WebUser.getNo();
-            GenerWorkFlow gwf = new GenerWorkFlow(this.getWorkID());
             this.SucessInfo = "";
-            System.out.println("sssssssssssssssssssssssssssssssssssss:" + this.getEventSource());
-            switch (this.getEventSource()) {
+            String eventSource = this.getEventSource();
+            String no = WebUser.getNo();
+            Object obj = this.getSysPara();
+//            GenerWorkFlow gwf = new GenerWorkFlow(this.getWorkID());
+            System.out.println("sssssssssssssssssssssssssssssssssssss:" + eventSource);
+            switch (eventSource) {
                 case EventListNode.SendSuccess://节点发送成功后
-//                    DoEventBaseSendSuccess(gwf);
                     break;
                 case EventListNode.UndoneAfter://节点撤销发送之后
                     break;
@@ -50,6 +49,19 @@ public class EventDemo extends EventBase {
                     break;
                 case EventListFlow.FlowOverAfter://流程结束后
                     break;
+                case EventListFrm.SaveBefore://当表单删除前
+                    doSaveBefore(obj);
+                    break;
+                case EventListFrm.SaveAfter://当表单删除前
+                    doSaveAfter(obj);
+                    break;
+                case EventListFrm.DeleteBefore://当表单删除前
+                    doDeleteBefore(obj);
+                    break;
+                case EventListFrm.DeleteAfter://当表单删除后
+                    doDeleteAfter(obj);
+                    break;
+
                 default:
                     break;
             }
@@ -57,6 +69,27 @@ public class EventDemo extends EventBase {
             e.printStackTrace();
             throw new RuntimeException(e);
         }
+    }
+
+    /** 表单保存前：禁止保存前时设置 this.SucessInfo = "err@原因" */
+    protected void doSaveBefore(Object obj) {
+        System.out.println("doSaveBefore:" + obj);
+        return;
+    }
+    /** 表单保存后：禁止保存后设置 this.SucessInfo = "err@原因" */
+    protected void doSaveAfter(Object obj) {
+        System.out.println("doSaveAfter:" + obj);
+        return;
+    }
+    /** 表单删除前：禁止删除时设置 this.SucessInfo = "err@原因" */
+    protected void doDeleteBefore(Object obj) {
+        System.out.println("doDeleteBeforeobj:" + obj);
+        return;
+    }
+    /** 表单删除后 */
+    protected void doDeleteAfter(Object obj) {
+        System.out.println("doDeleteBeforeobj:" + obj);
+        return;
     }
 
     private void DoEventBaseSendWhen(GenerWorkFlow gwf) throws Exception {
@@ -100,12 +133,37 @@ public class EventDemo extends EventBase {
 
 
     }
-
-    private void DoEventBaseSendSuccess(GenerWorkFlow gwf) {
-
+    private void SendSuccess(GenerWorkFlow gwf) {
         /**
          * 进行业务处理
          * 如果没有问题 不做任何处理
          */
+    }
+    //实现功能： 分合流，子线程最后一个节点指定合流节点的接受人是谁
+    private void DoEventBaseSendWhen2(GenerWorkFlow gwf) throws Exception {
+        //判断是否是最后一个子线程待办
+        int nodeID = this.getNodeID();
+        boolean IsLastNode = false;
+        if(nodeID!=0){
+            Node nd = new Node(nodeID);
+            if(nd.getHisRunModel() == RunModel.SubThreadUnSameWorkID){
+                Nodes nds = nd.getHisToNodes();
+                if(nds!=null && nds.size()>0){
+                    for(Node node : nds.ToJavaList()){
+                        if(node.getHisNodeWorkType() == NodeWorkType.WorkHL || node.getHisNodeWorkType() == NodeWorkType.WorkFHL){
+                            IsLastNode = true;
+                            break;
+                        }
+                    }
+                }
+
+            }
+        }
+        //最后一个节点待办
+        if (IsLastNode) {
+            //下个节点的接收人设置
+            this.SucessInfo = "@ToEmps=guobaogeng";
+            return ;
+        }
     }
 }

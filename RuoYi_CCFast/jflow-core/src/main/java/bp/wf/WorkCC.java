@@ -312,7 +312,7 @@ public class WorkCC
 				if (rol.getCCStaWay() == bp.wf.CCStaWay.StationSmartCurrNodeWorker) {
 					deptNo = bp.web.WebUser.getDeptNo();
 				} else {
-					deptNo = DBAccess.RunSQLReturnStringIsNull("SELECT FK_Dept FROM WF_GenerWorkerlist WHERE WorkID=" + workid + " AND IsEnable=1 AND IsPass=0", bp.web.WebUser.getDeptNo());
+					deptNo = DBAccess.RunSQLReturnStringIsNull("SELECT FK_Dept FROM WF_GenerWorkerList WHERE WorkID=" + workid + " AND IsEnable=1 AND IsPass=0", bp.web.WebUser.getDeptNo());
 				}
 
 				sql = "SELECT " + bp.sys.base.Glo.getUserNo() + ",Name FROM Port_Emp A, Port_DeptEmpStation B WHERE A." + bp.sys.base.Glo.getUserNoWhitOutAS() + "=B.FK_Emp AND B.FK_Station IN (" + rol.getEnIDs() + ") AND B.FK_Dept='" + deptNo + "'";
@@ -351,7 +351,7 @@ public class WorkCC
 				}
 
 				if (rol.getCCStaWay() == CCStaWay.StationDeptUpLevelNextNodeWorker) {
-					deptNo = DBAccess.RunSQLReturnStringIsNull("SELECT FK_Dept FROM WF_GenerWorkerlist WHERE WorkID=" + workid + " AND IsEnable=1 AND IsPass=0", getWebUser().DeptNo);
+					deptNo = DBAccess.RunSQLReturnStringIsNull("SELECT FK_Dept FROM WF_GenerWorkerList WHERE WorkID=" + workid + " AND IsEnable=1 AND IsPass=0", getWebUser().DeptNo);
 				}
 
 				while (true) {

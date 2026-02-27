@@ -57,7 +57,7 @@ public class ClearDB extends Method
 			return "非法的用户执行。";
 		}
 
-		DBAccess.RunSQL("DELETE FROM WF_GenerWorkerlist");
+		DBAccess.RunSQL("DELETE FROM WF_GenerWorkerList");
 		DBAccess.RunSQL("DELETE FROM WF_GenerWorkFlow");
 		DBAccess.RunSQL("DELETE FROM WF_SelectAccper");
 		DBAccess.RunSQL("DELETE FROM WF_TransferCustom");

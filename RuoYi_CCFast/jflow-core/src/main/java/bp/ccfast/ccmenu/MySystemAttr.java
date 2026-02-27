@@ -63,4 +63,5 @@ public class MySystemAttr extends EntityNoNameAttr
 	//挂起
 	public static final String Todolist_HungupNum = "Todolist_HungupNum";
 	public static final String FK_Stations = "FK_Stations";
+	public static final String ShowEmptySystem = "ShowEmptySystem";
 }

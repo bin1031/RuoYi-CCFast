@@ -821,7 +821,7 @@ public class PushMsg extends EntityMyPK
 		///#region 不同的消息事件，接收人不同的处理
 
 		///#region 工作到达、退回、移交、撤销
-		if ((this.getEventNo().equals(EventListNode.WorkArrive) || this.getEventNo().equals(EventListNode.ReturnAfter) || this.getEventNo().equals(EventListNode.ShitAfter) || this.getEventNo().equals(EventListNode.UndoneAfter)) && DataType.IsNullOrEmpty(jumpToEmps) == false)
+		if ((this.getEventNo().equals(EventListNode.WorkArrive) || this.getEventNo().equals(EventListNode.ReturnAfter) || this.getEventNo().equals(EventListNode.ShitAfter) || this.getEventNo().equals(EventListNode.UndoneAfter)  || this.getEventNo().equals(EventListNode.UnReturnAfter)) && DataType.IsNullOrEmpty(jumpToEmps) == false)
 		{
 			/*当前节点的处理人.*/
 			toEmpIDs = jumpToEmps;

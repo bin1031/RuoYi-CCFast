@@ -934,7 +934,10 @@ public class MapAttrString extends EntityMyPK
 		{
 			this.SetValByKey(MapAttrAttr.MaxLen, 4000);
 		}
-
+		if (this.getTextModel() == 0)
+		{
+			attr.SetValByKey(MapAttrAttr.MaxLen, this.GetValStrByKey("MaxLen"));
+		}
 
 			///#region 设置默认值.
 		MapData mymd = new MapData();
@@ -947,7 +950,7 @@ public class MapAttrString extends EntityMyPK
 				defVal="";
 			}
 
-		}else if (DataType.IsNullOrEmpty(extdefVal)==false && extdefVal.equals("DefVal"))
+		}else if (DataType.IsNullOrEmpty(extdefVal)==false && (extdefVal.equals("DefVal") || extdefVal.equals("RichDefVal")))
 		{
 
 		}else{

@@ -95,6 +95,7 @@ public class Menu extends EntityNoName
 	public final void setItIsEnable(boolean value)  {
 		this.SetValByKey(MenuAttr.IsEnable, value);
 	}
+
 	/**
 	 是否是ccSytem
 	*/
@@ -132,6 +133,24 @@ public class Menu extends EntityNoName
 	}
 	public final void setIcon(String value)  {
 		this.SetValByKey(MenuAttr.Icon, value);
+	}
+
+
+
+	public String getAlias() {
+		return GetValStringByKey("Alias");
+	}
+
+	public void setAlias(String alias) {
+		this.SetValByKey("Alias", alias);
+	}
+
+	public String getUrlPath() {
+		return GetValStringByKey("UrlPath");
+	}
+
+	public void setUrlPath(String urlPath) {
+		this.SetValByKey("UrlPath", urlPath);
 	}
 	/**
 	 菜单工作类型 0=自定义菜单， 1=系统菜单，不可以删除.
@@ -260,7 +279,7 @@ public class Menu extends EntityNoName
 		map.AddBoolean(MenuAttr.EnableCache, true, "是否启用页面缓存", true, false, true, "启用页面缓存可以保证tab页面数据不刷新，但是可能加重浏览器内存压力。");
 		map.AddTBString(MenuAttr.MobileUrlExt, null, "移动端连接", true, false, 0, 500, 200, true);
 		map.AddBoolean(MenuAttr.IsEnable, true, "是否启用?", true, true);
-
+		map.AddBoolean(MenuAttr.AsLevel1Menu, false, "是否作为一级菜单", true, true);
 		map.AddTBString(MenuAttr.Icon, null, "Icon", true, false, 0, 50, 50, true);
 		//  map.AddTBString(MenuAttr.ModuleNo, null, "ModuleNo", false, false, 0, 50, 50);
 		map.AddTBString(MenuAttr.SystemNo, null, "SystemNo", false, false, 0, 150, 50);
@@ -290,20 +309,17 @@ public class Menu extends EntityNoName
 	@Override
 	protected boolean beforeUpdateInsertAction() throws Exception
 	{
-//		if (DataType.IsNullOrEmpty(this.getModuleNo()) == true)
-//		{
-//			throw new RuntimeException("err@模块编号不能为空.");
-//		}
+		if (DataType.IsNullOrEmpty(this.getModuleNo()) == false)
+		{
+			Module md = new Module(this.getModuleNo());
+			this.setSystemNo(md.getSystemNo());
+		}
 
-		//获取他的系统编号.
-//		Module md = new Module(this.getModuleNo());
-//		this.setSystemNo(md.getSystemNo());
-//
-//		if (this.getMenuModel().equals("Dict") || this.getMenuModel().equals("DBList") || this.getMenuModel().equals("Bill") == true)
-//		{
-//			this.setMark(DataType.ParseStringForNo(this.getMark(), 100));
-//			this.setUrlExt(DataType.ParseStringForNo(this.getUrlExt(), 100));
-//		}
+		if (this.getMenuModel().equals("Dict") || this.getMenuModel().equals("DBList") || this.getMenuModel().equals("Bill") == true)
+		{
+			this.setMark(DataType.ParseStringForNo(this.getMark(), 100));
+			this.setUrlExt(DataType.ParseStringForNo(this.getUrlExt(), 100));
+		}
 		return super.beforeUpdateInsertAction();
 	}
 

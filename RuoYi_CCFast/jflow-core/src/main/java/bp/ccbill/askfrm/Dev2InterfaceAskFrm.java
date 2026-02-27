@@ -65,7 +65,12 @@ public class Dev2InterfaceAskFrm
         {
             return 0;
         }
-        return DBAccess.RunSQLReturnValInt("SELECT Count(a.MyPK) AS NUM FROM Frm_GenerAskFrm A, Frm_GenerAskFrmDtl B  WHERE  A.MyPK=B.RefMyPK AND B.AskFrmStateDtl<=1 AND B.UserID='" + WebUser.getNo() + "'");
+        String userNo = WebUser.getNo();
+        String sql = new StringBuilder("SELECT Count(A.MyPK) AS NUM FROM Frm_GenerAskFrm A, Frm_GenerAskFrmDtl B  WHERE  A.MyPK=B.RefMyPK AND B.AskFrmStateDtl<=1 AND B.UserID='")
+            .append(userNo)
+            .append("'")
+            .toString();
+        return DBAccess.RunSQLReturnValInt(sql);
     }
     /**
      历史活动
@@ -75,12 +80,15 @@ public class Dev2InterfaceAskFrm
      */
     public static DataTable DB_History(String frmID)
     {
-        String sql = "SELECT B.MyPK,a.Title,A.getFrmID(),A.FrmName,b.RDT,A.DTTo AS SDT, A.RecName AS StarterName, A.MyPK AS RefMyPK, A.AskFrmApp, B.WorkID FROM Frm_GenerAskFrm A, Frm_GenerAskFrmDtl B WHERE A.MyPK=B.RefMyPK AND  B.AskFrmStateDtl=2 AND B.UserID='" + WebUser.getNo() + "'";
+        String userNo = WebUser.getNo();
+        StringBuilder sqlBuilder = new StringBuilder("SELECT B.MyPK,A.Title,A.FrmID,A.FrmName,B.RDT,A.DTTo AS SDT, A.RecName AS StarterName, A.MyPK AS RefMyPK, A.AskFrmApp, B.WorkID FROM Frm_GenerAskFrm A, Frm_GenerAskFrmDtl B WHERE A.MyPK=B.RefMyPK AND  B.AskFrmStateDtl=2 AND B.UserID='")
+            .append(userNo)
+            .append("'");
         if (DataType.IsNullOrEmpty(frmID) == false)
         {
-            sql += " AND A.getFrmID()='" + frmID + "'";
+            sqlBuilder.append(" AND A.FrmID='").append(frmID).append("'");
         }
-        return DBAccess.RunSQLReturnTable(sql);
+        return DBAccess.RunSQLReturnTable(sqlBuilder.toString());
     }
     /**
      可以参加的公共活动
@@ -93,7 +101,11 @@ public class Dev2InterfaceAskFrm
         //ens.Retrieve("AskFrmSta", 1);
 
         //return ens.ToDataTableField();
-        String sql = "Select  a.MyPK, a.Title,A.getFrmID(),A.FrmName, A.DTFrom, A.DTTo, A.RecName,A.WelcomeDoc,A.AskFrmState,A.AskFrmApp FROM Frm_GenerAskFrm A WHERE A.AskFrmState =1 AND MyPK NOT IN(select RefMyPK From Frm_GenerAskFrmDtl WHERE UserID='" + WebUser.getNo() + "')";
+        String userNo = WebUser.getNo();
+        String sql = new StringBuilder("Select  A.MyPK, A.Title,A.FrmID,A.FrmName, A.DTFrom, A.DTTo, A.RecName,A.WelcomeDoc,A.AskFrmState,A.AskFrmApp FROM Frm_GenerAskFrm A WHERE A.AskFrmState =1 AND MyPK NOT IN(select RefMyPK From Frm_GenerAskFrmDtl WHERE UserID='")
+            .append(userNo)
+            .append("')")
+            .toString();
         return DBAccess.RunSQLReturnTable(sql);
     }
     /**
@@ -103,12 +115,15 @@ public class Dev2InterfaceAskFrm
      */
     public static DataTable DB_Runing(String frmID)
     {
-        String sql = "SELECT B.MyPK,a.Title,A.getFrmID(),A.FrmName,b.RDT,A.DTTo AS SDT, A.RecName AS StarterName, A.MyPK AS RefMyPK, A.AskFrmApp, B.WorkID FROM Frm_GenerAskFrm A, Frm_GenerAskFrmDtl B WHERE A.MyPK=B.RefMyPK AND B.AskFrmStateDtl<=1 AND B.UserID='" + WebUser.getNo() + "'";
+        String userNo = WebUser.getNo();
+        StringBuilder sqlBuilder = new StringBuilder("SELECT B.MyPK,A.Title,A.FrmID,A.FrmName,B.RDT,A.DTTo AS SDT, A.RecName AS StarterName, A.MyPK AS RefMyPK, A.AskFrmApp, B.WorkID FROM Frm_GenerAskFrm A, Frm_GenerAskFrmDtl B WHERE A.MyPK=B.RefMyPK AND B.AskFrmStateDtl<=1 AND B.UserID='")
+            .append(userNo)
+            .append("'");
         if (DataType.IsNullOrEmpty(frmID) == false)
         {
-            sql += " AND A.getFrmID()='" + frmID + "'";
+            sqlBuilder.append(" AND A.FrmID='").append(frmID).append("'");
         }
-        return DBAccess.RunSQLReturnTable(sql);
+        return DBAccess.RunSQLReturnTable(sqlBuilder.toString());
     }
     /**
      发起任务

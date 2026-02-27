@@ -19,26 +19,6 @@
     "filePath": "src/App/Demo/Portal/OverrideFiles/FrmDtlBtnClick.ts"
   },
   {
-    "classId": "GPN_Judge",
-    "pageTitle": "新建推断",
-    "relateEntity": "TS.Demo.Stock",
-    "className": "GPN_Judge",
-    "filePath": "src/App/Demo/Stock/GPN_Judge.ts"
-  },
-  {
-    "classId": "GPN_TuiYan",
-    "pageTitle": "推演",
-    "relateEntity": "TS.Quest.TuiYan",
-    "className": "GPN_TuiYan",
-    "filePath": "src/App/Demo/Stock2/GPN_TuiYan.ts"
-  },
-  {
-    "classId": "GPN_TuiYanExt",
-    "pageTitle": "推演",
-    "className": "GPN_TuiYanExt",
-    "filePath": "src/App/Demo/Stock2/GPN_TuiYanExt.ts"
-  },
-  {
     "classId": "GPN_SearchFKEnum",
     "pageTitle": "新建查询条件",
     "relateEntity": "TS.CCBill.SearchFKEnum",
@@ -227,6 +207,19 @@
     "pageTitle": "新建窗体常规向导",
     "className": "GPN_Windows",
     "filePath": "src/CCFast/Windows/Admin/GPN_Windows.ts"
+  },
+  {
+    "classId": "GPN_WinTarget",
+    "pageTitle": "新建详情窗体配置",
+    "relateEntity": "TS.CCFast.Windows.WinTarget",
+    "className": "GPN_WinTarget",
+    "filePath": "src/CCFast/Windows/Admin/WinTarget/GPN_WinTarget.ts"
+  },
+  {
+    "classId": "GPN_WinTargetForDtl",
+    "pageTitle": "新建详情窗体配置",
+    "className": "GPN_WinTargetForDtl",
+    "filePath": "src/CCFast/Windows/Admin/WinTarget/GPN_WinTargetForDtl.ts"
   },
   {
     "classId": "GPN_RptSearchFKEnum",
@@ -422,7 +415,7 @@
   },
   {
     "classId": "GPN_Ath",
-    "pageTitle": "附件从表",
+    "pageTitle": "附件组件",
     "className": "GPN_Ath",
     "filePath": "src/WF/Admin/FrmLogic/GPN_Ath.ts"
   },
@@ -470,7 +463,8 @@
   },
   {
     "classId": "GPN_DeleteFields",
-    "pageTitle": "",
+    "pageTitle": "删除字段",
+    "relateEntity": "",
     "className": "GPN_DeleteFields",
     "filePath": "src/WF/Admin/FrmLogic/GPN_DeleteFields.ts"
   },
@@ -512,7 +506,8 @@
   },
   {
     "classId": "GPN_TongQiField",
-    "pageTitle": "",
+    "pageTitle": "同期字段",
+    "relateEntity": "",
     "className": "GPN_TongQiField",
     "filePath": "src/WF/Admin/FrmLogic/GPN_TongQiField.ts"
   },
@@ -547,6 +542,13 @@
     "relateEntity": "TS.FrmUI.MapDataVer",
     "className": "GPN_MapDataVer",
     "filePath": "src/WF/Admin/FrmLogic/MapData/MapDataVer/GPN_MapDataVer.ts"
+  },
+  {
+    "classId": "GPN_MethodFunc",
+    "pageTitle": "新增方法",
+    "relateEntity": "TS.Frm.DtlMethodFunc",
+    "className": "GPN_MethodFunc",
+    "filePath": "src/WF/Admin/FrmLogic/MapDtl/DtlMethodFunc/GPN_MethodFunc.ts"
   },
   {
     "classId": "GPN_ImpDtlAttrs",

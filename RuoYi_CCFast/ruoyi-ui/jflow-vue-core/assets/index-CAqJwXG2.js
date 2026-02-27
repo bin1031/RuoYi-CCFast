@@ -1,0 +1,1 @@
+var r=(a=>(a[a.Tag=-1]="Tag",a[a.Normal=0]="Normal",a[a.Route=1]="Route",a[a.CC=2]="CC",a[a.SubFlowNode=3]="SubFlowNode",a))(r||{}),l=(a=>(a[a.Disabled=0]="Disabled",a[a.Enabled=1]="Enabled",a[a.Readonly=2]="Readonly",a.BatchSet="batchSet",a.Assist="assist",a.Attribute="attribute",a))(l||{});export{l as CSOptions,r as NodeType};

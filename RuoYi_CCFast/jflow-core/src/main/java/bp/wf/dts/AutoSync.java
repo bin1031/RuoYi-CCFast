@@ -291,11 +291,12 @@ public class AutoSync extends Method
         if (syncModel == SyncModel.ToBackendEntity || syncModel == SyncModel.ToFrontendEntity)
         {
             ens = ClassFactory.GetEns(sync.getEnName());
+            if (ens == null)
+            {
+                throw new RuntimeException("err@没有获取到实体[" + sync.getEnName() + "]");
+            }
         }
-        if (ens == null)
-        {
-            throw new RuntimeException("err@没有获取到实体[" + sync.getEnName() + "]");
-        }
+
         //获取表的字段
         String tableFields = "";
         if(syncModel == SyncModel.ToDBTable)

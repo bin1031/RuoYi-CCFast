@@ -555,7 +555,14 @@ public class Flow extends bp.en.EntityNoName
 				}
 				else
 				{
-					wk.setOID(DBAccess.GenerOIDByGUID());
+					// 使用带碰撞检测的方法，避免 OID 碰撞问题
+					String tableName = null;
+					try {
+						tableName = wk.getEnMap().getPhysicsTable();
+					} catch (Exception e) {
+						// 如果无法获取表名，则使用不带碰撞检测的方法（向后兼容）
+					}
+					wk.setOID(DBAccess.GenerOIDByGUIDWithCollisionCheck(tableName));
 				}
 
 				//把尽量可能的流程字段放入，否则会出现冲掉流程字段属性.
@@ -594,8 +601,6 @@ public class Flow extends bp.en.EntityNoName
 				{
 					if(k == null) continue;
 					if (paras.get(k)==null) continue;
-
-					// String val = ;
 					rpt.SetValByKey(k.toString(),paras.get(k) );
 				}
 
@@ -679,7 +684,7 @@ public class Flow extends bp.en.EntityNoName
 				}
 
 				//调用 OnCreateWorkID的方法.  add by zhoupeng 2016.12.4 for LIMS.
-				ExecEvent.DoFlow(EventListFlow.FlowOnCreateWorkID, wk, nd, null);
+				//ExecEvent.DoFlow(EventListFlow.FlowOnCreateWorkID, wk, nd, null);
 			}
 
 			if (wk.getOID() != 0)
@@ -697,15 +702,12 @@ public class Flow extends bp.en.EntityNoName
 					rpt.setFlowEndNodeName(nd.getName());
 					rpt.setFlowStarter(WebUser.getNo());
 					rpt.InsertAsOID(wk.getOID());
-					//if (rpt.getEnMap().getPhysicsTable().equals(wk.getEnMap().getPhysicsTable()) == true)
-					//{
-					//    rpt.Update();
-					//}
-
-					//GenerWorkFlow gwfw = new GenerWorkFlow();
-					//gwfw.WorkID = wk.OID;
-					//gwfw.Delete();
-					//throw new Exception("err@没有保存到流程表单数据" + rpt.getEnMap().getPhysicsTable() + ",表单表" + wk.getEnMap().getPhysicsTable() + " 系统错误." + rpt.OID + ",请联系管理员.");
+				}
+				for (Object k : paras.keySet())
+				{
+					if(k == null) continue;
+					if (paras.get(k)==null) continue;
+					rpt.SetValByKey(k.toString(),paras.get(k) );
 				}
 				rpt.setFID(0);
 				rpt.setFlowStartRDT(DataType.getCurrentDateTime());
@@ -717,7 +719,8 @@ public class Flow extends bp.en.EntityNoName
 		{
             Log.DebugWriteError(ex);
 			wk.CheckPhysicsTable();
-
+			wk.Delete();
+			rpt.Delete();
 			//检查报表.
 			this.CheckRpt();
 			throw new RuntimeException("@创建工作失败：请您刷新一次，如果问题仍然存在请反馈给管理员，技术信息：" + ex.getStackTrace() + " @ 技术信息:" + ex.getMessage());
@@ -1749,10 +1752,13 @@ public class Flow extends bp.en.EntityNoName
 
 
 	///#region 产生数据模板。
-	private final static String PathFlowDesc;
-	static
+	private  String _PathFlowDesc="";
+	public final String getPathFlowDesc()
 	{
-		PathFlowDesc = SystemConfig.getPathOfDataUser() + "FlowDesc/";
+		if(DataType.IsNullOrEmpty(_PathFlowDesc)){
+			_PathFlowDesc = SystemConfig.getPathOfDataUser() + "FlowDesc/";
+		}
+		return _PathFlowDesc;
 	}
 	/**
 	 生成流程模板
@@ -1764,7 +1770,7 @@ public class Flow extends bp.en.EntityNoName
 		name = bp.tools.StringExpressionCalculate.ReplaceBadCharOfFileName(name);
 
 		String path = this.getNo() + "." + name;
-		path = PathFlowDesc + path + "/";
+		path = this.getPathFlowDesc() + path + "/";
 
 		this.DoExpFlowXmlTemplete(path);
 
@@ -1819,7 +1825,7 @@ public class Flow extends bp.en.EntityNoName
 		{
 			String name = this.getNo() + "." + this.getName();
 			name = bp.tools.StringExpressionCalculate.ReplaceBadCharOfFileName(name);
-			String path = PathFlowDesc + name + "/";
+			String path = this.getPathFlowDesc() + name + "/";
 			DataSet ds = GetFlow(path);
 			if (ds == null)
 			{
@@ -1828,7 +1834,7 @@ public class Flow extends bp.en.EntityNoName
 
 			String directory = this.getNo() + "." + this.getName();
 			directory = bp.tools.StringExpressionCalculate.ReplaceBadCharOfFileName(directory);
-			path = PathFlowDesc + directory + "/";
+			path = this.getPathFlowDesc() + directory + "/";
 			String xmlName = path + "Flow" + ".xml";
 
 			if (!isXmlLocked)
@@ -2763,7 +2769,7 @@ public class Flow extends bp.en.EntityNoName
 
 		// DBAccess.RunSQL("DELETE FROM WF_CHOfFlow WHERE FK_Flow='" + this.getNo() + "'");
 
-		DBAccess.RunSQL("DELETE FROM WF_GenerWorkerlist WHERE FK_Flow='" + this.getNo() + "'");
+		DBAccess.RunSQL("DELETE FROM WF_GenerWorkerList WHERE FK_Flow='" + this.getNo() + "'");
 		DBAccess.RunSQL("DELETE FROM WF_GenerWorkFlow WHERE FK_Flow='" + this.getNo() + "'");
 
 		DBAccess.RunSQL("DELETE FROM WF_CCList WHERE FlowNo='" + this.getNo() + "'");
@@ -2898,7 +2904,6 @@ public class Flow extends bp.en.EntityNoName
 			}
 			this.SetValByKey("FK_FlowSort", treeNo);
 		}
-		this.SetValByKey("Icon", "icon-plane");
         // #endregion 给表单找一个目录.
 
 		return super.beforeInsert();
@@ -2961,8 +2966,8 @@ public class Flow extends bp.en.EntityNoName
 		//1.检查是否被菜单引用.
 		if (DBAccess.IsExits("GPM_Menu") == true)
 		{
-			sql = " SELECT a.Name, b.Name as SysName,c.Name as ModuleName ";
-			sql += " FROM GPM_Menu A,GPM_System B, GPM_Module C WHERE a.FlowNo='" + this.getNo() + "' AND a.SystemNo=b.No AND a.ModuleNo=c.No ";
+			sql = " SELECT A.Name, B.Name AS SysName,C.Name AS ModuleName ";
+			sql += " FROM GPM_Menu A,GPM_System B, GPM_Module C WHERE A.FlowNo='" + this.getNo() + "' AND A.SystemNo=B.No AND A.ModuleNo=C.No ";
 			dt = DBAccess.RunSQLReturnTable(sql);
 			if (dt.Rows.size() != 0)
 			{
@@ -3019,12 +3024,12 @@ public class Flow extends bp.en.EntityNoName
 		}
 
 		//检查节点下是否有可以删除.
-		sql = "SELECT COUNT(*) AS A FROM WF_GenerWorkerlist WHERE IsPass=0 AND FK_Flow='" + this.getNo() + "' ";
+		sql = "SELECT COUNT(*) AS A FROM WF_GenerWorkerList WHERE IsPass=0 AND FK_Flow='" + this.getNo() + "' ";
 		int num = DBAccess.RunSQLReturnValInt(sql);
 		if (num != 0)
 		{
 			String info= "info@该流程下有未完成的流程【" + num + "】个您不能删除，可以通过如下SQL查询:" + sql + "";
-			info += " @如果确实需要删除该流程，请执行删除语句:DELETE FROM WF_GenerWorkerlist WHERE IsPass=0 AND FK_Flow='" + this.getNo() + "' ";
+			info += " @如果确实需要删除该流程，请执行删除语句:DELETE FROM WF_GenerWorkerList WHERE IsPass=0 AND FK_Flow='" + this.getNo() + "' ";
 			info += " @或者到：流程属性、流程运维、查询出来流程并删除掉他们。";
 			return info;
 		}
@@ -3042,9 +3047,9 @@ public class Flow extends bp.en.EntityNoName
 
 		sql = "";
 		//sql = " DELETE FROM WF_chofflow WHERE FK_Flow='" + this.getNo() + "'";
-		//sql += "@ DELETE FROM WF_GenerWorkerlist WHERE FK_Flow='" + this.No + "'";
+		//sql += "@ DELETE FROM WF_GenerWorkerList WHERE FK_Flow='" + this.No + "'";
 		//sql += "@ DELETE FROM  WF_GenerWorkFlow WHERE FK_Flow='" + this.No + "'";
-		sql += "@ DELETE FROM WF_GenerWorkerlist WHERE FK_Node IN (SELECT NodeID From WF_Node WHERE FK_Flow='" + this.getNo() + "')";
+		sql += "@ DELETE FROM WF_GenerWorkerList WHERE FK_Node IN (SELECT NodeID From WF_Node WHERE FK_Flow='" + this.getNo() + "')";
 		sql += "@ DELETE FROM WF_GenerWorkFlow WHERE FK_Node IN (SELECT NodeID From WF_Node WHERE FK_Flow='" + this.getNo() + "')";
 		sql += "@ DELETE FROM WF_Cond WHERE RefFlowNo='" + this.getNo() + "'";
 		sql += "@ DELETE FROM  WF_Cond WHERE FK_Flow='" + this.getNo() + "'";

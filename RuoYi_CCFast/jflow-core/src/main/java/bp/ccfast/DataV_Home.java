@@ -150,7 +150,7 @@ public class DataV_Home extends DirectoryPageBase
         {
             orgExp = " AND OrgNo='" + WebUser.getOrgNo() + "'";
         }
-        String sql = "SELECT DeptName, COUNT(*) AS Num  FROM WF_GenerWorkflow WHERE DeptName!='' " + orgExp + " GROUP BY DeptName";
+        String sql = "SELECT DeptName, COUNT(*) AS Num  FROM WF_GenerWorkFlow WHERE DeptName!='' " + orgExp + " GROUP BY DeptName";
         return DBAccess.RunSQLReturnTableJson(sql);
     }
     public final String Admin_StartFlows()
@@ -160,7 +160,7 @@ public class DataV_Home extends DirectoryPageBase
         {
             orgExp = " AND OrgNo='" + WebUser.getOrgNo() + "'";
         }
-        String sql = "SELECT FlowName, COUNT(*) AS Num  FROM WF_GenerWorkflow  WHERE FlowName!='' " + orgExp + "GROUP BY FlowName";
+        String sql = "SELECT FlowName, COUNT(*) AS Num  FROM WF_GenerWorkFlow  WHERE FlowName!='' " + orgExp + "GROUP BY FlowName";
         return DBAccess.RunSQLReturnTableJson(sql);
     }
     ///#endregion 管理员.
@@ -562,6 +562,9 @@ public class DataV_Home extends DirectoryPageBase
             case KingBaseR3:
                 sql = "SELECT SendDT,Sender,WFState,TodoEmps,FlowName,NodeName,WorkID,Title,StarterName,Starter FROM WF_GenerWorkFlow WHERE WFState >1 TodoEmps LIKE '%" + WebUser.getNo() + ",%' ORDER BY SendDT DESC  FETCH FIRST 20 ROWS ONLY ";
                 break;
+            case Oracle:
+                sql = "SELECT SendDT,Sender,WFState,TodoEmps,FlowName,NodeName,WorkID,Title,StarterName,Starter FROM WF_GenerWorkFlow WHERE WFState >1 AND TodoEmps LIKE '%" + WebUser.getNo() + ",%' AND  ROWNUM <= 20 ORDER BY SendDT DESC ";
+                break;
             default:
                 sql = "SELECT SendDT,Sender,WFState,TodoEmps,FlowName,NodeName,WorkID,Title,StarterName,Starter FROM WF_GenerWorkFlow WHERE WFState >1 AND TodoEmps LIKE '%" + WebUser.getNo() + ",%' ORDER BY SendDT DESC  LIMIT 20";
                 break;
@@ -590,6 +593,9 @@ public class DataV_Home extends DirectoryPageBase
             case KingBaseR6:
             case KingBaseR3:
                 sql = "SELECT * FROM WF_GenerWorkFlow WHERE WFState >1 TodoEmps LIKE '%" + WebUser.getNo() + ",%' ORDER BY SendDT DESC  FETCH FIRST 20 ROWS ONLY ";
+                break;
+            case Oracle:
+                sql = "SELECT * FROM WF_GenerWorkFlow WHERE WFState >1 AND TodoEmps LIKE '%" + WebUser.getNo() + ",%' AND  ROWNUM <= 20 ORDER BY SendDT DESC ";
                 break;
             default:
                 sql = "SELECT * FROM WF_GenerWorkFlow WHERE WFState >1 AND TodoEmps LIKE '%" + WebUser.getNo() + ",%' ORDER BY SendDT DESC  LIMIT 20";

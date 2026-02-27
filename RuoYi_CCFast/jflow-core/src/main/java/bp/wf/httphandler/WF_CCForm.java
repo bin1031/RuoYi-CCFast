@@ -2,6 +2,8 @@ package bp.wf.httphandler;
 
 import bp.ccbill.DBList;
 import bp.ccbill.WF_CCBill;
+import bp.ccbill.template.MethodAttr;
+import bp.ccbill.template.Methods;
 import bp.da.*;
 import bp.difference.handler.CommonFileUtils;
 import bp.pub.PubClass;
@@ -182,6 +184,11 @@ public class WF_CCForm extends bp.difference.handler.DirectoryPageBase {
                     athDt = dbs.ToDataTableField("DBAths");
                 }
             }
+            Methods methods = new Methods();
+            String mypk = athDesc.GetParaString("MyPK", athDesc.getMyPK());
+            methods.Retrieve(MethodAttr.FrmID, mypk);
+            ds.Tables.add(methods.ToDataTableField("Frm_Method"));
+
 
             ///#region 如果图片显示.(先不考虑.)
             if (athDesc.getFileShowWay() == FileShowWay.Pict) {
@@ -855,6 +862,7 @@ public class WF_CCForm extends bp.difference.handler.DirectoryPageBase {
         String CtrlID = this.GetRequestVal("CtrlID");
         int zoomW = this.GetRequestValInt("zoomW");
         int zoomH = this.GetRequestValInt("zoomH");
+        int s = this.GetRequestValInt("s");
         String myName = "";
         String fk_mapData = this.getFrmID();
         if (fk_mapData.contains("ND") == true)
@@ -918,15 +926,18 @@ public class WF_CCForm extends bp.difference.handler.DirectoryPageBase {
         imgAthDB.setRec(WebUser.getNo());
         imgAthDB.setRecName(WebUser.getName());
         imgAthDB.Save();
-
-        if(this.getRefPKVal() != null & !this.getRefPKVal().isEmpty() & !"0".equals(this.getRefPKVal())){
-            // 文件路径更新到表单字段，用于列表显示缩略图
+        JSONObject result = new JSONObject();
+        result.put("SourceImage", webPath);
+        if (s == 1) {
+            return result.toString();
+        }
+        // 文件路径更新到表单字段，用于列表显示缩略图
+        if (this.getRefPKVal() != null && !this.getRefPKVal().isEmpty() && !"0".equals(this.getRefPKVal())) {
             GEEntity en = new GEEntity(this.getFrmID(), this.getRefPKVal());
             en.SetValByKey(CtrlID, "/DataUser/ImgAth/Data/" + myName + ".png");
             en.Save();
         }
-
-        return "{\"SourceImage\":\"" + webPath + "\"}";
+        return result.toString();
     }
 
     public static void copyFileUsingFileChannels(File source, File dest) throws IOException {
@@ -3712,7 +3723,10 @@ public class WF_CCForm extends bp.difference.handler.DirectoryPageBase {
         String dtlNo = this.GetRequestVal("DtlNo");
         //删除从表数据
         GEDtls dtls = new GEDtls(dtlNo);
-        dtls.Delete(GEDtlAttr.RefPK, this.getWorkID());
+        String workIDStr = this.getWorkIDStr();
+        if(DataType.IsNullOrEmpty(workIDStr))
+            workIDStr = "0";
+        dtls.Delete(GEDtlAttr.RefPK, workIDStr);
         String rowJson = this.GetRequestVal("RowJson");
         ObjectMapper mapper = new ObjectMapper();
         mapper.enable(DeserializationFeature.USE_BIG_DECIMAL_FOR_FLOATS); // 反序列化用BigDecimal
@@ -3728,13 +3742,55 @@ public class WF_CCForm extends bp.difference.handler.DirectoryPageBase {
                 JsonNode value = entry.getValue();
                 mydtl.SetValByKey(key, value.asText());
             }
-            mydtl.setRefPK(this.getWorkIDStr());
+            mydtl.setRefPK(workIDStr);
             if (mydtl.getOID() > 100) {
                 mydtl.InsertAsOID(mydtl.getOID());
             } else {
                 mydtl.setOID(0);
                 mydtl.InsertAsOID(DBAccess.GenerOID(mydtl.getEnMap().getPhysicsTable()));
             }
+
+        }
+        return "";
+    }
+
+    public final String Ath_FullAth() throws Exception {
+        //删除附件数据
+        FrmAttachment ath = new FrmAttachment(this.getMyPK());
+        FrmAttachmentDBs athDBs = new FrmAttachmentDBs();
+        String pkVal = this.getPKVal();
+        if(DataType.IsNullOrEmpty(pkVal))
+            pkVal = "0";
+        athDBs.Delete(FrmAttachmentDBAttr.NoOfObj,this.GetRequestVal("NoOfObj"), FrmAttachmentDBAttr.RefPKVal, pkVal);
+        String rowJson = this.GetRequestVal("RowJson");
+        ObjectMapper mapper = new ObjectMapper();
+        mapper.enable(DeserializationFeature.USE_BIG_DECIMAL_FOR_FLOATS); // 反序列化用BigDecimal
+        mapper.configure(JsonGenerator.Feature.WRITE_BIGDECIMAL_AS_PLAIN, true); //
+        JsonNode rootNode = mapper.readTree(rowJson);
+        FrmAttachmentDB athDB = null ;
+        for (JsonNode node : rootNode) {
+            athDB = new FrmAttachmentDB();
+            Iterator<java.util.Map.Entry<String, JsonNode>> fields = node.fields();
+            while (fields.hasNext()) {
+                java.util.Map.Entry<String, JsonNode> entry = fields.next();
+                String key = entry.getKey();
+                JsonNode value = entry.getValue();
+                athDB.SetValByKey(key, value.asText());
+            }
+            athDB.setRefPKVal(pkVal);
+            athDB.setMyPK(DBAccess.GenerGUID());
+            athDB.setFrmID(ath.getFrmID());
+            if(athDB.getFrmID().startsWith("ND"))
+                athDB.setNodeID(Integer.parseInt(athDB.getFrmID().replace("ND","")));
+            else
+                athDB.setNodeID(0);
+            athDB.setFKFrmAttachment(ath.getMyPK());
+            athDB.setRDT(DataType.getCurrentDateTimess());
+            athDB.setRec(bp.web.WebUser.getNo());
+            athDB.setRecName(bp.web.WebUser.getName());
+            athDB.setDeptNo(WebUser.getDeptNo());
+            athDB.setDeptName(WebUser.getDeptName());
+            athDB.Insert();
 
         }
         return "";
@@ -6122,6 +6178,7 @@ public class WF_CCForm extends bp.difference.handler.DirectoryPageBase {
                         athDesc.setMyPK(this.getFKFrmAttachment() + "_" + nd.getNodeID());
                         athDesc.RetrieveFromDBSources();
                     }
+                    athDesc.SetPara("MyPK",athDesc.getMyPK());
                     athDesc.setMyPK(this.getFKFrmAttachment());
                     return athDesc;
                 }

@@ -1,6 +1,7 @@
 package bp.ccbill;
 
 import bp.da.*;
+import bp.da.DBType;
 import bp.difference.SystemConfig;
 import bp.en.Attr;
 import bp.en.Attrs;
@@ -26,6 +27,7 @@ public class CheckDBRoleUtil {
         if (CheckDB(dtDBRole, "All")) {
             return; // 有全部权限，不需要添加任何过滤条件
         }
+
         //如果是高代码实体,判断当前的实体中是否存储OrgNo
         boolean isHaveOrgNo = true;
         //是否含有标识当前人员创建的信息
@@ -43,7 +45,7 @@ public class CheckDBRoleUtil {
             boolean isHaveRec = false;
             for (Attr attr : attrs)
             {
-                if (",RecNo,Starter".contains(attr.getKey()+",") || attr.getDefaultVal().equals("@WebUser.No")){
+                if (",RecNo,Starter".contains(attr.getKey()+",") || "@WebUser.No".equals(attr.getDefaultVal())){
                     recNo = attr.getKey();
                     isHaveRec = true;
                     break;
@@ -51,13 +53,28 @@ public class CheckDBRoleUtil {
             }
             if(isHaveRec == false) recNo="";
         }
-        // 2. 父级组织及下级组织权限
-        if (isHaveOrgNo && CheckDB(dtDBRole, "NOrg")) {
-            String sql = "SELECT No FROM Port_Org WHERE TreeNos LIKE '%," + WebUser.getOrgNo() + ",%'";
-            qo.addAnd();
-            qo.AddWhereInSQL("OrgNo", sql);
+        //表单中的字段
+        //如果权限规则是按照表单字段是人员的时候，如果当前人员在这个字段值中就可以查询到
+        if(CheckDB(dtDBRole, "ByFormEmpsField")){
+            // 查找对应的配置行，获取字段名
+            String fieldName = null;
+            for (DataRow dr : dtDBRole.Rows) {
+                String markID = dr.getValue(0).toString();
+                if ("ByFormEmpsField".equals(markID)) {
+                    fieldName = dr.getValue(1).toString(); // Docs列存储字段名
+                    break;
+                }
+            }
+            if (!DataType.IsNullOrEmpty(fieldName)) {
+                // 检查当前用户是否在字段值中（字段值可能是逗号分隔的人员列表，如 ",user1,user2," 或 "user1,user2,user3"）
+                qo.addAnd();
+                // 使用LIKE查询，匹配包含当前用户编号的情况（考虑前后可能有逗号）
+                String userNo = WebUser.getNo();
+                qo.addSQL("(" + fieldName + " LIKE '%," + userNo + ",%' OR " + fieldName + " LIKE '%," + userNo + "' OR " + fieldName + " LIKE '" + userNo + ",%' OR " + fieldName + " = '" + userNo + "')");
+            }
             return;
         }
+
         // 3. 本组织及下级组织权限
         if (isHaveOrgNo && CheckDB(dtDBRole, "POrg")) {
             String sql = "SELECT No FROM Port_Dept WHERE No='" + WebUser.getOrgNo() + "' OR ParentNo='" + WebUser.getOrgNo() + "'";
@@ -91,18 +108,128 @@ public class CheckDBRoleUtil {
             return;
         }
 
+        // 2. 父级组织及下级组织权限
+        if (isHaveOrgNo && CheckDB(dtDBRole, "NOrg")) {
+            String sql = "SELECT No FROM Port_Org WHERE TreeNos LIKE '%," + WebUser.getOrgNo() + ",%'";
+            qo.addAnd();
+            qo.AddWhereInSQL("OrgNo", sql);
+            return;
+        }
+        //表单字段存储部门编号（如单据的"所属部门"="财务部"）
+        //当前用户所属部门（如"财务一部"）
+        //判断条件： AtPara中SubLevel=0 则当前用户部门 = 表单字段部门值，AtPara中SubLevel=1, 当前用户部门是表单字段部门值 或者的表单字段部门值子部门(子部门包含多层级)
+        //使用Port_Dept表的NoOfPath字段（部门路径，逗号分隔，如,100,101,102,）来优化查询性能
+        if(CheckDB(dtDBRole, "ByFormDepts")){
+            // 查找对应的配置行，获取字段名和AtPara
+            String fieldName = null;
+            String atParaStr = null;
+            for (DataRow dr : dtDBRole.Rows) {
+                String markID = dr.getValue(0).toString();
+                if ("ByFormDepts".equals(markID)) {
+                    fieldName = dr.getValue(1).toString(); // Docs列存储字段名（表单中的部门字段）
+                    // 尝试获取AtPara列（如果存在）
+                    if (dtDBRole.Columns.size()==3) {
+                        Object atParaObj = dr.getValue(2);
+                        if (atParaObj != null) {
+                            atParaStr = atParaObj.toString();
+                        }
+                    }
+                    break;
+                }
+            }
+            if (!DataType.IsNullOrEmpty(fieldName)) {
+                qo.addAnd();
+                qo.addLeftBracket();
+                // 获取当前用户所属的部门列表（包括本部门和兼职部门）
+                Paras ps = new Paras();
+                StringBuilder sqlBuilder = new StringBuilder();
+                sqlBuilder.append("SELECT FK_Dept FROM Port_DeptEmp WHERE FK_Emp=")
+                        .append(CACHED_DB_VAR_STR)
+                        .append("FK_Emp UNION SELECT FK_Dept FROM Port_DeptEmpStation WHERE FK_Emp=")
+                        .append(CACHED_DB_VAR_STR)
+                        .append("FK_Emp");
+                ps.SQL = sqlBuilder.toString();
+                ps.Add("FK_Emp", WebUser.getNo());
+                DataTable deptDt = DBAccess.RunSQLReturnTable(ps);
+
+                // 检查AtPara中SubLevel的值（默认为0，表示只匹配本部门）
+                int subLevel = 0;
+                if (!DataType.IsNullOrEmpty(atParaStr)) {
+                    AtPara atPara = new AtPara(atParaStr);
+                    subLevel = atPara.GetValIntByKey("IsSubLevel", 0);
+                }
+
+                // 构建查询条件：判断当前用户部门是否等于表单字段的部门值，或者是该部门值的子部门
+                if (deptDt.Rows.size() > 0) {
+                    StringBuilder whereCondition = new StringBuilder();
+                    whereCondition.append("(");
+
+                    for (int i = 0; i < deptDt.Rows.size(); i++) {
+                        if (i > 0) {
+                            whereCondition.append(" OR ");
+                        }
+                        String userDeptNo = deptDt.Rows.get(i).getValue(0).toString();
+
+                        // 基础条件：表单字段部门值 = 当前用户部门
+                        whereCondition.append("(").append(fieldName).append("='").append(userDeptNo).append("'");
+
+                        // 如果SubLevel=1，还需要判断：当前用户部门是否是表单字段部门值的子部门
+                        // 使用NoOfPath字段优化查询：检查用户部门的NoOfPath中是否包含表单字段值
+                        // NoOfPath格式为：,100,101,102,（逗号分隔，前后都有逗号）
+                        if (subLevel == 1) {
+                            // 使用EXISTS查询，检查用户部门的NoOfPath是否包含表单字段值
+                            // SQL逻辑：EXISTS (SELECT 1 FROM Port_Dept D WHERE D.No = 用户部门 AND D.NoOfPath LIKE '%,表单字段值,%')
+                            // 根据数据库类型构建字符串连接表达式
+                            DBType dbType = SystemConfig.getAppCenterDBType();
+                            String likePattern;
+                            if (dbType == DBType.MySQL || dbType == DBType.GBASE8CByMySQL || dbType == DBType.GBASE8A) {
+                                // MySQL使用CONCAT函数
+                                likePattern = "CONCAT('%,'," + fieldName + ",'%,')";
+                            } else if (dbType == DBType.MSSQL) {
+                                // MSSQL使用+连接
+                                likePattern = "'%,' + " + fieldName + " + ',%'";
+                            } else {
+                                // Oracle/PostgreSQL等使用||连接
+                                likePattern = "'%,' || " + fieldName + " || ',%'";
+                            }
+                            whereCondition.append(" OR EXISTS(SELECT 1 FROM Port_Dept D WHERE D.No='").append(userDeptNo)
+                                    .append("' AND D.NoOfPath IS NOT NULL AND D.NoOfPath LIKE ").append(likePattern).append(")");
+                        }
+
+                        whereCondition.append(")");
+                    }
+
+                    whereCondition.append(")");
+                    qo.addSQL(whereCondition.toString());
+                }
+                // 6. 部门权限
+                boolean isHaveDeptRole = CheckDB(dtDBRole, "Dept");
+                if (isHaveDeptNo && isHaveDeptRole) {
+                    qo.addOr();
+                    qo.AddWhere("DeptNo", "=", WebUser.getDeptNo());
+                }
+                if(isHaveDeptRole == false && CheckDB(dtDBRole, "SelfOnly") ){
+                    qo.addOr();
+                    qo.AddWhere(recNo, "=", WebUser.getNo());
+                }
+                qo.addRightBracket();
+                return;
+            }
+
+        }
         // 6. 部门权限
         if (isHaveDeptNo && CheckDB(dtDBRole, "Dept")) {
             qo.addAnd();
             qo.AddWhere("DeptNo", "=", WebUser.getDeptNo());
             return;
         }
-
         // 7. 默认：仅查看自己的数据
         qo.addAnd();
         if(DataType.IsNullOrEmpty(recNo)==false){
             qo.AddWhere(recNo, "=", WebUser.getNo());
         }
+
+
     }
 
     /**
@@ -137,6 +264,10 @@ public class CheckDBRoleUtil {
                 return checkDeptScope(dt);
             case "Exp":
                 return checkExpScope(dt);
+            case "ByFormEmpsField":
+            case "ByFormDepts":
+            case "SelfOnly":
+                    return checkByFieldScope(dt,dbScop);
             default:
                 return false;
         }
@@ -257,6 +388,16 @@ public class CheckDBRoleUtil {
         for (DataRow dr : dt.Rows) {
             String markID = dr.getValue(0).toString();
             if ("ByExp".equals(markID)) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    private static boolean checkByFieldScope(DataTable dt,String dbScop) {
+        for (DataRow dr : dt.Rows) {
+            String markID = dr.getValue(0).toString();
+            if (dbScop.equals(markID)) {
                 return true;
             }
         }

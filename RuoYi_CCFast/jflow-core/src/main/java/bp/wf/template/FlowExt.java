@@ -872,7 +872,7 @@ public class FlowExt extends EntityNoName
 			///#endregion 删除独立表单数据
 
 		//流程运行信息
-		DBAccess.RunSQL("DELETE FROM WF_GenerWorkerlist Where (WorkID=" + workid + " OR FID=" + workid + ")");
+		DBAccess.RunSQL("DELETE FROM WF_GenerWorkerList Where (WorkID=" + workid + " OR FID=" + workid + ")");
 		//考核信息
 		DBAccess.RunSQL("DELETE FROM WF_CH Where (WorkID=" + workid + " OR FID=" + workid + ")");
 		DBAccess.RunSQL("DELETE FROM WF_CHEval Where WorkID=" + workid);
@@ -1524,7 +1524,7 @@ public class FlowExt extends EntityNoName
 		gwf.setHuiQianTaskSta(HuiQianTaskSta.None);
 		gwf.Update();
 
-		DBAccess.RunSQL("UPDATE WF_GenerWorkerlist SET IsPass=1 WHERE WorkID=" + workid);
+		DBAccess.RunSQL("UPDATE WF_GenerWorkerList SET IsPass=1 WHERE WorkID=" + workid);
 
 		GenerWorkerList gwl = new GenerWorkerList();
 		gwl.setNodeID(nodeID);

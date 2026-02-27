@@ -79,7 +79,7 @@ public class WF_Admin_FoolFormDesigner_PrintTemplate extends bp.difference.handl
 	public final String PrintTemplate_Save() throws Exception {
 		FrmPrintTemplate bt = new FrmPrintTemplate();
 		bt.setMyPK(this.getMyPK());
-		bt.RetrieveFromDBSources();
+		int i = bt.RetrieveFromDBSources();
 		HttpServletRequest request = getRequest();
 		// 上传附件
 		MultipartHttpServletRequest mrequest = CommonFileUtils.getMultipartHttpServletRequest(request);
@@ -103,6 +103,9 @@ public class WF_Admin_FoolFormDesigner_PrintTemplate extends bp.difference.handl
 		tempFile.delete();
 		Cache.ClearCache(fileName);
 		Cache.ClearCache(fileName+ "Para");
+		String ext = fileName.substring(fileName.lastIndexOf("."));
+		Cache.ClearCache(bt.getMyPK()+ext);
+		Cache.ClearCache(bt.getMyPK()+ext+ "Para");
 		//DBAccess.RunSQL("UPDATE Sys_FrmPrintDB SET Ver=(Select Max(Ver)+1 From Sys_FrmPrintDB Where FrmPrintTemplateID='"+bt.getMyPK()+"' AND FrmID = '"+bt.getFrmID()+"') Where FrmPrintTemplateID='"+bt.getMyPK()+"' AND FrmID = '"+bt.getFrmID()+"'");
 		return "保存成功.";
 	}

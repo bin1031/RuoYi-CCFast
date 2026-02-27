@@ -2053,8 +2053,8 @@ public class MapData extends EntityNoName
 			//检查是否被菜单引用.
 			if (DBAccess.IsExitsObject("GPM_Menu") == true)
 			{
-				sql = "SELECT a.Name,b.Name as SysName,c.Name as ModuleName";
-				sql += " from GPM_Menu A,gpm_system B, gpm_module C where a.frmID='" + this.getNo() + "' AND a.systemNo=b.no AND a.moduleNo=c.No ";
+				sql = "SELECT A.Name,B.Name AS SysName,C.Name AS ModuleName";
+				sql += " FROM GPM_Menu A,GPM_System B, GPM_Module C WHERE A.FrmID='" + this.getNo() + "' AND A.SystemNo=B.No AND A.ModuleNo=C.No ";
 				dt = DBAccess.RunSQLReturnTable(sql);
 				if (dt.Rows.size() != 0)
 				{

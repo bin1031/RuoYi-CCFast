@@ -137,6 +137,10 @@ public class BtnAttr
 	*/
 	public static final String DelEnable = "DelEnable";
 	/** 
+	 退回时是否显示删除按钮
+	*/
+	public static final String DelShowOnReturn = "DelShowOnReturn";
+	/** 
 	 结束流程
 	*/
 	public static final String EndFlowLab = "EndFlowLab";

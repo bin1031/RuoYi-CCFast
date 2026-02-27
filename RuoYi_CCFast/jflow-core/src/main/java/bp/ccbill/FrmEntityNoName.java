@@ -1,7 +1,6 @@
 package bp.ccbill;
 
 import bp.ccbill.template.Collection;
-import bp.ccbill.template.ToolbarBtn;
 import bp.da.DBAccess;
 import bp.da.DataType;
 import bp.en.*;
@@ -241,7 +240,7 @@ public class FrmEntityNoName extends EntityNoName
 		map.AddTBString(MapDataAttr.Name, null, "表单名称", true, false, 0, 200, 20, true);
 		map.AddDDLEntities(MapDataAttr.FK_FormTree, "01", "表单类别", new SysFormTrees(), false);
  		//#endregion 基本属性.
-
+		map.AddTBInt(MapDataAttr.IsLoadPriData, 0, "是否导入上一个数据？", false, true);
 
  		//#region 实体表单.
 		map.AddGroupAttr("实体表单");
@@ -265,7 +264,7 @@ public class FrmEntityNoName extends EntityNoName
 		map.AddTBStringDoc(MapDataAttr.Note, null, "备注", true, false, true);
 		map.AddTBInt(MapDataAttr.Idx, 100, "顺序号", false, false);
  		//#endregion 设计者信息.
-
+		map.AddTBAtParas(2000); //参数属性.
 		this.set_enMap(map);
 		return this.get_enMap();
 	}

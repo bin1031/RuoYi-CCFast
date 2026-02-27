@@ -67,7 +67,7 @@ public class FindWorker
 			ps = new Paras();
 			ps.Add("WorkID", this.WorkID);
 			ps.Add("FK_Node", town.getHisNode().getNodeID());
-			ps.SQL = "DELETE FROM WF_GenerWorkerlist WHERE WorkID=" + dbStr + "WorkID AND FK_Node =" + dbStr + "FK_Node";
+			ps.SQL = "DELETE FROM WF_GenerWorkerList WHERE WorkID=" + dbStr + "WorkID AND FK_Node =" + dbStr + "FK_Node";
 			DBAccess.RunSQL(ps);
 		}
 
@@ -134,6 +134,15 @@ public class FindWorker
 				if (htt.containsKey(key) == false)
 					htt.put(key, ap.GetValStrByKey(key));
 			}
+			if(this.currWn.getHisNode().getItIsSubThread()==true){
+				gwf =new GenerWorkFlow(this.currWn.getHisGenerWorkFlow().getFID());
+				ap = gwf.getatPara();
+				for(String key : ap.getHisHT().keySet())
+				{
+					if (htt.containsKey(key) == false)
+						htt.put(key, ap.GetValStrByKey(key));
+				}
+			}
 			dt = GloGenerDBSrc.ExecGenerDBSrc_SFTableSearch(generDBSrc,htt);
 			if (dt.Rows.isEmpty())
 				throw new Exception("@没有找到可接受的工作人员@技术信息：执行的数据源配置没有获取到人员");
@@ -189,6 +198,12 @@ public class FindWorker
 			if (sql.contains("@") == true)
 			{
 				GenerWorkFlow gwf = this.currWn.getHisGenerWorkFlow();
+				AtPara ap = gwf.getatPara();
+				for (String key : ap.getHisHT().keySet())
+					sql = sql.replace("@" + key, ap.GetValStrByKey(key));
+			}
+			if(sql.contains("@") == true && this.currWn.getHisNode().getItIsSubThread()==true){
+				GenerWorkFlow gwf =new GenerWorkFlow(this.currWn.getHisGenerWorkFlow().getFID());
 				AtPara ap = gwf.getatPara();
 				for (String key : ap.getHisHT().keySet())
 					sql = sql.replace("@" + key, ap.GetValStrByKey(key));
@@ -359,7 +374,7 @@ public class FindWorker
 				}
 
 				ps = new Paras();
-				ps.SQL = new StringBuilder("SELECT FK_Emp FROM WF_GenerWorkerlist WHERE WorkID=")
+				ps.SQL = new StringBuilder("SELECT FK_Emp FROM WF_GenerWorkerList WHERE WorkID=")
 					.append(dbStr)
 					.append("OID AND FK_Node=")
 					.append(dbStr)
@@ -595,7 +610,7 @@ public class FindWorker
 
 				}
 
-				ps.SQL = new StringBuilder("SELECT DISTINCT(FK_Emp) FROM WF_GenerWorkerlist WHERE ")
+				ps.SQL = new StringBuilder("SELECT DISTINCT(FK_Emp) FROM WF_GenerWorkerList WHERE ")
 					.append(workSQL)
 					.append(" AND FK_Node=")
 					.append(dbStr)
@@ -681,7 +696,7 @@ public class FindWorker
 					}
 
 					ps = new Paras();
-					ps.SQL = "SELECT FK_Emp FROM WF_GenerWorkerlist WHERE WorkID=" + dbStr + "OID AND FK_Node=" + dbStr + "FK_Node AND IsPass=1 AND IsEnable=1 ";
+					ps.SQL = "SELECT FK_Emp FROM WF_GenerWorkerList WHERE WorkID=" + dbStr + "OID AND FK_Node=" + dbStr + "FK_Node AND IsPass=1 AND IsEnable=1 ";
 					ps.Add("FK_Node", nd.getNodeID());
 					if (this.currWn.getHisNode().getItIsSubThread() == true)
 					{
@@ -1418,7 +1433,7 @@ public class FindWorker
 		if (town.getHisNode().getHisDeliveryWay() == DeliveryWay.ByStationSpecDepts)
 		{
 			Node nd = town.getHisNode();
-			String sqlDepts = nd.ARDeptModelDeptsSQL(this.town.getWorkID()); // 获得部门的sqls.
+			String sqlDepts = nd.ARDeptModelDeptsSQL(this.town.getWorkID(),currWn.getHisWork()); // 获得部门的sqls.
 			DataTable dtDepts = DBAccess.RunSQLReturnTable(sqlDepts);
 			int dgModel = nd.GetParaInt("DGModel56", 0);
 			if (dtDepts.Rows.size() == 1)
@@ -1651,7 +1666,7 @@ public class FindWorker
 		if (town.getHisNode().getHisDeliveryWay() == DeliveryWay.ByFromDeptToEmp)
 		{
 			String[] fromto = town.getHisNode().getDeliveryParas().split("@");
-			String sqlDepts = this.town.getHisNode().ARDeptModelDeptsSQL(this.town.getWorkID()); // 获得部门的sqls.
+			String sqlDepts = this.town.getHisNode().ARDeptModelDeptsSQL(this.town.getWorkID(),this.currWn.getHisWork()); // 获得部门的sqls.
 			DataTable dtDepts = DBAccess.RunSQLReturnTable(sqlDepts);
 
 			DataTable dtDept = new DataTable();
@@ -2399,7 +2414,7 @@ public class FindWorker
 				}
 
 				if (fromUserNo.equals(leader)){
-					leader = DBAccess.RunSQLReturnString("SELECT A."+bp.sys.base.Glo.getUserNo()+",A.Name FROM Port_Emp A, Port_Dept B WHERE A."+  bp.sys.base.Glo.getUserNoWhitOutAS()+"=B.Leader AND B.No=(select ParentNo from port_dept where No='" + emp.getDeptNo() + "') AND B.Leader IS  Not null");
+					leader = DBAccess.RunSQLReturnString("SELECT A."+bp.sys.base.Glo.getUserNo()+",A.Name FROM Port_Emp A, Port_Dept B WHERE A."+  bp.sys.base.Glo.getUserNoWhitOutAS()+"=B.Leader AND B.No=(select ParentNo from Port_Dept where No='" + emp.getDeptNo() + "') AND B.Leader IS  Not null");
 				}
 
 				if (leader == null)
@@ -2449,7 +2464,7 @@ public class FindWorker
 						}
 
 						if (fromUserNo.equals(leader)){
-							leader = DBAccess.RunSQLReturnString("SELECT A.No,A.Name FROM Port_Emp A, Port_Dept B WHERE A.No=B.Leader AND B.No=(select ParentNo from port_dept where No='" + emp.getDeptNo() + "') AND B.Leader IS  Not null");
+							leader = DBAccess.RunSQLReturnString("SELECT A.No,A.Name FROM Port_Emp A, Port_Dept B WHERE A.No=B.Leader AND B.No=(select ParentNo from Port_Dept where No='" + emp.getDeptNo() + "') AND B.Leader IS  Not null");
 						};
 
 						if (leader == null)
@@ -2461,7 +2476,7 @@ public class FindWorker
 							leader = DBAccess.RunSQLReturnString("SELECT A.No,A.Name FROM Port_Emp A, Port_Dept B WHERE A.No=B.Leader AND B.No='" + empDept + "' AND B.Leader IS  Not null  ");
 
 						if (fromUserNo.equals(leader)){
-							leader = DBAccess.RunSQLReturnString("SELECT A.No,A.Name FROM Port_Emp A, Port_Dept B WHERE A.No=B.Leader AND B.No=(select ParentNo from port_dept where No='" + empDept + "') AND B.Leader IS  Not null");
+							leader = DBAccess.RunSQLReturnString("SELECT A.No,A.Name FROM Port_Emp A, Port_Dept B WHERE A.No=B.Leader AND B.No=(select ParentNo from Port_Dept where No='" + empDept + "') AND B.Leader IS  Not null");
 						};
 
 						if (leader == null)
@@ -2478,7 +2493,7 @@ public class FindWorker
 					if(DataType.IsNullOrEmpty(emp.getUserID()) == false){
 						leader = DBAccess.RunSQLReturnString("SELECT A.No,A.Name FROM Port_Emp A, Port_Dept B WHERE A.No=B.Leader AND B.No='" + emp.getDeptNo() + "' AND B.Leader IS  Not null  ");
 						if (fromUserNo.equals(leader)){
-							leader = DBAccess.RunSQLReturnString("SELECT A.No,A.Name FROM Port_Emp A, Port_Dept B WHERE A.No=B.Leader AND B.No=(select ParentNo from port_dept where No='" + emp.getDeptNo() + "') AND B.Leader IS  Not null");
+							leader = DBAccess.RunSQLReturnString("SELECT A.No,A.Name FROM Port_Emp A, Port_Dept B WHERE A.No=B.Leader AND B.No=(select ParentNo from Port_Dept where No='" + emp.getDeptNo() + "') AND B.Leader IS  Not null");
 						};
 
 						if (leader == null)
@@ -2490,7 +2505,7 @@ public class FindWorker
 							leader = DBAccess.RunSQLReturnString("SELECT A.No,A.Name FROM Port_Emp A, Port_Dept B WHERE A.No=B.Leader AND B.No='" + empDept + "' AND B.Leader IS  Not null  ");
 
 						if (fromUserNo.equals(leader)){
-							leader = DBAccess.RunSQLReturnString("SELECT A.No,A.Name FROM Port_Emp A, Port_Dept B WHERE A.No=B.Leader AND B.No=(select ParentNo from port_dept where No='" + empDept + "') AND B.Leader IS  Not null");
+							leader = DBAccess.RunSQLReturnString("SELECT A.No,A.Name FROM Port_Emp A, Port_Dept B WHERE A.No=B.Leader AND B.No=(select ParentNo from Port_Dept where No='" + empDept + "') AND B.Leader IS  Not null");
 						};
 
 						if (leader == null)
@@ -2575,7 +2590,7 @@ public class FindWorker
 						}
 
 						if (fromUserNo.equals(leader)){
-							leader = DBAccess.RunSQLReturnString("SELECT A.No,A.Name FROM Port_Emp A, Port_Dept B WHERE A.No=B.Leader AND B.No=(select ParentNo from port_dept where No='" + emp.getDeptNo() + "') AND B.Leader IS  Not null");
+							leader = DBAccess.RunSQLReturnString("SELECT A.No,A.Name FROM Port_Emp A, Port_Dept B WHERE A.No=B.Leader AND B.No=(select ParentNo from Port_Dept where No='" + emp.getDeptNo() + "') AND B.Leader IS  Not null");
 						};
 
 						if (leader == null)
@@ -2587,7 +2602,7 @@ public class FindWorker
 							leader = DBAccess.RunSQLReturnString("SELECT A.No,A.Name FROM Port_Emp A, Port_Dept B WHERE A.No=B.Leader AND B.No='" + empDept + "' AND B.Leader IS  Not null  ");
 
 						if (fromUserNo.equals(leader)){
-							leader = DBAccess.RunSQLReturnString("SELECT A.No,A.Name FROM Port_Emp A, Port_Dept B WHERE A.No=B.Leader AND B.No=(select ParentNo from port_dept where No='" + empDept + "') AND B.Leader IS  Not null");
+							leader = DBAccess.RunSQLReturnString("SELECT A.No,A.Name FROM Port_Emp A, Port_Dept B WHERE A.No=B.Leader AND B.No=(select ParentNo from Port_Dept where No='" + empDept + "') AND B.Leader IS  Not null");
 						};
 
 						if (leader == null)
@@ -2607,7 +2622,7 @@ public class FindWorker
 						}
 
 						if (fromUserNo.equals(leader)){
-							leader = DBAccess.RunSQLReturnString("SELECT A.No,A.Name FROM Port_Emp A, Port_Dept B WHERE A.No=B.Leader AND B.No=(select ParentNo from port_dept where No='" + emp.getDeptNo() + "') AND B.Leader IS  Not null");
+							leader = DBAccess.RunSQLReturnString("SELECT A.No,A.Name FROM Port_Emp A, Port_Dept B WHERE A.No=B.Leader AND B.No=(select ParentNo from Port_Dept where No='" + emp.getDeptNo() + "') AND B.Leader IS  Not null");
 						};
 
 						if (leader == null)
@@ -2619,7 +2634,7 @@ public class FindWorker
 							leader = DBAccess.RunSQLReturnString("SELECT A.No,A.Name FROM Port_Emp A, Port_Dept B WHERE A.No=B.Leader AND B.No='" + empDept + "' AND B.Leader IS  Not null  ");
 
 						if (fromUserNo.equals(leader)){
-							leader = DBAccess.RunSQLReturnString("SELECT A.No,A.Name FROM Port_Emp A, Port_Dept B WHERE A.No=B.Leader AND B.No=(select ParentNo from port_dept where No='" + empDept + "') AND B.Leader IS  Not null");
+							leader = DBAccess.RunSQLReturnString("SELECT A.No,A.Name FROM Port_Emp A, Port_Dept B WHERE A.No=B.Leader AND B.No=(select ParentNo from Port_Dept where No='" + empDept + "') AND B.Leader IS  Not null");
 						};
 
 						if (leader == null)
@@ -2639,7 +2654,7 @@ public class FindWorker
 						}
 
 						if (fromUserNo.equals(leader)){
-							leader = DBAccess.RunSQLReturnString("SELECT A.No,A.Name FROM Port_Emp A, Port_Dept B WHERE A.No=B.Leader AND B.No=(select ParentNo from port_dept where No='" + emp.getDeptNo() + "') AND B.Leader IS  Not null");
+							leader = DBAccess.RunSQLReturnString("SELECT A.No,A.Name FROM Port_Emp A, Port_Dept B WHERE A.No=B.Leader AND B.No=(select ParentNo from Port_Dept where No='" + emp.getDeptNo() + "') AND B.Leader IS  Not null");
 						};
 
 						if (leader == null)
@@ -2651,7 +2666,7 @@ public class FindWorker
 							leader = DBAccess.RunSQLReturnString("SELECT A.No,A.Name FROM Port_Emp A, Port_Dept B WHERE A.No=B.Leader AND B.No='" + empDept + "' AND B.Leader IS  Not null  ");
 
 						if (fromUserNo.equals(leader)){
-							leader = DBAccess.RunSQLReturnString("SELECT A.No,A.Name FROM Port_Emp A, Port_Dept B WHERE A.No=B.Leader AND B.No=(select ParentNo from port_dept where No='" + empDept + "') AND B.Leader IS  Not null");
+							leader = DBAccess.RunSQLReturnString("SELECT A.No,A.Name FROM Port_Emp A, Port_Dept B WHERE A.No=B.Leader AND B.No=(select ParentNo from Port_Dept where No='" + empDept + "') AND B.Leader IS  Not null");
 						};
 
 						if (leader == null)
@@ -2702,7 +2717,7 @@ public class FindWorker
 					}
 
 					if (fromUserNo.equals(leader)){
-						leader = DBAccess.RunSQLReturnString("SELECT A.No,A.Name FROM Port_Emp A, Port_Dept B WHERE A.No=B.Leader AND B.No=(select ParentNo from port_dept where No='" + emp.getDeptNo() + "') AND B.Leader IS  Not null");
+						leader = DBAccess.RunSQLReturnString("SELECT A.No,A.Name FROM Port_Emp A, Port_Dept B WHERE A.No=B.Leader AND B.No=(select ParentNo from Port_Dept where No='" + emp.getDeptNo() + "') AND B.Leader IS  Not null");
 					};
 
 					if (leader == null)
@@ -2714,7 +2729,7 @@ public class FindWorker
 						leader = DBAccess.RunSQLReturnString("SELECT A.No,A.Name FROM Port_Emp A, Port_Dept B WHERE A.No=B.Leader AND B.No='" + empDept + "' AND B.Leader IS  Not null  ");
 
 					if (fromUserNo.equals(leader)){
-						leader = DBAccess.RunSQLReturnString("SELECT A.No,A.Name FROM Port_Emp A, Port_Dept B WHERE A.No=B.Leader AND B.No=(select ParentNo from port_dept where No='" + empDept + "') AND B.Leader IS  Not null");
+						leader = DBAccess.RunSQLReturnString("SELECT A.No,A.Name FROM Port_Emp A, Port_Dept B WHERE A.No=B.Leader AND B.No=(select ParentNo from Port_Dept where No='" + empDept + "') AND B.Leader IS  Not null");
 					};
 
 					if (leader == null)
@@ -2833,7 +2848,7 @@ public class FindWorker
 				sfVal =String.valueOf(currWn.getHisNode().getNodeID());
 
 			Paras ps = new Paras();
-			ps.SQL = "SELECT FK_Emp,FK_Dept FROM WF_GenerWorkerlist WHERE WorkID=" + dbStr + "OID AND FK_Node=" + dbStr + "FK_Node Order By RDT DESC";
+			ps.SQL = "SELECT FK_Emp,FK_Dept FROM WF_GenerWorkerList WHERE WorkID=" + dbStr + "OID AND FK_Node=" + dbStr + "FK_Node Order By RDT DESC";
 			ps.Add("OID", this.WorkID);
 			ps.Add("FK_Node",  Integer.parseInt(sfVal));
 
@@ -2846,12 +2861,12 @@ public class FindWorker
 					if (dt.Rows.size() == 0) {
 						throw new Exception("err@未找到接收人，到达节点[" + this.town.getHisNode().getNodeID() + "," + town.getHisNode().getName() + "]，" +
 								"流程编号["+currWn.getHisNode().getHisFlow().getNo()+"]，WorkID["+this.WorkID+"]，" +
-								"身份模式["+sfModel+"]，身份参数["+sfVal+"]，请查询数据表WF_GenerWorkerlist、WF_SelectAccper");
+								"身份模式["+sfModel+"]，身份参数["+sfVal+"]，请查询数据表WF_GenerWorkerList、WF_SelectAccper");
 					}
 				}else {
 					throw new Exception("err@未找到接收人，到达节点[" + this.town.getHisNode().getNodeID() + "," + town.getHisNode().getName() + "]，" +
 							"流程编号["+currWn.getHisNode().getHisFlow().getNo()+"]，WorkID["+this.WorkID+"]，" +
-							"身份模式["+sfModel+"]，身份参数["+sfVal+"]，请查询数据表WF_GenerWorkerlist、WF_SelectAccper");
+							"身份模式["+sfModel+"]，身份参数["+sfVal+"]，请查询数据表WF_GenerWorkerList、WF_SelectAccper");
 				}
 			}
 			ht.put("EmpNo", dt.Rows.get(0).getValue(0).toString());
@@ -2939,7 +2954,7 @@ public class FindWorker
 	 */
 	private DataTable ByDeptLeader() throws Exception {
 
-		String sqlDepts = this.town.getHisNode().ARDeptModelDeptsSQL(this.town.getWorkID()); // 获得部门的sqls.
+		String sqlDepts = this.town.getHisNode().ARDeptModelDeptsSQL(this.town.getWorkID(),this.currWn.getHisWork()); // 获得部门的sqls.
 		DataTable dtDepts = DBAccess.RunSQLReturnTable(sqlDepts);
 
 		DataTable dt = new DataTable();
@@ -2957,9 +2972,9 @@ public class FindWorker
 
 		String sql = "";
 		if (SystemConfig.getCCBPMRunModel() == CCBPMRunModel.SAAS)
-			sql = "SELECT a.UserID as No,a.Name FROM  Port_Emp a, Port_Dept b  WHERE a.UserID=b.Leader AND B.No in (" + depts + ") ";
+			sql = "SELECT a.UserID as No,a.Name FROM  Port_Emp a, Port_Dept b  WHERE a.UserID=b.Leader AND b.No in (" + depts + ") ";
 		else
-			sql = "SELECT a.No,a.Name FROM  Port_Emp a, Port_Dept b  WHERE a.No=b.Leader AND B.No in (" + depts + ") ";
+			sql = "SELECT a.No,a.Name FROM  Port_Emp a, Port_Dept b  WHERE a.No=b.Leader AND b.No in (" + depts + ") ";
 		dt = DBAccess.RunSQLReturnTable(sql);
 		if (dt.Rows.size() == 0)
 			throw new Exception("@没有找到可接受的工作人员@没有找到部门的领导(主管,负责人)");
@@ -2968,7 +2983,7 @@ public class FindWorker
 
 	private DataTable ByDeptSpecer() throws Exception {
 
-		String sqlDepts = this.town.getHisNode().ARDeptModelDeptsSQL(this.town.getWorkID()); // 获得部门的sqls.
+		String sqlDepts = this.town.getHisNode().ARDeptModelDeptsSQL(this.town.getWorkID(),this.currWn.getHisWork()); // 获得部门的sqls.
 		DataTable dtDepts = DBAccess.RunSQLReturnTable(sqlDepts);
 
 		DataTable dt = new DataTable();
@@ -2983,9 +2998,9 @@ public class FindWorker
 
 		String sql = "";
 		if (SystemConfig.getCCBPMRunModel() == CCBPMRunModel.SAAS)
-			sql = "SELECT a.UserID as No,a.Name FROM  Port_Emp a, Port_Dept b  WHERE a.UserID=b.Specer AND B.No in (" + depts + ") ";
+			sql = "SELECT a.UserID as No,a.Name FROM  Port_Emp a, Port_Dept b  WHERE a.UserID=b.Specer AND b.No in (" + depts + ") ";
 		else
-			sql = "SELECT a.No,a.Name FROM  Port_Emp a, Port_Dept b  WHERE a.No=b.Specer AND B.No in (" + depts + ") ";
+			sql = "SELECT a.No,a.Name FROM  Port_Emp a, Port_Dept b  WHERE a.No=b.Specer AND b.No in (" + depts + ") ";
 		dt = DBAccess.RunSQLReturnTable(sql);
 		if (dt.Rows.size() == 0)
 			throw new Exception("@没有找到可接受的工作人员@没有找到部门的分管领导");
@@ -3042,7 +3057,7 @@ public class FindWorker
 			nodes = String.valueOf(this.currWn.getHisNode().getNodeID());
 
 		Paras ps = new Paras();
-		ps.SQL = "SELECT FK_Emp,FK_Dept FROM WF_GenerWorkerlist WHERE WorkID=" + dbStr + "OID AND FK_Node=" + dbStr + "FK_Node Order By RDT DESC";
+		ps.SQL = "SELECT FK_Emp,FK_Dept FROM WF_GenerWorkerList WHERE WorkID=" + dbStr + "OID AND FK_Node=" + dbStr + "FK_Node Order By RDT DESC";
 		ps.Add("OID", this.WorkID);
 		ps.Add("FK_Node",  Integer.parseInt(nodes));
 
@@ -3060,7 +3075,7 @@ public class FindWorker
 			nodes = String.valueOf(this.currWn.getHisNode().getNodeID());
 
 		Paras ps = new Paras();
-		ps.SQL = "SELECT FK_Emp,FK_Dept FROM WF_GenerWorkerlist WHERE WorkID=" + dbStr + "OID AND FK_Node=" + dbStr + "FK_Node Order By RDT DESC";
+		ps.SQL = "SELECT FK_Emp,FK_Dept FROM WF_GenerWorkerList WHERE WorkID=" + dbStr + "OID AND FK_Node=" + dbStr + "FK_Node Order By RDT DESC";
 		ps.Add("OID", this.WorkID);
 		ps.Add("FK_Node", Integer.parseInt(nodes));
 

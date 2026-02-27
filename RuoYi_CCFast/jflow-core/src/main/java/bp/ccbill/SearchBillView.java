@@ -1,5 +1,6 @@
 package bp.ccbill;
 
+import bp.ccbill.template.Collection;
 import bp.da.DBAccess;
 import bp.da.DataColumn;
 import bp.da.DataTable;
@@ -71,7 +72,60 @@ public class SearchBillView extends EntityNoName {
         return this.get_enMap();
     }
     ///#endregion
+    public final void InsertToolbarBtns() throws Exception {
+        //删除已经存在的.
+        DBAccess.RunSQL("DELETE FROM Frm_Collection WHERE FrmID='" + this.getNo() + "'");
+        //列表权限
+        //查询
+        Collection collection = new Collection();
+        collection.setFrmID(this.getNo());
+        collection.setMethodID("Search");
+        collection.setName("查询");
+        collection.setMethodModel("Search");
+        collection.setMark("Search");
+        collection.setNo(collection.getFrmID() + "_" + collection.getMethodID());
+        collection.SetValByKey("Idx", 0);
+        collection.SetPara("IsDel",0);
+        collection.Insert();
 
+        collection = new Collection();
+        collection.setFrmID(this.getNo());
+        collection.setMethodID("Group");
+        collection.setName("分析");
+        collection.setMethodModel("Group");
+        collection.setMark("Group");
+        collection.setNo(collection.getFrmID() + "_" + collection.getMethodID());
+        collection.SetValByKey("Idx", 3);
+        collection.SetValByKey("IsEnable", false);
+        collection.SetPara("IsDel",0);
+        collection.Insert();
+
+        //导出
+        collection = new Collection();
+        collection.setFrmID(this.getNo());
+        collection.setMethodID("ExpExcel");
+        collection.setName("导出Excel");
+        collection.setMethodModel("ExpExcel");
+        collection.setMark("ExpExcel");
+        collection.setNo(collection.getFrmID() + "_" + collection.getMethodID());
+        collection.SetValByKey("Idx", 4);
+        collection.SetPara("IsDel",0);
+        collection.Insert();
+
+        collection = new Collection();
+        collection.setFrmID(this.getNo());
+        collection.setMethodID("RPT");
+        collection.setName("报表");
+        collection.setMethodModel("RPT");
+        collection.setMark("RPT");
+        collection.setNo(collection.getFrmID() + "_" + collection.getMethodID());
+        collection.SetValByKey("Idx", 8);
+        collection.SetValByKey("IsEnable", false);
+        collection.SetPara("IsDel",0);
+        collection.Insert();
+
+
+    }
     /**
      TS方法调用.
 

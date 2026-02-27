@@ -22,15 +22,19 @@ import bp.wf.template.frm.MapDtlExt;
 import bp.wf.template.frm.MapFrmFool;
 import bp.wf.template.sflow.FrmSubFlow;
 import bp.wf.template.sflow.SubFlowHand;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 import java.io.File;
 import java.sql.SQLException;
 import java.text.SimpleDateFormat;
 import java.util.ArrayList;
 import java.util.Date;
+import java.util.List;
 import java.util.Objects;
 
 public class Upgrader {
+    private static final Logger log = LoggerFactory.getLogger(Upgrader.class);
     /// <summary>
     /// 升级助手
     /// </summary>
@@ -39,11 +43,12 @@ public class Upgrader {
     /// </summary>
     public static int Ver = 2025123101;
 
+
     /// <summary>
     /// 升级文件入口
     /// </summary>
     /// <returns></returns>
-    public static String  UpdataCCFlowVer() throws Exception {
+    public static String UpdataCCFlowVer() throws Exception {
         //版本记录库是否存在
         if (DBAccess.IsExitsObject("Sys_Serial") == false) {
             return "";
@@ -114,7 +119,7 @@ public class Upgrader {
 
         //#endregion 升级数据源. 2025-09-22
         //删除无效的消息.
-        DBAccess.RunSQL("DELETE FROM Sys_SMS WHERE WorkID >100 and WorkID not in (select WorkID from wf_generworkflow)");
+        DBAccess.RunSQL("DELETE FROM Sys_SMS WHERE WorkID >100 and WorkID not in (select WorkID from WF_GenerWorkFlow)");
 
         FlowOrg floworg = new FlowOrg();
         floworg.CheckPhysicsTable();
@@ -830,10 +835,10 @@ public class Upgrader {
 
             sql = "CREATE VIEW V_MyFlowData ";
             sql += " AS ";
-            sql += " SELECT A.*, B.EmpNo as MyEmpNo FROM WF_GenerWorkflow A, WF_PowerModel B ";
+            sql += " SELECT A.*, B.EmpNo as MyEmpNo FROM WF_GenerWorkFlow A, WF_PowerModel B ";
             sql += " WHERE  A.FK_Flow=B.FlowNo AND B.PowerCtrlType=1 AND A.WFState>= 2";
             sql += "    UNION  ";
-            sql += " SELECT A.*, c.No as MyEmpNo FROM WF_GenerWorkflow A, WF_PowerModel B, Port_Emp C, Port_DeptEmpStation D";
+            sql += " SELECT A.*, c.No as MyEmpNo FROM WF_GenerWorkFlow A, WF_PowerModel B, Port_Emp C, Port_DeptEmpStation D";
             sql += " WHERE  A.FK_Flow=B.FlowNo  AND B.PowerCtrlType=0 AND C.No=D.FK_Emp AND B.StaNo=D.FK_Station AND A.WFState>=2";
             DBAccess.RunSQL(sql);
         }
@@ -2624,4 +2629,133 @@ public class Upgrader {
 
     }
 //  #endregion 升级数据源.
+
+    /**
+     * 表名，字段名称 升级到大写
+     * @return
+     */
+    public static String updateUpCase() throws Exception {
+
+        /**
+         * 1.驰骋公用表 小写转大写
+         */
+        // 假设 ClassFactory 和 BP.En.Entity 有对应的 Java 实现
+        List<?> ens = ClassFactory.GetObjects("BP.En.Entity");
+        for (Object item : ens) {
+            try{
+                // 强制转换为 Entity 类型
+                Entity en = null;
+                try {
+                    en = (Entity) item;
+                } catch (ClassCastException e) {
+                    continue;
+                }
+                if (en == null) {
+                    continue;
+                }
+                bp.en.Map map = en.getEnMap()==null?null:en.getEnMap();
+                if (map == null) {
+                    continue;
+                }
+                Log.DebugWriteError("正在处理表：" + map.getPhysicsTable());
+                if(DBAccess.IsExitsObject(map.getPhysicsTable()) && DBAccess.IsExitsObject(map.getPhysicsTable().toLowerCase())){
+                    Log.DebugWriteError("cc_正在处理表，大小写都存在：" + map.getPhysicsTable());
+                    continue;
+                }
+                if(DBAccess.IsExitsObject(map.getPhysicsTable()) ){
+                    Log.DebugWriteError("cc_正在处理表，大写存在：" + map.getPhysicsTable());
+                    continue;
+                }
+//             处理表的命名
+                DBAccess.renameTable(map.getPhysicsTable().toLowerCase(), map.getPhysicsTable());
+                // 处理字段的命名
+//            for (Attr attr : map.getAttrs()) {
+//                if (!DBAccess.IsExitsTableCol(map.getPhysicsTable(), attr.getKey())) {
+//                    continue;
+//                }
+//                DBAccess.RenameTableField(map.getPhysicsTable(), attr.getKey(), attr.getKey());
+//            }
+            }catch (Exception e){
+                Log.DebugWriteError("升级异常：" + e.getMessage());
+            }
+        }
+        /**
+         * 2.表单，实体存储表升级
+         */
+        String sql = "";
+        DataTable DT=new DataTable();
+        if(DBAccess.IsExitsObject("Sys_MapData") ){
+            sql = "select PTable from Sys_MapData where PTable is not null && PTable !=''";
+            DT=DBAccess.RunSQLReturnTable( sql);
+        }
+        if(DBAccess.IsExitsObject("sys_mapdata") ){
+            sql = "select PTable from sys_mapdata where PTable is not null && PTable !=''";
+            DataTable DT2=DBAccess.RunSQLReturnTable( sql);
+            DT.Rows.addAll(DT2.Rows);
+        }
+        for (DataRow dr : DT.Rows) {
+            try{
+                String pTable = dr.getValue("PTable").toString();
+                Log.DebugWriteError("zz_正在处理表：" + pTable);
+                if(DBAccess.IsExitsObject(pTable) && DBAccess.IsExitsObject(pTable.toLowerCase())){
+                    Log.DebugWriteError("zz_正在处理表，大小写都存在：" + pTable);
+                    continue;
+                }
+                if(DBAccess.IsExitsObject(pTable) ){
+                    Log.DebugWriteError("zz_正在处理表，大写存在：" + pTable);
+                    continue;
+                }
+                DBAccess.renameTable(pTable.toLowerCase(), pTable);
+            }catch (Exception e){
+                Log.DebugWriteError("zz升级异常：" + e.getMessage());
+            }
+        }
+        /**
+         * 3.Track升级
+         */
+        DataTable dtFlows = DBAccess.RunSQLReturnTable("SELECT No FROM WF_Flow ");
+        for (DataRow dr : dtFlows.Rows)
+        {
+            try{
+                String flowNo = dr.getValue(0).toString();
+                String tableTrack = "ND" + Integer.parseInt(flowNo) + "Track";
+                Log.DebugWriteError("tt_正在处理表：" + tableTrack);
+                if(DBAccess.IsExitsObject(tableTrack) && DBAccess.IsExitsObject(tableTrack.toLowerCase())){
+                    Log.DebugWriteError("tt_正在处理表，大小写都存在：" + tableTrack);
+                    continue;
+                }
+                if (DBAccess.IsExitsObject(tableTrack)){
+                    Log.DebugWriteError("tt_正在处理表，大写存在：" + tableTrack);
+                    continue;
+                }
+                DBAccess.renameTable(tableTrack.toLowerCase(), tableTrack);
+            }catch (Exception e){
+                Log.DebugWriteError("tt升级异常：" + e.getMessage());
+            }
+        }
+        /**
+         * 4.重新执行视图脚本
+         */
+        Install.ReCreateView();
+
+        /**
+         * 5.个别表处理
+         */
+        String []tables = new String[]{"Frm_SearchFKEnum"};
+        for(String table : tables){
+            Log.DebugWriteError("gg_正在处理表：" + table);
+            if(DBAccess.IsExitsObject(table) && DBAccess.IsExitsObject(table.toLowerCase())){
+                Log.DebugWriteError("gg_正在处理表，大小写都存在：" + table);
+                continue;
+            }
+            if (DBAccess.IsExitsObject(table)){
+                Log.DebugWriteError("gg_正在处理表，大写存在：" + table);
+                continue;
+            }
+            DBAccess.renameTable(table.toLowerCase(), table);
+        }
+
+        return "升级成功";
+    }
+
 }

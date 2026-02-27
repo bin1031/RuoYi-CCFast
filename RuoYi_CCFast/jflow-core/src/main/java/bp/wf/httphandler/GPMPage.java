@@ -2109,13 +2109,13 @@ public class GPMPage extends bp.difference.handler.DirectoryPageBase
 //			2.岗位：			port_station  port_stationtype
 //			3.部门：			port_dept
 //			4.人员：			port_emp
-//			5.人员  部门：	port_deptemp port_deptempstation
+//			5.人员  部门：	Port_DeptEmp Port_DeptEmpstation
 //			业务：
 //			  1）人员数据中：  多个部门用英文逗号分隔（第一个部门为主部门）,
 //			  2）人员数据中：  部门下的多个岗位用英文逗号分隔，不同部门的岗位用英文分号分隔
 //	          根据以上2点，数据插入到以下2个表中
-//	          port_deptemp        （人员和部门是一对多的情况，部门下的岗位用逗号分隔）
-//	          port_deptempstation  （部门和岗位是一对多的情况）
+//	          Port_DeptEmp        （人员和部门是一对多的情况，部门下的岗位用逗号分隔）
+//	          Port_DeptEmpstation  （部门和岗位是一对多的情况）
 
 			/*************组织数据处理*************************/
 			//删除数据
@@ -2191,7 +2191,7 @@ public class GPMPage extends bp.difference.handler.DirectoryPageBase
 					String webUserOrgNo = WebUser.getOrgNo();
 					if (!webUserOrgNo.equals(dr.getValue(2).toString())) {
 						Paras ps = new Paras();
-						ps.SQL = "update port_station set OrgNo=" + ps.getDBStr() + "v1 where No=" + ps.getDBStr() + "v2";
+						ps.SQL = "update Port_Station set OrgNo=" + ps.getDBStr() + "v1 where No=" + ps.getDBStr() + "v2";
 						ps.Add("v1", dr.getValue(2).toString());
 						ps.Add("v2", String.valueOf(i));
 						DBAccess.RunSQL(ps);
@@ -2223,7 +2223,7 @@ public class GPMPage extends bp.difference.handler.DirectoryPageBase
 			}
 
             /*************人员数据处理*************************/
-			delGroupIncData(new String[]{"port_emp","port_deptemp","port_deptempstation"});
+			delGroupIncData(new String[]{"port_emp","Port_DeptEmp","Port_DeptEmpstation"});
 			//人员表数据插入
 			for (DataRow dr : dtEmp.Rows)
 			{
@@ -2377,13 +2377,13 @@ public class GPMPage extends bp.difference.handler.DirectoryPageBase
 //			2.岗位：			port_station  port_stationtype
 //			3.部门：			port_dept
 //			4.人员：			port_emp
-//			5.人员  部门：	port_deptemp port_deptempstation
+//			5.人员  部门：	Port_DeptEmp Port_DeptEmpstation
 //			业务：
 //			  1）人员数据中：  多个部门用英文逗号分隔（第一个部门为主部门）,
 //			  2）人员数据中：  部门下的多个岗位用英文逗号分隔，不同部门的岗位用英文分号分隔
 //	          根据以上2点，数据插入到以下2个表中
-//	          port_deptemp        （人员和部门是一对多的情况，部门下的岗位用逗号分隔）
-//	          port_deptempstation  （部门和岗位是一对多的情况）
+//	          Port_DeptEmp        （人员和部门是一对多的情况，部门下的岗位用逗号分隔）
+//	          Port_DeptEmpstation  （部门和岗位是一对多的情况）
 
 			/*************组织数据处理*************************/
 			for (DataRow dr : dtOrg.Rows)
@@ -2471,7 +2471,7 @@ public class GPMPage extends bp.difference.handler.DirectoryPageBase
 					String sql ="select no  from port_stationtype where name = '"+stationTypeName+"' and orgno ='"+orgNo+"'";
 					String fkStationType = DBAccess.RunSQLReturnString(sql);
 
-					String sqlStation ="select count(*)  from port_station where name = '"+stationName+"' and orgno ='"+orgNo+"'";
+					String sqlStation ="select count(*)  from Port_Station where name = '"+stationName+"' and orgno ='"+orgNo+"'";
 					int count=DBAccess.RunSQLReturnValInt(sqlStation);
 					if(count >0 ){
 						st.setOrgNo(orgNo);
@@ -2571,7 +2571,7 @@ public class GPMPage extends bp.difference.handler.DirectoryPageBase
 						demp.SetValByKey("FK_Dept", str);
 						demp.SetValByKey("FK_Emp", em.getNo());
 						//获取部门对应的组织和名称
-						String sqlDept ="select name  from port_dept where no = '"+str+"' and orgno ='"+OrgNo+"'";
+						String sqlDept ="select name  from Port_Dept where no = '"+str+"' and orgno ='"+OrgNo+"'";
 						String deptName = DBAccess.RunSQLReturnString(sqlDept);
 
 						demp.setOrgNo(OrgNo);
@@ -2585,7 +2585,7 @@ public class GPMPage extends bp.difference.handler.DirectoryPageBase
 							statStr= stations[j].split(",");
 							for(int k = 0; k < statStr.length; k++){
 								statem = statStr[k];
-								String sql ="select no  from port_station where name = '"+statem+"' and orgno ='"+OrgNo+"'";
+								String sql ="select no  from Port_Station where name = '"+statem+"' and orgno ='"+OrgNo+"'";
 
 								String stationNo = DBAccess.RunSQLReturnString(sql);
 								if(StringUtils.isEmpty(stationNo)){

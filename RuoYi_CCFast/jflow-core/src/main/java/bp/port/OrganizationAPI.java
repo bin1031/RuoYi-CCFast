@@ -419,7 +419,7 @@ public class OrganizationAPI
 							throw new RuntimeException("err@部门编号错误:" + pdeptNo);
 						}
 
-						//插入port_deptemp部门人员表
+						//插入Port_DeptEmp部门人员表
 						bp.port.DeptEmp pde = new bp.port.DeptEmp();
 						pde.setMyPK(pdeptNo + "_" + userNo);
 						if(pde.RetrieveFromDBSources() == 0){
@@ -433,7 +433,7 @@ public class OrganizationAPI
 						if(StringUtils.isEmpty(staNo)){
 							continue;
 						}
-						//插入port_deptempstation部门人员岗位表
+						//插入Port_DeptEmpstation部门人员岗位表
 						DeptEmpStation pdes = new DeptEmpStation();
 						pdes.setMyPK(pdeptNo + "_" + userNo + "_" + staNo);
 						if(pdes.RetrieveFromDBSources() == 0){
@@ -487,8 +487,8 @@ public class OrganizationAPI
 			}
 
 			//删除角色.
-			DBAccess.RunSQL("delete from port_deptemp where fk_emp='" + userNo + "' AND OrgNo='" + orgNo + "'");
-			DBAccess.RunSQL("delete from port_deptempStation where fk_emp='" + userNo + "' AND OrgNo='" + orgNo + "'");
+			DBAccess.RunSQL("delete from Port_DeptEmp where fk_emp='" + userNo + "' AND OrgNo='" + orgNo + "'");
+			DBAccess.RunSQL("delete from Port_DeptEmpStation where fk_emp='" + userNo + "' AND OrgNo='" + orgNo + "'");
 			emp.Delete();
 			return "人员信息删除成功";
 		}

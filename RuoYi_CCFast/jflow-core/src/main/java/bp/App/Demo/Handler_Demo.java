@@ -2,9 +2,21 @@ package bp.App.Demo;
 import bp.da.*;
 import bp.difference.SystemConfig;
 import bp.difference.handler.DirectoryPageBase;
+import bp.wf.OverrideEvent;
+
 public class Handler_Demo extends DirectoryPageBase {
 
-
+    /// <summary>
+    /// Pop填充
+    /// </summary>
+    /// <returns></returns>
+    public String PopBanJi_Init()
+    {
+        String key = this.GetRequestVal("Key");
+        String sql = "SELECT BZR as PopBZR, Tel as PopTel FROM Demo_BanJi WHERE No='" + key + "' ";
+        DataTable dataTable = DBAccess.RunSQLReturnTable(sql);
+        return bp.tools.Json.ToJson(dataTable);
+    }
     /**
      * 使用占位符例子
      * @return
@@ -90,5 +102,17 @@ public class Handler_Demo extends DirectoryPageBase {
         dt.Columns.get(1).ColumnName = "Name";
         return bp.tools.Json.ToJson(dt);
     }
-
+    /**
+     * 企业微信推送调用demo
+     */
+    public String qywx_send() throws Exception {
+        //推送内容
+        String content= this.GetRequestVal("content");
+        //接收人No
+        String userNo = this.GetRequestVal("userNo");
+        //发送标题
+        String title = this.GetRequestVal("title");
+        OverrideEvent.SendToWeiXin(userNo, title, content);
+        return "success";
+    }
 }

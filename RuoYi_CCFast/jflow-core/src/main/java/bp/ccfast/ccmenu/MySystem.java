@@ -250,7 +250,8 @@ public class MySystem extends EntityNoName {
         map.AddTBString(MySystemAttr.Name, null, "名称", true, false, 0, 300, 150, true);
         map.AddBoolean(MySystemAttr.IsEnable, true, "启用?", true, true);
         map.AddTBString(MySystemAttr.Icon, null, "图标", true, false, 0, 50, 150, true);
-
+        map.AddBoolean(MySystemAttr.ShowEmptySystem, false, "空系统是否展示", true, true, false);
+        map.SetHelperAlert(MySystemAttr.ShowEmptySystem, "如果启用此选项，就算系统下没有模块和菜单，也会展示一个一级菜单在左侧菜单列表中");
         map.AddTBString(MenuAttr.OrgNo, null, "组织编号", true, false, 0, 50, 20);
         map.AddTBInt(MySystemAttr.Idx, 0, "顺序", true, false);
 

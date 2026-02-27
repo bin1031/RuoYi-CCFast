@@ -590,7 +590,7 @@ public class WorkFlowBuessRole
 
 
 			//数据库中查找符合的单据号集合,NOTE:此处需要注意，在LIKE中带有左广方括号时，要使用一对广播号将其转义
-			sql = "SELECT BillNo FROM " + flowPTable + " WHERE BillNo LIKE '" + supposeBillNo.replace("[", "[[]") + "'" + (flowPTable.toLowerCase().equals("wf_generworkflow") ? (" AND WorkID <> " + workid) : (" AND OID <> " + workid)) + " ORDER BY BillNo DESC";
+			sql = "SELECT BillNo FROM " + flowPTable + " WHERE BillNo LIKE '" + supposeBillNo.replace("[", "[[]") + "'" + (flowPTable.toLowerCase().equals("wf_generworkflow") || flowPTable.equals("WF_GenerWorkFlow") ? (" AND WorkID <> " + workid) : (" AND OID <> " + workid)) + " ORDER BY BillNo DESC";
 
 			String maxBillNo = DBAccess.RunSQLReturnString(sql);
 			int ilsh = 0;
@@ -887,7 +887,7 @@ public class WorkFlowBuessRole
 				/*找开始节点的处理人员. */
 				strs = Integer.parseInt(fl.getNo()) + "01";
 				ps = new Paras();
-				ps.SQL = "SELECT FK_Emp FROM WF_GenerWorkerlist WHERE WorkID=" + dbStr + "OID AND FK_Node=" + dbStr + "FK_Node AND IsPass=1 AND IsEnable=1 ORDER BY CDT ";
+				ps.SQL = "SELECT FK_Emp FROM WF_GenerWorkerList WHERE WorkID=" + dbStr + "OID AND FK_Node=" + dbStr + "FK_Node AND IsPass=1 AND IsEnable=1 ORDER BY CDT ";
 				ps.Add("FK_Node", Integer.parseInt(strs));
 				ps.Add("OID", workid);
 				dt = DBAccess.RunSQLReturnTable(ps);
@@ -921,7 +921,7 @@ public class WorkFlowBuessRole
 				}
 
 				ps = new Paras();
-				ps.SQL = "SELECT FK_Emp FROM WF_GenerWorkerlist WHERE WorkID=" + dbStr + "OID AND FK_Node=" + dbStr + "FK_Node AND IsPass=1 AND IsEnable=1 ";
+				ps.SQL = "SELECT FK_Emp FROM WF_GenerWorkerList WHERE WorkID=" + dbStr + "OID AND FK_Node=" + dbStr + "FK_Node AND IsPass=1 AND IsEnable=1 ";
 				ps.Add("FK_Node", Integer.parseInt(nd));
 				if (currNode.getItIsSubThread() == true)
 				{
@@ -987,7 +987,7 @@ public class WorkFlowBuessRole
 					}
 
 					ps = new Paras();
-					ps.SQL = "SELECT FK_Emp FROM WF_GenerWorkerlist WHERE WorkID=" + dbStr + "OID AND FK_Node=" + dbStr + "FK_Node AND IsPass=1 AND IsEnable=1 ";
+					ps.SQL = "SELECT FK_Emp FROM WF_GenerWorkerList WHERE WorkID=" + dbStr + "OID AND FK_Node=" + dbStr + "FK_Node AND IsPass=1 AND IsEnable=1 ";
 					ps.Add("FK_Node", nd.getNodeID());
 					if (currNode.getItIsSubThread() == true)
 					{
@@ -1450,7 +1450,7 @@ public class WorkFlowBuessRole
 			if (DataType.IsNumStr(para) == true)
 			{
 				ps = new Paras();
-				ps.SQL = "SELECT FK_Emp,FK_Dept FROM WF_GenerWorkerlist WHERE WorkID=" + dbStr + "OID AND FK_Node=" + dbStr + "FK_Node ";
+				ps.SQL = "SELECT FK_Emp,FK_Dept FROM WF_GenerWorkerList WHERE WorkID=" + dbStr + "OID AND FK_Node=" + dbStr + "FK_Node ";
 				ps.Add("OID", workid);
 				ps.Add("FK_Node", Integer.parseInt(para));
 

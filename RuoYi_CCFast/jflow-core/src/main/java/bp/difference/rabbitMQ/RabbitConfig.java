@@ -4,6 +4,7 @@ import org.springframework.amqp.core.AcknowledgeMode;
 import org.springframework.amqp.rabbit.config.RetryInterceptorBuilder;
 import org.springframework.amqp.rabbit.config.SimpleRabbitListenerContainerFactory;
 import org.springframework.amqp.rabbit.connection.ConnectionFactory;
+import org.springframework.amqp.core.ReturnedMessage;
 import org.springframework.amqp.rabbit.core.RabbitTemplate;
 import org.springframework.amqp.rabbit.retry.RejectAndDontRequeueRecoverer;
 import org.springframework.amqp.support.converter.Jackson2JsonMessageConverter;
@@ -18,7 +19,6 @@ import org.springframework.retry.RetryListener;
 import org.springframework.retry.backoff.ExponentialBackOffPolicy;
 import org.springframework.retry.policy.SimpleRetryPolicy;
 import org.springframework.retry.support.RetryTemplate;
-import org.springframework.stereotype.Component;
 
 
 @Configuration
@@ -73,13 +73,13 @@ public class RabbitConfig {
                     System.out.println("ConfirmCallback 原因：" + s);
                 })
         );
-        rabbitTemplate.setReturnCallback(((message, i, s, s1, s2) -> {
-            System.out.println("RetrunCallback 消息：" + message);
-            System.out.println("RetrunCallback 回应码：" + i);
-            System.out.println("RetrunCallback 回应消息：" + s);
-            System.out.println("RetrunCallback 交换机：" + s1);
-            System.out.println("RetrunCallback 路由键：" + s2);
-        }));
+        rabbitTemplate.setReturnsCallback((returned) -> {
+            System.out.println("RetrunCallback 消息：" + returned.getMessage());
+            System.out.println("RetrunCallback 回应码：" + returned.getReplyCode());
+            System.out.println("RetrunCallback 回应消息：" + returned.getReplyText());
+            System.out.println("RetrunCallback 交换机：" + returned.getExchange());
+            System.out.println("RetrunCallback 路由键：" + returned.getRoutingKey());
+        });
 
         return rabbitTemplate;
     }

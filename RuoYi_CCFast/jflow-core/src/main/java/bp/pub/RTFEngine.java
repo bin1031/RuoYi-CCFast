@@ -714,7 +714,7 @@ public class RTFEngine
 		String html = "";
 
 		//获得当前待办的人员,把当前审批的人员排除在外,不然就有默认同意的意见可以打印出来.
-		String sql = "SELECT FK_Emp, FK_Node FROM WF_GenerWorkerlist WHERE IsPass!=1 AND WorkID=" + this.HisGEEntity.getPKVal();
+		String sql = "SELECT FK_Emp, FK_Node FROM WF_GenerWorkerList WHERE IsPass!=1 AND WorkID=" + this.HisGEEntity.getPKVal();
 		DataTable dtOfTodo = DBAccess.RunSQLReturnTable(sql);
 
 		for (DataRow dr : dtTrack.Rows)
@@ -886,6 +886,51 @@ public class RTFEngine
 				return empNo; //审核人的签名.
 			case "WriteDB":
 				return row.getValue("WriteDB").toString();
+			case "FWCView":
+				Object  obj = row.getValue("Tag");
+				if (obj == null || obj.toString().equals(""))
+					return "";
+				String tag = obj.toString();
+				AtPara atPara = new AtPara(tag);
+				String selected = atPara.GetValStrByKey("FWCView");
+				String fwcView = row.getValue("FWCView").toString();
+				if (DataType.IsNullOrEmpty(fwcView))
+					return "";
+				String view = "";
+				String rtfCheckedBox = "\\u9745?";
+				String rtfUncheckedBox = "\\u9744?";
+				if (fwcView.contains("@"))
+				{
+					String[] strs = fwcView.split("@");
+					for(String str : strs)
+					{
+						if (DataType.IsNullOrEmpty(str) || str.contains("=") == false)
+							continue;
+						String[] items = str.split("=");
+						if (items[0].equals(selected))
+							view += rtfCheckedBox + " " + this.GetCode(items[0]) + "\\par";
+						else
+							view += rtfUncheckedBox + " " + this.GetCode(items[0]) + "\\par";
+					}
+
+				}
+				else
+				{
+					String[] strs = fwcView.split(",");
+					int i = 0;
+					for (String str : strs)
+					{
+						if (DataType.IsNullOrEmpty(str))
+							continue;
+						if (String.valueOf(i).equals(selected))
+							view += rtfCheckedBox + " " + this.GetCode(str) + "\\par";
+						else
+							view += rtfUncheckedBox + " " + this.GetCode(str) + "\\par";
+						i++;
+
+					}
+				}
+				return view;
 			default:
 				return row.getValue(key) instanceof String ? (String)row.getValue(key) : null;
 		}
@@ -1687,7 +1732,9 @@ public class RTFEngine
 						boolean isHaveRDT = str.toString().contains("WorkCheck.RDT." + nodeID);
 						boolean isHaveWriteDB = str.toString().contains("WorkCheck.WriteDB." + nodeID);
 						boolean isHaveSiganture = str.toString().contains("WorkCheck.Siganture." + nodeID);
-						if (isHaveNote == false && isHaveRec == false && isHaveRecName == false && isHaveRDT == false && isHaveWriteDB == false && isHaveSiganture ==false)
+						boolean isHaveFWCView = str.toString().contains("WorkCheck.FWCView" + nodeID);
+						if (isHaveNote == false && isHaveRec == false && isHaveRecName == false && isHaveRDT == false
+								&& isHaveWriteDB == false && isHaveSiganture ==false && isHaveFWCView==false)
 							continue;
 						//把track信息分组
 						DataRow[] tracks = tracks = dtTrack.Select("NDFrom=" + nodeID);
@@ -1706,6 +1753,8 @@ public class RTFEngine
 							wkKey = "<WorkCheck.Siganture." + nodeID + ">";
 							str = new StringBuilder(str.toString().replace(wkKey, ""));
 							wkKey = "<WorkCheck.WriteDB." + nodeID + ">";
+							str = new StringBuilder(str.toString().replace(wkKey, ""));
+							wkKey = "<WorkCheck.FWCView." + nodeID + ">";
 							str = new StringBuilder(str.toString().replace(wkKey, ""));
 							continue;
 						}
@@ -1726,6 +1775,8 @@ public class RTFEngine
 								workCheckStr += this.GetValueCheckWorkByKey(row, "EmpFromT") + "\\par";
 							if (isHaveRDT)
 								workCheckStr += this.GetValueCheckWorkByKey(row, "RDT") + "\\par";
+							if (isHaveFWCView)
+								workCheckStr += this.GetValueCheckWorkByKey(row, "FWCView") + "\\par";
 							if (isHaveWriteDB) {
 								String wkVal = this.GetValueCheckWorkByKey(row, "WriteDB");
 								wkVal = wkVal.replace("data:image/png;base64,", "");
@@ -1817,9 +1868,12 @@ public class RTFEngine
 							str = new StringBuilder(str.toString().replace(wkKey, ""));
 							wkKey = "<WorkCheck.WriteDB." + nodeID + ">";
 							str = new StringBuilder(str.toString().replace(wkKey, ""));
+							wkKey = "<WorkCheck.FWCView." + nodeID + ">";
+							str = new StringBuilder(str.toString().replace(wkKey, ""));
 							continue;
 						}
-						if (isHaveNote == true || isHaveRec == true || isHaveRecName == true || isHaveRDT == true || isHaveWriteDB == true || isHaveSiganture == true)
+						if (isHaveNote == true || isHaveRec == true || isHaveRecName == true || isHaveRDT == true
+								|| isHaveWriteDB == true || isHaveSiganture == true || isHaveFWCView == true)
 						{
 							boolean isHaveChange = false;
 							if (isHaveNote == true)
@@ -1856,6 +1910,11 @@ public class RTFEngine
 								str = new StringBuilder(str.toString().replace("<WorkCheck.Siganture." + nodeID + ">", workCheckStr));
 								isHaveChange = true;
 							}
+							if (isHaveFWCView == true && isHaveChange == false)
+							{
+								str = new StringBuilder(str.toString().replace("<WorkCheck.FWCView." + nodeID + ">", workCheckStr));
+								isHaveChange = true;
+							}
 
 							String wkKey = "<WorkCheck.Note." + nodeID + ">";
 							str = new StringBuilder(str.toString().replace(wkKey, ""));
@@ -1870,6 +1929,8 @@ public class RTFEngine
 							wkKey = "<WorkCheck.Siganture." + nodeID + ">";
 							str = new StringBuilder(str.toString().replace(wkKey, ""));
 							wkKey = "<WorkCheck.WriteDB." + nodeID + ">";
+							str = new StringBuilder(str.toString().replace(wkKey, ""));
+							wkKey = "<WorkCheck.FWCView." + nodeID + ">";
 							str = new StringBuilder(str.toString().replace(wkKey, ""));
 
 						}
@@ -1918,6 +1979,10 @@ public class RTFEngine
 
 					wkKey = "<WorkCheck.RDT-NYR." + nodeID + ">";
 					wkVal = this.GetValueCheckWorkByKey(row, "RDT-NYR");
+					str = new StringBuilder(str.toString().replace(wkKey, wkVal));
+
+					wkKey = "<WorkCheck.FWCView." + nodeID + ">";
+					wkVal = this.GetValueCheckWorkByKey(row, "FWCView");
 					str = new StringBuilder(str.toString().replace(wkKey, wkVal));
 
 					//审核人的签名. 2020.11.28 by zhoupeng

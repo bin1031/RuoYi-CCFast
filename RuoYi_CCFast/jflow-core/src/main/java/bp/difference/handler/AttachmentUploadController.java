@@ -97,9 +97,6 @@ public class AttachmentUploadController extends DirectoryPageBase {
 		String msg = null;
 
 		uploadFile(item, athDesc, en, msg, mapData, this.getFK_FrmAttachment(), parasData);
-
-		return;
-
 	}
 
 	@RequestMapping(value = "/AttachmentUploadS.do", method = RequestMethod.POST)

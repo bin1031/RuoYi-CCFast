@@ -343,7 +343,7 @@ public class GenerWorkerList extends Entity
 			return this.get_enMap();
 		}
 
-		Map map = new Map("WF_GenerWorkerlist", "工作者");
+		Map map = new Map("WF_GenerWorkerList", "工作者");
 
 		map.IndexField = GenerWorkerListAttr.WorkID;
 

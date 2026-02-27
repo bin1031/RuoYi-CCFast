@@ -30,6 +30,7 @@ public class DeptAttr extends EntityNoNameAttr
 	public static final String Idx = "Idx";
 
 	public static final String NameOfPath = "NameOfPath";
+	public static final String NoOfPath = "NoOfPath";
 	public static final String Adminer = "Adminer";
 
 }

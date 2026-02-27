@@ -16,6 +16,7 @@ import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
 import java.util.*;
 import java.math.*;
+import java.util.stream.Collectors;
 
 /**
  WF 的摘要说明.
@@ -249,13 +250,15 @@ public class WorkNode
 		}
 		return str;
 	}
+	public final GenerWorkerLists Func_GenerWorkerLists(WorkNode town) throws Exception {
+		return Func_GenerWorkerLists(town,null);
+	}
 	/**
-	 产生它的工作者
-
+	 产生它的工作
 	 @param town WorkNode
 	 @return 产生的工作人员
 	 */
-	public final GenerWorkerLists Func_GenerWorkerLists(WorkNode town) throws Exception {
+	public final GenerWorkerLists Func_GenerWorkerLists(WorkNode town,DataTable empDt) throws Exception {
 		this.town = town;
 		DataTable dt = new DataTable();
 		dt.Columns.Add("No", String.class);
@@ -282,7 +285,7 @@ public class WorkNode
 			ps = new Paras();
 			ps.Add("WorkID", this.getWorkID());
 			ps.Add("FK_Node", town.getHisNode().getNodeID());
-			ps.SQL = "DELETE FROM WF_GenerWorkerlist WHERE WorkID=" + dbStr + "WorkID AND FK_Node =" + dbStr + "FK_Node";
+			ps.SQL = "DELETE FROM WF_GenerWorkerList WHERE WorkID=" + dbStr + "WorkID AND FK_Node =" + dbStr + "FK_Node";
 			DBAccess.RunSQL(ps);
 
 			return InitWorkerLists(town, dt);
@@ -292,7 +295,7 @@ public class WorkNode
 		ps = new Paras();
 		ps.Add("WorkID", this.getWorkID());
 		ps.Add("FK_Node", town.getHisNode().getNodeID());
-		ps.SQL = "DELETE FROM WF_GenerWorkerlist WHERE WorkID=" + dbStr + "WorkID AND FK_Node =" + dbStr + "FK_Node";
+		ps.SQL = "DELETE FROM WF_GenerWorkerList WHERE WorkID=" + dbStr + "WorkID AND FK_Node =" + dbStr + "FK_Node";
 		DBAccess.RunSQL(ps);
 
 		//开始找人.
@@ -304,20 +307,25 @@ public class WorkNode
 			return Teamup_InitWorkerLists(fw, town);
 		}
 		//如果是自动计算未来接受人.
-		if (this.getHisFlow().getItIsFullSA() == true && this.getHisNode().getItIsStartNode() == false)
-		{
-			String sql = "SELECT FK_Emp FROM WF_SelectAccper WHERE FK_Node=" + town.getHisNode().getNodeID() + "  AND WorkID=" + this.getWorkID();
-			dt = DBAccess.RunSQLReturnTable(sql);
-		}
-		if(dt.Rows.size()==0){
-			FindWorker fw = new FindWorker();
-			fw.currWn = this;
-			dt = fw.DoIt(this.getHisFlow(), this, town);
-			if (dt == null)
+		if(empDt!=null && empDt.Rows.size()!=0){
+			dt = empDt;
+		}else{
+			if (this.getHisFlow().getItIsFullSA() == true && this.getHisNode().getItIsStartNode() == false)
 			{
-				throw new RuntimeException(bp.wf.Glo.multilingual("@没有找到接收人.", "WorkNode", "not_found_receiver"));
+				String sql = "SELECT FK_Emp FROM WF_SelectAccper WHERE FK_Node=" + town.getHisNode().getNodeID() + "  AND WorkID=" + this.getWorkID();
+				dt = DBAccess.RunSQLReturnTable(sql);
+			}
+			if(dt.Rows.size()==0){
+				FindWorker fw = new FindWorker();
+				fw.currWn = this;
+				dt = fw.DoIt(this.getHisFlow(), this, town);
+				if (dt == null)
+				{
+					throw new RuntimeException(bp.wf.Glo.multilingual("@没有找到接收人.", "WorkNode", "not_found_receiver"));
+				}
 			}
 		}
+
 		return InitWorkerLists(town, dt);
 	}
 
@@ -328,7 +336,7 @@ public class WorkNode
 	 @return
 	 @exception Exception
 	 */
-	public final GenerWorkerLists Func_GenerWorkerLists_Thread(WorkNode town) throws Exception {
+	public final GenerWorkerLists Func_GenerWorkerLists_Thread(WorkNode town,DataTable empDt) throws Exception {
 		this.town = town;
 		DataTable dt = new DataTable();
 		dt.Columns.Add("No", String.class);
@@ -356,7 +364,7 @@ public class WorkNode
 			ps = new Paras();
 			ps.Add("WorkID", this.getWorkID());
 			ps.Add("FK_Node", town.getHisNode().getNodeID());
-			ps.SQL = "DELETE FROM WF_GenerWorkerlist WHERE WorkID=" + dbStr + "WorkID AND FK_Node =" + dbStr + "FK_Node";
+			ps.SQL = "DELETE FROM WF_GenerWorkerList WHERE WorkID=" + dbStr + "WorkID AND FK_Node =" + dbStr + "FK_Node";
 			DBAccess.RunSQL(ps);
 
 			return InitWorkerLists(town, dt);
@@ -366,7 +374,7 @@ public class WorkNode
 		ps = new Paras();
 		ps.Add("WorkID", this.getWorkID());
 		ps.Add("FK_Node", town.getHisNode().getNodeID());
-		ps.SQL = "DELETE FROM WF_GenerWorkerlist WHERE WorkID=" + dbStr + "WorkID AND FK_Node =" + dbStr + "FK_Node";
+		ps.SQL = "DELETE FROM WF_GenerWorkerList WHERE WorkID=" + dbStr + "WorkID AND FK_Node =" + dbStr + "FK_Node";
 		DBAccess.RunSQL(ps);
 
 		/*如果设置了安ccbpm的BPM模式*/
@@ -378,8 +386,9 @@ public class WorkNode
 		{
 			return Teamup_InitWorkerLists(fw, town);
 		}
-
-		dt = fw.DoIt(this.getHisFlow(), this, town);
+		if(empDt!=null && empDt.Rows.size()!=0)
+			dt = empDt;
+		else dt = fw.DoIt(this.getHisFlow(), this, town);
 		if (dt == null || dt.Rows.size() == 0)
 		{
 			return null;
@@ -406,7 +415,7 @@ public class WorkNode
 			empDt.Columns.Add("No");
 
 			//获取处理当前节点业务所有人所在部门集合
-			String sql = "SELECT FK_Emp,FK_Dept From WF_GenerWorkerlist Where WorkID=" + this.getWorkID() + " AND FK_Node=" + this.getHisNode().getNodeID() + " AND (IsPass=1 OR IsPass=0)";
+			String sql = "SELECT FK_Emp,FK_Dept From WF_GenerWorkerList Where WorkID=" + this.getWorkID() + " AND FK_Node=" + this.getHisNode().getNodeID() + " AND (IsPass=1 OR IsPass=0)";
 			DataTable dt = DBAccess.RunSQLReturnTable(sql);
 			if (dt.Rows.size() == 0)
 			{
@@ -710,7 +719,9 @@ public class WorkNode
 				/*  说明这是分流点向下发送
 				 *  在这里产生临时的workid.
 				 */
-				wl.setWorkID(DBAccess.GenerOIDByGUID());
+				// 使用带碰撞检测的方法，避免 OID 碰撞问题
+				// WorkList 的 WorkID 通常不需要检查碰撞，因为它是临时 ID
+				wl.setWorkID(DBAccess.GenerOIDByGUIDWithCollisionCheck(null));
 			}
 			else
 			{
@@ -1253,6 +1264,9 @@ public class WorkNode
 			}
 
 			// 获取它的下一步节点.
+			if((mynd.getHisRunModel() == RunModel.FL || mynd.getHisRunModel() == RunModel.HL) && mynd.getNodeID()!=this.getHisNode().getNodeID()){
+				return mynd;
+			}
 			Node nd = this.NodeSend_GenerNextStepNode_Ext(mynd);
 			nd.WorkID =this.getWorkID(); //为获取表单ID ( NodeFrmID )提供参数.
 
@@ -1368,6 +1382,7 @@ public class WorkNode
 
 					}
 					setNdFrom(nd);
+					_SkipNode = nd;
 					continue;
 				}
 				else
@@ -1492,7 +1507,7 @@ public class WorkNode
 				for (DataRow dr : dt.Rows)
 				{
 					// 如果出现了处理人已经处理过.
-					String sql = "SELECT COUNT(*) FROM WF_GenerWorkerlist WHERE FK_Emp='" + dr.getValue(0).toString() + "' AND IsPass=1 AND WorkID=" + this.getWorkID();
+					String sql = "SELECT COUNT(*) FROM WF_GenerWorkerList WHERE FK_Emp='" + dr.getValue(0).toString() + "' AND IsPass=1 AND WorkID=" + this.getWorkID();
 					//或者当前处理人就是下个节点的处理人
 					if (DBAccess.RunSQLReturnValInt(sql) !=0 || WebUser.getNo().equals(dr.getValue(0).toString()))
 					{
@@ -1578,7 +1593,7 @@ public class WorkNode
 						bp.port.Emp pe = new Emp(fk_emp);
 						fk_emp = pe.getUserID();
 					}
-					String sql = "SELECT COUNT(*) FROM WF_GenerWorkerlist WHERE FK_Emp='" + fk_emp + "' AND WorkID=" + this.getWorkID() + " AND FK_Node=" + (beforeSkipNodeID > 0 ? beforeSkipNodeID : prvNodeID); //edited by liuxc,2015-7-13
+					String sql = "SELECT COUNT(*) FROM WF_GenerWorkerList WHERE FK_Emp='" + fk_emp + "' AND WorkID=" + this.getWorkID() + " AND FK_Node=" + (beforeSkipNodeID > 0 ? beforeSkipNodeID : prvNodeID); //edited by liuxc,2015-7-13
 					if (DBAccess.RunSQLReturnValInt(sql) == 1)
 					{
 						/*这里不处理签名.*/
@@ -1787,7 +1802,7 @@ public class WorkNode
 				for (DataRow dr : dt.Rows)
 				{
 					// 如果出现了处理人就是提交人的情况.
-					String sql = "SELECT COUNT(*) FROM WF_SelectAccper WHERE FK_Emp='" + dr.getValue(0).toString() + "' AND WorkID=" + this.getWorkID() + " AND FK_Node NOT IN(SELECT DISTINCT(FK_Node) FROM WF_GenerWorkerlist WHERE  WorkID=" + this.getWorkID() + ") AND FK_Node !=" + nd.getNodeID();
+					String sql = "SELECT COUNT(*) FROM WF_SelectAccper WHERE FK_Emp='" + dr.getValue(0).toString() + "' AND WorkID=" + this.getWorkID() + " AND FK_Node NOT IN(SELECT DISTINCT(FK_Node) FROM WF_GenerWorkerList WHERE  WorkID=" + this.getWorkID() + ") AND FK_Node !=" + nd.getNodeID();
 					if (DBAccess.RunSQLReturnValInt(sql) >0)
 					{
 						/*这里不处理签名.*/
@@ -2369,13 +2384,13 @@ public class WorkNode
 				int nodt = Integer.parseInt(LocalDateTime.now().format(DateTimeFormatter.ofPattern("yyyyMMdd")));
 				if (mydt > nodt)
 				{
-					ps.SQL = "SELECT count(WorkID) as Num FROM WF_GenerWorkerlist WHERE IsPass=0 AND FK_Node=" + dbStr + "FK_Node AND WorkID=" + dbStr + "WorkID AND FK_Emp = '"+ ath.getAuther() + "'";
+					ps.SQL = "SELECT count(WorkID) as Num FROM WF_GenerWorkerList WHERE IsPass=0 AND FK_Node=" + dbStr + "FK_Node AND WorkID=" + dbStr + "WorkID AND FK_Emp = '"+ ath.getAuther() + "'";
 					ps.clear();
 					ps.Add("FK_Node", this.getHisNode().getNodeID());
 					ps.Add("WorkID", this.getWorkID());
 					int num = DBAccess.RunSQLReturnValInt(ps,0);
 					if (num > 0) {
-						ps.SQL = "UPDATE WF_GenerWorkerlist SET IsPass=1,IsRead=1  WHERE WorkID=" + dbStr + "WorkID AND  FK_Emp='" + ath.getAuther() + "' AND FK_Node=" + dbStr + "FK_Node";
+						ps.SQL = "UPDATE WF_GenerWorkerList SET IsPass=1,IsRead=1  WHERE WorkID=" + dbStr + "WorkID AND  FK_Emp='" + ath.getAuther() + "' AND FK_Node=" + dbStr + "FK_Node";
 						ps.clear();
 						ps.Add("FK_Node", this.getHisNode().getNodeID());
 						ps.Add("WorkID", this.getWorkID());
@@ -2390,7 +2405,7 @@ public class WorkNode
 		if (this.town != null && this.town.getHisNode().getNodeID() == this.getHisNode().getNodeID())
 		{
 			// 清除其他的工作者.
-			//ps.SQL = "DELETE FROM WF_GenerWorkerlist WHERE IsPass=0 AND FK_Node=" + dbStr + "FK_Node AND WorkID=" + dbStr + "WorkID AND FK_Emp <> " + dbStr + "FK_Emp";
+			//ps.SQL = "DELETE FROM WF_GenerWorkerList WHERE IsPass=0 AND FK_Node=" + dbStr + "FK_Node AND WorkID=" + dbStr + "WorkID AND FK_Emp <> " + dbStr + "FK_Emp";
 			//ps.Clear();
 			//ps.Add("FK_Node", this.Hisnode.getNodeID());
 			//ps.Add("WorkID", this.getWorkID());
@@ -2403,7 +2418,7 @@ public class WorkNode
 			String empNo= getWebUser().No;
 			if (getWebUser().IsAuthorize == true)
 				empNo = getWebUser().Auth;
-			ps.SQL = "DELETE FROM WF_GenerWorkerlist WHERE IsPass=0 AND FK_Node=" + dbStr + "FK_Node AND WorkID=" + dbStr + "WorkID AND FK_Emp <> " + dbStr + "FK_Emp";
+			ps.SQL = "DELETE FROM WF_GenerWorkerList WHERE IsPass=0 AND FK_Node=" + dbStr + "FK_Node AND WorkID=" + dbStr + "WorkID AND FK_Emp <> " + dbStr + "FK_Emp";
 			ps.clear();
 			ps.Add("FK_Node", this.getHisNode().getNodeID());
 			ps.Add("WorkID", this.getWorkID());
@@ -2417,7 +2432,7 @@ public class WorkNode
 		{
 			/*如果是当前节点发给当前节点，就更新上一个节点全部完成。 */
 			ps = new Paras();
-			ps.SQL = "UPDATE WF_GenerWorkerlist SET IsPass=1 WHERE FK_Node=" + dbStr + "FK_Node AND WorkID=" + dbStr + "WorkID AND FK_Emp=" + dbStr + "FK_Emp AND IsPass=0";
+			ps.SQL = "UPDATE WF_GenerWorkerList SET IsPass=1 WHERE FK_Node=" + dbStr + "FK_Node AND WorkID=" + dbStr + "WorkID AND FK_Emp=" + dbStr + "FK_Emp AND IsPass=0";
 			ps.Add("FK_Node", this.getHisNode().getNodeID());
 			ps.Add("WorkID", this.getWorkID());
 			ps.Add("FK_Emp", this.getExecer(), false);
@@ -2427,7 +2442,7 @@ public class WorkNode
 		{
 			/*如果不是当前节点发给当前节点，就更新上一个节点全部完成。 */
 			ps = new Paras();
-			ps.SQL = "UPDATE WF_GenerWorkerlist SET IsPass=1 WHERE FK_Node=" + dbStr + "FK_Node AND WorkID=" + dbStr + "WorkID AND IsPass=0";
+			ps.SQL = "UPDATE WF_GenerWorkerList SET IsPass=1 WHERE FK_Node=" + dbStr + "FK_Node AND WorkID=" + dbStr + "WorkID AND IsPass=0";
 			ps.Add("FK_Node", this.getHisNode().getNodeID());
 			ps.Add("WorkID", this.getWorkID());
 			DBAccess.RunSQL(ps);
@@ -2547,7 +2562,7 @@ public class WorkNode
 
 
 		///#region 保存目标节点数据.
-		if (this.getHisWork().getEnMap().getPhysicsTable() != toWK.getEnMap().getPhysicsTable())
+		if (this.getHisWork().getEnMap().getPhysicsTable().equals(toWK.getEnMap().getPhysicsTable())==false)
 		{
 			errMsg = bp.wf.Glo.multilingual("@保存目标节点数据 - 期间出现错误.", "WorkNode", "error_saving_target_node_data");
 
@@ -2745,6 +2760,22 @@ public class WorkNode
 		gwfThreads.Retrieve(GenerWorkFlowAttr.FID, this.getWorkID(), null);
 
 		String msg_str = "";
+		// 每个节点的人员 GenerWorkerList 集合：nodeID -> GenerWorkerLists
+		java.util.Map<Integer, DataTable> nodeGenerWorkerListMap = new java.util.HashMap<Integer, DataTable>();
+		// 每个节点的 WorkID 集合：nodeID -> 该节点产生的 WorkID 列表
+		java.util.Map<Integer, Work> nodeWorkIDsMap = new java.util.HashMap<Integer, Work>();
+
+		ArrayList<Integer> nodeLists = new ArrayList<Integer>();
+		for(Node nd :toNDs.ToJavaList()){
+			nodeLists.add(nd.getNodeID());
+		}
+		String nodeIDs = nodeLists.stream().map(Object::toString).collect(Collectors.joining(","));
+		FrmNodes frmNodes = new FrmNodes();
+		frmNodes.RetrieveIn(FrmNodeAttr.FK_Node, nodeIDs);
+
+		FrmNodes fns = null;
+		Entities ens = null;
+		//需要先计算子线程的所有节点的处理人，获取不到信息时抛出异常
 		for (Node nd : toNDs.ToJavaList())
 		{
 			//删除垃圾数据.
@@ -2755,10 +2786,9 @@ public class WorkNode
 			DBAccess.RunSQL(ps);
 
 			long workIDSubThread = 0;
-
-			FrmNodes fns = new FrmNodes();
-			fns.Retrieve(FrmNodeAttr.FK_Node, nd.getNodeID(), null);
-
+			ens = frmNodes.GetEntitiesByKey(FrmNodeAttr.FK_Node,String.valueOf(nd.getNodeID()));
+			if(ens!=null)
+				fns = (FrmNodes)ens;
 
 			///#region 如果生成workid的规则模式为0,  异表单子线程WorkID生成规则  UnSameSheetWorkIDModel  0= 仅生成一个WorkID,  1=按接受人生成WorkID,
 			if (nd.getUSSWorkIDRole() == 0)
@@ -2783,65 +2813,170 @@ public class WorkNode
 					}
 					else
 					{
-						workIDSubThread = DBAccess.GenerOIDByGUID();
+						// 使用带碰撞检测的方法，避免 OID 碰撞问题
+						// 注意：子线程的 WorkID 可能存储在不同的表中，这里使用通用检查
+						workIDSubThread = DBAccess.GenerOIDByGUIDWithCollisionCheck(null);
 					}
 				}
 
+				boolean IsFID = false;
+				if(fns!=null && fns.size() == 1 && nd.getHisFormType() == NodeFormType.RefOneFrmTree){
+					FrmNode frmNode = (FrmNode)fns.get(0);
+					if(frmNode.getWhoIsPK() == WhoIsPK.FID)
+						IsFID = true;
+				}
 
 				//产生一个工作信息。
 				Work wk = nd.getHisWork();
 				wk.Copy(this.rptGe);
-
+				wk.SetPara("WorkIDSubThread",String.valueOf(workIDSubThread));
 				wk.setFID(this.getWorkID());
-				wk.setOID(workIDSubThread);
+				if(IsFID == true)
+					wk.setOID(this.getWorkID());
+				else
+					wk.setOID(workIDSubThread);
 				if (isNew == true)
 				{
-					wk.DirectInsert(); //执行插入.
+					wk.SetPara("IsNew",1); //执行插入.
 				}
-				else
+				nodeWorkIDsMap.put(nd.getNodeID(),wk);
+				//获得它的工作者。
+				DataTable dt = null;
+				if (this.getHisFlow().getItIsFullSA() == true)
 				{
-					wk.DirectUpdate(); //执行保存.
+					String sql = "SELECT FK_Emp FROM WF_SelectAccper WHERE FK_Node=" + nd.getNodeID() + "  AND WorkID=" + this.getWorkID();
+					dt = DBAccess.RunSQLReturnTable(sql);
 				}
+				if(dt == null || dt.Rows.size() == 0){
+					FindWorker fw = new FindWorker();
+					fw.currWn = this;
+					WorkNode town = new WorkNode(wk, nd);
+					dt = fw.DoIt(this.getHisFlow(), this, town);
+				}
+				if (dt == null || dt.Rows.size() == 0)
+				{
+					FindWorker fw = new FindWorker();
+					//@yln 判断该节点是否存在跳转
+					if (nd.getHisWhenNoWorker() == true)
+					{
 
+						//没有找到人就跳转
+						Node nextNode = this.NodeSend_GenerNextStepNode_Ext(nd);
+						//判断当前节点是不是合流点
+						if (nextNode.getHisRunModel() == RunModel.HL || nextNode.getHisRunModel() == RunModel.FHL)
+						{
+							//处理业务逻辑,获取合流点的接收人
+							town = new WorkNode(this.getHisWork(), nextNode);
+							town.setWorkID(this.getWorkID());
+							dt = fw.DoIt(this.getHisFlow(), this, town);
+							continue;
+						}
+						town = new WorkNode(wk, nextNode);
+						town.setWorkID(workIDSubThread);
+						dt = fw.DoIt(this.getHisFlow(), this, town);
+						nodeGenerWorkerListMap.put(nextNode.getNodeID(),dt);
+						continue;
+					}
+					else
+					{
+						msg += bp.wf.Glo.multilingual("@没有找到节点[{0}]的处理人员,所以此节点无法成功启动.", "WorkNode", "not_found_node_operator", nd.getName());
+						continue;
+					}
+
+				}
+				nodeGenerWorkerListMap.put(nd.getNodeID(),dt);
+				continue;
+			}
+			///#region 如果生成workid的规则模式为 1 ,  异表单子线程WorkID生成规则  UnSameSheetWorkIDModel  0= 仅生成一个WorkID,  1=按接受人生成WorkID,
+			if (nd.getUSSWorkIDRole() == 1)
+			{
+				//产生一个工作信息。
+				Work wk = nd.getHisWork();
+				wk.Copy(this.rptGe);
+				wk.setFID(this.getWorkID());
+
+				//获得它的工作者。
+				DataTable dt = null;
+				if (this.getHisFlow().getItIsFullSA() == true)
+				{
+					String sql = "SELECT FK_Emp FROM WF_SelectAccper WHERE FK_Node=" + nd.getNodeID() + "  AND WorkID=" + this.getWorkID();
+					dt = DBAccess.RunSQLReturnTable(sql);
+				}
+				if(dt == null || dt.Rows.size() == 0){
+					FindWorker fw = new FindWorker();
+					fw.currWn = this;
+					WorkNode town = new WorkNode(wk, nd);
+					dt = fw.DoIt(this.getHisFlow(), this, town);
+				}
+				if (dt == null || dt.Rows.size() == 0)
+				{
+					msg += bp.wf.Glo.multilingual("@没有找到节点[{0}]的处理人员,所以此节点无法成功启动.", "WorkNode", "not_found_node_operator", nd.getName());
+					continue;
+				}
+				nodeGenerWorkerListMap.put(nd.getNodeID(),dt);
+				continue;
+			}
+
+			///#endregion 如果生成workid的规则模式为0,  异表单子线程WorkID生成规则  UnSameSheetWorkIDModel  0= 仅生成一个WorkID,  1=按接受人生成WorkID,
+		}
+		if(DataType.IsNullOrEmpty(msg) == false)
+			throw new RuntimeException("err@分流节点"+this.getHisNode().getNodeID()+"-"+this.getHisNode().getName()+"下发时出现接收人问题:"+msg);
+
+		for (Node nd : toNDs.ToJavaList())
+		{
+			long workIDSubThread = 0;
+			///#region 如果生成workid的规则模式为0,  异表单子线程WorkID生成规则  UnSameSheetWorkIDModel  0= 仅生成一个WorkID,  1=按接受人生成WorkID,
+			if (nd.getUSSWorkIDRole() == 0)
+			{
+				Work wk = nodeWorkIDsMap.get(nd.getNodeID());;
+				workIDSubThread = Long.parseLong(wk.GetParaString("WorkIDSubThread"));
+				boolean isNew = wk.GetParaBoolen("IsNew");
+				Entity en  = gwfThreads.GetEntityByKey(GenerWorkFlowAttr.FK_Node,nd.getNodeID());
+				GenerWorkFlow gwf = new GenerWorkFlow();
+				if(en!=null) gwf = (GenerWorkFlow)en;
+				gwf.setWorkID(workIDSubThread);
+				wk.Copy(this.rptGe);
+				wk.setFID(this.getWorkID());
+				if (isNew == true)
+					wk.DirectInsert(); //执行插入.
+				else
+					wk.DirectUpdate(); //执行保存.
+				ens = frmNodes.GetEntitiesByKey(FrmNodeAttr.FK_Node,String.valueOf(nd.getNodeID()));
+				if(ens!=null)
+					fns = (FrmNodes)ens;
 
 				///#region 检查子线程是否有绑定的表单? 如果有就给它主表的数据.
-				for (FrmNode fn : fns.ToJavaList())
-				{
-					//不是始终启用，就不给数据.
-					if (fn.getFrmEnableRole() != FrmEnableRole.Allways)
+				if(fns!=null){
+					for (FrmNode fn : fns.ToJavaList())
 					{
-						continue;
-					}
-
-					GEEntityOID ge = new GEEntityOID(fn.getFrmID());
-
-					int count=ge.Retrieve(ge.getPK(),this.getWorkID());
-
-					//查询不到数据不进行拷贝
-                    if(count==0){
-						continue;
-					}
-
-					if (fn.getWhoIsPK() != WhoIsPK.FID)
-					{
-						//ge.setOID(this.getHisWork().getOID());
-						ge.Copy(this.getHisWork());
-						ge.setOID(workIDSubThread);
-						ge.SetValByKey("FID",this.getWorkID());
-						if (ge.getIsExits() == false)
-							ge.InsertAsOID(ge.getOID());
-						else
-							ge.Update();
-						wk.RetrieveFromDBSources();
-
+						//不是始终启用，就不给数据.
+						if (fn.getFrmEnableRole() != FrmEnableRole.Allways)
+							continue;
+						GEEntityOID ge = new GEEntityOID(fn.getFrmID());
+						int count=ge.Retrieve(ge.getPK(),this.getWorkID());
+						//查询不到数据不进行拷贝
+						if(count==0)
+							continue;
+						if (fn.getWhoIsPK() != WhoIsPK.FID)
+						{
+							ge.Copy(this.getHisWork());
+							ge.setOID(workIDSubThread);
+							ge.SetValByKey("FID",this.getWorkID());
+							if (ge.getIsExits() == false)
+								ge.InsertAsOID(ge.getOID());
+							else
+								ge.Update();
+							wk.RetrieveFromDBSources();
+						}
 					}
 				}
+
 
 				///#endregion 检查子线程是否有绑定的表单? 如果有就给它主表的数据.
 
 				//获得它的工作者。
 				WorkNode town = new WorkNode(wk, nd);
-				current_gwls = this.Func_GenerWorkerLists_Thread(town);
+				current_gwls = this.Func_GenerWorkerLists_Thread(town,nodeGenerWorkerListMap.get(nd.getNodeID()));
 				if (current_gwls == null)
 				{
 					//@yln 判断该节点是否存在跳转
@@ -2856,7 +2991,7 @@ public class WorkNode
 						if (nextNode.getHisRunModel() == RunModel.HL || nextNode.getHisRunModel() == RunModel.FHL)
 						{
 							//处理业务逻辑
-							NodeSend_ToGenerWorkFlow(gwf, wk, nd, isNew, getWebUser().DeptNo, getWebUser().DeptName, getWebUser().getNo() + "," + getWebUser().getName());
+							NodeSend_ToGenerWorkFlow(gwf, wk,workIDSubThread, nd, isNew, getWebUser().DeptNo, getWebUser().DeptName, getWebUser().getNo() + "," + getWebUser().getName());
 							gwf.SetPara("FLNodeID", this.getHisNode().getNodeID());
 							gwf.SetPara("ThreadCount", toNDs.size());
 							gwf.Update();
@@ -2868,7 +3003,8 @@ public class WorkNode
 							continue;
 						}
 						town = new WorkNode(wk, nextNode);
-						current_gwls = this.Func_GenerWorkerLists(town);
+						town.setWorkID(workIDSubThread);
+						current_gwls = this.Func_GenerWorkerLists(town,nodeGenerWorkerListMap.get(nd.getNodeID()));
 					}
 					else
 					{
@@ -2877,8 +3013,6 @@ public class WorkNode
 					}
 
 				}
-
-
 				///#region 生成待办.
 				String operators = "";
 				int i = 0;
@@ -2894,8 +3028,8 @@ public class WorkNode
 					empNames += wl.getEmpName() + ",";
 
 					ps = new Paras();
-					ps.SQL = "UPDATE WF_GenerWorkerlist SET WorkID=" + dbStr + "WorkID1,FID=" + dbStr + "FID WHERE FK_Emp=" + dbStr + "FK_Emp AND WorkID=" + dbStr + "WorkID2 AND FK_Node=" + dbStr + "FK_Node ";
-					ps.Add("WorkID1", wk.getOID());
+					ps.SQL = "UPDATE WF_GenerWorkerList SET WorkID=" + dbStr + "WorkID1,FID=" + dbStr + "FID WHERE FK_Emp=" + dbStr + "FK_Emp AND WorkID=" + dbStr + "WorkID2 AND FK_Node=" + dbStr + "FK_Node ";
+					ps.Add("WorkID1", workIDSubThread);
 					ps.Add("FID", this.getWorkID());
 
 					ps.Add("FK_Emp", wl.getEmpNo(), false);
@@ -2904,7 +3038,7 @@ public class WorkNode
 					DBAccess.RunSQL(ps);
 
 					//设置当前的workid.
-					wl.setWorkID(wk.getOID());
+					wl.setWorkID(workIDSubThread);
 
 
 					//更新工作信息.
@@ -2929,11 +3063,16 @@ public class WorkNode
 					}
 				}
 
+				workIDs += workIDSubThread + ",";
+				toNodeIDs += nd.getNodeID() + ",";
+				java.util.List<Long> wids0 = new java.util.ArrayList<Long>();
+				wids0.add(workIDSubThread);
+
 				///#endregion 生成待办.
 
 
 				///#region 生成子线程的GWF.
-				gwf.setWorkID(wk.getOID());
+				gwf.setWorkID(workIDSubThread);
 				//干流、子线程关联字段
 				gwf.setFID(this.getWorkID());
 
@@ -3018,7 +3157,7 @@ public class WorkNode
 
 				//获得它的工作者。
 				WorkNode town = new WorkNode(wk, nd);
-				current_gwls = this.Func_GenerWorkerLists(town); //获得数量.
+				current_gwls = this.Func_GenerWorkerLists(town,nodeGenerWorkerListMap.get(nd.getNodeID())); //获得数量.
 				if (current_gwls.size() == 0)
 				{
 					msg += bp.wf.Glo.multilingual("@没有找到节点[{0}]的处理人员,所以此节点无法成功启动.", "WorkNode", "not_found_node_operator", nd.getName());
@@ -3060,6 +3199,7 @@ public class WorkNode
 				int i = 0;
 				GenerWorkerList oneGWL = null; //获得这个变量，在gwf中使用.
 				String todoEmps = "";
+				java.util.List<Long> wids1 = new java.util.ArrayList<Long>();
 				for (GenerWorkerList wl : current_gwls.ToJavaList())
 				{
 					if (SystemConfig.GetValByKeyInt("GenerWorkIDModel", 0) == 0)
@@ -3068,7 +3208,9 @@ public class WorkNode
 					}
 					else
 					{
-						workIDSubThread = DBAccess.GenerOIDByGUID();
+						// 使用带碰撞检测的方法，避免 OID 碰撞问题
+						// 注意：子线程的 WorkID 可能存储在不同的表中，这里使用通用检查
+						workIDSubThread = DBAccess.GenerOIDByGUIDWithCollisionCheck(null);
 					}
 
 					GenerWorkFlow gwf = new GenerWorkFlow();
@@ -3084,9 +3226,11 @@ public class WorkNode
 					operators += wl.getEmpNo() + ", " + wl.getEmpName() + ";";
 					empIDs += wl.getEmpNo() + ",";
 					empNames += wl.getEmpName() + ",";
+					workIDs += workIDSubThread + ",";
+					wids1.add(workIDSubThread);
 
 					ps = new Paras();
-					ps.SQL = "UPDATE WF_GenerWorkerlist SET WorkID=" + dbStr + "WorkID1,FID=" + dbStr + "FID WHERE FK_Emp=" + dbStr + "FK_Emp AND WorkID=" + dbStr + "WorkID2 AND FK_Node=" + dbStr + "FK_Node ";
+					ps.SQL = "UPDATE WF_GenerWorkerList SET WorkID=" + dbStr + "WorkID1,FID=" + dbStr + "FID WHERE FK_Emp=" + dbStr + "FK_Emp AND WorkID=" + dbStr + "WorkID2 AND FK_Node=" + dbStr + "FK_Node ";
 					ps.Add("WorkID1", wk.getOID());
 					ps.Add("FID", this.getWorkID());
 
@@ -3176,6 +3320,8 @@ public class WorkNode
 					gwf.Insert(); //插入数据.
 				}
 
+				toNodeIDs += nd.getNodeID() + ",";
+
 				///#endregion 生成待办.
 
 				msg += bp.wf.Glo.multilingual("@节点[{0}]成功启动, 发送给{1}位处理人:{2}.", "WorkNode", "found_node_operator", nd.getName(), String.valueOf(i), operators);
@@ -3205,8 +3351,8 @@ public class WorkNode
 
 	}
 
-	private void NodeSend_ToGenerWorkFlow(GenerWorkFlow gwf, Work wk, Node nd, boolean isNew, String deptNo, String deptName, String todoEmps) throws Exception {
-		gwf.setWorkID(wk.getOID());
+	private void NodeSend_ToGenerWorkFlow(GenerWorkFlow gwf, Work wk,long workID, Node nd, boolean isNew, String deptNo, String deptName, String todoEmps) throws Exception {
+		gwf.setWorkID(workID);
 		//干流、子线程关联字段
 		gwf.setFID(this.getWorkID());
 
@@ -3326,7 +3472,7 @@ public class WorkNode
 		//判断当前节点是否存在分合流信息（退回的原因）。
 		boolean IsHaveFH = false;
 		ps = new Paras();
-		ps.SQL = "SELECT COUNT(WorkID) FROM WF_GenerWorkerlist WHERE FID=" + dbStr + "OID AND FK_Node=" + dbStr + "FK_Node AND FK_Emp="+dbStr+"FK_Emp AND AtPara NOT LIKE '%@IsNew=1%' ";
+		ps.SQL = "SELECT COUNT(WorkID) FROM WF_GenerWorkerList WHERE FID=" + dbStr + "OID AND FK_Node=" + dbStr + "FK_Node AND FK_Emp="+dbStr+"FK_Emp AND AtPara NOT LIKE '%@IsNew=1%' ";
 		ps.Add("OID", this.getWorkID());
 		ps.Add("FK_Node", toNode.getNodeID());
 		ps.Add("FK_Emp", WebUser.getNo());
@@ -3419,7 +3565,7 @@ public class WorkNode
 			{
 				/* 如果曾经走过分流合流，就找到同一个人员同一个FID下的OID ，做这当前线程的ID。*/
 				ps = new Paras();
-				ps.SQL = "SELECT WorkID,FK_Node FROM WF_GenerWorkerlist WHERE FK_Node=" + dbStr + "FK_Node AND FID=" + dbStr + "FID AND FK_Emp=" + dbStr + "FK_Emp AND WorkID!=" + dbStr + "WorkID ORDER BY RDT DESC";
+				ps.SQL = "SELECT WorkID,FK_Node FROM WF_GenerWorkerList WHERE FK_Node=" + dbStr + "FK_Node AND FID=" + dbStr + "FID AND FK_Emp=" + dbStr + "FK_Emp AND WorkID!=" + dbStr + "WorkID ORDER BY RDT DESC";
 				ps.Add("FK_Node", toNode.getNodeID());
 				ps.Add("FID", this.getWorkID());
 				ps.Add("FK_Emp", wl.getEmpNo(), false);
@@ -3434,7 +3580,14 @@ public class WorkNode
 					}
 					else
 					{
-						mywk.setOID(DBAccess.GenerOIDByGUID());
+						// 使用带碰撞检测的方法，避免 OID 碰撞问题
+						String tableName = null;
+						try {
+							tableName = mywk.getEnMap().getPhysicsTable();
+						} catch (Exception e) {
+							// 如果无法获取表名，则使用不带碰撞检测的方法（向后兼容）
+						}
+						mywk.setOID(DBAccess.GenerOIDByGUIDWithCollisionCheck(tableName));
 					}
 				}
 				else
@@ -3539,7 +3692,7 @@ public class WorkNode
 				workIDs += mywk.getOID() + ",";
 
 				//复制数据
-				SendToSameSheet_CopyData(toNode, mywk, dtlsFrom);
+				SendToSameSheet_CopyData(toNode, mywk, dtlsFrom,wl);
 			}
 
 
@@ -3662,7 +3815,7 @@ public class WorkNode
 			if (isHaveEmp == false)
 			{
 				ps = new Paras();
-				ps.SQL = "UPDATE WF_GenerWorkerlist SET WorkID=" + dbStr + "WorkID1,AtPara=REPLACE(AtPara,'@IsNew=1','') WHERE WorkID=" + dbStr + "WorkID2";
+				ps.SQL = "UPDATE WF_GenerWorkerList SET WorkID=" + dbStr + "WorkID1,AtPara=REPLACE(AtPara,'@IsNew=1','') WHERE WorkID=" + dbStr + "WorkID2";
 				ps.Add("WorkID1", mywk.getOID());
 				ps.Add("WorkID2", wl.getWorkID()); //临时的ID,更新最新的workid.
 				int num = DBAccess.RunSQL(ps);
@@ -3675,7 +3828,7 @@ public class WorkNode
 			{
 				//修改状态，不是0或者1改成0
 				ps = new Paras();
-				ps.SQL = "UPDATE WF_GenerWorkerlist SET IsPass=0,AtPara=REPLACE(AtPara,'@IsNew=1','') WHERE WorkID=" + dbStr + "WorkID AND FK_Emp=" + dbStr + "FK_Emp AND FK_Node=" + dbStr + "FK_Node AND IsPass NOT IN(0,1)";
+				ps.SQL = "UPDATE WF_GenerWorkerList SET IsPass=0,AtPara=REPLACE(AtPara,'@IsNew=1','') WHERE WorkID=" + dbStr + "WorkID AND FK_Emp=" + dbStr + "FK_Emp AND FK_Node=" + dbStr + "FK_Node AND IsPass NOT IN(0,1)";
 				ps.Add("WorkID", mywk.getOID());
 				ps.Add("FK_Emp", wl.getEmpNo(), false);
 				ps.Add("FK_Node", wl.getNodeID());
@@ -3741,7 +3894,7 @@ public class WorkNode
 	 @param mywk
 	 @param dtlsFrom
 	 */
-	private void SendToSameSheet_CopyData(Node toNode, Work mywk, MapDtls dtlsFrom) throws Exception {
+	private void SendToSameSheet_CopyData(Node toNode, Work mywk, MapDtls dtlsFrom,GenerWorkerList gwl) throws Exception {
 
 		if (dtlsFrom.size() > 1)
 		{
@@ -3887,7 +4040,7 @@ public class WorkNode
 				{
 					continue;
 				}
-
+				MapAttrs attrs = toDtl.getMapAttrs();
 				//获取明细数据。
 				GEDtls gedtls = null;
 				if (dtl.HisGEDtls_temp == null)
@@ -3918,8 +4071,26 @@ public class WorkNode
 				{
 					GEDtl dtCopy = new GEDtl(toDtl.getNo());
 					dtCopy.Copy(gedtl);
+					String val = "";
+					for(MapAttr attr : attrs.ToJavaList()){
+						val = dtCopy.GetValStringByKey(attr.getKeyOfEn());
+						if(DataType.IsNullOrEmpty(val) || val.contains("@")==false)
+							continue;
+						if(val.equals("@WebUser.No"))
+							dtCopy.SetValByKey(attr.getKeyOfEn(), gwl.getEmpNo());
+						if(val.equals("@WebUser.Name"))
+							dtCopy.SetValByKey(attr.getKeyOfEn(), gwl.getEmpName());
+						if(val.equals("@WebUser.DeptNo"))
+							dtCopy.SetValByKey(attr.getKeyOfEn(), gwl.getDeptNo());
+						if(val.equals("@WebUser.DeptName"))
+							dtCopy.SetValByKey(attr.getKeyOfEn(), gwl.getDeptName());
+					}
 					dtCopy.MapDtlNo=toDtl.getNo();
-					dtCopy.setRefPK(String.valueOf(mywk.getOID()));
+					if (toDtl.getDtlOpenType() == DtlOpenType.ForFID || toDtl.getDtlOpenType() == DtlOpenType.ForFIDAndSpecEmpNo)
+						dtCopy.setRefPK(String.valueOf(this.getWorkID()));
+					else
+						dtCopy.setRefPK(String.valueOf(mywk.getOID()));
+					dtCopy.setRec(gwl.getEmpNo());
 					dtCopy.setOID(0);
 					String sql=dtCopy.getSQLCache().Insert;
 					//缓存sql中存在当前从表时才执行
@@ -3956,6 +4127,8 @@ public class WorkNode
 
 		///#endregion  复制附件信息
 	}
+
+
 	/**
 	 合流点到普通点发送
 	 1. 首先要检查完成率.
@@ -4019,7 +4192,25 @@ public class WorkNode
 
 		if (current_gwls.size() == 0)
 		{
-			current_gwls = this.Func_GenerWorkerLists(this.town); // 初试化他们的工作人员．
+			if(this.getSkipNode().getNodeID() == toNode.getNodeID()){
+				//出现跳转，增加GenerWorkerList数据
+				GenerWorkerList gwl = new GenerWorkerList();
+				int i = gwl.Retrieve(GenerWorkerListAttr.WorkID,this.getHisGenerWorkFlow().getFID(),GenerWorkerListAttr.FK_Node,toNode.getNodeID(),GenerWorkerListAttr.FK_Emp,"admin");
+				if(i == 0){
+					gwl.setWorkID(this.getHisGenerWorkFlow().getFID());
+					gwl.setNodeID(toNode.getNodeID());
+					gwl.setNodeName(toNode.getName());
+					gwl.setEmpNo("admin");
+					gwl.setEmpName("admin");
+					gwl.setRDT(DataType.getCurrentDateTimess());
+					gwl.SetPara("IsSkip",1);
+					gwl.Insert();
+				}
+				current_gwls.add(gwl);
+			}else{
+				current_gwls = this.Func_GenerWorkerLists(this.town); // 初试化他们的工作人员．
+			}
+
 		}
 
 
@@ -4085,7 +4276,7 @@ public class WorkNode
 
 		//设置当前子线程已经通过.
 		ps = new Paras();
-		ps.SQL = "UPDATE WF_GenerWorkerlist SET IsPass=1  WHERE WorkID=" + dbStr + "WorkID AND FID=" + dbStr + "FID AND IsPass=0";
+		ps.SQL = "UPDATE WF_GenerWorkerList SET IsPass=1  WHERE WorkID=" + dbStr + "WorkID AND FID=" + dbStr + "FID AND IsPass=0";
 		ps.Add("WorkID", this.getWorkID());
 		ps.Add("FID", this.getHisWork().getFID());
 		DBAccess.RunSQL(ps);
@@ -4100,7 +4291,7 @@ public class WorkNode
 
 
 ///#warning 对于多个分合流点可能会有问题。
-		mysql = "SELECT COUNT(distinct WorkID) AS Num FROM WF_GenerWorkerlist WHERE IsEnable=1 AND FID=" + this.getHisWork().getFID() + " AND FK_Node IN (" + spanNodes + ")";
+		mysql = "SELECT COUNT(distinct WorkID) AS Num FROM WF_GenerWorkerList WHERE IsEnable=1 AND FID=" + this.getHisWork().getFID() + " AND FK_Node IN (" + spanNodes + ")";
 		BigDecimal numAll = new BigDecimal(DBAccess.RunSQLReturnValInt(mysql));
 
 		GenerWorkFlow gwf = new GenerWorkFlow(this.getHisWork().getFID());
@@ -4114,11 +4305,12 @@ public class WorkNode
 		BigDecimal numPassed = new BigDecimal(gwf.GetParaInt("ThreadCount", 0));
 
 		BigDecimal passRate = numPassed.divide(numAll,4,BigDecimal.ROUND_CEILING).multiply(BigDecimal.valueOf(100));
+		boolean subTreadIsOver = false;
 		if (toNode.getPassRate().compareTo(passRate) <= 0)
 		{
 			/* 这时已经通过,可以让主线程看到待办. */
 			ps = new Paras();
-			ps.SQL = "UPDATE WF_GenerWorkerlist SET IsPass=0 WHERE FK_Node=" + dbStr + "FK_Node AND WorkID=" + dbStr + "WorkID";
+			ps.SQL = "UPDATE WF_GenerWorkerList SET IsPass=0 WHERE FK_Node=" + dbStr + "FK_Node AND WorkID=" + dbStr + "WorkID";
 			ps.Add("FK_Node", toNode.getNodeID());
 			ps.Add("WorkID", this.getHisWork().getFID());
 			int num = DBAccess.RunSQL(ps);
@@ -4130,14 +4322,14 @@ public class WorkNode
 			gwf.setEmps(gwf.getEmps() + "@" + this.getHisGenerWorkFlow().getEmps());
 			//gwf.Para("ThreadCount", 0);
 			gwf.Update();
-
+			subTreadIsOver = true;
 		}
 		else
 		{
 
-///#warning 为了不让其显示在途的工作需要， =3 不是正常的处理模式。
+			///#warning 为了不让其显示在途的工作需要， =3 不是正常的处理模式。
 			ps = new Paras();
-			ps.SQL = "UPDATE WF_GenerWorkerlist SET IsPass=3 WHERE FK_Node=" + dbStr + "FK_Node AND WorkID=" + dbStr + "WorkID";
+			ps.SQL = "UPDATE WF_GenerWorkerList SET IsPass=3 WHERE FK_Node=" + dbStr + "FK_Node AND WorkID=" + dbStr + "WorkID";
 			ps.Add("FK_Node", toNode.getNodeID());
 			ps.Add("WorkID", this.getHisWork().getFID());
 			int num = DBAccess.RunSQL(ps);
@@ -4150,9 +4342,10 @@ public class WorkNode
 			gwf.Update();
 		}
 
-
+		this.getHisGenerWorkFlow().SetPara("ThreadNode",this.getHisNode().getNodeID());
 		this.getHisGenerWorkFlow().setNodeID(toNode.getNodeID());
 		this.getHisGenerWorkFlow().setNodeName(toNode.getName());
+
 
 		//改变当前流程的当前节点.
 		ps = new Paras();
@@ -4174,7 +4367,21 @@ public class WorkNode
 		towk.RetrieveFromDBSources();
 		towk.Copy(this.getHisWork());
 		towk.DirectUpdate();
-
+		if(subTreadIsOver && this.getSkipNode().getNodeID() == toNode.getNodeID()){
+			//获取当前节点的WorkNode
+			Work wk = toNode.getHisWork();
+			wk.setOID(this.getHisWork().getFID());
+			wk.RetrieveFromDBSources();
+			WorkNode wn = new WorkNode(wk, toNode);
+			wn.setWorkID(this.getHisWork().getFID());
+			wn.setExecer("admin");
+			wn.setExecerName("admin");
+			Emp emp = new Emp("admin");
+			wn.setExecerDeptNo(emp.getDeptNo());
+			wn.setExecerDeptName(emp.getDeptText());
+			this.HisMsgObjs = wn.NodeSend();
+			this.getHisGenerWorkFlow().RetrieveFromDBSources();
+		}
 		///#endregion 处理国机的需求, 把最后一个子线程的主表数据同步到合流节点的Rpt里面去.
 
 	}
@@ -4186,7 +4393,7 @@ public class WorkNode
 		//执行设置当前人员的完成时间. for: anhua 2013-12-18.
 		String dbstr = SystemConfig.getAppCenterDBVarStr();
 		Paras ps = new Paras();
-		ps.SQL = "UPDATE WF_GenerWorkerlist SET CDT=" + dbstr + "CDT WHERE WorkID=" + dbstr + "WorkID AND FK_Node=" + dbstr + "FK_Node AND FK_Emp=" + dbstr + "FK_Emp";
+		ps.SQL = "UPDATE WF_GenerWorkerList SET CDT=" + dbstr + "CDT WHERE WorkID=" + dbstr + "WorkID AND FK_Node=" + dbstr + "FK_Node AND FK_Emp=" + dbstr + "FK_Emp";
 		ps.Add(GenerWorkerListAttr.CDT, DataType.getCurrentDateTimess(), false);
 		ps.Add(GenerWorkerListAttr.WorkID, this.getWorkID());
 		ps.Add(GenerWorkerListAttr.FK_Node, this.getHisNode().getNodeID());
@@ -4197,6 +4404,42 @@ public class WorkNode
 		{
 			case Ordinary: // 1： 普通节点向下发送的
 				Node toND = this.NodeSend_GenerNextStepNode();
+				//下一个节点是分流并出现了跳转
+				if(toND.getHisRunModel() == RunModel.FL && this.getSkipNode().getNodeID() == toND.getNodeID()){
+					this.getHisGenerWorkFlow().Update();
+					this.getHisGenerWorkFlow().setNodeID(toND.getNodeID());
+					this.getHisGenerWorkFlow().setNodeName(toND.getName());
+					this.getHisGenerWorkFlow().Update();
+					//获取当前节点的WorkNode
+					Work wk = this.getHisWork();
+					WorkNode wn = new WorkNode(wk, toND);
+					wn.setExecer("admin");
+					wn.setExecerName("admin");
+					Emp emp = new Emp("admin");
+					wn.setExecerDeptNo(emp.getDeptNo());
+					wn.setExecerDeptName(emp.getDeptText());
+					this.HisMsgObjs = wn.NodeSend();
+					//给GenerWorkerList数据增加AtPara
+					DBType dbType = SystemConfig.getAppCenterDBType();
+					String paraSet="";
+					if (dbType == DBType.MySQL || dbType == DBType.GBASE8CByMySQL || dbType == DBType.GBASE8A) {
+						// MySQL使用CONCAT函数
+						paraSet = "AtPara= CONCAT('AtPara','@IsSkip=1')";
+					} else if (dbType == DBType.MSSQL) {
+						// MSSQL使用+连接
+						paraSet = "AtPara=AtPara+@IsSkip=1";
+					} else {
+						paraSet = "AtPara=AtPara||@IsSkip=1";
+
+					}
+					Paras paras = new Paras();
+					paras.SQL="UPDATE WF_GenerWorkerList SET "+paraSet+" WHERE FID ="+this.getWorkID()+" AND FK_Node="+toND.getNodeID()+" AND FK_Emp='admin'";
+					DBAccess.RunSQL(paras);
+					this.getHisGenerWorkFlow().RetrieveFromDBSources();
+
+					return;
+				}
+
 				if (this.isStopFlow())
 				{
 					return;
@@ -4528,7 +4771,7 @@ public class WorkNode
 
 						//把合流点设置未读.
 						ps = new Paras();
-						ps.SQL = new StringBuilder("UPDATE WF_GenerWorkerlist SET IsRead=0 WHERE WorkID=")
+						ps.SQL = new StringBuilder("UPDATE WF_GenerWorkerList SET IsRead=0 WHERE WorkID=")
 							.append(SystemConfig.getAppCenterDBVarStr())
 							.append("WorkID AND  FK_Node=")
 							.append(SystemConfig.getAppCenterDBVarStr())
@@ -4559,7 +4802,7 @@ public class WorkNode
 
 							///#region 删除到达节点的子线程如果有，防止退回信息垃圾数据问题,如果退回处理了这个部分就不需要处理了.
 							ps = new Paras();
-							ps.SQL = "DELETE FROM WF_GenerWorkerlist WHERE FID=" + dbStr + "FID  AND FK_Node=" + dbStr + "FK_Node";
+							ps.SQL = "DELETE FROM WF_GenerWorkerList WHERE FID=" + dbStr + "FID  AND FK_Node=" + dbStr + "FK_Node";
 							ps.Add("FID", this.getHisWork().getFID());
 							ps.Add("FK_Node", toND5.getNodeID());
 
@@ -5415,26 +5658,17 @@ public class WorkNode
 				{
 					continue;
 				}
-
-				Paras ps = new Paras();
-				ps.SQL = "SELECT COUNT(MyPK) as Num FROM Sys_FrmImgAthDB WHERE FK_MapData=" + SystemConfig.getAppCenterDBVarStr() + "FK_MapData AND FK_FrmImgAth=" + SystemConfig.getAppCenterDBVarStr() + "FK_FrmImgAth AND RefPKVal=" + SystemConfig.getAppCenterDBVarStr() + "RefPKVal";
-				ps.Add("FK_MapData", "ND" + this.getHisNode().getNodeID(), false);
-				ps.Add("FK_FrmImgAth", imgAth.getMyPK(), false);
-				ps.Add("RefPKVal", this.getWorkID());
-				if (DBAccess.RunSQLReturnValInt(ps) == 0)
+				if(DataType.IsNullOrEmpty(row.GetValStrByKey(imgAth.getCtrlID())))
 				{
 					err += bp.wf.Glo.multilingual("@您没有上传图片附件:{0}.", "WorkNode", "not_upload_attachment", imgAth.getCtrlID().toString());
 				}
-
 			}
 
 			///#endregion 检查图片附件的必填，added by liuxc,2016-11-1
-
 			if (!Objects.equals(err, ""))
 			{
 				throw new RuntimeException(bp.wf.Glo.multilingual("err@提交前检查到如下必填字段填写不完整:{0}.", "WorkNode", "detected_error", err));
 			}
-
 			CheckFrmIsFullCheckNote();
 			return true;
 		}
@@ -5795,6 +6029,59 @@ public class WorkNode
 
 		return bp.wf.Glo.multilingual("您是最后一个会签该工作的处理人，已经提醒主持人({0}, {1})处理当前工作.", "WorkNode", "you_are_the_last_operator", gwl.getEmpNo(), gwl.getEmpName());
 	}
+
+	/**
+	 * 协作队列模式获取当前处理
+	 * @param gwls
+	 * @return
+	 */
+	private String GetTeamOrOrderEmpNo(GenerWorkerLists gwls) throws Exception {
+		//判断是否存在当前人
+		String empNo = "";
+		for(GenerWorkerList gwl :gwls.ToJavaList()){
+			if(gwl.getEmpNo().equals(WebUser.getNo())){
+				empNo=WebUser.getNo();
+				break;
+			}
+		}
+		if(DataType.IsNullOrEmpty(empNo)){
+			if(DataType.IsNullOrEmpty(WebUser.getAuth())==false)
+				empNo = WebUser.getAuth();
+			if(DataType.IsNullOrEmpty(empNo)){
+				Auths aths = new Auths();
+				aths.Retrieve(AuthAttr.AutherToEmpNo, this.getWebUser().No);
+				for (Auth ath : aths.ToJavaList())
+				{
+					String flowNo = ath.getFlowNo()+",";
+					//全部授权或者指定流程的授权
+					if(ath.getAuthType() == AuthorWay.All || flowNo.contains(this.getHisNode().getFlowNo()+",")){
+						//是否超期
+						String toDate = ath.getTakeBackDT();
+						if(DataType.IsNullOrEmpty(toDate)){
+							empNo = ath.getAuther();
+							break;
+						}
+						toDate = toDate.replace("-", "");
+						int mydt = Integer.parseInt(toDate);
+						int nodt = Integer.parseInt(LocalDateTime.now().format(DateTimeFormatter.ofPattern("yyyyMMdd")));
+						if (mydt >= nodt)
+						{
+							for(GenerWorkerList gwl :gwls.ToJavaList()){
+								if(gwl.getEmpNo().equals(ath.getAuther())){
+									empNo=ath.getAuther();
+									break;
+								}
+							}
+							break;
+						}
+					}
+
+				}
+			}
+
+		}
+		return empNo;
+	}
 	/**
 	 如果是协作.
 
@@ -5808,6 +6095,11 @@ public class WorkNode
 		{
 			return false; //让其向下执行,因为只有一个人,就没有顺序的问题.
 		}
+		String empNo = GetTeamOrOrderEmpNo(gwls);
+		if(DataType.IsNullOrEmpty(empNo)){
+			throw new Exception("协作模式的节点DealTeamUpNode。当前登录人员[" + getWebUser().getNo() + "," + getWebUser().getName() +"],WorkID=" + this.getWorkID()+",不应该审批");
+		}
+
 		int xzoRole = this.getHisNode().GetParaInt("XieZuoOverRole"); //协作完成规则
 		BigDecimal xzoRate = new BigDecimal(this.getHisNode().GetParaFloat("XieZuoOverRate")); //协作完成率
 		//审核组件的立场-完成率
@@ -5816,7 +6108,7 @@ public class WorkNode
 			int agreeCount = 0;
 			int noCount = 0;
 			for(GenerWorkerList gwl : gwls.ToJavaList()){
-				if(gwl.getEmpNo().equals(WebUser.getNo()) || gwl.getPassInt() == 1){
+				if(gwl.getEmpNo().equals(empNo) || gwl.getPassInt() == 1){
 					String fwcView = gwl.GetParaString("FWCView","");
 					if(DataType.IsNullOrEmpty(fwcView))
 						continue;
@@ -5860,7 +6152,7 @@ public class WorkNode
 		//出现指定的人员
 		if(xzoRole == 3){
 			String emps = this.getHisNode().GetParaString("XieZuoOverRate");
-			if(DataType.IsNullOrEmpty(emps)==false && (","+emps+",").contains(","+WebUser.getNo()+",")==true){
+			if(DataType.IsNullOrEmpty(emps)==false && (","+emps+",").contains(","+empNo+",")==true){
 				String huiqianNo = this.getHisGenerWorkFlow().getHuiQianZhuChiRen();
 				String huiqianName = this.getHisGenerWorkFlow().getHuiQianZhuChiRenName();
 
@@ -5885,7 +6177,7 @@ public class WorkNode
 					countPass++;
 				}
 			}
-			if( emps.contains(","+WebUser.getNo()+","))
+			if( emps.contains(","+empNo+","))
 				countPass++;
 			if (countPass==empArr.length)
 			{
@@ -5909,7 +6201,7 @@ public class WorkNode
 		{
 			if (item.getPassInt() == 0 || item.getPassInt() == 90)
 			{
-				if (item.getEmpNo().equals(getWebUser().getNo()) == false)
+				if (item.getEmpNo().equals(empNo) == false)
 				{
 					todoEmps += bp.wf.Glo.DealUserInfoShowModel(item.getEmpNo(), item.getEmpName()) + " ";
 					todoNos += item.getEmpNo() + ";";
@@ -5944,7 +6236,7 @@ public class WorkNode
 		//把当前的待办设置已办，并且提示未处理的人。
 		for (GenerWorkerList gwl : gwls.ToJavaList())
 		{
-			if (gwl.getEmpNo().equals(getWebUser().getNo()) == false)
+			if (gwl.getEmpNo().equals(empNo) == false)
 			{
 				continue;
 			}
@@ -5977,8 +6269,8 @@ public class WorkNode
 			//替换人员信息.
 			String emps = this.getHisGenerWorkFlow().getTodoEmps();
 
-			emps = emps.replace(getWebUser().getNo() + "," + getWebUser().getName() +";", "");
-			emps = emps.replace(getWebUser().getNo() + "," + getWebUser().getName(), "");
+			emps = emps.replace(empNo + "," + gwl.getEmpName() +";", "");
+			emps = emps.replace(empNo + "," + gwl.getEmpName(), "");
 
 			this.getHisGenerWorkFlow().setTodoEmps(emps);
 
@@ -6001,7 +6293,10 @@ public class WorkNode
 		{
 			return false; //让其向下执行,因为只有一个人,就没有顺序的问题.
 		}
-
+		String empNo = GetTeamOrOrderEmpNo(gwls);
+		if(DataType.IsNullOrEmpty(empNo)){
+			throw new Exception("协作组长模式的节点DealTeamupGroupLeader。当前登录人员[" + getWebUser().getNo() + "," + getWebUser().getName() +"],WorkID=" + this.getWorkID()+",不应该审批");
+		}
 
 		///#region  判断自己是否是组长？如果是组长，就让返回false, 让其运动到最后一个节点，因为组长同意了，就全部同意了。
 		if (this.getHisNode().getTeamLeaderConfirmRole() == TeamLeaderConfirmRole.ByDeptFieldLeader)
@@ -6021,7 +6316,7 @@ public class WorkNode
 			sql = sql.replace("@WorkID", String.valueOf(this.getWorkID()));
 			DataTable dt = DBAccess.RunSQLReturnTable(sql);
 
-			String userNo = getWebUser().No;
+			String userNo = empNo;
 			for (DataRow dr : dt.Rows)
 			{
 				String str = dr.getValue(0) instanceof String ? (String)dr.getValue(0) : null;
@@ -6035,11 +6330,11 @@ public class WorkNode
 			String todoEmpName = "";
 			for (GenerWorkerList gwl : gwls.ToJavaList())
 			{
-				if (gwl.getEmpNo().equals(getWebUser().getNo()) == false)
+				if (gwl.getEmpNo().equals(empNo) == false)
 				{
 					continue;
 				}
-				if ((gwl.getPassInt() == 0 || gwl.getPassInt() == 90) && (gwl.getEmpNo().equals(getWebUser().getNo()) == false))
+				if ((gwl.getPassInt() == 0 || gwl.getPassInt() == 90) && (gwl.getEmpNo().equals(empNo) == false))
 				{
 					todoEmpName += bp.wf.Glo.DealUserInfoShowModel(gwl.getEmpNo(), gwl.getEmpName()) + ";";
 					todoEmpNo += gwl.getEmpNo() + ";";
@@ -6048,7 +6343,7 @@ public class WorkNode
 			//把当前的待办设置已办
 			for (GenerWorkerList gwl : gwls.ToJavaList())
 			{
-				if (gwl.getEmpNo().equals(getWebUser().getNo()) == false)
+				if (gwl.getEmpNo().equals(empNo) == false)
 				{
 					continue;
 				}
@@ -6081,7 +6376,7 @@ public class WorkNode
 		{
 			//当前人员的流程处理信息
 			GenerWorkerList gwlOfMe = new GenerWorkerList();
-			gwlOfMe.Retrieve(GenerWorkerListAttr.FK_Emp, getWebUser().No, GenerWorkerListAttr.WorkID, this.getWorkID(), GenerWorkerListAttr.FK_Node, this.getHisNode().getNodeID());
+			gwlOfMe.Retrieve(GenerWorkerListAttr.FK_Emp, empNo, GenerWorkerListAttr.WorkID, this.getWorkID(), GenerWorkerListAttr.FK_Node, this.getHisNode().getNodeID());
 			String myhqzcr = gwlOfMe.GetParaString("HuiQianZhuChiRen");
 			String myhqType = gwlOfMe.GetParaString("HuiQianType");
 			myhqType = DataType.IsNullOrEmpty(myhqType) == true ? "" : myhqType;
@@ -6090,7 +6385,7 @@ public class WorkNode
 			if (this.getHisNode().getHuiQianLeaderRole() == HuiQianLeaderRole.OnlyOne)
 			{
 				/* 当前人是组长，检查是否可以可以发送,检查自己是否是最后一个人 ？ */
-				if (this.getHisGenerWorkFlow().getTodoEmps().contains(getWebUser().getNo() + ",") == true && DataType.IsNullOrEmpty(myhqzcr) == true)
+				if (this.getHisGenerWorkFlow().getTodoEmps().contains(empNo + ",") == true && DataType.IsNullOrEmpty(myhqzcr) == true)
 				{
 					String todoEmps = ""; // 记录没有处理的人.
 					int num = 0;
@@ -6098,7 +6393,7 @@ public class WorkNode
 					{
 						if (item.getPassInt() == 0 || item.getPassInt() == 90)
 						{
-							if (item.getEmpNo().equals(getWebUser().getNo()) == false)
+							if (item.getEmpNo().equals(empNo) == false)
 							{
 								todoEmps += bp.wf.Glo.DealUserInfoShowModel(item.getEmpNo(), item.getEmpName()) + " ";
 							}
@@ -6123,7 +6418,7 @@ public class WorkNode
 			if (this.getHisNode().getHuiQianLeaderRole() == HuiQianLeaderRole.EveryOneMain)
 			{
 				/* 当前人是组长，检查是否可以可以发送,检查自己是不是最后一个待办处理人 ？*/
-				if (this.getHisGenerWorkFlow().getTodoEmps().contains(getWebUser().getNo() + ",") == true && (DataType.IsNullOrEmpty(myhqzcr) == true || myhqType.equals("AddLeader") == true))
+				if (this.getHisGenerWorkFlow().getTodoEmps().contains(empNo + ",") == true && (DataType.IsNullOrEmpty(myhqzcr) == true || myhqType.equals("AddLeader") == true))
 				{
 					String todoEmps = ""; // 记录没有处理的人.
 					String hqzcr = "";
@@ -6138,7 +6433,7 @@ public class WorkNode
 						hqType = item.GetParaString("HuiQianType");
 						hqType = DataType.IsNullOrEmpty(hqType) == true ? "" : hqType;
 
-						if ((item.getPassInt() == 0 || item.getPassInt() == 90) && (item.getEmpNo().equals(getWebUser().getNo()) || hqzcr.equals(getWebUser().getNo()) && hqType.equals("AddLeader") == false))
+						if ((item.getPassInt() == 0 || item.getPassInt() == 90) && (item.getEmpNo().equals(empNo) || hqzcr.equals(empNo) && hqType.equals("AddLeader") == false))
 						{
 							if (item.getEmpNo().equals(getWebUser().getNo()) == false)
 							{
@@ -6151,7 +6446,7 @@ public class WorkNode
 					if (num == 1)
 					{
 						//删除其他人的待办信息
-						String sql = "UPDATE  WF_GenerWorkerlist  Set IsPass=1 WHERE WorkID=" + this.getWorkID() + " AND FK_Node=" + this.getHisNode().getNodeID() + " AND IsPass=0 AND FK_Emp!='" + getWebUser().getNo() + "'";
+						String sql = "UPDATE  WF_GenerWorkerList  Set IsPass=1 WHERE WorkID=" + this.getWorkID() + " AND FK_Node=" + this.getHisNode().getNodeID() + " AND IsPass=0 AND FK_Emp!='" + empNo + "'";
 						DBAccess.RunSQL(sql);
 						this.getHisGenerWorkFlow().setSender(bp.wf.Glo.DealUserInfoShowModel(getWebUser().No, getWebUser().getName()) + ";");
 						this.getHisGenerWorkFlow().setHuiQianTaskSta(HuiQianTaskSta.None);
@@ -6169,7 +6464,7 @@ public class WorkNode
 			if (this.getHisNode().getHuiQianLeaderRole() == HuiQianLeaderRole.LastOneMain)
 			{
 				/* 当前人是组长，检查是否可以可以发送,检查自己加签的人是否都已经处理完成 ？*/
-				if (this.getHisGenerWorkFlow().getTodoEmps().contains(getWebUser().getNo() + ",") == true && (DataType.IsNullOrEmpty(myhqzcr) == true || myhqType.equals("AddLeader") == true))
+				if (this.getHisGenerWorkFlow().getTodoEmps().contains(empNo + ",") == true && (DataType.IsNullOrEmpty(myhqzcr) == true || myhqType.equals("AddLeader") == true))
 				{
 					String todoEmps = ""; // 记录没有处理的人.
 					String todoNos = "";
@@ -6190,9 +6485,9 @@ public class WorkNode
 
 						if (item.getPassInt() == 0 || item.getPassInt() == 90)
 						{
-							if (item.getEmpNo().equals(getWebUser().getNo()) || hqzcr.equals(getWebUser().getNo()) && hqType.equals("AddLeader") == false)
+							if (item.getEmpNo().equals(empNo) || hqzcr.equals(empNo) && hqType.equals("AddLeader") == false)
 							{
-								if (item.getEmpNo().equals(getWebUser().getNo()) == false)
+								if (item.getEmpNo().equals(empNo) == false)
 								{
 									todoEmps += bp.wf.Glo.DealUserInfoShowModel(item.getEmpNo(), item.getEmpName()) + ";";
 									todoNos += item.getEmpNo() + ";";
@@ -6200,7 +6495,7 @@ public class WorkNode
 
 								num++;
 							}
-							if (item.getEmpNo().equals(getWebUser().getNo()) == false && (DataType.IsNullOrEmpty(hqzcr) == true || hqType.equals("AddLeader") == true))
+							if (item.getEmpNo().equals(empNo) == false && (DataType.IsNullOrEmpty(hqzcr) == true || hqType.equals("AddLeader") == true))
 							{
 								todohqzcrEmps += bp.wf.Glo.DealUserInfoShowModel(item.getEmpNo(), item.getEmpName()) + " ";
 								othernum++;
@@ -6212,7 +6507,7 @@ public class WorkNode
 					if (num == 1 && othernum == 0)
 					{
 						//删除其他人的待办信息
-						String sql = "UPDATE  WF_GenerWorkerlist  Set IsPass=1 WHERE WorkID=" + this.getWorkID() + " AND FK_Node=" + this.getHisNode().getNodeID() + " AND IsPass=0 AND FK_Emp!='" + getWebUser().getNo() + "'";
+						String sql = "UPDATE  WF_GenerWorkerList  Set IsPass=1 WHERE WorkID=" + this.getWorkID() + " AND FK_Node=" + this.getHisNode().getNodeID() + " AND IsPass=0 AND FK_Emp!='" + empNo + "'";
 						DBAccess.RunSQL(sql);
 						this.getHisGenerWorkFlow().setSender(bp.wf.Glo.DealUserInfoShowModel(getWebUser().No, getWebUser().Name) + ";");
 						this.getHisGenerWorkFlow().setHuiQianTaskSta(HuiQianTaskSta.None);
@@ -6280,7 +6575,7 @@ public class WorkNode
 				hqzcr = DataType.IsNullOrEmpty(hqzcr) == true ? "" : hqzcr;
 				if (item.getPassInt() == 0 || item.getPassInt() == 90)
 				{
-					if (item.getEmpNo().equals(getExecer()) == false)
+					if (item.getEmpNo().equals(empNo) == false)
 					{
 						todoEmps1 += bp.wf.Glo.DealUserInfoShowModel(item.getEmpNo(), item.getEmpName()) + " ";
 						todoEmpNos += item.getEmpNo() + ";";
@@ -6307,7 +6602,7 @@ public class WorkNode
 			//把当前的待办设置已办，并且提示未处理的人。
 			for (GenerWorkerList gwl : gwls.ToJavaList())
 			{
-				if (gwl.getEmpNo().equals(getExecer()) == false)
+				if (gwl.getEmpNo().equals(empNo) == false)
 				{
 					continue;
 				}
@@ -6341,9 +6636,9 @@ public class WorkNode
 
 				//cut 当前的人员.
 				String emps = this.getHisGenerWorkFlow().getTodoEmps();
-				emps = emps.replace(getWebUser().getNo() + "," + getWebUser().getName() +";", "");
-				emps = emps.replace(getWebUser().getName() +";", "");
-				emps = emps.replace(getWebUser().Name, "");
+				emps = emps.replace(gwl.getEmpNo() + "," + gwl.getEmpName() +";", "");
+				emps = emps.replace(gwl.getEmpName() +";", "");
+				emps = emps.replace(gwl.getEmpName(), "");
 
 				this.getHisGenerWorkFlow().setTodoEmps(emps);
 				this.getHisGenerWorkFlow().DirectUpdate();
@@ -6382,12 +6677,15 @@ public class WorkNode
 		{
 			return false; //让其向下执行,因为只有一个人。就没有顺序的问题.
 		}
-
+		String empNo = GetTeamOrOrderEmpNo(gwls);
+		if(DataType.IsNullOrEmpty(empNo)){
+			throw new Exception("队列模式的节点DealOradeNode。当前登录人员[" + getWebUser().getNo() + "," + getWebUser().getName() +"],WorkID=" + this.getWorkID()+",不应该审批");
+		}
 		int idx = -100;
 		for (GenerWorkerList gwl : gwls.ToJavaList())
 		{
 			idx++;
-			if (!Objects.equals(gwl.getEmpNo(), getWebUser().getNo()))
+			if (!Objects.equals(gwl.getEmpNo(), empNo))
 			{
 				continue;
 			}
@@ -6912,11 +7210,11 @@ public class WorkNode
 							//做第2次判断.
 							if (gwf.getFID() == 0)
 							{
-								sql = "SELECT count(*) as Num FROM WF_GenerWorkerlist WHERE WorkID=" + gwf.getWorkID() + " AND FK_Node=" + subFlowNode;
+								sql = "SELECT count(*) as Num FROM WF_GenerWorkerList WHERE WorkID=" + gwf.getWorkID() + " AND FK_Node=" + subFlowNode;
 							}
 							else
 							{
-								sql = "SELECT count(*) as Num FROM WF_GenerWorkerlist  WHERE WorkID=" + gwf.getFID() + " AND FK_Node=" + subFlowNode;
+								sql = "SELECT count(*) as Num FROM WF_GenerWorkerList  WHERE WorkID=" + gwf.getFID() + " AND FK_Node=" + subFlowNode;
 							}
 
 							if (DBAccess.RunSQLReturnValInt(sql) != 0)
@@ -7082,16 +7380,16 @@ public class WorkNode
 			///#region 按照角色与部门的交集.
 			if (node.getHisDeliveryWay() == DeliveryWay.ByDeptAndStation)
 			{
-				sql = "SELECT pdes.fk_emp AS No"
-						+ " FROM   Port_DeptEmpStation pdes"
-						+ "        INNER JOIN WF_NodeDept wnd"
-						+ "             ON  wnd.fk_dept = pdes.fk_dept"
-						+ "             AND wnd.fk_node = " + node.getNodeID()
-						+ "        INNER JOIN WF_NodeStation wns"
-						+ "             ON  wns.FK_Station = pdes.fk_station"
-						+ "             AND wnd.fk_node =" + node.getNodeID()
+				sql = "SELECT PDES.FK_Emp AS No"
+						+ " FROM   Port_DeptEmpStation PDES"
+						+ "        INNER JOIN WF_NodeDept WND"
+						+ "             ON  WND.FK_Dept = PDES.FK_Dept"
+						+ "             AND WND.FK_Node = " + node.getNodeID()
+						+ "        INNER JOIN WF_NodeStation WNS"
+						+ "             ON  WNS.FK_Station = PDES.FK_Station"
+						+ "             AND WND.FK_Node =" + node.getNodeID()
 						+ " ORDER BY"
-						+ "        pdes.fk_emp";
+						+ "        PDES.FK_Emp";
 				dt = DBAccess.RunSQLReturnTable(sql);
 
 				if (dt.Rows.size() == 0)
@@ -7338,7 +7636,7 @@ public class WorkNode
 
 
 		//设置当前工作操作员不可见.
-		sql = "UPDATE WF_GenerWorkerlist SET IsPass=80 WHERE WorkID=" + this.getWorkID() + " AND IsPass=0";
+		sql = "UPDATE WF_GenerWorkerList SET IsPass=80 WHERE WorkID=" + this.getWorkID() + " AND IsPass=0";
 		DBAccess.RunSQL(sql);
 
 		return HisMsgObjs;
@@ -7872,7 +8170,7 @@ public class WorkNode
 				InitStartWorkDataV2(); // 初始化开始节点数据, 如果当前节点是开始节点.
 			}
 
-			//处理发送人，把发送人的信息放入wf_generworkflow 2015-01-14. 原来放入WF_GenerWorkerlist.
+			//处理发送人，把发送人的信息放入wf_generworkflow 2015-01-14. 原来放入WF_GenerWorkerList.
 			if (this.getHisGenerWorkFlow().getSender().contains(",") == false)
 			{
 				oldSender = this.getHisGenerWorkFlow().getSender(); //旧发送人,在回滚的时候把该发送人赋值给他.
@@ -8834,7 +9132,7 @@ public class WorkNode
 							nodeID = this.town.getHisNode().getNodeID();
 						}
 						Paras ps = new Paras();
-						ps.SQL = "UPDATE WF_GenerWorkerlist SET IsPass=100 Where WorkID=" + dbStr + "WorkID AND FK_Node=" + dbStr + "FK_Node";
+						ps.SQL = "UPDATE WF_GenerWorkerList SET IsPass=100 Where WorkID=" + dbStr + "WorkID AND FK_Node=" + dbStr + "FK_Node";
 						ps.Add("WorkID", this.getHisGenerWorkFlow().getWorkID());
 						ps.Add("FK_Node", nodeID);
 						DBAccess.RunSQL(ps);
@@ -8883,7 +9181,7 @@ public class WorkNode
 							else
 								nodeID = this.town.getHisNode().getNodeID();
 							Paras ps = new Paras();
-						ps.SQL = "UPDATE WF_GenerWorkerlist SET IsPass=100 Where WorkID=" + dbStr + "WorkID AND FK_Node=" + dbStr + "FK_Node";
+						ps.SQL = "UPDATE WF_GenerWorkerList SET IsPass=100 Where WorkID=" + dbStr + "WorkID AND FK_Node=" + dbStr + "FK_Node";
 						ps.Add("WorkID", this.getHisGenerWorkFlow().getWorkID());
 						ps.Add("FK_Node", nodeID);
 						DBAccess.RunSQL(ps);
@@ -9010,11 +9308,11 @@ public class WorkNode
 							String sql = "";
 							if (subNode.getItIsSubThread() == true)
 							{
-								sql = "SELECT COUNT(*) as Num FROM WF_GenerWorkerlist WHERE FID=" + gwfSub.getWorkID() + " AND FK_Flow='" + flowNode[0] + "' AND FK_Node=" + Integer.parseInt(flowNode[1]) + " AND IsEnable=1 AND IsPass=1";
+								sql = "SELECT COUNT(*) as Num FROM WF_GenerWorkerList WHERE FID=" + gwfSub.getWorkID() + " AND FK_Flow='" + flowNode[0] + "' AND FK_Node=" + Integer.parseInt(flowNode[1]) + " AND IsEnable=1 AND IsPass=1";
 							}
 							else
 							{
-								sql = "SELECT COUNT(*) as Num FROM WF_GenerWorkerlist WHERE WorkID=" + gwfSub.getWorkID() + " AND FK_Flow='" + flowNode[0] + "' AND FK_Node=" + Integer.parseInt(flowNode[1]) + " AND IsEnable=1 AND IsPass=1";
+								sql = "SELECT COUNT(*) as Num FROM WF_GenerWorkerList WHERE WorkID=" + gwfSub.getWorkID() + " AND FK_Flow='" + flowNode[0] + "' AND FK_Node=" + Integer.parseInt(flowNode[1]) + " AND IsEnable=1 AND IsPass=1";
 							}
 							if (DBAccess.RunSQLReturnValInt(sql) == 0)
 							{
@@ -9167,7 +9465,7 @@ public class WorkNode
 		{
 			/*如果是子线程*/
 			Paras ps = new Paras();
-			ps.SQL = "DELETE FROM WF_GenerWorkerlist WHERE FID=" + dbStr + "FID AND FK_Node=" + dbStr + "FK_Node";
+			ps.SQL = "DELETE FROM WF_GenerWorkerList WHERE FID=" + dbStr + "FID AND FK_Node=" + dbStr + "FK_Node";
 			ps.Add("FID", this.getWorkID());
 			ps.Add("FK_Node", this.town.getHisNode().getNodeID());
 			DBAccess.RunSQL(ps);
@@ -9179,6 +9477,82 @@ public class WorkNode
 				ps2.Add("FID", this.getWorkID());
 				DBAccess.RunSQL(ps2);
 			}
+		}
+
+		///#region 如果是分流点下异表单发送失败再次发送就出现错误.
+		if (this.getHisNode().getHisNodeWorkType() == NodeWorkType.WorkFL || this.getHisNode().getHisNodeWorkType() == NodeWorkType.StartWorkFL)
+		{
+			Nodes toNDs = this.Func_GenerNextStepNodes();
+			Node nd = null;
+			boolean isUnSameWork = false;
+			if(toNDs.size() == 1){
+				nd = (Node)toNDs.get(0);
+				if(nd.getHisRunModel() == RunModel.SubThreadUnSameWorkID)
+					isUnSameWork = true;
+			}
+			if(toNDs.size()>1){
+				for(Node node : toNDs.ToJavaList()){
+					if(node.getHisRunModel() == RunModel.SubThreadUnSameWorkID) {
+						isUnSameWork = true;
+						break;
+					}
+				}
+			}
+			if(isUnSameWork){
+				Paras ps = new Paras();
+				//获取到当前节点的时间
+				String table = "ND" + Integer.parseInt(this.getHisNode().getFlowNo()) + "Track";
+				String sql = "SELECT RDT FROM " + table + " WHERE NDTo=" + this.getHisNode().getNodeID()  + " AND WorkID=" + this.getWorkID() + " ORDER BY RDT DESC ";
+				DataTable dt = DBAccess.RunSQLReturnTable(sql);
+				String rdt = "";
+				if (dt.Rows.size() != 0) {
+					rdt = dt.Rows.get(0).getValue(0).toString();
+				}
+				for(Node node : toNDs.ToJavaList()){
+					/*如果是子线程*/
+					ps.clear();
+					ps.SQL = "DELETE FROM WF_GenerWorkerList WHERE FID=" + dbStr + "FID AND FK_Node=" + dbStr + "FK_Node";
+					ps.Add("FID", this.getWorkID());
+					ps.Add("FK_Node", node.getNodeID());
+					DBAccess.RunSQL(ps);
+					//删除子线程数据.
+					Work work = node.getHisWork();
+					if (DBAccess.IsExitsObject(work.getEnMap().getPhysicsTable()) == true)
+					{
+						Paras ps2 = new Paras();
+						ps2.SQL = "DELETE FROM " + work.getEnMap().getPhysicsTable() + " WHERE FID=" + dbStr + "FID";
+						ps2.Add("FID", this.getWorkID());
+						DBAccess.RunSQL(ps2);
+					}
+					//删除GenerWorkFlow的信息
+					ps.clear();
+					ps.SQL = "DELETE FROM WF_GenerWorkFlow WHERE FID=" + dbStr + "FID AND FK_Node=" + dbStr + "FK_Node";
+					ps.Add("FID", this.getWorkID());
+					ps.Add("FK_Node", node.getNodeID());
+					DBAccess.RunSQL(ps);
+					//删除track信息
+					if(DataType.IsNullOrEmpty(rdt) && this.getHisNode().getHisNodeWorkType() == NodeWorkType.StartWorkFL){
+						ps.clear();
+						ps.SQL = "DELETE FROM "+table+" WHERE WorkID=" + dbStr + "WorkID AND NDFrom=" + dbStr + "NDFrom AND NDTo="+ dbStr + "NDTo";
+						ps.Add("WorkID", this.getWorkID());
+						ps.Add("NDFrom", this.getHisNode().getNodeID());
+						ps.Add("NDTo", node.getNodeID());
+						DBAccess.RunSQL(ps);
+					}else{
+						ps.clear();
+						ps.SQL = "DELETE FROM "+table+" WHERE WorkID=" + dbStr + "WorkID AND NDFrom=" + dbStr + "NDFrom AND NDTo="+ dbStr + "NDTo AND RDT>"+dbStr +"RDT";
+						ps.Add("WorkID", this.getWorkID());
+						ps.Add("NDFrom", this.getHisNode().getNodeID());
+						ps.Add("NDTo", node.getNodeID());
+						ps.Add("RDT", rdt);
+						DBAccess.RunSQL(ps);
+
+					}
+				}
+
+			}
+
+
 		}
 
 		///#endregion 如果是分流点下同表单发送失败再次发送就出现错误.
@@ -9283,7 +9657,7 @@ public class WorkNode
 			{
 				//执行数据.
 				ps = new Paras();
-				ps.SQL = "UPDATE WF_GenerWorkerlist SET IsPass=0 WHERE FK_Emp=" + dbStr + "FK_Emp AND WorkID=" + dbStr + "WorkID AND FK_Node=" + dbStr + "FK_Node ";
+				ps.SQL = "UPDATE WF_GenerWorkerList SET IsPass=0 WHERE FK_Emp=" + dbStr + "FK_Emp AND WorkID=" + dbStr + "WorkID AND FK_Node=" + dbStr + "FK_Node ";
 				//ps.AddFK_Emp();
 				ps.Add("FK_Emp", getWebUser().No, false);
 				ps.Add("WorkID", this.getWorkID());
@@ -10080,7 +10454,7 @@ public class WorkNode
 	 检查
 	 */
 	private void CheckCompleteCondition_IntCompleteEmps() throws Exception {
-		String sql = "SELECT FK_Emp,EmpName FROM WF_GenerWorkerlist WHERE WorkID=" + this.getWorkID() + " AND IsPass=1";
+		String sql = "SELECT FK_Emp,EmpName FROM WF_GenerWorkerList WHERE WorkID=" + this.getWorkID() + " AND IsPass=1";
 		DataTable dt = DBAccess.RunSQLReturnTable(sql);
 
 		String emps = "@";
@@ -10126,7 +10500,7 @@ public class WorkNode
 		{
 			/* 如果流程完成 */
 			//   CCWork cc = new CCWork(this);
-			// 在流程完成锁前处理消息收听，否则WF_GenerWorkerlist就删除了。
+			// 在流程完成锁前处理消息收听，否则WF_GenerWorkerList就删除了。
 
 			if (this.getHisGenerWorkFlow().getTransferCustomType() == TransferCustomType.ByCCBPMDefine)
 			{
@@ -10156,9 +10530,8 @@ public class WorkNode
 			String str = bp.wf.Glo.multilingual("符合流程完成条件", "WorkNode", "match_workflow_completed");
 			if (this.getHisNode().getHisToNodes().size()== 0 && this.getHisNode().getItIsStartNode())
 			{
-				// 在流程完成锁前处理消息收听，否则WF_GenerWorkerlist就删除了。
+				// 在流程完成锁前处理消息收听，否则WF_GenerWorkerList就删除了。
 				/* 如果流程完成 */
-
 				//判断当前节点是否是多人处理
 				Node nd = new Node(this.getHisNode().getNodeID());
 				if (nd.getTodolistModel() == TodolistModel.Order || nd.getTodolistModel() == TodolistModel.Teamup || nd.getTodolistModel() == TodolistModel.TeamupGroupLeader){
@@ -10167,8 +10540,10 @@ public class WorkNode
 					qo.AddWhere(GenerWorkerListAttr.IsPass,"!=",1);
 					qo.addAnd();
 					qo.AddWhere(GenerWorkerListAttr.FK_Node,nd.getNodeID());
+                    qo.addAnd();
+                    qo.AddWhere(GenerWorkerListAttr.WorkID, this.getWorkID());
 					qo.DoQuery();
-					if(gwls.size()>=1)
+					if(gwls.size() > 1)
 						return;
 				}
 				this.getHisWorkFlow().DoFlowOver(ActionType.FlowOver, str, this.getHisNode(), this.rptGe);
@@ -10190,8 +10565,10 @@ public class WorkNode
 					qo.AddWhere(GenerWorkerListAttr.IsPass,"!=",1);
 					qo.addAnd();
 					qo.AddWhere(GenerWorkerListAttr.FK_Node,nd.getNodeID());
-					qo.DoQuery();
-					if(gwls.size()>=1)
+                    qo.addAnd();
+                    qo.AddWhere(GenerWorkerListAttr.WorkID, this.getWorkID());
+                    qo.DoQuery();
+                    if(gwls.size() > 1)
 						return;
 				}
 				String stopMsg = this.getHisFlow().getCondsOfFlowComplete().getConditionDesc();
@@ -10304,9 +10681,26 @@ public class WorkNode
 		if (gwls.size() == 0)
 		{
 			// 说明第一次到达河流节点。
-			current_gwls = this.Func_GenerWorkerLists(this.town);
-			gwls = current_gwls;
-
+			if(this.getSkipNode().getNodeID() == nd.getNodeID()){
+				//出现跳转，增加GenerWorkerList数据
+				GenerWorkerList gwl = new GenerWorkerList();
+				int i = gwl.Retrieve(GenerWorkerListAttr.WorkID,this.getHisGenerWorkFlow().getFID(),GenerWorkerListAttr.FK_Node,nd.getNodeID(),GenerWorkerListAttr.FK_Emp,"admin");
+				if(i == 0){
+					gwl.setWorkID(this.getHisGenerWorkFlow().getFID());
+					gwl.setNodeID(nd.getNodeID());
+					gwl.setNodeName(nd.getName());
+					gwl.setEmpNo("admin");
+					gwl.setEmpName("admin");
+					gwl.setRDT(DataType.getCurrentDateTimess());
+					gwl.SetPara("IsSkip",1);
+					gwl.Insert();
+				}
+				gwls.add(gwl);
+				current_gwls = gwls;
+			}else{
+				current_gwls = this.Func_GenerWorkerLists(this.town);
+				gwls = current_gwls;
+			}
 			gwf.setNodeID(nd.getNodeID());
 			gwf.setNodeName(nd.getName());
 			gwf.setTodoEmpsNum(gwls.size());
@@ -10379,7 +10773,7 @@ public class WorkNode
 
 		//设置当前子线程已经通过.
 		ps = new Paras();
-		ps.SQL = "UPDATE WF_GenerWorkerlist SET IsPass=1  WHERE WorkID=" + dbStr + "WorkID AND FID=" + dbStr + "FID AND IsPass=0";
+		ps.SQL = "UPDATE WF_GenerWorkerList SET IsPass=1  WHERE WorkID=" + dbStr + "WorkID AND FID=" + dbStr + "FID AND IsPass=0";
 		ps.Add("WorkID", this.getWorkID());
 		ps.Add("FID", this.getHisWork().getFID());
 		DBAccess.RunSQL(ps);
@@ -10387,7 +10781,7 @@ public class WorkNode
 		if (this.getHisNode().getTodolistModel()== bp.wf.TodolistModel.QiangBan)
 		{
 			ps = new Paras();
-			ps.SQL = "DELETE FROM WF_GenerWorkerlist WHERE WorkID=" + dbStr + "WorkID AND FID=" + dbStr + "FID AND FK_Emp!=" + dbStr + "FK_Emp AND IsPass=0";
+			ps.SQL = "DELETE FROM WF_GenerWorkerList WHERE WorkID=" + dbStr + "WorkID AND FID=" + dbStr + "FID AND FK_Emp!=" + dbStr + "FK_Emp AND IsPass=0";
 			ps.Add("WorkID", this.getWorkID());
 			ps.Add("FID", this.getHisWork().getFID());
 			ps.Add("FK_Emp", getWebUser().No, false);
@@ -10401,7 +10795,7 @@ public class WorkNode
 
 ///#warning 对于多个分合流点可能会有问题。
 		ps = new Paras();
-		ps.SQL = "SELECT COUNT(distinct WorkID) AS Num FROM WF_GenerWorkerlist WHERE  FID=" + dbStr + "FID AND FK_Node IN (" + this.SpanSubTheadNodes(nd) + ")";
+		ps.SQL = "SELECT COUNT(distinct WorkID) AS Num FROM WF_GenerWorkerList WHERE  FID=" + dbStr + "FID AND FK_Node IN (" + this.SpanSubTheadNodes(nd) + ")";
 		ps.Add("FID", this.getHisWork().getFID());
 		BigDecimal numAll1 = new BigDecimal(DBAccess.RunSQLReturnValInt(ps));
 		//说明出现跳转情况，计算出合流点发送的子线程
@@ -10413,23 +10807,16 @@ public class WorkNode
 		BigDecimal numPassed = new BigDecimal(gwf.GetParaInt("ThreadCount", 0));
 
 		BigDecimal passRate1 = numPassed.divide(numAll1,4,BigDecimal.ROUND_CEILING).multiply(new BigDecimal(100));
+		boolean subTreadIsOver = false;
 		if (nd.getPassRate().compareTo(passRate1) <= 0)
 		{
 			ps = new Paras();
-			ps.SQL = "UPDATE WF_GenerWorkerlist SET IsPass=0,FID=0 WHERE FK_Node=" + dbStr + "FK_Node AND WorkID=" + dbStr + "WorkID";
+			ps.SQL = "UPDATE WF_GenerWorkerList SET IsPass=0,FID=0,RDT='"+DateUtils.getCurrentDate("yyyy-MM-dd HH:mm:ss")+"' WHERE FK_Node=" + dbStr + "FK_Node AND WorkID=" + dbStr + "WorkID";
 			ps.Add("FK_Node", nd.getNodeID());
 			ps.Add("WorkID", this.getHisWork().getFID());
 			DBAccess.RunSQL(ps);
-
-			//ps = new Paras();
-			//ps.SQL = "UPDATE WF_GenerWorkFlow SET FK_Node=" + dbStr + "FK_Node,NodeName=" + dbStr + "NodeName WHERE WorkID=" + dbStr + "WorkID";
-			//ps.Add("FK_Node", nd.getNodeID());
-			//ps.Add("NodeName", nd.Name);
-			//ps.Add("WorkID", this.HisWork.FID);
-			//DBAccess.RunSQL(ps);
-
 			ps = new Paras();
-			ps.SQL = "DELETE FROM WF_GenerWorkerlist WHERE  FID=" + dbStr + "FID  AND IsPass=-2";
+			ps.SQL = "DELETE FROM WF_GenerWorkerList WHERE  FID=" + dbStr + "FID  AND IsPass=-2";
 			ps.Add("FID", this.getHisWork().getFID());
 			DBAccess.RunSQL(ps);
 
@@ -10439,13 +10826,14 @@ public class WorkNode
 			//gwf.Para("ThreadCount", 0);
 			gwf.Update();
 			info = bp.wf.Glo.multilingual("@下一步合流节点[{0}]工作成功启动.", "WorkNode", "start_next_combined_node_work_success", nd.getName());
+			subTreadIsOver = true;
 		}
 		else
 		{
 
 ///#warning 为了不让其显示在途的工作需要， =3 不是正常的处理模式。
 			ps = new Paras();
-			ps.SQL = "UPDATE WF_GenerWorkerlist SET IsPass=3,FID=0 WHERE FK_Node=" + dbStr + "FK_Node AND WorkID=" + dbStr + "WorkID";
+			ps.SQL = "UPDATE WF_GenerWorkerList SET IsPass=3,FID=0 WHERE FK_Node=" + dbStr + "FK_Node AND WorkID=" + dbStr + "WorkID";
 			ps.Add("FK_Node", nd.getNodeID());
 			ps.Add("WorkID", this.getHisWork().getFID());
 			DBAccess.RunSQL(ps);
@@ -10453,7 +10841,7 @@ public class WorkNode
 			gwf.setEmps(gwf.getEmps() + "@" + this.getHisGenerWorkFlow().getEmps());
 			gwf.Update();
 		}
-
+		this.getHisGenerWorkFlow().SetPara("ThreadNode",this.getHisNode().getNodeID());
 		this.getHisGenerWorkFlow().setNodeID(nd.getNodeID());
 		this.getHisGenerWorkFlow().setNodeName(nd.getName());
 
@@ -10463,6 +10851,21 @@ public class WorkNode
 		this.addMsg(SendReturnMsgFlag.VarAcceptersID, emps, SendReturnMsgType.SystemMsg);
 
 		this.addMsg("HeLiuInfo", bp.wf.Glo.multilingual("@下一步的工作处理人[{0}]", "WorkNode", "next_node_operator", emps) + info, SendReturnMsgType.Info);
+		if(subTreadIsOver && this.getSkipNode().getNodeID() == nd.getNodeID()){
+			//获取当前节点的WorkNode
+			Work wk = nd.getHisWork();
+			wk.setOID(this.getHisWork().getFID());
+			wk.RetrieveFromDBSources();
+			WorkNode wn = new WorkNode(wk, nd);
+			wn.setWorkID(this.getHisWork().getFID());
+			wn.setExecer("admin");
+			wn.setExecerName("admin");
+			Emp emp = new Emp("admin");
+			wn.setExecerDeptNo(emp.getDeptNo());
+			wn.setExecerDeptName(emp.getDeptText());
+			this.HisMsgObjs = wn.NodeSend();
+			this.getHisGenerWorkFlow().RetrieveFromDBSources();
+		}
 	}
 	/**
 	 产生合流汇总数据
@@ -10977,7 +11380,9 @@ public class WorkNode
 					qo.AddWhere(GenerWorkerListAttr.IsPass,"!=",1);
 					qo.addAnd();
 					qo.AddWhere(GenerWorkerListAttr.FK_Node,nd.getNodeID());
-					qo.DoQuery();
+                    qo.addAnd();
+                    qo.AddWhere(GenerWorkerListAttr.WorkID, this.getWorkID());
+                    qo.DoQuery();
 					if(gwls.size()>1){
 						this.setStopFlow(false);
 						return this.isStopFlow();
@@ -11115,7 +11520,7 @@ public class WorkNode
 
 					break;
 				default:
-					sql = "SELECT FK_Node FROM WF_GenerWorkerlist WHERE WorkID=" + this.getWorkID() + " AND FK_Node!='" + this.getHisNode().getNodeID() + "' ORDER BY RDT,FK_Node ";
+					sql = "SELECT FK_Node FROM WF_GenerWorkerList WHERE WorkID=" + this.getWorkID() + " AND FK_Node!='" + this.getHisNode().getNodeID() + "' ORDER BY RDT,FK_Node ";
 					//throw new Exception("err@没有判断的类型:"+this.getHisNode().HisRunModel);
 					//根据当前节点获取上一个节点，不用管那个人发送的
 					break;

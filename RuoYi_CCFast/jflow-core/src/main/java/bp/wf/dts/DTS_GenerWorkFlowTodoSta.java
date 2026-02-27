@@ -64,11 +64,11 @@ public class DTS_GenerWorkFlowTodoSta extends Method
 		String sql = "";
 
 		//查询出预警的工作.
-		//sql = " SELECT DISTINCT FK_Emp,COUNT(FK_Emp) as Num , 0 as DBType FROM WF_GenerWorkerlist A WHERE a.DTOfWarning =< '" + timeDT + "' AND a.SDT <= '" + timeDT + "' AND A.IsPass=0  ";
+		//sql = " SELECT DISTINCT FK_Emp,COUNT(FK_Emp) as Num , 0 as DBType FROM WF_GenerWorkerList A WHERE a.DTOfWarning =< '" + timeDT + "' AND a.SDT <= '" + timeDT + "' AND A.IsPass=0  ";
 		//sql += "  UNION ";
-		//sql += "SELECT DISTINCT FK_Emp,COUNT(FK_Emp) as Num , 1 as DBType FROM WF_GenerWorkerlist A WHERE  a.SDT >'" + timeDT + "' AND A.IsPass=0 ";
+		//sql += "SELECT DISTINCT FK_Emp,COUNT(FK_Emp) as Num , 1 as DBType FROM WF_GenerWorkerList A WHERE  a.SDT >'" + timeDT + "' AND A.IsPass=0 ";
 
-		sql = "SELECT * FROM WF_GenerWorkerlist A WHERE a.DTOfWarning >'" + timeDT + "' AND a.SDT <'" + timeDT + "' AND A.IsPass=0 ORDER BY FK_Node,FK_Emp ";
+		sql = "SELECT * FROM WF_GenerWorkerList A WHERE A.DTOfWarning >'" + timeDT + "' AND A.SDT <'" + timeDT + "' AND A.IsPass=0 ORDER BY FK_Node,FK_Emp ";
 		DataTable dt = DBAccess.RunSQLReturnTable(sql);
 
 
@@ -122,7 +122,7 @@ public class DTS_GenerWorkFlowTodoSta extends Method
 		{
 			//更新预警状态.
 			sql = "UPDATE WF_GenerWorkFlow  SET TodoSta=1 ";
-			sql += " WHERE WorkID IN (SELECT WorkID FROM WF_GenerWorkerlist A WHERE a.DTOfWarning >'" + timeDT + "' AND a.SDT <'" + timeDT + "' AND A.IsPass=0 ) ";
+			sql += " WHERE WorkID IN (SELECT WorkID FROM WF_GenerWorkerList A WHERE A.DTOfWarning >'" + timeDT + "' AND A.SDT <'" + timeDT + "' AND A.IsPass=0 ) ";
 			sql += " AND WF_GenerWorkFlow.WFState!=3 ";
 			sql += " AND WF_GenerWorkFlow.TodoSta=0 ";
 			int i = DBAccess.RunSQL(sql);
@@ -130,7 +130,7 @@ public class DTS_GenerWorkFlowTodoSta extends Method
 
 		//更新逾期期状态.
 		sql = "UPDATE WF_GenerWorkFlow  SET TodoSta=2 ";
-		sql += " WHERE WorkID IN (SELECT WorkID FROM WF_GenerWorkerlist A WHERE a.DTOfWarning >'" + timeDT + "' AND a.SDT <'" + timeDT + "' AND A.IsPass=0 ) ";
+			sql += " WHERE WorkID IN (SELECT WorkID FROM WF_GenerWorkerList A WHERE A.DTOfWarning >'" + timeDT + "' AND A.SDT <'" + timeDT + "' AND A.IsPass=0 ) ";
 		sql += " AND WF_GenerWorkFlow.WFState!=3 ";
 		sql += " AND WF_GenerWorkFlow.TodoSta=1 ";
 		DBAccess.RunSQL(sql);

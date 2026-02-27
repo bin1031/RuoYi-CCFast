@@ -51,13 +51,17 @@ public enum StartGuideWay
 	 */
 	ByHTMlText(10),
 	/**
+	 * 按照流水线扫描录入
+	 */
+	ByQRCodeLine(11),
+	/**
 	 按系统的URL-(实体记录)单条模式
 	*/
-	BySystemUrlOneEntity(11),
+	BySystemUrlOneEntity(12),
 	/**
 	 按系统的URL-(实体记录)多条模式
 	*/
-	SubFlowGuideEntity(12);
+	SubFlowGuideEntity(13);
 
 
 	public static final int SIZE = java.lang.Integer.SIZE;

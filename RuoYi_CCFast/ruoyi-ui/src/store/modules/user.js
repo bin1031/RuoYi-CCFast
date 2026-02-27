@@ -1,5 +1,13 @@
 import {login, logout, getInfo, nologin} from '@/api/login'
-import {getToken, setToken, removeToken, setJFlowToken, setJFlowUserToken, setJFlowUser} from '@/utils/auth'
+import {
+  getToken,
+  setToken,
+  removeToken,
+  setJFlowToken,
+  setJFlowUserToken,
+  setJFlowUser,
+  setJFlowUserID
+} from '@/utils/auth'
 import { isHttp, isEmpty } from "@/utils/validate"
 import defAva from '@/assets/images/profile.jpg'
 import * as Dev2ApiInterface from "@/Toolkit/Dev2ApiInterface";
@@ -51,6 +59,7 @@ const user = {
       const uuid = userInfo.uuid
       return new Promise((resolve, reject) => {
         login(username, password, code, uuid).then(res => {
+          debugger;
           setToken(res.token)
           setJFlowToken(res.jflow_token);
           setJFlowUserID(username);

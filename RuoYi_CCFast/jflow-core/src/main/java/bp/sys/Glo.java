@@ -14,6 +14,7 @@ import javax.servlet.http.HttpServletRequest;
 import java.math.*;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
+import java.util.stream.Collectors;
 
 /**
  * 公用的静态方法.
@@ -61,21 +62,38 @@ public class Glo {
         {
             exp = exp.replace("@WebUser.DeptName", bp.web.WebUser.getDeptName());
         }
-
+        if(exp.contains("@") && ht != null && ht.get("AtPara")!= null){
+            Hashtable<String,String> ath= new AtPara(ht.get("AtPara").toString()).getHisHT();
+            for (String key : ath.keySet())
+            {
+                if (ht.get(key)==null)
+                {
+                    ht.put(key,ath.get(key));
+                }
+            }
+        }
         if (exp.contains("@") == true && ht != null)
         {
-            for (Object key : ht.keySet())
+            // 按长度降序排序键，优先替换长键名，避免短键名误替换
+            List<Object> sortedKeys = (List<Object>) ht.keySet().stream()
+                    .sorted((k1, k2) -> Integer.compare(k2.toString().length(), k1.toString().length()))
+                    .collect(Collectors.toList());
+
+            for (Object key : sortedKeys)
             {
                 //值为空或者null不替换
-                if (ht.get(key) == null)
-                {
+                if (key == null || ht.get(key) == null)
                     continue;
-                }
-                //如何含有@Key+T的替换字段需要先替换
-                if (exp.contains("@" + key+"T"))
-                {
-                    String val = ht.get(key+"T")==null?"":ht.get(key+"T").toString();
-                    exp = exp.replace("@" + key+"T", val);
+
+                if(key.toString().toLowerCase().equals("key")){
+                    Pattern pattern = Pattern.compile(Pattern.quote("@key"), Pattern.CASE_INSENSITIVE);
+                    Matcher matcher = pattern.matcher(exp);
+                    exp = matcher.replaceAll(ht.get(key).toString());
+                    if (exp.contains("@") == false)
+                    {
+                        break;
+                    }
+                    continue;
                 }
                 if (exp.contains("@" + key))
                 {

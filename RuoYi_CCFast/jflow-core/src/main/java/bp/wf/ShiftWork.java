@@ -83,7 +83,7 @@ public class ShiftWork
 			gwl = new GenerWorkerList();
 			int myNum = gwl.Retrieve(GenerWorkerListAttr.FK_Emp,fromUser,GenerWorkerListAttr.FK_Node,gwf.getNodeID(),GenerWorkerListAttr.WorkID,workID);
 
-			//String sql = "UPDATE WF_GenerWorkerlist SET IsRead=0, FK_Emp='" + emp.getUserID() + "', EmpName='" + emp.getName() + "' WHERE FK_Emp='" + fromUser + "' AND FK_Node=" + gwf.getNodeID() + " AND WorkID=" + workID;
+			//String sql = "UPDATE WF_GenerWorkerList SET IsRead=0, FK_Emp='" + emp.getUserID() + "', EmpName='" + emp.getName() + "' WHERE FK_Emp='" + fromUser + "' AND FK_Node=" + gwf.getNodeID() + " AND WorkID=" + workID;
 			//int myNum = DBAccess.RunSQL(sql);
 
 			if(myNum == 1){
