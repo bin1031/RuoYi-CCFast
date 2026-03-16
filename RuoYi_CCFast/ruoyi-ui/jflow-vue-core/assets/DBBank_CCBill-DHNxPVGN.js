@@ -1,0 +1,1 @@
+import{CA as e}from"./mobile-app-B7PGQM-Z.js";var t=class t extends e{constructor(){super(`DBank_CCBill`,`local`,`本机数据源`),e.register(`DBank_CCBill`,t)}async Init(){this.IsTesting=!0,this.IsTesting==1&&await this.PushDataBoxsToBackground()}};export{t as DBank_CCBill};

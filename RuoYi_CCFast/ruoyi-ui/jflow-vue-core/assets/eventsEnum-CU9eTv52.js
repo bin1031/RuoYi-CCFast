@@ -1,0 +1,1 @@
+const e=`__CHANGE_FORM_TYPE`;export{e as t};

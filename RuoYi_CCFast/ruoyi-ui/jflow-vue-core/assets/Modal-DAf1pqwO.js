@@ -1,0 +1,1 @@
+import{dp as e,fp as t,pp as n,xp as r}from"./mobile-app-B7PGQM-Z.js";export{e as BasicModal,t as useModal,r as useModalContext,n as useModalInner};

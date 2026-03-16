@@ -1,0 +1,1 @@
+var e=`/assets/1433-kzrH_ox1.png`;export{e as default};

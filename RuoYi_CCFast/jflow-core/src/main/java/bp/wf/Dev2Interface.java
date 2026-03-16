@@ -1537,6 +1537,7 @@ public class Dev2Interface {
             dt.Columns.get("NAME").ColumnName = "Name";
             dt.Columns.get("ISBATCHSTART").ColumnName = "IsBatchStart";
             dt.Columns.get("ICON").ColumnName = "Icon";
+            dt.Columns.get("FLOWSORTICON").ColumnName = "FlowSortIcon";
             dt.Columns.get("FK_FLOWSORT").ColumnName = "FK_FlowSort";
             dt.Columns.get("FK_FLOWSORTTEXT").ColumnName = "FK_FlowSortText";
             if (dt.Columns.contains("DOMAIN")) {
@@ -1556,6 +1557,7 @@ public class Dev2Interface {
             dt.Columns.get("name").ColumnName = "Name";
             dt.Columns.get("isbatchstart").ColumnName = "IsBatchStart";
             dt.Columns.get("icon").ColumnName = "Icon";
+            dt.Columns.get("flowsorticon").ColumnName = "FlowSortIcon";
             dt.Columns.get("fk_flowsort").ColumnName = "FK_FlowSort";
             dt.Columns.get("fk_flowsorttext").ColumnName = "FK_FlowSortText";
             if (dt.Columns.contains("domain")) {
@@ -1652,7 +1654,7 @@ public class Dev2Interface {
 //			sql6 += "AND(A.DeliveryWay = 22 OR A.DeliveryWay = 51) ";
 //			sql6 += " AND B.OrgNo='" + WebUser.getOrgNo() + "'";
             //分享给指定组织的流程.
-            StringBuilder sql6Builder = new StringBuilder("SELECT A.No,A.Name,A.IsBatchStart,A.Icon,A.FK_FlowSort,C.Name AS FK_FlowSortText,C.DomainExt,C.MobileColorType,A.IsStartInMobile,A.Idx,A.WorkModel,C.Idx AS SortIdx,A.FlowMark  FROM WF_Flow A,WF_FlowOrg B,WF_FlowSort C WHERE A.No=B.FlowNo AND A.FK_FlowSort=C.No AND A.ShareSln=2 AND A.IsCanStart=1 AND B.OrgNo ='")
+            StringBuilder sql6Builder = new StringBuilder("SELECT A.No,A.Name,A.IsBatchStart,A.Icon,C.Icon AS FlowSortIcon,A.FK_FlowSort,C.Name AS FK_FlowSortText,C.DomainExt,C.MobileColorType,A.IsStartInMobile,A.Idx,A.WorkModel,C.Idx AS SortIdx,A.FlowMark  FROM WF_Flow A,WF_FlowOrg B,WF_FlowSort C WHERE A.No=B.FlowNo AND A.FK_FlowSort=C.No AND A.ShareSln=2 AND A.IsCanStart=1 AND B.OrgNo ='")
                 .append(WebUser.getOrgNo())
                 .append("' ");
             if (DataType.IsNullOrEmpty(domainExt) == false) {
@@ -1661,7 +1663,7 @@ public class Dev2Interface {
             sql6 = sql6Builder.toString();
 
             //其他组织分享的给所有组织的流程..
-            StringBuilder sql7Builder = new StringBuilder("SELECT A.No,A.Name,A.IsBatchStart,A.Icon,A.FK_FlowSort,C.Name AS FK_FlowSortText,C.DomainExt,C.MobileColorType,A.IsStartInMobile,A.Idx,A.WorkModel,C.Idx AS SortIdx ,A.FlowMark FROM WF_Flow A,WF_FlowSort C WHERE A.FK_FlowSort=C.No AND A.ShareSln=1 AND A.IsCanStart=1 AND A.OrgNo !='")
+            StringBuilder sql7Builder = new StringBuilder("SELECT A.No,A.Name,A.IsBatchStart,A.Icon,C.Icon AS FlowSortIcon,A.FK_FlowSort,C.Name AS FK_FlowSortText,C.DomainExt,C.MobileColorType,A.IsStartInMobile,A.Idx,A.WorkModel,C.Idx AS SortIdx ,A.FlowMark FROM WF_Flow A,WF_FlowSort C WHERE A.FK_FlowSort=C.No AND A.ShareSln=1 AND A.IsCanStart=1 AND A.OrgNo !='")
                 .append(WebUser.getOrgNo())
                 .append("' ");
             if (DataType.IsNullOrEmpty(domainExt) == false) {
@@ -1686,7 +1688,7 @@ public class Dev2Interface {
         String sqlUnion = sqlUnionBuilder.toString();
 
 
-        StringBuilder sqlBuilder = new StringBuilder("SELECT A.No,A.Name,A.IsBatchStart,A.Icon,A.FK_FlowSort,B.Name AS FK_FlowSortText,B.DomainExt,B.MobileColorType,A.IsStartInMobile,A.Idx,A.WorkModel,B.Idx AS SortIdx,A.FlowMark");
+        StringBuilder sqlBuilder = new StringBuilder("SELECT A.No,A.Name,A.IsBatchStart,A.Icon,B.Icon AS FlowSortIcon,A.FK_FlowSort,B.Name AS FK_FlowSortText,B.DomainExt,B.MobileColorType,A.IsStartInMobile,A.Idx,A.WorkModel,B.Idx AS SortIdx,A.FlowMark");
         sqlBuilder.append(" FROM WF_Flow A, WF_FlowSort B ");
         sqlBuilder.append(" WHERE A.FK_FlowSort=B.No AND A.IsCanStart=1 AND A.No IN (").append(sqlUnion).append(")");
         if (DataType.IsNullOrEmpty(domainExt) == false) {
@@ -10016,9 +10018,9 @@ public class Dev2Interface {
             return flowNoOrFlowMark;
 
         if (SystemConfig.getCCBPMRunModel() == CCBPMRunModel.Single)
-            sql = "SELECT No FROM WF_Flow WHERE FlowMark='" + flowNoOrFlowMark + "'  ";
+            sql = "SELECT No FROM WF_Flow WHERE FlowMark='" + flowNoOrFlowMark + "'  AND FK_FlowSort!=''  ";
         else
-            sql = "SELECT No FROM WF_Flow WHERE FlowMark='" + flowNoOrFlowMark + "' AND OrgNo='" + WebUser.getOrgNo() + "'   ";
+            sql = "SELECT No FROM WF_Flow WHERE FlowMark='" + flowNoOrFlowMark + "' AND OrgNo='" + WebUser.getOrgNo() + "'   AND FK_FlowSort!=''  ";
         return DBAccess.RunSQLReturnStringIsNull(sql, flowNoOrFlowMark);
     }
 
@@ -10820,6 +10822,16 @@ public class Dev2Interface {
             objs = wn.NodeSend(ndOfToNode, toEmps, IsReturnNode);
         }
         //统一更新流程的存储表的状态
+        //如果当前是子线程，但是流程已经运行到普通节点或者分合流节点，说明出现跳合流点的情况
+        if(nd.getItIsSubThread()){
+            GenerWorkFlow mainFlow = new GenerWorkFlow(gwf.getFID());
+            if(mainFlow.getIsOver())
+                return objs;
+            Node mainNode = new Node(mainFlow.getNodeID());
+            if(mainNode.getHisRunModel() == RunModel.Ordinary || mainNode.getHisRunModel() == RunModel.FL || mainNode.getHisRunModel() == RunModel.FHL)
+                return objs;
+        }
+
         Paras ps = new Paras();
         String dbStr = SystemConfig.getAppCenterDBVarStr();
         ps.SQL = "UPDATE " + nd.getHisFlow().getPTable() + " SET WFState=" + dbStr + "WFState, WFSta=" + dbStr + "WFSta WHERE OID=" + dbStr + "OID";

@@ -65,24 +65,40 @@ public class DataV_Lowcode extends DirectoryPageBase
                 dtls.Retrieve("RefPK", window.getNo(), "Idx");
                 for (HtmlVarDtl dtl : dtls.ToJavaList())
                 {
-                    if (dtl.getExp0().toLowerCase().contains("select") == false)
-                    {
-                        continue;
-                    }
-                    if (DataType.IsNullOrEmpty(window.getWinDocModel()) == true)
-                    {
-                        continue;
-                    }
-                    String exp0 = Glo.DealExp(dtl.getExp0(),ht);
                     try{
-                        DataTable dt = SFDBSrcs.RunSQLReturnTable(exp0, dtl.getDBSrc());
-                        if(dt == null || dt.Rows.size() == 0)
-                            dtl.setExp0("0");
-                        String val = String.valueOf(dt.Rows.get(0).getValue(0));
-                        dtl.setExp0(val);
+                        GenerDBSrc src = new GenerDBSrc();
+                        src.setMyPK("WindowTemplateDtl." +  dtl.getMyPK() + ".Main");
+                        //新数据源存储方式
+                        if (src.RetrieveFromDBSources()> 0 )
+                        {
+                            DataTable dbsrcDT = GloGenerDBSrc.ExecGenerDBSrc_SFTableSearch(src, ht);
+                            String rt="0";
+                            if(dbsrcDT.Rows.size()>0){
+                                rt=dbsrcDT.Rows.get(0).getValue(0).toString();
+                            }
+                            dtl.setExp0(rt);
+                        }
                     }catch(Exception e){
                         dtl.setExp0("err@"+e.getMessage());
                     }
+//                    if (dtl.getExp0().toLowerCase().contains("select") == false)
+//                    {
+//                        continue;
+//                    }
+//                    if (DataType.IsNullOrEmpty(window.getWinDocModel()) == true)
+//                    {
+//                        continue;
+//                    }
+//                    String exp0 = Glo.DealExp(dtl.getExp0(),ht);
+//                    try{
+//                        DataTable dt = SFDBSrcs.RunSQLReturnTable(exp0, dtl.getDBSrc());
+//                        if(dt == null || dt.Rows.size() == 0)
+//                            dtl.setExp0("0");
+//                        String val = String.valueOf(dt.Rows.get(0).getValue(0));
+//                        dtl.setExp0(val);
+//                    }catch(Exception e){
+//                        dtl.setExp0("err@"+e.getMessage());
+//                    }
 
                 }
 

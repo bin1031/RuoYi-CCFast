@@ -1,0 +1,1 @@
+import{rM as e}from"./mobile-app-B7PGQM-Z.js";export{e as getVstoHost};

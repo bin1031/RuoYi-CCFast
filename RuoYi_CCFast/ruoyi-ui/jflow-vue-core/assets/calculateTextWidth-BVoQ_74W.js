@@ -1,0 +1,1 @@
+function e(e,t={}){if(!e)return 0;let{chineseWidth:n=10,englishWidth:r=5}=t,i=0;for(let t=0;t<e.length;t++){let a=e[t];/[\u4e00-\u9fa5，。！？；：""''（）【】《》]/.test(a)?i+=n:i+=r}return i}export{e as t};

@@ -1,0 +1,1 @@
+import{Ft as e,vk as t}from"./mobile-app-B7PGQM-Z.js";var n=t(e,[[`__scopeId`,`data-v-2b2e445a`]]);export{n as default};

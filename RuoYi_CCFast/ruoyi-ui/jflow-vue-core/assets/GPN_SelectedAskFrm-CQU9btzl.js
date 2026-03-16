@@ -1,0 +1,4 @@
+import{Ik as e,Sj as t,aM as n,nM as r,xj as i}from"./mobile-app-B7PGQM-Z.js";var a=class extends t{Init(){this.PageTitle=`选择活动`,this.AddGroup(`A`,`选择活动`),this.SelectItemsByList(`ByGroupList`,`选择活动`,this.Desc100,!0,r.srcFrmListAskFrm)}constructor(){super(`GPN_SelectedAskFrm`)}Desc100=`
+  #### 帮助
+  - 请按您的需要勾选表单，点击下一步按钮就可以绑定到该节点
+  `;async Save_TextBox_X(t,r,a,o,s){let c=window.prompt(`请输入活动标题:`,o);if(c==null||c==null)return new i(n.DoNothing,``);let l=new e(`BP.CCBill.AskFrm.HttpHandlerFrmAsk`);return l.AddPara(`FrmID`,a),l.AddPara(`Title`,c),await l.DoMethodReturnString(`CreateAskFrm`),new i(n.CloseAndReload,`创建成功`)}GenerSorts(){return Promise.resolve([])}};export{a as GPN_SelectedAskFrm};

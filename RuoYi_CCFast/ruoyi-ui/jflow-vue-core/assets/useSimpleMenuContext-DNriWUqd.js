@@ -1,0 +1,1 @@
+import"./mobile-app-B7PGQM-Z.js";import{n as e,t}from"./useSimpleMenuContext-BemCllM-.js";export{t as createSimpleRootMenuContext,e as useSimpleRootMenuContext};

@@ -1,0 +1,1 @@
+import"./mobile-app-B7PGQM-Z.js";import{t as e}from"./useMenu-DcsEGBlo.js";export{e as useMenuItem};

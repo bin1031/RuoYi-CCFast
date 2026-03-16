@@ -1,0 +1,1 @@
+import{gA as e,hA as t}from"./mobile-app-B7PGQM-Z.js";export{t as Org,e as Orgs};

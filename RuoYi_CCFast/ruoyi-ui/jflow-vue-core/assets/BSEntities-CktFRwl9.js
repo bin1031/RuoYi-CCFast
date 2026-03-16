@@ -1,0 +1,1 @@
+import{t as e}from"./HttpHandler-DxFIaDX8.js";var t=class{constructor(e){this.EnName=e}async DoMethodReturnJSON(t){let n=new e(`BP.WF.HttpHandler.WF_CommTS`);return n.AddPara(`EnName`,this.EnName),n.DoMethodReturnJson(t)}};export{t};

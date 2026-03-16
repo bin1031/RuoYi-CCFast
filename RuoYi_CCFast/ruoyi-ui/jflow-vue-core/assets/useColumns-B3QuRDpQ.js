@@ -1,0 +1,1 @@
+import{Hd as e,Ud as t}from"./mobile-app-B7PGQM-Z.js";export{e as formatCell,t as useColumns};

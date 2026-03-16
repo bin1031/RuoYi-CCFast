@@ -1,0 +1,1 @@
+var e=class{static Demo_DataV_StudentHome_AllStus=`Demo_DataV_StudentHome_AllStus`;static Demo_DataV_StudentHome_ZZMM1=`Demo_DataV_StudentHome_ZZMM1`};export{e as SQLManagerDemo};

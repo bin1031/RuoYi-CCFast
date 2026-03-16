@@ -559,6 +559,42 @@ public class Dev2Interface
 		rpt.setNo(no);
 		rpt.SetValByKey("EntityState", 2); //设置编辑中.
 		rpt.Update();
+
+		// 保存动态列：GEEntityNoName 的 Map 只有静态字段，CCForm 动态添加的字段需要额外处理
+		if (ht != null) {
+			// 获取 GEEntityNoName 已知的字段
+			Attrs enAttrs = rpt.getEnMap().getAttrs();
+			// 从 Sys_MapAttr 读取 CCForm 动态字段
+			MapAttrs mapAttrs = new MapAttrs();
+			mapAttrs.Retrieve(MapAttrAttr.FK_MapData, frmID);
+
+			String pTable = md.getPTable();
+			String enPK = md.getEnPK();
+			if (DataType.IsNullOrEmpty(enPK)) enPK = "No";
+
+			for (MapAttr mapAttr : mapAttrs.ToJavaList()) {
+				String key = mapAttr.getKeyOfEn();
+				// 跳过实体本身已有的字段
+				if (enAttrs.contains(key))
+					continue;
+				// 跳过 ht 中没有传的字段
+				if (!ht.containsKey(key))
+					continue;
+
+				Object val = ht.get(key);
+				String sqlVal;
+				if (val == null || val.toString().isEmpty()) {
+					sqlVal = "NULL";
+				} else {
+					// URL 解码
+					String strVal = java.net.URLDecoder.decode(val.toString(), "UTF-8");
+					sqlVal = "'" + strVal.replace("'", "''") + "'";
+				}
+				String sql = "UPDATE " + pTable + " SET " + key + "=" + sqlVal + " WHERE " + enPK + "='" + no.replace("'", "''") + "'";
+				DBAccess.RunSQL(sql);
+			}
+		}
+
 		MyEntityNoName_SaveExt(no,md,dsDtls,dsAths);
 		Dev2Interface.WriteTrack(frmID,md.getName(), no, FrmActionType.Save, "信息保存",rpt);
 		//执行保存后事件

@@ -1,0 +1,1 @@
+let e=function(e){return e.SUCCESS=`success`,e.ERROR=`error`,e.UPLOADING=`uploading`,e}({});export{e as t};

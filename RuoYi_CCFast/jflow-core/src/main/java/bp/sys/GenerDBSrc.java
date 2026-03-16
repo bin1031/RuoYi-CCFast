@@ -215,7 +215,7 @@ public class GenerDBSrc extends EntityMyPK
 		
 		//数据源相关.
 		map.AddTBString("DBSrc", "local", "数据源", true, false, 0, 100, 20);
-		map.AddTBString("Doc", null, "配置内容", true, false, 0, 4000, 20);
+		map.AddTBString("Doc", null, "配置内容", true, false, 0, 6000, 20);
 
 		//WebApi相关.
 		map.AddTBString("Url", null, "Url", true, false, 0, 2000, 20);

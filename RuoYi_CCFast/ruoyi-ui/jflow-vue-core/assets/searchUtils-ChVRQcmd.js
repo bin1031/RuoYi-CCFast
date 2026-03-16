@@ -1,0 +1,1 @@
+import{gs as e,hs as t}from"./mobile-app-B7PGQM-Z.js";export{t as fetchTableData,e as resetUserRegedit};

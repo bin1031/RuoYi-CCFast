@@ -1,0 +1,1 @@
+import{Xp as e,Zp as t}from"./mobile-app-B7PGQM-Z.js";export{e as FrmAttachmentExt,t as FrmAttachmentExts};

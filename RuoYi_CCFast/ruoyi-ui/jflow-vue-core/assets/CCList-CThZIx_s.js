@@ -1,0 +1,1 @@
+var e=class{list=[];async Retrieve(e,t){this.list=[]}filter(e){return this.list.filter(e)}};export{e as t};

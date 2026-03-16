@@ -1,0 +1,5 @@
+import{ro as e}from"./wf-app-BffwM3uj.js";import{SM as t,_j as n,fc as r,nM as i,yj as a}from"./mobile-app-B7PGQM-Z.js";var o=class extends n{constructor(e){super(`TS.WF.CondDept`),e&&(this.MyPK=e)}get HisUAC(){let e=new t;return e.IsDelete=!0,e.IsUpdate=!0,e.IsInsert=!1,e}get EnMap(){let t=new a(`WF_Cond`,`条件-部门`);return t.AddMyPK(),t.AddTBInt(r.FK_Node,0,`节点ID`,!0,!0),t.AddTBInt(r.ToNodeID,0,`到节点ID`,!0,!0),t.AddTBString(r.ToNodeName,``,`到节点`,!0,!0,0,200,20,!0),t.AddTBString(r.OperatorValue,``,`部门`,!0,!0,0,3e3,20,!0),t.AddDDLSysEnum(`JSFX`,0,`计算方向`,!0,!0,`JSFX`,`@0=正向计算@1=反向计算`),t.AddBoolean(`Tag1`,!1,`是否计算子部门?`,!0,!0,!1,`
+#### 帮助
+- **默认行为**：不递归子部门。
+- **递归选项**：如果选择此选项，则会递归包含子部门以及所有层级的子子部门。
+    `),t.AddTBString(r.Note,null,`备注`,!1,!1,0,4e3,400),t.AddTBAtParas(2e3),t.SetPopTree(r.OperatorValue,i.srcDepts,i.srcDeptRoot,!0,`300px`,`500px`,`选择部门`,`icon-people`),t.AddRM_GPE(new e,`icon-people`),this._enMap=t,this._enMap}async beforeInsert(){return this.Note=this.OperatorValueT,!0}beforeUpdateInsertAction(){return this.Note=this.OperatorValueT,Promise.resolve(!0)}};export{o as CondDept};

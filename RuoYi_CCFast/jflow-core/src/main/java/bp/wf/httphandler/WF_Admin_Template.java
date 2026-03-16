@@ -163,7 +163,7 @@ public class WF_Admin_Template extends bp.difference.handler.DirectoryPageBase
 		}
 		else if(md.getEntityType() == EntityType.FrmEntityNoName){
 			FrmEntityNoName frmEntityNoName = new FrmEntityNoName(md.getNo());
-			frmEntityNoName.CheckEnityTypeAttrsFor_EntityNoName();
+			frmEntityNoName.CheckEnityTypeAttrsFor_EntityNoName(false);
 		}
 		else md.RepairMap();
 		return bp.tools.Json.ToJson(md.ToDataTableField());

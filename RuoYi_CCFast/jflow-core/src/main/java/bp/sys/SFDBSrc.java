@@ -1216,8 +1216,12 @@ public class SFDBSrc extends EntityNoName
 						+ table + "') AND constraint_type = 'P'";
 				break;
             case DM:
-                sql = "SELECT constraint_name, constraint_type,search_condition, r_constraint_name  from user_constraints WHERE " +
-                        "owner = '" + SystemConfig.getAppCenterDBDatabase() + "' AND table_name = '" + table.toUpperCase() + "' AND constraint_type = 'P'";
+                String schema = SystemConfig.getUser().toUpperCase();
+                sql = "SELECT constraint_name, constraint_type, search_condition, r_constraint_name " +
+                        "FROM all_constraints " +
+                        "WHERE owner = '" + schema + "' " +
+                        "AND table_name = '" + table.toUpperCase() + "' " +
+                        "AND constraint_type = 'P'";
                 break;
 			case MySQL:
 			case GBASE8CByMySQL:

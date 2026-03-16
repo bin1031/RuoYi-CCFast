@@ -11,6 +11,7 @@ import bp.wf.template.*;
 import bp.wf.data.*;
 import bp.wf.template.sflow.*;
 import net.sf.json.JSONObject;
+import org.springframework.util.ObjectUtils;
 
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
@@ -64,48 +65,6 @@ public class WorkNode
 
 
 	///#endregion 身份.
-
-
-
-	///#region 权限判断
-	/**
-	 判断一个人能不能对这个工作节点进行操作。
-
-	 @param empId
-	 @return
-	 */
-	private boolean IsCanOpenCurrentWorkNode(String empId) throws Exception {
-		WFState stat = this.getHisGenerWorkFlow().getWFState();
-		if (stat == WFState.Runing)
-		{
-			if (this.getHisNode().getItIsStartNode())
-			{
-				/*如果是开始工作节点，从工作角色判断他有没有工作的权限。*/
-				return WorkFlow.IsCanDoWorkCheckByEmpStation(this.getHisNode().getNodeID(), empId);
-			}
-			else
-			{
-				/* 如果是初始化阶段,判断他的初始化节点 */
-				GenerWorkerList wl = new GenerWorkerList();
-				wl.setWorkID(this.getWorkID());
-				wl.setEmpNo(empId);
-
-				Emp myEmp = new Emp(empId);
-				wl.setEmpName(myEmp.getName());
-
-				wl.setNodeID(this.getHisNode().getNodeID());
-				wl.setNodeName(this.getHisNode().getName());
-				return wl.getIsExits();
-			}
-		}
-		else
-		{
-			/* 如果是初始化阶段 */
-			return false;
-		}
-	}
-
-	///#endregion
 
 
 	///#region 属性/变量.
@@ -191,65 +150,11 @@ public class WorkNode
 	{
 		_execerDeptNo = value;
 	}
-	/**
-	 虚拟目录的路径
-	 */
-	private String _VirPath = null;
-	/**
-	 虚拟目录的路径
-	 */
-	public final String getVirPath()
-	{
-		if (_VirPath == null && SystemConfig.isBSsystem())
-		{
-			_VirPath = Glo.getCCFlowAppPath(); //BP.Sys.Base.Glo.Request.ApplicationPath;
-		}
-		return _VirPath;
-	}
-	private String _AppType = null;
-	/**
-	 虚拟目录的路径
-	 */
-	public final String getAppType()
-	{
-		if (SystemConfig.isBSsystem() == false)
-		{
-			return "CCFlow";
-		}
-
-		if (_AppType == null && SystemConfig.isBSsystem())
-		{
-			_AppType = "WF";
-		}
-		return _AppType;
-	}
-	private String nextStationName = "";
+	//下一个节点的处理信息
 	public WorkNode town = null;
-	private boolean IsFindWorker = false;
-	public final boolean getItIsSubFlowWorkNode() throws Exception {
-		if (this.getHisWork().getFID() == 0)
-		{
-			return false;
-		}
-		else
-		{
-			return true;
-		}
-	}
 
 	///#endregion 属性/变量.
 
-
-	///#region GenerWorkerList 相关方法.
-	//查询出每个节点表里的接收人集合（Emps）。
-	public final String GenerEmps(Node nd) throws Exception {
-		String str = "";
-		for (GenerWorkerList wl : this.HisWorkerLists.ToJavaList())
-		{
-			str = wl.getEmpNo() + ",";
-		}
-		return str;
-	}
 	public final GenerWorkerLists Func_GenerWorkerLists(WorkNode town) throws Exception {
 		return Func_GenerWorkerLists(town,null);
 	}
@@ -1031,47 +936,6 @@ public class WorkNode
 		return this.HisWorkerLists;
 	}
 
-	///#endregion
-
-
-	///#region 条件
-	private Conds _HisNodeCompleteConditions = null;
-	/**
-	 节点完成任务的条件
-	 条件与条件之间是or 的关系, 就是说,如果任何一个条件满足,这个工作人员在这个节点上的任务就完成了.
-	 */
-	public final Conds getHisNodeCompleteConditions() throws Exception {
-		if (this._HisNodeCompleteConditions == null)
-		{
-			_HisNodeCompleteConditions = new Conds(CondType.Node, this.getHisNode().getNodeID(), this.getWorkID(), this.rptGe);
-			return _HisNodeCompleteConditions;
-		}
-		return _HisNodeCompleteConditions;
-	}
-
-	///#endregion
-
-
-	///#region 关于质量考核
-	///// <summary>
-	///// 得到以前的已经完成的工作节点.
-	///// </summary>
-	///// <returns></returns>
-	//public WorkNodes GetHadCompleteWorkNodes()
-	//{
-	//    WorkNodes mywns = new WorkNodes();
-	//    WorkNodes wns = new WorkNodes(this.getHisNode().HisFlow, this.HisWork.OID);
-	//    foreach (WorkNode wn in wns)
-	//    {
-	//        if (wn.IsComplete)
-	//            mywns.Add(wn);
-	//    }
-	//    return mywns;
-	//}
-
-	///#endregion
-
-
 	///#region 流程公共方法
 	private Flow _HisFlow = null;
 	public final Flow getHisFlow() throws Exception {
@@ -1091,14 +955,9 @@ public class WorkNode
 	public final Node NodeSend_GenerNextStepNode() throws Exception {
 		Node node = NodeSend_GenerNextStepNodeExt();
 		if (node.getHisBatchRole() == BatchRole.None)
-		{
 			this.getHisGenerWorkFlow().setItIsCanBatch(false);
-		}
 		else
-		{
 			this.getHisGenerWorkFlow().setItIsCanBatch(true);
-		}
-
 		return node;
 	}
 	/**
@@ -1180,6 +1039,8 @@ public class WorkNode
 	 知否执行了跳转.
 	 */
 	public boolean ItIsSkip = false;
+
+	public boolean ItIsSubTreadSkipHL = false;
 	/**
 	 获取下一步骤的工作节点.
 
@@ -1237,7 +1098,10 @@ public class WorkNode
 		{
 			//上一步的工作节点.
 			int prvNodeID = mynd.getNodeID();
-			if (mynd.getItIsEndNode())
+			if (mynd.getItIsEndNode() && ItIsSkip && mynd.getHisRunModel() == RunModel.HL){
+
+			}
+			else if (mynd.getItIsEndNode())
 			{
 				/*如果是最后一个节点了,仍然找不到下一步节点...*/
 				if (this.getHisGenerWorkFlow().getTransferCustomType() == TransferCustomType.ByCCBPMDefine)
@@ -1262,8 +1126,13 @@ public class WorkNode
 
 				return mynd;
 			}
+			if (!DataType.IsNullOrEmpty(Executor))
+			{
+				this.setExecer(Executor);
+				this.setExecerName(ExecutorName);
+			}
 
-			// 获取它的下一步节点.
+			//下一个节点是分流点或者合流点且不是当前节点，说明可能出现跳转的情况
 			if((mynd.getHisRunModel() == RunModel.FL || mynd.getHisRunModel() == RunModel.HL) && mynd.getNodeID()!=this.getHisNode().getNodeID()){
 				return mynd;
 			}
@@ -1318,11 +1187,6 @@ public class WorkNode
 				mywork = skipWork;
 			}
 
-			if (!DataType.IsNullOrEmpty(Executor))
-			{
-				this.setExecer(Executor);
-				this.setExecerName(ExecutorName);
-			}
 
 			//判断是否是跳转时间 0=发送的时候检测。. 1=打开的时候检测.
 			if (nd.getSkipTime() == 1)
@@ -1334,6 +1198,16 @@ public class WorkNode
 			if (nd.getAutoJumpRole0() == false && nd.getAutoJumpRole1() == false && nd.getAutoJumpRole2() == false && nd.getAutoJumpRole3() == false && nd.getHisWhenNoWorker() == false)
 			{
 				return nd;
+			}
+
+			//判断是不是需要增加自动审核的意见
+			boolean isFWC = nd.getFrmWorkCheckSta() == FrmWorkCheckSta.Enable;
+			if (nd.getHisFormType() == NodeFormType.SheetTree)
+			{
+				FrmNodes frmNodes = new FrmNodes();
+				frmNodes.Retrieve(FrmNodeAttr.FK_Node, nd.getNodeID());
+				Entity frmNode = frmNodes.Filter(FrmNodeAttr.IsEnableFWC, "1");
+				isFWC = frmNode != null;
 			}
 
 			DataTable dt = new DataTable();
@@ -1356,25 +1230,22 @@ public class WorkNode
 			Executor = ""; //实际执行人
 			ExecutorName = ""; //  实际执行人名称
 			Emp emp = new Emp();
-			//判断是不是需要增加自动审核的意见
-			boolean isFWC = false;
-			if (nd.getFrmWorkCheckSta() == FrmWorkCheckSta.Enable)
-			{
-				FrmNodes frmNodes = new FrmNodes();
-				frmNodes.Retrieve(FrmNodeAttr.FK_Node, nd.getNodeID());
-				if (frmNodes.size() == 0) isFWC = true;
-				if(frmNodes.size()>=1)
-				{
-					Entity frmNode = frmNodes.Filter(FrmNodeAttr.IsEnableFWC, "1");
-					if(frmNode!=null) isFWC = true;
-				}
 
-			}
 			if (dt == null || dt.Rows.size() == 0)
 			{
 				if (nd.getHisWhenNoWorker() == true)
 				{
-					this.AddToTrack(ActionType.Skip, this.getExecer(), this.getExecerName(), nd.getNodeID(), nd.getName(), bp.wf.Glo.multilingual("自动跳转(启用跳转规则,当没有找到处理人时)", "WorkNode", "system_error_jump_automatically_1", new String[0]), getNdFrom());
+					if((mynd.getHisRunModel() == RunModel.FL || mynd.getHisRunModel() == RunModel.HL)){
+						Executor = "admin";
+						ExecutorName = "admin";
+						if(mynd.getHisRunModel() == RunModel.FL)
+							this.AddToTrack(ActionType.Skip, Executor, ExecutorName, nd.getNodeID(), nd.getName(), bp.wf.Glo.multilingual("自动跳转(启用跳转规则,当没有找到处理人时)", "WorkNode", "system_error_jump_automatically_1", new String[0]), getNdFrom());
+
+					}else{
+						Executor = WebUser.getNo();
+						ExecutorName = WebUser.getName();
+						this.AddToTrack(ActionType.Skip, Executor, ExecutorName, nd.getNodeID(), nd.getName(), bp.wf.Glo.multilingual("自动跳转(启用跳转规则,当没有找到处理人时)", "WorkNode", "system_error_jump_automatically_1", new String[0]), getNdFrom());
+					}
 					if(isFWC == true)
 					{
 						String tag = nd.getNodeID() + "_" + this.getWorkID() + "_" + this.getHisGenerWorkFlow().getFID() + "_" + WebUser.getNo();
@@ -1406,30 +1277,30 @@ public class WorkNode
 					{
 
 						///#region 处理签名，让签名的人是发起人。
-
-
 						Attrs attrs = skipWork.getEnMap().getAttrs();
 						boolean isUpdate = false;
+						String defVal = "";
 						for (Attr attr : attrs)
 						{
-							if (attr.getUIIsReadonly() && attr.getUIVisible() == true && DataType.IsNullOrEmpty(attr.getDefaultValOfReal()) == false)
+							defVal = attr.getDefaultValOfReal();
+							if (attr.getUIIsReadonly() && !DataType.IsNullOrEmpty(defVal))
 							{
-								if (Objects.equals(attr.getDefaultValOfReal(), "@WebUser.No"))
+								if (Objects.equals(defVal, "@WebUser.No"))
 								{
 									skipWork.SetValByKey(attr.getKey(), this.getHisGenerWorkFlow().getStarter());
 									isUpdate = true;
 								}
-								if (Objects.equals(attr.getDefaultValOfReal(), "@WebUser.Name"))
+								if (Objects.equals(defVal, "@WebUser.Name"))
 								{
 									skipWork.SetValByKey(attr.getKey(), this.getHisGenerWorkFlow().getStarterName());
 									isUpdate = true;
 								}
-								if (Objects.equals(attr.getDefaultValOfReal(), "@WebUser.DeptNo"))
+								if (Objects.equals(defVal, "@WebUser.DeptNo"))
 								{
 									skipWork.SetValByKey(attr.getKey(), this.getHisGenerWorkFlow().getDeptNo());
 									isUpdate = true;
 								}
-								if (Objects.equals(attr.getDefaultValOfReal(), "@WebUser.DeptName"))
+								if (Objects.equals(defVal, "@WebUser.DeptName"))
 								{
 									skipWork.SetValByKey(attr.getKey(), this.getHisGenerWorkFlow().getDeptName());
 									isUpdate = true;
@@ -1454,32 +1325,7 @@ public class WorkNode
 				if (isHave == true)
 				{
 					/*如果发现了，当前人员包含处理人集合. */
-					this.AddToTrack(ActionType.Skip, Executor, ExecutorName, nd.getNodeID(), nd.getName(), bp.wf.Glo.multilingual("自动跳转(处理人就是发起人)", "WorkNode", "system_error_jump_automatically_2", new String[0]), getNdFrom());
-					if (isFWC == true)
-					{
-						String tag = nd.getNodeID() + "_" + this.getWorkID() + "_" + this.getHisGenerWorkFlow().getFID() + "_" + Executor;
-						Dev2Interface.WriteTrack(nd.getFlowNo(), nd.getNodeID(), nd.getName(), this.getWorkID(), this.getHisGenerWorkFlow().getFID(), nd.GetValStringByKey(NodeWorkCheckAttr.FWCDefInfo, "同意"),
-								ActionType.AutoWorkCheck, tag, null, null, null, Executor, ExecutorName, Executor, ExecutorName);
-					}
-					//增加当前节点的处理人的GenerWorkerList
-					GenerWorkerList gwl = new GenerWorkerList();
-					gwl.setWorkID(this.getWorkID());
-					gwl.setFID(this.getHisGenerWorkFlow().getFID());
-					gwl.setNodeID(nd.getNodeID());
-					gwl.setNodeName(nd.getName());
-					gwl.setEmpNo(Executor);
-					gwl.setEmpName(ExecutorName);
-					gwl.setDeptNo(emp.getDeptNo());
-					gwl.setDeptName(emp.getDeptText());
-					gwl.setWhoExeIt(nd.getWhoExeIt());
-					gwl.setSDT(DataType.getCurrentDateTimess());
-					gwl.setDTOfWarning(DataType.getCurrentDateTimess());
-					gwl.setCDT(DataType.getCurrentDateTimess());
-					gwl.setFlowNo(nd.getFlowNo());
-					gwl.setSender(getWebUser().getNo() + "," + getWebUser().getName());
-					gwl.setPassInt(1);
-					gwl.setItIsRead(true);
-					gwl.Save();
+					AddGenerWorkerList(nd,mynd,Executor,ExecutorName,isFWC,emp,null);
 					ExecEvent.DoNode(EventListNode.SendWhen, nd, skipWork, null);
 					ExecEvent.DoNode(EventListNode.SendSuccess, mynd, skipWork, this.HisMsgObjs, null);
 					setNdFrom(nd);
@@ -1522,46 +1368,7 @@ public class WorkNode
 
 				if (isHave == true)
 				{
-					this.AddToTrack(ActionType.Skip, Executor, ExecutorName, nd.getNodeID(), nd.getName(), bp.wf.Glo.multilingual("自动跳转(操作人已经完成)", "WorkNode", "system_error_jump_automatically_3", new String[0]), getNdFrom());
-					if (isFWC == true)
-					{
-						String tag = nd.getNodeID() + "_" + this.getWorkID() + "_" + this.getHisGenerWorkFlow().getFID() + "_" + Executor;
-						Dev2Interface.WriteTrack(nd.getFlowNo(), nd.getNodeID(), nd.getName(), this.getWorkID(), this.getHisGenerWorkFlow().getFID(), nd.GetValStringByKey(NodeWorkCheckAttr.FWCDefInfo, "同意"),
-								ActionType.AutoWorkCheck, tag, null, null, null, Executor, ExecutorName, Executor, ExecutorName);
-					}
-					//增加当前节点的处理人的GenerWorkerList
-					GenerWorkerList gwl = new GenerWorkerList();
-					gwl.setWorkID(this.getWorkID());
-					gwl.setFID(this.getHisGenerWorkFlow().getFID());
-					gwl.setNodeID(nd.getNodeID());
-					gwl.setNodeName(nd.getName());
-					gwl.setEmpNo(Executor);
-					gwl.setEmpName(ExecutorName);
-					if (dt.Rows.get(0).getTable().Columns.contains("FK_Dept"))
-					{
-						gwl.setDeptNo(dt.Rows.get(0).getValue(1).toString());
-						Dept dept = new Dept(gwl.getDeptNo());
-						gwl.setDeptName(dept.getName());
-						if (dept.RetrieveFromDBSources() == 0)
-						{
-							gwl.setDeptNo(emp.getDeptNo());
-							gwl.setDeptName(emp.getDeptText());
-						}
-					}
-					else
-					{
-						gwl.setDeptNo(emp.getDeptNo());
-						gwl.setDeptName(emp.getDeptText());
-					}
-					gwl.setWhoExeIt(nd.getWhoExeIt());
-					gwl.setSDT(DataType.getCurrentDateTimess());
-					gwl.setDTOfWarning(DataType.getCurrentDateTimess());
-					gwl.setCDT(DataType.getCurrentDateTimess());
-					gwl.setFlowNo(nd.getFlowNo());
-					gwl.setSender(getWebUser().getNo() + "," + getWebUser().getName());
-					gwl.setPassInt(1);
-					gwl.setItIsRead(true);
-					gwl.Save();
+					AddGenerWorkerList(nd,mynd,Executor,ExecutorName,isFWC,emp,dt);
 					ExecEvent.DoNode(EventListNode.SendWhen, nd, skipWork, null);
 					ExecEvent.DoNode(EventListNode.SendSuccess, mynd, skipWork, this.HisMsgObjs, null);
 					setNdFrom(nd);
@@ -1627,151 +1434,26 @@ public class WorkNode
 
 						wk.setOID(this.getWorkID());
 						wk.ResetDefaultVal(null, null, 0);
-					}
-
-					//执行表单填充，如果有，修改新昌方面同时修改本版本，added by liuxc,2015-10-16
-					Object tempVar = nd.getMapData().getMapExts().GetEntityByKey(MapExtAttr.ExtType, MapExtXmlList.PageLoadFull);
-					MapExt item = tempVar instanceof MapExt ? (MapExt)tempVar : null;
-					bp.wf.CCFormAPI.DealPageLoadFull(wk, item, nd.getMapData().getMapAttrs(), nd.getMapData().getMapDtls());
-
-					wk.DirectSave();
-
-					//added by liuxc,2015-10-16
-
-					///#region //此处时，跳转的节点如果有签章，则签章路径会计算错误，需要重新计算一下签章路径，暂时没找到好法子，将UCEn.ascx.cs中的计算签章的逻辑挪过来使用
-					FrmImgs imgs = new FrmImgs();
-					imgs.Retrieve(FrmImgAttr.FrmID, "ND" + nd.getNodeID(), FrmImgAttr.ImgAppType, 1, FrmImgAttr.IsEdit, 1, null);
-
-					for (FrmImg img : imgs.ToJavaList())
-					{
-						//获取登录人角色
-						String stationNo = "";
-						//签章对应部门
-						String fk_dept = getWebUser().DeptNo;
-						//部门来源类别
-						String sealType = "0";
-						//签章对应角色
-						String fk_station = img.getTag0();
-						//表单字段
-						String sealField = "";
-						String imgSrc = "";
-						String sql = "";
-
-						//如果设置了部门与角色的集合进行拆分
-						if (!DataType.IsNullOrEmpty(img.getTag0()) && img.getTag0().contains("^") && img.getTag0().split("[^ ]", -1).length == 4)
+						GenerDBSrc generDBSrc = new GenerDBSrc();
+						MapData md = nd.getMapData();
+						generDBSrc.setMyPK("Frm." + md.getNo() + ".PageLoadFullMainTable");
+						if (generDBSrc.RetrieveFromDBSources() == 1 && generDBSrc.getDoWay().equals("None") == false)
 						{
-							fk_dept = img.getTag0().split("[^ ]", -1)[0];
-							fk_station = img.getTag0().split("[^ ]", -1)[1];
-							sealType = img.getTag0().split("[^ ]", -1)[2];
-							sealField = img.getTag0().split("[^ ]", -1)[3];
-							//如果部门没有设定，就获取部门来源
-							if (Objects.equals(fk_dept, "all"))
-							{
-								//发起人
-								if (Objects.equals(sealType, "1"))
-								{
-									sql = "SELECT FK_Dept FROM WF_GenerWorkFlow WHERE WorkID=" + wk.getOID();
-									fk_dept = DBAccess.RunSQLReturnString(sql);
-								}
-								//表单字段
-								if (Objects.equals(sealType, "2") && !DataType.IsNullOrEmpty(sealField))
-								{
-									//判断字段是否存在
-									for (MapAttr attr : nd.getMapData().getMapAttrs().ToJavaList())
-									{
-										if (Objects.equals(attr.getKeyOfEn(), sealField))
-										{
-											fk_dept = wk.GetValStrByKey(sealField);
-											break;
-										}
-									}
-								}
+							//执行通用的装载方法.
+							MapAttrs attrs = md.getMapAttrs();
+							Entity tempVar3 = bp.wf.CCFormAPI.DealPageLoadFullVue(wk, null, attrs, generDBSrc);
+						}else{
+							Object tempVar = md.getMapExts().GetEntityByKey(MapExtAttr.ExtType, MapExtXmlList.PageLoadFullMainTable);
+							MapExt me = tempVar instanceof MapExt ? (MapExt) tempVar : null;
+							if(me!=null && me.getDoWay().equals("None")==false ){
+								//执行通用的装载方法.
+								MapAttrs attrs = md.getMapAttrs();
+								bp.wf.CCFormAPI.DealPageLoadFullVue(wk, me, attrs,null) ;
 							}
 						}
-
-						sql = String.format(" select FK_Station from Port_DeptStation where FK_Dept ='%1$s' and FK_Station in (select FK_Station from  Port_DeptEmpStation where FK_Emp='%2$s')", fk_dept, getWebUser().getNo());
-						dt = DBAccess.RunSQLReturnTable(sql);
-						for (DataRow dr : dt.Rows)
-						{
-							if (fk_station.contains(dr.getValue(0) + ","))
-							{
-								stationNo = dr.getValue(0).toString();
-								break;
-							}
-						}
-
-						try
-						{
-							imgSrc = bp.wf.Glo.getCCFlowAppPath() + "DataUser/Seal/" + fk_dept + "_" + stationNo + ".jpg";
-							//设置主键
-							String myPK = DataType.IsNullOrEmpty(img.getEnPK()) ? "seal" : img.getEnPK();
-							myPK = myPK + "_" + wk.getOID() + "_" + img.getMyPK();
-
-							FrmEleDB imgDb = new FrmEleDB(myPK);
-							//判断是否存在
-							if (imgDb != null && !DataType.IsNullOrEmpty(imgDb.getFrmID()))
-							{
-								imgDb.setFrmID(DataType.IsNullOrEmpty(img.getEnPK()) ? "seal" : img.getEnPK());
-								imgDb.setEleID(String.valueOf(wk.getOID()));
-								imgDb.setRefPKVal( img.getMyPK());
-								imgDb.setTag1(imgSrc);
-								imgDb.Update();
-							}
-							else
-							{
-								imgDb.setFrmID(DataType.IsNullOrEmpty(img.getEnPK()) ? "seal" : img.getEnPK());
-								imgDb.setEleID(String.valueOf(wk.getOID()));
-								imgDb.setRefPKVal( img.getMyPK());
-								imgDb.setTag1(imgSrc);
-								imgDb.Insert();
-							}
-						}
-						catch (RuntimeException ex)
-						{
-						}
+						wk.DirectSave();
 					}
-
-					this.AddToTrack(ActionType.Skip, Executor, ExecutorName, nd.getNodeID(), nd.getName(), bp.wf.Glo.multilingual("自动跳转(操作人与上一步相同)", "WorkNode", "system_error_jump_automatically_2", new String[0]), getNdFrom());
-					if (isFWC == true)
-					{
-						String tag = nd.getNodeID() + "_" + this.getWorkID() + "_" + this.getHisGenerWorkFlow().getFID() + "_" + Executor;
-						Dev2Interface.WriteTrack(nd.getFlowNo(), nd.getNodeID(), nd.getName(), this.getWorkID(), this.getHisGenerWorkFlow().getFID(), nd.GetValStringByKey(NodeWorkCheckAttr.FWCDefInfo, "同意"),
-								ActionType.AutoWorkCheck, tag, null, null, null, Executor, ExecutorName, Executor, ExecutorName);
-					}
-					//增加当前节点的处理人的GenerWorkerList
-					GenerWorkerList gwl = new GenerWorkerList();
-					gwl.setWorkID(this.getWorkID());
-					gwl.setFID(this.getHisGenerWorkFlow().getFID());
-					gwl.setNodeID(nd.getNodeID());
-					gwl.setNodeName(nd.getName());
-					gwl.setEmpNo(Executor);
-					gwl.setEmpName(ExecutorName);
-
-					if (dt.Rows.get(0).getTable().Columns.contains("FK_Dept"))
-					{
-						gwl.setDeptNo(dt.Rows.get(0).getValue(1).toString());
-						Dept dept = new Dept(gwl.getDeptNo());
-						gwl.setDeptName(dept.getName());
-						if (dept.RetrieveFromDBSources() == 0)
-						{
-							gwl.setDeptNo(emp.getDeptNo());
-							gwl.setDeptName(emp.getDeptText());
-						}
-					}
-					else
-					{
-						gwl.setDeptNo(emp.getDeptNo());
-						gwl.setDeptName(emp.getDeptText());
-					}
-					gwl.setWhoExeIt(nd.getWhoExeIt());
-					gwl.setSDT(DataType.getCurrentDateTimess());
-					gwl.setDTOfWarning(DataType.getCurrentDateTimess());
-					gwl.setCDT(DataType.getCurrentDateTimess());
-					gwl.setFlowNo(nd.getFlowNo());
-					gwl.setSender(getWebUser().getNo() + "," + getWebUser().getName());
-					gwl.setPassInt(1);
-					gwl.setItIsRead(true);
-					gwl.Save();
+					AddGenerWorkerList(nd,mynd,Executor,ExecutorName,isFWC,emp,dt);
 					ExecEvent.DoNode(EventListNode.SendWhen, nd, wk, null);
 					ExecEvent.DoNode(EventListNode.SendSuccess, mynd, wk);
 					CC(nd); //执行抄送
@@ -1814,49 +1496,9 @@ public class WorkNode
 					}
 				}
 
-				if (isHave == true)
+				if (isHave)
 				{
-					this.AddToTrack(ActionType.Skip, Executor, ExecutorName, nd.getNodeID(), nd.getName(), bp.wf.Glo.multilingual("自动跳转(操作人已经完成)", "WorkNode", "system_error_jump_automatically_3", new String[0]), getNdFrom());
-					if (isFWC == true)
-					{
-						String tag = nd.getNodeID() + "_" + this.getWorkID() + "_" + this.getHisGenerWorkFlow().getFID() + "_" + Executor;
-						bp.wf.Dev2Interface.WriteTrack(nd.getFlowNo(), nd.getNodeID(), nd.getName(), this.getWorkID(), this.getHisGenerWorkFlow().getFID(), nd.GetValStringByKey(NodeWorkCheckAttr.FWCDefInfo, "同意"),
-								ActionType.AutoWorkCheck, tag, null, null, null, Executor, ExecutorName, Executor, ExecutorName);
-					}
-					//增加当前节点的处理人的GenerWorkerList
-					GenerWorkerList gwl = new GenerWorkerList();
-					gwl.setWorkID(this.getWorkID());
-					gwl.setFID(this.getHisGenerWorkFlow().getFID());
-					gwl.setNodeID(nd.getNodeID());
-					gwl.setNodeName(nd.getName());
-					gwl.setEmpNo(Executor);
-					gwl.setEmpName(ExecutorName);
-					if (dt.Rows.get(0).getTable().Columns.contains("FK_Dept"))
-					{
-						gwl.setDeptNo(dt.Rows.get(0).getValue(1).toString());
-						Dept dept = new Dept(gwl.getDeptNo());
-						gwl.setDeptName(dept.getName());
-						if (dept.RetrieveFromDBSources() == 0)
-						{
-							gwl.setDeptNo(emp.getDeptNo());
-							gwl.setDeptName(emp.getDeptText());
-						}
-					}
-					else
-					{
-						gwl.setDeptNo(emp.getDeptNo());
-						gwl.setDeptName(emp.getDeptText());
-					}
-
-					gwl.setWhoExeIt(nd.getWhoExeIt());
-					gwl.setSDT(DataType.getCurrentDateTimess());
-					gwl.setDTOfWarning(DataType.getCurrentDateTimess());
-					gwl.setCDT(DataType.getCurrentDateTimess());
-					gwl.setFlowNo(nd.getFlowNo());
-					gwl.setSender(getWebUser().getNo() + "," + getWebUser().getName());
-					gwl.setPassInt(1);
-					gwl.setItIsRead(true);
-					gwl.Save();
+					AddGenerWorkerList(nd,mynd,Executor,ExecutorName,isFWC,emp,dt);
 					ExecEvent.DoNode(EventListNode.SendWhen, nd, skipWork, null);
 					ExecEvent.DoNode(EventListNode.SendSuccess, mynd, skipWork, this.HisMsgObjs, null);
 					CC(nd);//执行抄送
@@ -1927,7 +1569,61 @@ public class WorkNode
 			mynd = nd;
 			setNdFrom(nd);
 		} //结束循环。
-		//throw new RuntimeException(bp.wf.Glo.multilingual("@找到下一步节点.", "WorkNode", "found_next_node", new String[0]));
+	}
+
+	/**
+	 * 跳转增加节点的处理人
+	 * @param nd
+	 * @param Executor
+	 * @param ExecutorName
+	 * @param isFWC
+	 * @param emp
+	 * @param dt
+	 * @throws Exception
+	 */
+	private void AddGenerWorkerList(Node nd, Node mynd,String Executor,String ExecutorName,boolean isFWC,Emp emp,DataTable dt) throws Exception {
+		if(mynd.getHisRunModel() != RunModel.HL)
+			this.AddToTrack(ActionType.Skip, Executor, ExecutorName, nd.getNodeID(), nd.getName(), bp.wf.Glo.multilingual("自动跳转(操作人已经完成)", "WorkNode", "system_error_jump_automatically_3", new String[0]), getNdFrom());
+		if (isFWC)
+		{
+			String tag = nd.getNodeID() + "_" + this.getWorkID() + "_" + this.getHisGenerWorkFlow().getFID() + "_" + Executor;
+			bp.wf.Dev2Interface.WriteTrack(nd.getFlowNo(), nd.getNodeID(), nd.getName(), this.getWorkID(), this.getHisGenerWorkFlow().getFID(), nd.GetValStringByKey(NodeWorkCheckAttr.FWCDefInfo, "同意"),
+					ActionType.AutoWorkCheck, tag, null, null, null, Executor, ExecutorName, Executor, ExecutorName);
+		}
+		//增加当前节点的处理人的GenerWorkerList
+		GenerWorkerList gwl = new GenerWorkerList();
+		gwl.setWorkID(this.getWorkID());
+		gwl.setFID(this.getHisGenerWorkFlow().getFID());
+		gwl.setNodeID(nd.getNodeID());
+		gwl.setNodeName(nd.getName());
+		gwl.setEmpNo(Executor);
+		gwl.setEmpName(ExecutorName);
+		if (dt!=null && dt.Columns.contains("FK_Dept"))
+		{
+			gwl.setDeptNo(dt.Rows.get(0).getValue(1).toString());
+			Dept dept = new Dept(gwl.getDeptNo());
+			gwl.setDeptName(dept.getName());
+			if (dept.RetrieveFromDBSources() == 0)
+			{
+				gwl.setDeptNo(emp.getDeptNo());
+				gwl.setDeptName(emp.getDeptText());
+			}
+		}
+		else
+		{
+			gwl.setDeptNo(emp.getDeptNo());
+			gwl.setDeptName(emp.getDeptText());
+		}
+
+		gwl.setWhoExeIt(nd.getWhoExeIt());
+		gwl.setSDT(DataType.getCurrentDateTimess());
+		gwl.setDTOfWarning(DataType.getCurrentDateTimess());
+		gwl.setCDT(DataType.getCurrentDateTimess());
+		gwl.setFlowNo(nd.getFlowNo());
+		gwl.setSender(getWebUser().getNo() + "," + getWebUser().getName());
+		gwl.setPassInt(1);
+		gwl.setItIsRead(true);
+		gwl.Save();
 	}
 
 	private void CC(Node node) throws Exception {
@@ -2069,12 +1765,15 @@ public class WorkNode
 		this.getHisGenerWorkFlow().SetPara("IsBackTracking", 0);
 		this.getHisGenerWorkFlow().Update();
 	}
+	public Node NodeSend_GenerNextStepNode_Ext(Node currNode) throws Exception {
+		return NodeSend_GenerNextStepNode_Ext(currNode,true);
+	}
 	/**
 	 获取下一步骤的工作节点
 
 	 @return
 	 */
-	public Node NodeSend_GenerNextStepNode_Ext(Node currNode) throws Exception {
+	public Node NodeSend_GenerNextStepNode_Ext(Node currNode,boolean isAddTrack) throws Exception {
 		Nodes nds = currNode.getHisToNodes();
 		if (nds.size() == 1)
 		{
@@ -2083,7 +1782,8 @@ public class WorkNode
 			{
 				return toND;
 			}
-			AddToTrack(ActionType.Route, "", "", toND.getNodeID(), toND.getName(), "节点" + currNode.getName() + "经过路由" + toND.getName(),currNode);
+			if(isAddTrack)
+				AddToTrack(ActionType.Route, "", "", toND.getNodeID(), toND.getName(), "节点" + currNode.getName() + "经过路由" + toND.getName(),currNode);
 			return NodeSend_GenerNextStepNode_Ext(toND);
 		}
 		if (nds.size() == 0)
@@ -2101,7 +1801,8 @@ public class WorkNode
 			{
 				return nd;
 			}
-			AddToTrack(ActionType.Route, "", "", nd.getNodeID(), nd.getName(), "节点[" + currNode.getName() + "]经过路由" + nd.getName(),currNode);
+			if(isAddTrack)
+				AddToTrack(ActionType.Route, "", "", nd.getNodeID(), nd.getName(), "节点[" + currNode.getName() + "]经过路由" + nd.getName(),currNode);
 			return NodeSend_GenerNextStepNode_Ext(nd);
 		}
 
@@ -2169,7 +1870,8 @@ public class WorkNode
 				{
 					return nd;
 				}
-				AddToTrack(ActionType.Route, "", "", nd.getNodeID(), nd.getName(), "节点" + currNode.getName() + "经过路由" + nd.getName(),currNode);
+				if(isAddTrack)
+					AddToTrack(ActionType.Route, "", "", nd.getNodeID(), nd.getName(), "节点" + currNode.getName() + "经过路由" + nd.getName(),currNode);
 				return NodeSend_GenerNextStepNode_Ext(nd);
 			}
 		}
@@ -2191,7 +1893,8 @@ public class WorkNode
 		{
 			return nd;
 		}
-		AddToTrack(ActionType.Route, "", "", nd.getNodeID(), nd.getName(), "节点" + currNode.getName() + "经过路由" + nd.getName(),currNode);
+		if(isAddTrack)
+			AddToTrack(ActionType.Route, "", "", nd.getNodeID(), nd.getName(), "节点" + currNode.getName() + "经过路由" + nd.getName(),currNode);
 		return NodeSend_GenerNextStepNode_Ext(nd);
 	}
 	/**
@@ -2371,53 +2074,60 @@ public class WorkNode
 
 			this.getHisWork().DirectUpdate();
 		}
-
-		//若当前要处理的是被授权的
-		Auths aths = new Auths();
-		aths.Retrieve(AuthAttr.AutherToEmpNo, this.getWebUser().No);
-		for (Auth ath : aths.ToJavaList())
-		{
-			String todata = ath.getTakeBackDT().replace("-", "");
-			if (DataType.IsNullOrEmpty(ath.getTakeBackDT()) == false)
+		String empNo = WebUser.getNo();
+		if(!DataType.IsNullOrEmpty(WebUser.getAuth()))
+			empNo = WebUser.getAuth();
+		GenerWorkerList gwl = new GenerWorkerList();
+		int i = gwl.Retrieve(GenerWorkerListAttr.WorkID,this.getWorkID(),GenerWorkerListAttr.FK_Node, this.getHisNode().getNodeID(),GenerWorkerListAttr.FK_Emp,WebUser.getNo());
+		//把当前处理人的待办改成已办
+		if(i == 1){
+			ps = new Paras();
+			ps.SQL = "UPDATE WF_GenerWorkerList SET IsPass=1 WHERE FK_Node=" + dbStr + "FK_Node AND WorkID=" + dbStr + "WorkID AND FK_Emp=" + dbStr + "FK_Emp AND IsPass=0";
+			ps.Add("FK_Node", this.getHisNode().getNodeID());
+			ps.Add("WorkID", this.getWorkID());
+			ps.Add("FK_Emp", empNo, false);
+			DBAccess.RunSQL(ps);
+		}
+		if(i == 0){
+			//是否有授权待办
+			Auths aths = new Auths();
+			aths.Retrieve(AuthAttr.AutherToEmpNo, this.getWebUser().No);
+			for (Auth ath : aths.ToJavaList())
 			{
-				int mydt = Integer.parseInt(todata);
-				int nodt = Integer.parseInt(LocalDateTime.now().format(DateTimeFormatter.ofPattern("yyyyMMdd")));
-				if (mydt > nodt)
+				if(ath.getAuthType() == AuthorWay.SpecFlows || ath.getAuthType() == AuthorWay.SpecFlowsDept){
+					String flowNo = ","+ath.getFlowNo()+",";
+					if(!flowNo.contains(this.getHisFlow().getNo()+","))
+						continue;
+				}
+				String todata = ath.getTakeBackDT().replace("-", "");
+				if (DataType.IsNullOrEmpty(ath.getTakeBackDT()) == false)
 				{
-					ps.SQL = "SELECT count(WorkID) as Num FROM WF_GenerWorkerList WHERE IsPass=0 AND FK_Node=" + dbStr + "FK_Node AND WorkID=" + dbStr + "WorkID AND FK_Emp = '"+ ath.getAuther() + "'";
-					ps.clear();
-					ps.Add("FK_Node", this.getHisNode().getNodeID());
-					ps.Add("WorkID", this.getWorkID());
-					int num = DBAccess.RunSQLReturnValInt(ps,0);
-					if (num > 0) {
-						ps.SQL = "UPDATE WF_GenerWorkerList SET IsPass=1,IsRead=1  WHERE WorkID=" + dbStr + "WorkID AND  FK_Emp='" + ath.getAuther() + "' AND FK_Node=" + dbStr + "FK_Node";
+					int mydt = Integer.parseInt(todata);
+					int nodt = Integer.parseInt(LocalDateTime.now().format(DateTimeFormatter.ofPattern("yyyyMMdd")));
+					if (mydt > nodt)
+					{
+						ps.SQL = "SELECT count(WorkID) as Num FROM WF_GenerWorkerList WHERE IsPass=0 AND FK_Node=" + dbStr + "FK_Node AND WorkID=" + dbStr + "WorkID AND FK_Emp = '"+ ath.getAuther() + "'";
 						ps.clear();
 						ps.Add("FK_Node", this.getHisNode().getNodeID());
 						ps.Add("WorkID", this.getWorkID());
-						DBAccess.RunSQL(ps);
-					}
+						int num = DBAccess.RunSQLReturnValInt(ps,0);
+						if (num > 0) {
+							ps.SQL = "UPDATE WF_GenerWorkerList SET IsPass=1,IsRead=1  WHERE WorkID=" + dbStr + "WorkID AND  FK_Emp='" + ath.getAuther() + "' AND FK_Node=" + dbStr + "FK_Node";
+							ps.clear();
+							ps.Add("FK_Node", this.getHisNode().getNodeID());
+							ps.Add("WorkID", this.getWorkID());
+							DBAccess.RunSQL(ps);
+						}
 
+					}
 				}
 			}
 		}
 
-		///#region 2014-08-02 删除了其他人员的待办，增加了 IsPass=0 参数.
-		if (this.town != null && this.town.getHisNode().getNodeID() == this.getHisNode().getNodeID())
+		//下一个节点不为null,且当前节点和下一个处理人节点相同说明是协作或者队列模式，不做处理
+		if (this.town != null && this.town.getHisNode().getNodeID() != this.getHisNode().getNodeID())
 		{
-			// 清除其他的工作者.
-			//ps.SQL = "DELETE FROM WF_GenerWorkerList WHERE IsPass=0 AND FK_Node=" + dbStr + "FK_Node AND WorkID=" + dbStr + "WorkID AND FK_Emp <> " + dbStr + "FK_Emp";
-			//ps.Clear();
-			//ps.Add("FK_Node", this.Hisnode.getNodeID());
-			//ps.Add("WorkID", this.getWorkID());
-			//ps.Add("FK_Emp", this.Execer);
-			//DBAccess.RunSQL(ps);
-		}
-		else
-		{
-			// 清除其他的工作者.
-			String empNo= getWebUser().No;
-			if (getWebUser().IsAuthorize == true)
-				empNo = getWebUser().Auth;
+			// 清除当前节点其他的工作者的GenerWorkerList数据.
 			ps.SQL = "DELETE FROM WF_GenerWorkerList WHERE IsPass=0 AND FK_Node=" + dbStr + "FK_Node AND WorkID=" + dbStr + "WorkID AND FK_Emp <> " + dbStr + "FK_Emp";
 			ps.clear();
 			ps.Add("FK_Node", this.getHisNode().getNodeID());
@@ -3086,9 +2796,24 @@ public class WorkNode
 				gwf.setPrjNo(this.getHisGenerWorkFlow().getPrjNo());
 				gwf.setPrjName(this.getHisGenerWorkFlow().getPrjName());
 
+
+				AtPara atPara = this.getHisGenerWorkFlow().getatPara();
+				//移除不需要的参数
+				Hashtable ht = atPara.getHisHT();
+				String s = "";
+				String[] array = {"HungupSta","AddLeader","WFState","StopFlowType","ThreadCount","IsBackTracking","Auth"};
+				for (Object key : ht.keySet())
+				{
+					if(key == null)
+						continue;
+					String keyVal = key.toString();
+					if(ObjectUtils.containsElement(array, keyVal))
+						continue;
+					s += "@" + key + "=" + ht.get(key).toString();
+				}
+				gwf.SetValByKey("AtPara",s);
 				///#warning 需要修改成标题生成规则。
 				///#warning 让子流程的Titlte与父流程的一样.
-
 				gwf.setTitle(this.getHisGenerWorkFlow().getTitle()); // WorkNode.GenerTitle(this.rptGe);
 				gwf.setWFState(WFState.Runing);
 				gwf.setRDT(DataType.getCurrentDateTimess());
@@ -3274,9 +2999,24 @@ public class WorkNode
 					gwf.setPrjNo(this.getHisGenerWorkFlow().getPrjNo());
 					gwf.setPrjName(this.getHisGenerWorkFlow().getPrjName());
 
+					AtPara atPara = this.getHisGenerWorkFlow().getatPara();
+					//移除不需要的参数
+					Hashtable ht = atPara.getHisHT();
+					String s = "";
+					String[] array = {"HungupSta","AddLeader","WFState","StopFlowType","ThreadCount","IsBackTracking","Auth"};
+					for (Object key : ht.keySet())
+					{
+						if(key == null)
+							continue;
+						String keyVal = key.toString();
+						if(ObjectUtils.containsElement(array, keyVal))
+							continue;
+						s += "@" + key + "=" + ht.get(key).toString();
+					}
+					gwf.SetValByKey("AtPara",s);
+
 					///#warning 需要修改成标题生成规则。
 					///#warning 让子流程的Titlte与父流程的一样.
-
 					gwf.setTitle(this.getHisGenerWorkFlow().getTitle()); // WorkNode.GenerTitle(this.rptGe);
 					gwf.setWFState(WFState.Runing);
 					gwf.setRDT(DataType.getCurrentDateTimess());
@@ -3426,16 +3166,6 @@ public class WorkNode
 
 	}
 
-	/**
-	 产生分流点
-
-	 @param toWN
-	 @return
-	 */
-	private GenerWorkerLists NodeSend_24_SameSheet_GenerWorkerList(WorkNode toWN)
-	{
-		return null;
-	}
 	/**
 	 当前产生的接收人员列表.
 	 */
@@ -3713,7 +3443,21 @@ public class WorkNode
 				{
 					gwf.setTitle(this.getHisGenerWorkFlow().getTitle() + "(" + wl.getEmpName() + ")");
 				}
-
+				AtPara atPara = this.getHisGenerWorkFlow().getatPara();
+				//移除不需要的参数
+				Hashtable ht = atPara.getHisHT();
+				String s = "";
+				String[] array = {"HungupSta","AddLeader","WFState","StopFlowType","ThreadCount","IsBackTracking","Auth"};
+				for (Object key : ht.keySet())
+				{
+					if(key == null)
+						continue;
+					String keyVal = key.toString();
+					if(ObjectUtils.containsElement(array, keyVal))
+						continue;
+					s += "@" + key + "=" + ht.get(key).toString();
+				}
+				gwf.SetValByKey("AtPara",s);
 				gwf.setWFState(WFState.Runing);
 				gwf.setRDT(DataType.getCurrentDateTimess());
 				gwf.setStarter(this.getExecer());
@@ -4195,13 +3939,13 @@ public class WorkNode
 			if(this.getSkipNode().getNodeID() == toNode.getNodeID()){
 				//出现跳转，增加GenerWorkerList数据
 				GenerWorkerList gwl = new GenerWorkerList();
-				int i = gwl.Retrieve(GenerWorkerListAttr.WorkID,this.getHisGenerWorkFlow().getFID(),GenerWorkerListAttr.FK_Node,toNode.getNodeID(),GenerWorkerListAttr.FK_Emp,"admin");
+				int i = gwl.Retrieve(GenerWorkerListAttr.WorkID,this.getHisGenerWorkFlow().getFID(),GenerWorkerListAttr.FK_Node,toNode.getNodeID(),GenerWorkerListAttr.FK_Emp,this.getExecer());
 				if(i == 0){
 					gwl.setWorkID(this.getHisGenerWorkFlow().getFID());
 					gwl.setNodeID(toNode.getNodeID());
 					gwl.setNodeName(toNode.getName());
-					gwl.setEmpNo("admin");
-					gwl.setEmpName("admin");
+					gwl.setEmpNo(this.getExecer());
+					gwl.setEmpName(this.getExecerName());
 					gwl.setRDT(DataType.getCurrentDateTimess());
 					gwl.SetPara("IsSkip",1);
 					gwl.Insert();
@@ -4368,19 +4112,47 @@ public class WorkNode
 		towk.Copy(this.getHisWork());
 		towk.DirectUpdate();
 		if(subTreadIsOver && this.getSkipNode().getNodeID() == toNode.getNodeID()){
+
+			//处理完当前子线程工作
+			this.Func_DoSetThisWorkOver();
+			//计算从发送到现在的天数.
+			this.rptGe.setFlowDaySpan(DataType.GeTimeLimits(this.getHisGenerWorkFlow().getRDT()));
+			this.rptGe.setFlowEndNode(this.getHisGenerWorkFlow().getNodeID());
+			this.rptGe.setFlowEndNodeName(this.getHisGenerWorkFlow().getNodeName());
+			this.rptGe.setTitle(this.getHisGenerWorkFlow().getTitle());
+			this.rptGe.Update();
+
+			//把当前节点表单数据copy的流程数据表里.
+			this.DoCopyCurrentWorkDataToRpt();
+
+			//处理合理节点的1变N的问题.
+			this.CheckFrm1ToN();
+
+			//处理子线程的独立表单向合流节点的独立表单明细表的数据汇总.
+			this.CheckFrmHuiZongToDtl();
+
+			///#region 执行抄送.
+			//执行抄送.
+			if (this.getHisNode().getItIsEndNode() == false && this.isStopFlow()==false)
+			{
+				//执行抄送
+				CC(this.getHisNode());
+			}
+			WorkNodePlus.DTSData(this.getHisFlow(), this.getHisGenerWorkFlow(), this.rptGe, this.getHisNode(), this.isStopFlow());
+			Glo.InitCH(this.getHisFlow(), this.getHisNode(), this.getWorkID(), this.rptGe.getFID(), this.rptGe.getTitle());
+			this.Deal_Event();
 			//获取当前节点的WorkNode
 			Work wk = toNode.getHisWork();
 			wk.setOID(this.getHisWork().getFID());
 			wk.RetrieveFromDBSources();
 			WorkNode wn = new WorkNode(wk, toNode);
 			wn.setWorkID(this.getHisWork().getFID());
-			wn.setExecer("admin");
-			wn.setExecerName("admin");
-			Emp emp = new Emp("admin");
-			wn.setExecerDeptNo(emp.getDeptNo());
-			wn.setExecerDeptName(emp.getDeptText());
+			WebUserCopy myWebUser = new WebUserCopy();
+			myWebUser.LoadEmpNo(this.getExecer());
+			wn.setWebUser(myWebUser);
+
 			this.HisMsgObjs = wn.NodeSend();
-			this.getHisGenerWorkFlow().RetrieveFromDBSources();
+			this.ItIsSubTreadSkipHL = true;
 		}
 		///#endregion 处理国机的需求, 把最后一个子线程的主表数据同步到合流节点的Rpt里面去.
 
@@ -4410,19 +4182,32 @@ public class WorkNode
 					this.getHisGenerWorkFlow().setNodeID(toND.getNodeID());
 					this.getHisGenerWorkFlow().setNodeName(toND.getName());
 					this.getHisGenerWorkFlow().Update();
+
+					GenerWorkerList gwl = new GenerWorkerList();
+					int i = gwl.Retrieve(GenerWorkerListAttr.WorkID,this.getHisGenerWorkFlow().getWorkID(),GenerWorkerListAttr.FK_Node,toND.getNodeID(),GenerWorkerListAttr.FK_Emp,this.getExecer());
+					if(i == 0){
+						gwl.setWorkID(this.getHisGenerWorkFlow().getWorkID());
+						gwl.setNodeID(toND.getNodeID());
+						gwl.setNodeName(toND.getName());
+						gwl.setEmpNo(this.getExecer());
+						gwl.setEmpName(this.getExecerName());
+						gwl.setRDT(DataType.getCurrentDateTimess());
+						gwl.SetPara("IsSkip",1);
+						gwl.setItIsPass(false);
+						gwl.Insert();
+					}
+
 					//获取当前节点的WorkNode
 					Work wk = this.getHisWork();
 					WorkNode wn = new WorkNode(wk, toND);
-					wn.setExecer("admin");
-					wn.setExecerName("admin");
-					Emp emp = new Emp("admin");
-					wn.setExecerDeptNo(emp.getDeptNo());
-					wn.setExecerDeptName(emp.getDeptText());
+					WebUserCopy myWebUser = new WebUserCopy();
+					myWebUser.LoadEmpNo(this.getExecer());
+					wn.setWebUser(myWebUser);
 					this.HisMsgObjs = wn.NodeSend();
 					//给GenerWorkerList数据增加AtPara
 					DBType dbType = SystemConfig.getAppCenterDBType();
 					String paraSet="";
-					if (dbType == DBType.MySQL || dbType == DBType.GBASE8CByMySQL || dbType == DBType.GBASE8A) {
+					if (dbType == DBType.MySQL || dbType == DBType.GBASE8CByMySQL || dbType == DBType.GBASE8A || dbType==DBType.HGDB) {
 						// MySQL使用CONCAT函数
 						paraSet = "AtPara= CONCAT('AtPara','@IsSkip=1')";
 					} else if (dbType == DBType.MSSQL) {
@@ -5807,78 +5592,29 @@ public class WorkNode
 	 */
 	public final Work CopySheetTree() throws Exception {
 		if (this.getHisNode().getHisFormType() != NodeFormType.SheetTree)
-		{
 			return null;
-		}
-
-		//查询出来所有的设置。
-		FrmFields ffs = new FrmFields();
-		QueryObject qo = new QueryObject(ffs);
-		qo.AddWhere(FrmFieldAttr.FK_Node, this.getHisNode().getNodeID());
-		qo.addAnd();
-		qo.AddWhere(FrmFieldAttr.IsWriteToFlowTable, 1);
-		qo.DoQuery();
-		if (ffs.size() == 0)
-		{
-			return null;
-		}
 		FrmNodes frmNDs = new FrmNodes(this.getHisNode().getFlowNo(), this.getHisNode().getNodeID());
 		String err = "";
 		for (FrmNode item : frmNDs.ToJavaList())
 		{
 			MapData md = new MapData(item.getFrmID());
-
 			//可能是url.
-			if (md.getHisFrmType() == FrmType.Url)
-			{
+			if (md.getHisFrmType() == FrmType.Url || md.getHisFrmType() == FrmType.DBList)
 				continue;
-			}
-
-			//检查是否有？
-			boolean isHave = false;
-			for (FrmField myff : ffs.ToJavaList())
-			{
-				if (!Objects.equals(myff.getFrmID(), item.getFrmID()))
-				{
-					continue;
-				}
-				isHave = true;
-				break;
-			}
-
-			if (isHave == false)
-			{
-				continue;
-			}
-
 			// 处理主键.
-			long pk = 0; // this.getWorkID();
-
+			long pk = 0;
 			switch (item.getWhoIsPK())
 			{
 				case FID:
-					try {
-						pk = this.getHisWork().getFID();
-					} catch (Exception e) {
-						throw new RuntimeException(e);
-					}
+					pk = this.getHisWork().getFID();
 					break;
 				case OID:
 					pk = this.getWorkID();
 					break;
 				case PWorkID:
-					if (this.rptGe == null)
-					{
-						try {
-							this.rptGe = new GERpt("ND" + Integer.parseInt(this.getHisFlow().getNo()) + "Rpt", this.getWorkID());
-						} catch (Exception e) {
-							throw new RuntimeException(e);
-						}
-					}
-					pk = this.rptGe.getPWorkID();
+					pk = this.getHisGenerWorkFlow().getPWorkID();
 					break;
 				case P2WorkID:
-					//获取P2WorkID
 					GenerWorkFlow gwf = new GenerWorkFlow(this.getHisGenerWorkFlow().getPWorkID());
 					if (gwf != null && gwf.getPWorkID() != 0)
 					{
@@ -5888,48 +5624,20 @@ public class WorkNode
 				case P3WorkID:
 					String sql = "Select PWorkID From WF_GenerWorkFlow Where WorkID=(Select PWorkID From WF_GenerWorkFlow Where WorkID=" + this.getHisGenerWorkFlow().getPWorkID() + ")";
 					pk = DBAccess.RunSQLReturnValInt(sql, 0);
-
-
 					break;
 				default:
 					throw new RuntimeException(bp.wf.Glo.multilingual("@未判断的类型:{0}.", "WorkNode", "not_found_value", item.getWhoIsPK().toString()));
 			}
 
 			if (pk == 0)
-			{
 				throw new RuntimeException(bp.wf.Glo.multilingual("@未能获取表单主键.", "WorkNode", "not_found_form_primary_key"));
-			}
 
-			//获取表单值
-			ps = new Paras();
-			ps.SQL = "SELECT * FROM " + md.getPTable() + " WHERE OID=" + ps.getDBStr() + "OID";
-			ps.Add(WorkAttr.OID, pk);
-			DataTable dt = DBAccess.RunSQLReturnTable(ps);
-			if (dt.Rows.size() == 0)
-			{
-				continue;
-			}
-
-			// 检查数据是否完整.
-			for (FrmField ff : ffs.ToJavaList())
-			{
-				if (!Objects.equals(ff.getFrmID(), item.getFrmID()))
-				{
-					continue;
-				}
-
-				if (dt.Columns.contains(ff.getKeyOfEn()) == false)
-				{
-					continue;
-				}
-
-				//获得数据.
-				String val = "";
-				val = dt.Rows.get(0).getValue(ff.getKeyOfEn()).toString();
-				this.getHisWork().SetValByKey(ff.getKeyOfEn(), val);
+			GEEntityOID en = new GEEntityOID(item.getFrmID());
+			en.setOID(pk);
+			if(en.RetrieveFromDBSources()==1){
+				this.getHisWork().Copy(en);
 			}
 		}
-
 		return this.getHisWork();
 	}
 	/**
@@ -8470,7 +8178,7 @@ public class WorkNode
 						this.getHisGenerWorkFlow().setWFState(WFState.CompleteEnd);
 						this.rptGe.setWFState(WFState.CompleteEnd);
 						CC(this.getHisNode());
-						String msg1 = this.getHisWorkFlow().DoFlowOver(ActionType.FlowOver, bp.wf.Glo.multilingual("流程已经按照设置的步骤成功结束", "WorkNode", "wf_end_success"), this.getHisNode(), this.rptGe);
+						String msg1 = this.getHisWorkFlow().DoFlowOver(ActionType.FlowOver, bp.wf.Glo.multilingual("流程已经按照设置的步骤成功结束", "WorkNode", "wf_end_success"), this.getHisNode(), this.rptGe,this.getWebUser().getNo(),this.getWebUser().getName());
 
 						this.addMsg(SendReturnMsgFlag.End, msg1);
 					}
@@ -8492,7 +8200,7 @@ public class WorkNode
 						this.getHisGenerWorkFlow().setWFState(WFState.CompleteEnd);
 						this.rptGe.setWFState(WFState.CompleteEnd);
 						CC(this.getHisNode());
-						String msg1 = this.getHisWorkFlow().DoFlowOver(ActionType.FlowOver, bp.wf.Glo.multilingual("流程已经按照设置的步骤成功结束", "WorkNode", "wf_end_success"), this.getHisNode(), this.rptGe);
+						String msg1 = this.getHisWorkFlow().DoFlowOver(ActionType.FlowOver, bp.wf.Glo.multilingual("流程已经按照设置的步骤成功结束", "WorkNode", "wf_end_success"), this.getHisNode(), this.rptGe,this.getWebUser().getNo(),this.getWebUser().getName());
 
 						this.addMsg(SendReturnMsgFlag.End, msg1);
 					}
@@ -8644,6 +8352,8 @@ public class WorkNode
 			///#region 第二步: 进入核心的流程运转计算区域. 5*5 的方式处理不同的发送情况.
 			// 执行节点向下发送的25种情况的判断.
 			this.NodeSend_Send_5_5();
+			if(this.ItIsSubTreadSkipHL)
+				return this.HisMsgObjs;
 
 			//通过 55 之后要判断是否要结束流程，如果结束流程就执行相关的更新。
 			if (this.isStopFlow())
@@ -9835,7 +9545,7 @@ public class WorkNode
 		/* 产生开始工作流程记录. */
 
 		///#region 设置流程标题.
-		if (this.getHisGenerWorkFlow().getTitle() == null)
+		if (DataType.IsNullOrEmpty(this.getHisGenerWorkFlow().getTitle()))
 		{
 			this.getHisGenerWorkFlow().setTitle(bp.wf.WorkFlowBuessRole.GenerTitle(this.getHisFlow(), this.getHisWork()));
 		}
@@ -10508,7 +10218,7 @@ public class WorkNode
 				this.getHisGenerWorkFlow().setWFState(WFState.CompleteEnd);
 				this.rptGe.setWFState(WFState.CompleteEnd);
 				CC(this.getHisNode());
-				String msg = this.getHisWorkFlow().DoFlowOver(ActionType.FlowOver, "流程已经走到最后一个节点，流程成功结束。", this.getHisNode(), this.rptGe);
+				String msg = this.getHisWorkFlow().DoFlowOver(ActionType.FlowOver, "流程已经走到最后一个节点，流程成功结束。", this.getHisNode(), this.rptGe,this.getWebUser().getNo(),this.getWebUser().getName());
 
 				this.addMsg(SendReturnMsgFlag.End, msg);
 			}
@@ -10546,7 +10256,7 @@ public class WorkNode
 					if(gwls.size() > 1)
 						return;
 				}
-				this.getHisWorkFlow().DoFlowOver(ActionType.FlowOver, str, this.getHisNode(), this.rptGe);
+				this.getHisWorkFlow().DoFlowOver(ActionType.FlowOver, str, this.getHisNode(), this.rptGe,this.getWebUser().getNo(),this.getWebUser().getName());
 				this.setStopFlow(true);
 				String str1 = bp.wf.Glo.multilingual("工作已经成功处理(一个节点的流程)。", "WorkNode", "match_workflow_completed");
 				String str2 = bp.wf.Glo.multilingual("工作已经成功处理(一个节点的流程)。", "WorkNode", "match_wf_completed_condition");
@@ -10575,7 +10285,7 @@ public class WorkNode
 				/* 如果流程完成 */
 				CC(this.getHisNode());
 
-				String overMsg = this.getHisWorkFlow().DoFlowOver(ActionType.FlowOver, str + ": " + stopMsg, this.getHisNode(), this.rptGe);
+				String overMsg = this.getHisWorkFlow().DoFlowOver(ActionType.FlowOver, str + ": " + stopMsg, this.getHisNode(), this.rptGe,this.getWebUser().getNo(),this.getWebUser().getName());
 				this.setStopFlow(true);
 				// String path = BP.Sys.Base.Glo.Request.ApplicationPath;
 				this.addMsg(SendReturnMsgFlag.MacthFlowOver, "@" + str + stopMsg + "" + overMsg, "@" + str + stopMsg + "" + overMsg, SendReturnMsgType.Info);
@@ -10684,13 +10394,13 @@ public class WorkNode
 			if(this.getSkipNode().getNodeID() == nd.getNodeID()){
 				//出现跳转，增加GenerWorkerList数据
 				GenerWorkerList gwl = new GenerWorkerList();
-				int i = gwl.Retrieve(GenerWorkerListAttr.WorkID,this.getHisGenerWorkFlow().getFID(),GenerWorkerListAttr.FK_Node,nd.getNodeID(),GenerWorkerListAttr.FK_Emp,"admin");
+				int i = gwl.Retrieve(GenerWorkerListAttr.WorkID,this.getHisGenerWorkFlow().getFID(),GenerWorkerListAttr.FK_Node,nd.getNodeID(),GenerWorkerListAttr.FK_Emp,this.getExecer());
 				if(i == 0){
 					gwl.setWorkID(this.getHisGenerWorkFlow().getFID());
 					gwl.setNodeID(nd.getNodeID());
 					gwl.setNodeName(nd.getName());
-					gwl.setEmpNo("admin");
-					gwl.setEmpName("admin");
+					gwl.setEmpNo(this.getExecer());
+					gwl.setEmpName(this.getExecerName());
 					gwl.setRDT(DataType.getCurrentDateTimess());
 					gwl.SetPara("IsSkip",1);
 					gwl.Insert();
@@ -10741,7 +10451,16 @@ public class WorkNode
 		}
 
 		ActionType at = ActionType.SubThreadForward;
+		String execer = this.getExecer();
+		String execerName = this.getExecerName();
+		this.setExecer(WebUser.getNo());
+		this.setExecerName(WebUser.getName());
 		this.AddToTrack(at, empNos, toEmpsStr, nd.getNodeID(), nd.getName(), bp.wf.Glo.multilingual("子线程向合流节点发送", "WorkNode", "sub_thread"), this.getHisNode());
+		this.setExecer(execer);
+		this.setExecerName(execerName);
+		if(this.getSkipNode().getNodeID() == nd.getNodeID() && this.ItIsSkip){
+			this.AddToTrack(ActionType.Skip, this.getExecer(), this.getExecerName(), nd.getNodeID(), nd.getName(), bp.wf.Glo.multilingual("自动跳转(启用跳转规则,当没有找到处理人时)", "WorkNode", "system_error_jump_automatically_1", new String[0]), nd);
+		}
 
 		/*
 		 * 更新它的节点 worklist 信息, 说明当前节点已经完成了.
@@ -10852,19 +10571,46 @@ public class WorkNode
 
 		this.addMsg("HeLiuInfo", bp.wf.Glo.multilingual("@下一步的工作处理人[{0}]", "WorkNode", "next_node_operator", emps) + info, SendReturnMsgType.Info);
 		if(subTreadIsOver && this.getSkipNode().getNodeID() == nd.getNodeID()){
+			//处理完当前子线程工作
+			this.Func_DoSetThisWorkOver();
+			//计算从发送到现在的天数.
+			this.rptGe.setFlowDaySpan(DataType.GeTimeLimits(this.getHisGenerWorkFlow().getRDT()));
+			this.rptGe.setFlowEndNode(this.getHisGenerWorkFlow().getNodeID());
+			this.rptGe.setFlowEndNodeName(this.getHisGenerWorkFlow().getNodeName());
+			this.rptGe.setTitle(this.getHisGenerWorkFlow().getTitle());
+			this.rptGe.Update();
+
+			//把当前节点表单数据copy的流程数据表里.
+			this.DoCopyCurrentWorkDataToRpt();
+
+			//处理合理节点的1变N的问题.
+			this.CheckFrm1ToN();
+
+			//处理子线程的独立表单向合流节点的独立表单明细表的数据汇总.
+			this.CheckFrmHuiZongToDtl();
+
+			///#region 执行抄送.
+			//执行抄送.
+			if (this.getHisNode().getItIsEndNode() == false && this.isStopFlow()==false)
+			{
+				//执行抄送
+				CC(this.getHisNode());
+			}
+			WorkNodePlus.DTSData(this.getHisFlow(), this.getHisGenerWorkFlow(), this.rptGe, this.getHisNode(), this.isStopFlow());
+			Glo.InitCH(this.getHisFlow(), this.getHisNode(), this.getWorkID(), this.rptGe.getFID(), this.rptGe.getTitle());
+			this.Deal_Event();
 			//获取当前节点的WorkNode
 			Work wk = nd.getHisWork();
 			wk.setOID(this.getHisWork().getFID());
 			wk.RetrieveFromDBSources();
 			WorkNode wn = new WorkNode(wk, nd);
 			wn.setWorkID(this.getHisWork().getFID());
-			wn.setExecer("admin");
-			wn.setExecerName("admin");
-			Emp emp = new Emp("admin");
-			wn.setExecerDeptNo(emp.getDeptNo());
-			wn.setExecerDeptName(emp.getDeptText());
+			WebUserCopy myWebUser = new WebUserCopy();
+			myWebUser.LoadEmpNo(this.getExecer());
+			wn.setWebUser(myWebUser);
+
 			this.HisMsgObjs = wn.NodeSend();
-			this.getHisGenerWorkFlow().RetrieveFromDBSources();
+			this.ItIsSubTreadSkipHL = true;
 		}
 	}
 	/**
@@ -11355,7 +11101,7 @@ public class WorkNode
 			{
 				CC(this.getHisNode());
 				/* 如果流程完成 */
-				String overMsg = this.getHisWorkFlow().DoFlowOver(ActionType.FlowOver, matched_str, this.getHisNode(), this.rptGe);
+				String overMsg = this.getHisWorkFlow().DoFlowOver(ActionType.FlowOver, matched_str, this.getHisNode(), this.rptGe,this.getWebUser().getNo(),this.getWebUser().getName());
 				if (this.getHisGenerWorkFlow().getTransferCustomType() == TransferCustomType.ByCCBPMDefine)
 					this.setStopFlow(true);
 
@@ -11392,7 +11138,7 @@ public class WorkNode
 				String stopMsg = this.getHisNode().getCondsOfFlowComplete().getConditionDesc();
 				/* 如果流程完成 */
 				CC(this.getHisNode());
-				String overMsg = this.getHisWorkFlow().DoFlowOver(ActionType.FlowOver, matched_str + ":" + stopMsg, this.getHisNode(), this.rptGe);
+				String overMsg = this.getHisWorkFlow().DoFlowOver(ActionType.FlowOver, matched_str + ":" + stopMsg, this.getHisNode(), this.rptGe,this.getWebUser().getNo(),this.getWebUser().getName());
 				this.setStopFlow(true);
 				// string path = BP.Sys.Base.Glo.Request.ApplicationPath;
 				String mymsg = "@" + matched_str + " " + stopMsg + " " + overMsg;

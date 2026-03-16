@@ -1,0 +1,1 @@
+import{NB as e,jB as t,pB as n,vP as r,vk as i,yB as a}from"./mobile-app-B7PGQM-Z.js";var o={class:`wrapper`},s=i(a({__name:`Welcome`,setup(i){return r().query.FrmID,t(()=>{}),(t,r)=>(e(),n(`div`,o))}}),[[`__scopeId`,`data-v-01ea642e`]]);export{s as default};

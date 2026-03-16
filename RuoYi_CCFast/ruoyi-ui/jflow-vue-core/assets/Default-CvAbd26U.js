@@ -1,0 +1,1 @@
+import{NB as e,pB as t,vk as n}from"./mobile-app-B7PGQM-Z.js";var r={},i={class:`rpt3d`};function a(n,r){return e(),t(`div`,i)}var o=n(r,[[`render`,a]]);export{o as default};

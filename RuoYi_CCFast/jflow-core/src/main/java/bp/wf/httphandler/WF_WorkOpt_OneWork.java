@@ -1009,7 +1009,7 @@ public class WF_WorkOpt_OneWork extends bp.difference.handler.DirectoryPageBase 
                                 DataRow newdr = newdt.NewRow();
                                 //修复轨迹图不显示
                                 for(int i=0;i<newdr.columns.stream().count();i++){
-                                    newdr.setValue(i,dr.getValue(i));
+                                    newdr.setValue(i, dr.getValue(newdr.columns.get(i).ColumnName));
                                 }
                                 newdt.Rows.add(newdr);
                             }

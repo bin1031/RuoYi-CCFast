@@ -1,0 +1,1 @@
+import"./mobile-app-B7PGQM-Z.js";import{m as e,p as t}from"./entry/index-hK-e46gv-1773625716543.js";export{t as default,e as setupPermissionDirective};

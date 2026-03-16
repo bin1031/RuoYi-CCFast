@@ -1,0 +1,1 @@
+var e=class{MyPK=``;FK_MapData=``;constructor(e){e&&(this.MyPK=e)}async RetrieveFromDBSources(){return 0}};export{e as t};

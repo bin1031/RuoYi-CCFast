@@ -576,7 +576,7 @@ public class WF_Admin_FoolFormDesigner_ImpExp extends bp.difference.handler.Dire
 				entity.setEntityType(EntityType.FrmEntityNoName);
 
 				entity.Update();
-				entity.CheckEnityTypeAttrsFor_EntityNoName();
+				entity.CheckEnityTypeAttrsFor_EntityNoName(false);
 			}
 			SystemConfig.DoClearCache();
 			bp.sys.base.Glo.WriteUserLog("XML方式导入,表单编号:["+mymd.getNo()+"]","表单导入");
@@ -652,7 +652,7 @@ public class WF_Admin_FoolFormDesigner_ImpExp extends bp.difference.handler.Dire
 					entity.setEntityType(EntityType.FrmEntityNoName);
 
 					entity.Update();
-					entity.CheckEnityTypeAttrsFor_EntityNoName();
+					entity.CheckEnityTypeAttrsFor_EntityNoName(false);
 				}
 				SystemConfig.DoClearCache();
 				return "执行成功.";
@@ -828,7 +828,7 @@ public class WF_Admin_FoolFormDesigner_ImpExp extends bp.difference.handler.Dire
 				entity.setEntityType(EntityType.FrmEntityNoName);
 
 				entity.Update();
-				entity.CheckEnityTypeAttrsFor_EntityNoName();
+				entity.CheckEnityTypeAttrsFor_EntityNoName(false);
 			}
 			///#endregion
 

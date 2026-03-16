@@ -1,0 +1,1 @@
+import{Dn as e}from"./wf-app-BffwM3uj.js";export{e as getFunnelOption};

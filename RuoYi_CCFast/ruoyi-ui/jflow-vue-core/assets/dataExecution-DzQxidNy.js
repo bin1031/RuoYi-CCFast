@@ -1,0 +1,1 @@
+import{Cr as e,Sr as t,Tr as n,wr as r}from"./wf-app-BffwM3uj.js";import"./mobile-app-B7PGQM-Z.js";export{t as applyMapping,e as executeWidgetDataByConfig,r as getOrInitWidgetSrcConfig,n as initProjectWidgetsData};

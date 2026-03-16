@@ -1,0 +1,1 @@
+import{Xa as e,Za as t}from"./mobile-app-B7PGQM-Z.js";export{e as SFTableDtl,t as SFTableDtls};

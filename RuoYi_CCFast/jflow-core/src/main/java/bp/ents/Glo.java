@@ -5,13 +5,16 @@ import bp.en.*;
 import bp.en.Map;
 import bp.sys.*;
 import bp.tools.StringUtils;
-import com.alibaba.fastjson.JSONObject;
+import com.fasterxml.jackson.databind.JsonNode;
+import com.fasterxml.jackson.databind.ObjectMapper;
 
 import java.util.Locale;
 
 
 public class Glo
 {
+	private static final ObjectMapper JSON_MAPPER = new ObjectMapper();
+
 	/**
 	 是否存在
 
@@ -26,27 +29,27 @@ public class Glo
 		{
 			throw new RuntimeException("err@classID=[" + classID + "]的mapData不能为空.");
 		}
-		JSONObject json = JSONObject.parseObject(mapData);
+		JsonNode json = JSON_MAPPER.readTree(mapData);
 
 		Map myMap = new Map();
 
 
 			///#region 主表信息.
-		String physicsTable = json.get("PhysicsTable").toString();
+		String physicsTable = json.path("PhysicsTable").asText("");
 		myMap.setPhysicsTable(physicsTable);
-		myMap.setEnDesc(json.get("EnDesc").toString());
-		myMap.setCodeStruct(json.get("CodeStruct").toString());
-		myMap.ParaFields = json.get("ParaFields").toString();
+		myMap.setEnDesc(json.path("EnDesc").asText(""));
+		myMap.setCodeStruct(json.path("CodeStruct").asText(""));
+		myMap.ParaFields = json.path("ParaFields").asText("");
 		if (DataType.IsNullOrEmpty(myMap.ParaFields) == true)
 		{
 			myMap.ParaFields = null; //参数字段.
 		}
-		myMap.FJSavePath = json.get("FJSavePath").toString();
+		myMap.FJSavePath = json.path("FJSavePath").asText("");
 			///#endregion 主表信息.
 
 
 			///#region 字段集合
-		String attrs = json.get("attrs").toString();
+		String attrs = JSON_MAPPER.writeValueAsString(json.path("attrs"));
 		DataTable dtAttrs = bp.tools.Json.ToDataTable(attrs);
 		for (DataRow dr : dtAttrs.Rows)
 		{
@@ -100,15 +103,15 @@ public class Glo
 			///#region 查询条件.
 
 		//日期
-		myMap.DTSearchKey = json.get("DTSearchKey").toString();
-		myMap.DTSearchLabel = json.get("DTSearchLabel").toString();
-		myMap.DTSearchWay = DTSearchWay.forValue(Integer.parseInt(json.get("DTSearchWay").toString()));
+		myMap.DTSearchKey = json.path("DTSearchKey").asText("");
+		myMap.DTSearchLabel = json.path("DTSearchLabel").asText("");
+		myMap.DTSearchWay = DTSearchWay.forValue(Integer.parseInt(json.path("DTSearchWay").asText("0")));
 
 		//数值类型的范围.
-		myMap.SearchFieldsOfNum = json.get("SearchFieldsOfNum").toString();
+		myMap.SearchFieldsOfNum = json.path("SearchFieldsOfNum").asText("");
 
 		//字段查询条件
-		String fields = json.get("searchFields")==null?null:json.get("searchFields").toString();
+		String fields = json.get("searchFields")==null?null:JSON_MAPPER.writeValueAsString(json.get("searchFields"));
 		if(fields!=null){
 			DataTable dt = bp.tools.Json.ToDataTable(fields);
 			String searchFields="";
@@ -119,7 +122,7 @@ public class Glo
 			myMap.SearchFields=searchFields;
 		}
 		//查询条件 - 枚举外键的集合.
-		String ass = json.get("searchFKEnums").toString();
+		String ass = JSON_MAPPER.writeValueAsString(json.path("searchFKEnums"));
 		DataTable dtAss = bp.tools.Json.ToDataTable(ass);
 		for (DataRow dr : dtAss.Rows)
 		{
@@ -127,7 +130,7 @@ public class Glo
 		}
 
 		//查询条件 - 枚举外键的集合.
-		ass = json.get("searchNormals").toString();
+		ass = JSON_MAPPER.writeValueAsString(json.path("searchNormals"));
 		DataTable dtNor = bp.tools.Json.ToDataTable(ass);
 		for (DataRow dr : dtNor.Rows)
 		{
@@ -144,7 +147,7 @@ public class Glo
 
 			///#endregion 查询条件.
 
-		String rms = json.get("rms").toString();
+		String rms = JSON_MAPPER.writeValueAsString(json.path("rms"));
 		DataTable dtrms = bp.tools.Json.ToDataTable(rms);
 		for(DataRow dr : dtrms.Rows)
 		{

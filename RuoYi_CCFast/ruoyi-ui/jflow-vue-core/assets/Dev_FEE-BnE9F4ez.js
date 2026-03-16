@@ -1,0 +1,1 @@
+import{NB as e,aB as t,cV as n,pB as r,uB as i,vk as a,yB as o}from"./mobile-app-B7PGQM-Z.js";var s=o({props:{params:{type:Object,default:()=>{}}},setup(e,t){console.log(e,t)}}),c=i(`div`,null,n(`Dev_FEE文件`),-1);function l(a,o,s,l,u,d){return e(),r(t,null,[c,i(`div`,null,`参数： `+n(a.params),1)],64)}var u=a(s,[[`render`,l]]);export{u as default};

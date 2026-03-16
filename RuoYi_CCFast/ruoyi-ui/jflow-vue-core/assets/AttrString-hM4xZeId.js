@@ -1,0 +1,1 @@
+import{_h as e,gh as t}from"./mobile-app-B7PGQM-Z.js";export{t as AttrString,e as AttrStrings};

@@ -1,0 +1,1 @@
+import{t as e}from"./BaseEntityExt-hR5wo62J.js";export{e as BaseEntityExt};

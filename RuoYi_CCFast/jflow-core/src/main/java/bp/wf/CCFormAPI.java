@@ -1647,6 +1647,11 @@ public class CCFormAPI extends Dev2Interface
 					return attachments.ToDataTableField("Sys_FrmAttachment");
 				}, "Sys_FrmAttachment"));
 		tasks.add(AsyncTaskHelper.createTrackedTask(() -> {
+			FrmImgAths frmImgAths = new FrmImgAths();
+			frmImgAths.Retrieve(FrmAttachmentAttr.FK_MapData, dtl.getNo());
+			return frmImgAths.ToDataTableField("Sys_FrmImgAth");
+		}, "Sys_FrmImgAth"));
+		tasks.add(AsyncTaskHelper.createTrackedTask(() -> {
 			FrmRBs frmRBs = new FrmRBs();
 			frmRBs.Retrieve(FrmAttachmentAttr.FK_MapData, dtl.getNo());
 			return frmRBs.ToDataTableField("Sys_FrmRB");

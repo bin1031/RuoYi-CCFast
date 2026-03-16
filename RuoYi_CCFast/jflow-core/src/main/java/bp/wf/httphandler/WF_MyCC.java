@@ -592,6 +592,40 @@ public class WF_MyCC extends bp.difference.handler.DirectoryPageBase
 			return "url@" + url;
 		}
 
+		if(formType == NodeFormType.WordForm || formType == NodeFormType.ExcelForm){
+			String frmID = this.getCurrND().getNodeFrmID();
+			String appID="MyFlowExcel";
+			if (formType == NodeFormType.ExcelForm) {
+				gwf.SetPara("AppID", "MyFlowExcel");
+				gwf.Update();
+				return Glo.GetVSTOURL("excelform",appID,this.getFlowNo(),frmID,gwf.getWorkID(),"true");
+
+			}
+			if (formType == NodeFormType.WordForm) {
+				appID="MyFlowWord";
+				gwf.SetPara("AppID", "MyFlowWord");
+				gwf.Update();
+				return Glo.GetVSTOURL("wordform",appID,this.getFlowNo(),frmID,gwf.getWorkID(),"true");
+			}
+
+		}
+		if (formType == NodeFormType.RefOneFrmTree){
+			MapData md = new MapData(this.getCurrND().getNodeFrmID());
+			String appID="MyFlowExcel";
+			if (md.getHisFrmType() == FrmType.VSTOForExcel) {
+				gwf.SetPara("AppID", "MyFlowExcel");
+				gwf.Update();
+				return Glo.GetVSTOURL("excelform",appID,this.getFlowNo(),md.getNo(),gwf.getWorkID(),"true");
+
+			}
+			if (md.getHisFrmType() == FrmType.VSTOForWord) {
+				appID="MyFlowWord";
+				gwf.SetPara("AppID", "MyFlowWord");
+				gwf.Update();
+				return Glo.GetVSTOURL("wordform",appID,this.getFlowNo(),md.getNo(),gwf.getWorkID(),"true");
+			}
+
+		}
 
 		///#endregion 内置表单类型的判断.
 

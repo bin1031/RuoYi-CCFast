@@ -1,0 +1,7 @@
+import{SM as e,bA as t,dj as n,uj as r,yj as i}from"./mobile-app-B7PGQM-Z.js";import{r as a}from"./WindowTemplate-BEY8Au-_.js";import{SSODtls as o}from"./SSODtl-DTtziC_-.js";var s=class extends n{constructor(e){super(`TS.CCFast.Windows.SSO`),e&&(this.No=e)}get HisUAC(){let t=new e;return t.IsDelete=!1,t.IsUpdate=!0,t.IsInsert=!1,t}get EnMap(){let e=new i(`GPM_WindowTemplate`,`登录系统`);return e.AddTBStringPK(a.No,null,`编号`,!0,!0,1,40,200),e.AddTBInt(a.ColSpan,1,`占的列数`,!0,!1),e.SetHelperAlert(a.ColSpan,`画布按照4列划分布局，输入的输在在1=4之间.`),e.AddTBInt(a.RowSpan,1,`占的行数`,!0,!1),e.SetHelperAlert(a.RowSpan,`换算高度为360px * rowspan`),e.AddTBString(a.Name,null,`标题`,!0,!1,0,300,20,!0),e.AddTBString(a.Icon,null,`Icon`,!0,!1,0,100,20,!0),e.AddTBString(a.MoreUrl,null,`更多链接`,!0,!1,0,300,20,!0),e.SetHelperAlert(a.MoreUrl,`
+    #### 帮助
+    - url链接可以配置外链，以http:// 或者 https:// 开头
+      外链可以为任意互联网地址 - 例如ccflow官网: http://ccflow.org
+    - url链接也可以配置系统内部的链接， 以self://开头
+      系统内部链接可以配置系统工作地址 - 例如打开编号001的流程: self://WF/MyFlow?FK_Flow=001 
+    `),e.AddDDLSysEnum(a.MoreLinkModel,0,`打开方式`,!0,!0,a.MoreLinkModel,`@0=新窗口@1=本窗口@2=覆盖新窗口`),e.AddTBString(a.MoreLab,null,`更多标签`,!0,!1,0,300,20),e.AddRM_DtlSearch(`详情`,new o,`RefPK`,``,``,`Name,OpenModel,Url,Icon`,`icon-drop`,!0,``),this._enMap=e,this._enMap}async beforeInsert(){return this.MyPK=t.GenerGUID(),Promise.resolve(!0)}},c=class extends r{get GetNewEntity(){return new s}constructor(){super()}};export{s as SSO,c as SSOs};

@@ -1,0 +1,1 @@
+import{NB as e,TB as t,dB as n,yB as r}from"./mobile-app-B7PGQM-Z.js";import"./RptBlue-6ArlLKz2.js";import{t as i}from"./RptBlue-8OVM0r8k.js";var a=r({__name:`RptBlueMain`,props:{params:{type:Object,default:()=>({})}},setup(r){return(r,a)=>(e(),n(i,t({edit:!1},r.$props),null,16))}});export{a as default};

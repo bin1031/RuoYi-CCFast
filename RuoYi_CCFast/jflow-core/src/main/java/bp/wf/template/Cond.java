@@ -1634,12 +1634,32 @@ public class Cond extends EntityMyPK
 			double num = 0;
 			if(attr.getItIsNum() && DataType.IsNullOrEmpty(val)==false)
 				num = Double.parseDouble(val);
+
+			// 日期/日期时间字段需要按时间比较，而不是按数值比较
+			boolean isDateType = attr.getMyDataType() == DataType.AppDate || attr.getMyDataType() == DataType.AppDateTime;
+			java.util.Date dtVal = null;
+			java.util.Date dtOper = null;
+			if (isDateType)
+			{
+				if (DataType.IsNullOrEmpty(val) == false)
+					dtVal = DataType.ParseSysDateTime2DateTime(val);
+				String operStr = this.getOperatorValue() == null ? null : this.getOperatorValue().toString();
+				if (DataType.IsNullOrEmpty(operStr) == false)
+					dtOper = DataType.ParseSysDateTime2DateTime(operStr);
+			}
+
 			switch (this.getOperatorNo().trim().toLowerCase())
 			{
 				case "<>":
 				case "!=":
 				case "budingyu":
 				case "budengyu": //不等于.
+					if (isDateType)
+					{
+						if (dtVal == null || dtOper == null)
+							return false;
+						return dtVal.compareTo(dtOper) != 0;
+					}
 					if (attr.getItIsNum() == true)
 					{
 						if (num != bp.difference.context.XSSSafeDoubleParser.parse(this.getOperatorValue().toString()))
@@ -1653,6 +1673,12 @@ public class Cond extends EntityMyPK
 						return false;
 				case "=": // 如果是 =
 				case "dengyu":
+					if (isDateType)
+					{
+						if (dtVal == null || dtOper == null)
+							return false;
+						return dtVal.compareTo(dtOper) == 0;
+					}
 					if (attr.getItIsNum() == true)
 					{
 						if (num == bp.difference.context.XSSSafeDoubleParser.parse(this.getOperatorValue().toString()))
@@ -1666,6 +1692,12 @@ public class Cond extends EntityMyPK
 						return false;
 				case ">":
 				case "dayu":
+					if (isDateType)
+					{
+						if (dtVal == null || dtOper == null)
+							return false;
+						return dtVal.compareTo(dtOper) > 0;
+					}
 					if (num > bp.difference.context.XSSSafeDoubleParser.parse(this.getOperatorValue().toString()))
 						return true;
 					else
@@ -1677,12 +1709,24 @@ public class Cond extends EntityMyPK
 					//    return false;
 				case ">=":
 				case "dayudengyu":
+					if (isDateType)
+					{
+						if (dtVal == null || dtOper == null)
+							return false;
+						return dtVal.compareTo(dtOper) >= 0;
+					}
 					if (num >= bp.difference.context.XSSSafeDoubleParser.parse(this.getOperatorValue().toString()))
 						return true;
 					else
 						return false;
 				case "<":
 				case "xiaoyu":
+					if (isDateType)
+					{
+						if (dtVal == null || dtOper == null)
+							return false;
+						return dtVal.compareTo(dtOper) < 0;
+					}
 					if (num < bp.difference.context.XSSSafeDoubleParser.parse(this.getOperatorValue().toString()))
 						return true;
 					else
@@ -1693,6 +1737,12 @@ public class Cond extends EntityMyPK
 					//    return false;
 				case "<=":
 				case "xiaoyudengyu":
+					if (isDateType)
+					{
+						if (dtVal == null || dtOper == null)
+							return false;
+						return dtVal.compareTo(dtOper) <= 0;
+					}
 					if (num <= bp.difference.context.XSSSafeDoubleParser.parse(this.getOperatorValue().toString()))
 						return true;
 					else

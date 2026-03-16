@@ -1409,26 +1409,14 @@ public class CCMobile extends bp.difference.handler.DirectoryPageBase
 				bp.da.Log.DefaultLogWriteLine(LogType.Info, "钉钉mobile:" + tel);
 				bp.wf.weixin.Emp emp = new bp.wf.weixin.Emp();
 				if (emp.IsExit(EmpAttr.Tel, tel)) {
-					String userToken="";
-					if(SystemConfig.getCCBPMRunModel()== CCBPMRunModel.SAAS){
-						bp.wf.Dev2Interface.Port_Login(emp.getNo());
-						userToken=bp.wf.Dev2Interface.Port_GenerToken();
-					}else{
-						userToken=bp.wf.Dev2Interface.Port_GenerToken(emp.getNo());
-						bp.wf.Dev2Interface.Port_Login(emp.getNo());
-					}
+                    bp.wf.Dev2Interface.Port_Login(emp.getNo());
+                    String userToken=bp.wf.Dev2Interface.Port_GenerToken();
 					bp.da.Log.DefaultLogWriteLine(LogType.Info, "userToken:" + userToken);
 					return userToken;
 				}
 				else if(emp.IsExit(EmpAttr.No, jd.getString("userid"))){
-					String userToken = "";
-					if(SystemConfig.getCCBPMRunModel() == CCBPMRunModel.SAAS){
-						bp.wf.Dev2Interface.Port_Login(emp.getNo());
-						userToken = bp.wf.Dev2Interface.Port_GenerToken();
-					}else{
-						userToken = bp.wf.Dev2Interface.Port_GenerToken(emp.getNo());
-						bp.wf.Dev2Interface.Port_Login(emp.getNo());
-					}
+                    bp.wf.Dev2Interface.Port_Login(emp.getNo());
+                    String userToken=bp.wf.Dev2Interface.Port_GenerToken();
 					bp.da.Log.DefaultLogWriteLine(LogType.Info, "userToken1:" + userToken);
 					return userToken;
 				}
@@ -1436,26 +1424,14 @@ public class CCMobile extends bp.difference.handler.DirectoryPageBase
 			} else {
 				bp.wf.weixin.Emp emp=new bp.wf.weixin.Emp();
 				if (emp.IsExit(EmpAttr.UserID, jd.getString("userid"))) {
-					String userToken="";
-					if(SystemConfig.getCCBPMRunModel()== CCBPMRunModel.SAAS){
-						bp.wf.Dev2Interface.Port_Login(emp.getNo());
-						userToken=bp.wf.Dev2Interface.Port_GenerToken();
-					}else{
-						userToken=bp.wf.Dev2Interface.Port_GenerToken(emp.getNo());
-						bp.wf.Dev2Interface.Port_Login(emp.getNo());
-					}
+                    bp.wf.Dev2Interface.Port_Login(emp.getNo());
+                    String userToken=bp.wf.Dev2Interface.Port_GenerToken();
 					bp.da.Log.DefaultLogWriteLine(LogType.Info, "userToken2:" + userToken);
 					return userToken;
 				}
 				else if (emp.IsExit(EmpAttr.No, jd.getString("userid"))) {
-					String userToken="";
-					if(SystemConfig.getCCBPMRunModel()== CCBPMRunModel.SAAS){
-						bp.wf.Dev2Interface.Port_Login(emp.getNo());
-						userToken=bp.wf.Dev2Interface.Port_GenerToken();
-					}else{
-						userToken=bp.wf.Dev2Interface.Port_GenerToken(emp.getNo());
-						bp.wf.Dev2Interface.Port_Login(emp.getNo());
-					}
+                    bp.wf.Dev2Interface.Port_Login(emp.getNo());
+                    String userToken=bp.wf.Dev2Interface.Port_GenerToken();
 					bp.da.Log.DefaultLogWriteLine(LogType.Info, "userToken3:" + userToken);
 					return userToken;
 				}

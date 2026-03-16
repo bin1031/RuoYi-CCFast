@@ -1,0 +1,1 @@
+import{Xs as e}from"./mobile-app-B7PGQM-Z.js";export{e as PG_Group2Method};

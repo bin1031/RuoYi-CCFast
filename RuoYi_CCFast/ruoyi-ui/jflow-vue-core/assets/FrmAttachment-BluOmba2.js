@@ -1,0 +1,1 @@
+import{bh as e,xh as t,yh as n}from"./mobile-app-B7PGQM-Z.js";export{n as FrmAttachment,e as FrmAttachmentAttr,t as FrmAttachments};

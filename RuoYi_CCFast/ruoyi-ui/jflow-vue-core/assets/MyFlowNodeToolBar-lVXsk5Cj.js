@@ -1,1 +1,0 @@
-var _=(t,e,a)=>new Promise((l,r)=>{var n=o=>{try{s(a.next(o))}catch(c){r(c)}},p=o=>{try{s(a.throw(o))}catch(c){r(c)}},s=o=>o.done?l(o.value):Promise.resolve(o.value).then(n,p);s((a=a.apply(t,e)).next())});class b{constructor(){}static btnClick(e,a,l,r,n){return _(this,null,function*(){})}}export{b as MyFlowNodeToolBar};

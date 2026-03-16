@@ -1,5 +1,181 @@
 [
   {
+    "classId": "TS.CCOA.CCBBS.BBS",
+    "tableName": "OA_BBS",
+    "desc": "类型",
+    "filePath": "src/App/CCOA/CCBBS/BBS.ts",
+    "className": "BBS",
+    "baseClass": "EntityNoName"
+  },
+  {
+    "classId": "TS.CCOA.CCBBS.BBSExt",
+    "tableName": "OA_BBS",
+    "desc": "信息",
+    "filePath": "src/App/CCOA/CCBBS/BBSExt.ts",
+    "className": "BBSExt",
+    "baseClass": "EntityNoName"
+  },
+  {
+    "classId": "TS.CCOA.CCBBS.BBSType",
+    "tableName": "OA_BBSType",
+    "desc": "类型",
+    "filePath": "src/App/CCOA/CCBBS/BBSType.ts",
+    "className": "BBSType",
+    "baseClass": "EntityNoName"
+  },
+  {
+    "classId": "TS.CCOA.CCInfo.Info",
+    "tableName": "OA_Info",
+    "desc": "信息",
+    "filePath": "src/App/CCOA/CCInfo/Info.ts",
+    "className": "Info",
+    "baseClass": "EntityNoName"
+  },
+  {
+    "classId": "TS.CCOA.CCInfo.InfoForAI",
+    "tableName": "OA_Info",
+    "desc": "信息",
+    "filePath": "src/App/CCOA/CCInfo/InfoForAI.ts",
+    "className": "InfoForAI",
+    "baseClass": "EntityNoName"
+  },
+  {
+    "classId": "TS.CCOA.CCInfo.InfoType",
+    "tableName": "OA_InfoType",
+    "desc": "类型",
+    "filePath": "src/App/CCOA/CCInfo/InfoType.ts",
+    "className": "InfoType",
+    "baseClass": "EntityNoName"
+  },
+  {
+    "classId": "TS.CCOA.CCInfo.Keyword",
+    "tableName": "OA_Keyword",
+    "desc": "关键字",
+    "filePath": "src/App/CCOA/CCInfo/Keyword.ts",
+    "className": "Keyword",
+    "baseClass": "EntityNoName"
+  },
+  {
+    "classId": "TS.CCOA.CCInfo.KeywordType",
+    "tableName": "OA_KeywordType",
+    "desc": "类型",
+    "filePath": "src/App/CCOA/CCInfo/KeywordType.ts",
+    "className": "KeywordType",
+    "baseClass": "EntityNoName"
+  },
+  {
+    "classId": "TS.CCOA.CCInfo.Topic",
+    "tableName": "OA_InfoTopic",
+    "desc": "专题",
+    "filePath": "src/App/CCOA/CCInfo/Topic.ts",
+    "className": "Topic",
+    "baseClass": "EntityNoName"
+  },
+  {
+    "classId": "TS.CCOA.CalendarDBSrc",
+    "tableName": "OA_CalendarDBSrc",
+    "desc": "日历数据源",
+    "filePath": "src/App/CCOA/Calendar/CalendarDBSrc.ts",
+    "className": "CalendarDBSrc",
+    "baseClass": "EntityNoName"
+  },
+  {
+    "classId": "TS.CCOA.KnowledgeManagement.KMDtl",
+    "tableName": "OA_KMDtl",
+    "desc": "知识点",
+    "filePath": "src/App/CCOA/KnowledgeManagement/KMDtl.ts",
+    "className": "KMDtl",
+    "baseClass": "EntityOID"
+  },
+  {
+    "classId": "TS.CCOA.KnowledgeManagement.KMTree",
+    "tableName": "OA_KMTree",
+    "desc": "知识树",
+    "filePath": "src/App/CCOA/KnowledgeManagement/KMTree.ts",
+    "className": "KMTree",
+    "baseClass": "EntityTree"
+  },
+  {
+    "classId": "TS.CCOA.KnowledgeManagement.Knowledge",
+    "tableName": "OA_Knowledge",
+    "desc": "知识树",
+    "filePath": "src/App/CCOA/KnowledgeManagement/Knowledge.ts",
+    "className": "Knowledge",
+    "baseClass": "EntityNoName"
+  },
+  {
+    "classId": "TS.CCOA.NetDisk.DirectoryTree",
+    "tableName": "OA_NetDiskDirectory",
+    "desc": "网盘目录树",
+    "filePath": "src/App/CCOA/NetDisk/DirectoryTree.ts",
+    "className": "DirectoryTree",
+    "baseClass": "EntityTree"
+  },
+  {
+    "classId": "TS.CCOA.NetDisk.FileDtl",
+    "tableName": "OA_NetDiskFile",
+    "desc": "文件",
+    "filePath": "src/App/CCOA/NetDisk/FileDtl.ts",
+    "className": "FileDtl",
+    "baseClass": "EntityMyPK"
+  },
+  {
+    "classId": "TS.CCOA.Notepad",
+    "tableName": "OA_Notepad",
+    "desc": "记事本",
+    "filePath": "src/App/CCOA/Notepad/Notepad.ts",
+    "className": "Notepad",
+    "baseClass": "EntityMyPK"
+  },
+  {
+    "classId": "TS.CCOA.Schedule",
+    "tableName": "OA_Schedule",
+    "desc": "日程",
+    "filePath": "src/App/CCOA/Schedule/Schedule.ts",
+    "className": "Schedule",
+    "baseClass": "EntityMyPK"
+  },
+  {
+    "classId": "TS.CCOA.Task",
+    "tableName": "OA_Task",
+    "desc": "任务",
+    "filePath": "src/App/CCOA/Task/Task.ts",
+    "className": "Task",
+    "baseClass": "EntityMyPK"
+  },
+  {
+    "classId": "TS.CCOA.WorkLog.WorkChecker",
+    "tableName": "OA_WorkChecker",
+    "desc": "日志审核",
+    "filePath": "src/App/CCOA/WorkLog/WorkChecker.ts",
+    "className": "WorkChecker",
+    "baseClass": "EntityNoName"
+  },
+  {
+    "classId": "TS.CCOA.WorkRec",
+    "tableName": "OA_WorkRec",
+    "desc": "工作日志",
+    "filePath": "src/App/CCOA/WorkLog/WorkRec.ts",
+    "className": "WorkRec",
+    "baseClass": "EntityMyPK"
+  },
+  {
+    "classId": "TS.CCOA.WorkRecDtl",
+    "tableName": "OA_WorkRecDtl",
+    "desc": "工作内容",
+    "filePath": "src/App/CCOA/WorkLog/WorkRecDtl.ts",
+    "className": "WorkRecDtl",
+    "baseClass": "EntityMyPK"
+  },
+  {
+    "classId": "TS.CCOA.WorkShare",
+    "tableName": "OA_WorkShare",
+    "desc": "日志共享",
+    "filePath": "src/App/CCOA/WorkLog/WorkShare.ts",
+    "className": "WorkShare",
+    "baseClass": "EntityNoName"
+  },
+  {
     "classId": "TS.Demo.BanJi",
     "tableName": "Demo_BanJi",
     "desc": "班级",
@@ -242,7 +418,7 @@
   {
     "classId": "TS.Demo.StudentAth",
     "tableName": "Demo_Student",
-    "desc": "学生",
+    "desc": "学生-附件",
     "filePath": "src/App/Demo/StudentAth.ts",
     "className": "StudentAth",
     "baseClass": "EntityNoName"
@@ -285,6 +461,94 @@
     "desc": "成绩表",
     "filePath": "src/App/Demo/StudentScore.ts",
     "className": "StudentScore",
+    "baseClass": "EntityNoName"
+  },
+  {
+    "classId": "TS.Demo.YJLX",
+    "tableName": "Demo_YJLX",
+    "desc": "硬件类型",
+    "filePath": "src/App/Soc/Dict/YJLX.ts",
+    "className": "YJLX",
+    "baseClass": "EntityNoName"
+  },
+  {
+    "classId": "TS.Demo.ZCLX",
+    "tableName": "Demo_ZCLX",
+    "desc": "资产类型",
+    "filePath": "src/App/Soc/Dict/ZCLX.ts",
+    "className": "ZCLX",
+    "baseClass": "EntityNoName"
+  },
+  {
+    "classId": "TS.Demo.IPZiChan",
+    "tableName": "Demo_IPZiChan",
+    "desc": "IP资产",
+    "filePath": "src/App/Soc/IPZhiCan/IPZiChan.ts",
+    "className": "IPZiChan",
+    "baseClass": "EntityNoName"
+  },
+  {
+    "classId": "TS.Demo.IPZiChanYeWuXT",
+    "tableName": "Demo_IPZiChanYeWuXT",
+    "desc": "IP资产业务系统",
+    "filePath": "src/App/Soc/IPZhiCan/IPZiChanYeWuXT.ts",
+    "className": "IPZiChanYeWuXT",
+    "baseClass": "EntityMyPK"
+  },
+  {
+    "classId": "TS.Demo.YeWuXT",
+    "tableName": "Demo_YeWuXT",
+    "desc": "业务系统",
+    "filePath": "src/App/Soc/IPZhiCan/YeWuXT.ts",
+    "className": "YeWuXT",
+    "baseClass": "EntityNoName"
+  },
+  {
+    "classId": "TS.Demo.JiFang",
+    "tableName": "Demo_JiFang",
+    "desc": "机房",
+    "filePath": "src/App/Soc/JiFangJiGui/JiFang.ts",
+    "className": "JiFang",
+    "baseClass": "EntityNoName"
+  },
+  {
+    "classId": "TS.Demo.JiGui",
+    "tableName": "Demo_JiGui",
+    "desc": "机柜",
+    "filePath": "src/App/Soc/JiFangJiGui/JiGui.ts",
+    "className": "JiGui",
+    "baseClass": "EntityNoName"
+  },
+  {
+    "classId": "TS.Demo.JiGuiUV",
+    "tableName": "Demo_JiGuiUV",
+    "desc": "机柜UV",
+    "filePath": "src/App/Soc/JiFangJiGui/JiGuiUV.ts",
+    "className": "JiGuiUV",
+    "baseClass": "EntityNoName"
+  },
+  {
+    "classId": "TS.Demo.ZiChan",
+    "tableName": "Demo_ZiChan",
+    "desc": "资产",
+    "filePath": "src/App/Soc/ZiCan/ZiChan.ts",
+    "className": "ZiChan",
+    "baseClass": "EntityNoName"
+  },
+  {
+    "classId": "TS.Demo.ZiChan0",
+    "tableName": "Demo_ZiChan",
+    "desc": "云主机",
+    "filePath": "src/App/Soc/ZiCan/ZiChan0.ts",
+    "className": "ZiChan0",
+    "baseClass": "EntityNoName"
+  },
+  {
+    "classId": "TS.Demo.ZiChan1",
+    "tableName": "Demo_ZiChan1",
+    "desc": "虚拟机",
+    "filePath": "src/App/Soc/ZiCan/ZiChan1.ts",
+    "className": "ZiChan1",
     "baseClass": "EntityNoName"
   },
   {
@@ -1005,6 +1269,14 @@
     "desc": "方法",
     "filePath": "src/CCFast/CCBill/Method/MethodFunc.ts",
     "className": "MethodFunc",
+    "baseClass": "EntityNoName"
+  },
+  {
+    "classId": "TS.CCBill.MethodFuncGenerDBSrc",
+    "tableName": "Frm_Method",
+    "desc": "方法",
+    "filePath": "src/CCFast/CCBill/Method/MethodFuncGenerDBSrc.ts",
+    "className": "MethodFuncGenerDBSrc",
     "baseClass": "EntityNoName"
   },
   {
@@ -2512,6 +2784,14 @@
     "baseClass": "EntityMyPK"
   },
   {
+    "classId": "TS.WF.CondFrmDateTime",
+    "tableName": "WF_Cond",
+    "desc": "表单条件-日期时间",
+    "filePath": "src/WF/Admin/Cond2020/CondFrmDateTime.ts",
+    "className": "CondFrmDateTime",
+    "baseClass": "EntityMyPK"
+  },
+  {
     "classId": "TS.WF.CondFrmEnum",
     "tableName": "WF_Cond",
     "desc": "表单条件",
@@ -2525,6 +2805,14 @@
     "desc": "表单条件",
     "filePath": "src/WF/Admin/Cond2020/CondFrmEnumString.ts",
     "className": "CondFrmEnumString",
+    "baseClass": "EntityMyPK"
+  },
+  {
+    "classId": "TS.WF.CondFrmFK",
+    "tableName": "WF_Cond",
+    "desc": "外键条件",
+    "filePath": "src/WF/Admin/Cond2020/CondFrmFK.ts",
+    "className": "CondFrmFK",
     "baseClass": "EntityMyPK"
   },
   {
@@ -3888,11 +4176,27 @@
     "baseClass": "EntityNoName"
   },
   {
+    "classId": "TS.FrmUI.EnTableNoNamePage",
+    "tableName": "Sys_SFTable",
+    "desc": "实体字典表NoName",
+    "filePath": "src/WF/Admin/FrmLogic/SFTable/EnTableNoNamePage.ts",
+    "className": "EnTableNoNamePage",
+    "baseClass": "EntityNoName"
+  },
+  {
     "classId": "TS.FrmUI.EnTableTree",
     "tableName": "Sys_SFTable",
     "desc": "实体字典表Tree",
     "filePath": "src/WF/Admin/FrmLogic/SFTable/EnTableTree.ts",
     "className": "EnTableTree",
+    "baseClass": "EntityNoName"
+  },
+  {
+    "classId": "TS.FrmUI.EnTableTreePage",
+    "tableName": "Sys_SFTable",
+    "desc": "实体字典表Tree",
+    "filePath": "src/WF/Admin/FrmLogic/SFTable/EnTableTreePage.ts",
+    "className": "EnTableTreePage",
     "baseClass": "EntityNoName"
   },
   {

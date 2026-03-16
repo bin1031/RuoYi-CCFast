@@ -5,14 +5,20 @@ import bp.en.Attr;
 import bp.en.Attrs;
 import bp.en.Entities;
 import bp.en.Entity;
+import bp.en.UIContralType;
 import com.alibaba.fastjson2.JSONObject;
 
+import javax.imageio.ImageIO;
+import java.awt.image.BufferedImage;
+import java.io.ByteArrayInputStream;
 import java.io.File;
 import java.io.IOException;
+import java.io.UnsupportedEncodingException;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Paths;
 import java.util.ArrayList;
+import java.util.Base64;
 import java.util.List;
 
 public class RTFPrintUtil {
@@ -93,6 +99,13 @@ public class RTFPrintUtil {
                     // 处理多选字典或特殊映射（如有需要）
                     bp.en.Map map = en.getEnMap();
                     bp.en.Attr attr = map.GetAttrByKey(para);
+                    if (this.isImageAttr(attr)) {
+                        String imageRtf = this.buildImageRtf(val, attr);
+                        if (imageRtf != null) {
+                            str = new StringBuilder(str.toString().replace("<" + para + ">", imageRtf));
+                            continue;
+                        }
+                    }
                     if (attr != null && attr.getMyDataType() == DataType.AppBoolean) {
                         int v = en.GetValIntByKey(para);
                         val = v == 1 ? "是" : "否";
@@ -163,7 +176,14 @@ public class RTFPrintUtil {
                                 dataVal = dtl.GetValStrByKey(key);
                                 break;
                         }
-                        rowData = rowData.replace("<" + tableName + "." + key + ">", this.encodeRtfText(dataVal));
+                        String replacement = this.encodeRtfText(dataVal);
+                        if (this.isImageAttr(attr)) {
+                            String imageRtf = this.buildImageRtf(dataVal, attr);
+                            if (imageRtf != null) {
+                                replacement = imageRtf;
+                            }
+                        }
+                        rowData = rowData.replace("<" + tableName + "." + key + ">", replacement);
                     }
                     str = str.insert(row_start, rowData);
                     row_start += rowData.length();
@@ -233,6 +253,182 @@ public class RTFPrintUtil {
             result.append("\\u").append((short) c).append('?');
         }
         return result.toString();
+    }
+
+    private boolean isImageAttr(Attr attr) {
+        if (attr == null) {
+            return false;
+        }
+        UIContralType uiContralType = attr.getUIContralType();
+        return uiContralType == UIContralType.HandWriting || uiContralType == UIContralType.FrmImgAth;
+    }
+
+    private String buildImageRtf(String value, Attr attr) {
+        if (DataType.IsNullOrEmpty(value)) {
+            return null;
+        }
+
+        String normalizedValue = value.trim();
+        try {
+            if (normalizedValue.startsWith("data:image/")) {
+                return this.buildImageRtfFromBase64(normalizedValue, attr);
+            }
+
+            String filePath = this.resolveImageFilePath(normalizedValue);
+            if (DataType.IsNullOrEmpty(filePath)) {
+                return null;
+            }
+
+            File imageFile = new File(filePath);
+            if (!imageFile.exists() || !imageFile.isFile()) {
+                return null;
+            }
+
+            BufferedImage image = ImageIO.read(imageFile);
+            if (image == null) {
+                return null;
+            }
+
+            String hex = RTFEngine.ImageTo16String(imageFile.getAbsolutePath());
+            if (DataType.IsNullOrEmpty(hex)) {
+                return null;
+            }
+
+            return this.toRtfPict(hex, image.getWidth(), image.getHeight(), this.getRtfImageType(imageFile.getName(), null), attr);
+        } catch (Exception ex) {
+            return null;
+        }
+    }
+
+    private String buildImageRtfFromBase64(String value, Attr attr) throws IOException {
+        int commaIdx = value.indexOf(',');
+        if (commaIdx <= 0 || commaIdx == value.length() - 1) {
+            return null;
+        }
+
+        String meta = value.substring(0, commaIdx).toLowerCase();
+        String base64 = value.substring(commaIdx + 1);
+        byte[] bytes = Base64.getDecoder().decode(base64);
+        BufferedImage image = ImageIO.read(new ByteArrayInputStream(bytes));
+        if (image == null) {
+            return null;
+        }
+
+        return this.toRtfPict(this.bytesToHex(bytes), image.getWidth(), image.getHeight(), this.getRtfImageType(null, meta), attr);
+    }
+
+    private String resolveImageFilePath(String value) {
+        String normalized = value.replace("\\", "/").trim();
+        if (normalized.startsWith("\"") && normalized.endsWith("\"") && normalized.length() > 1) {
+            normalized = normalized.substring(1, normalized.length() - 1);
+        }
+
+        try {
+            normalized = java.net.URLDecoder.decode(normalized, StandardCharsets.UTF_8.name());
+        } catch (UnsupportedEncodingException ex) {
+            // UTF-8 is always expected to exist; keep original value if decoding unexpectedly fails.
+        }
+
+        if (normalized.startsWith("http://") || normalized.startsWith("https://")) {
+            int dataUserIdx = normalized.indexOf("/DataUser/");
+            if (dataUserIdx >= 0) {
+                normalized = normalized.substring(dataUserIdx);
+            }
+        }
+
+        String dataUserPath = bp.difference.SystemConfig.getPathOfDataUser().replace("\\", "/");
+        if (normalized.startsWith(dataUserPath)) {
+            return normalized;
+        }
+
+        if (normalized.startsWith("/DataUser/")) {
+            return dataUserPath + normalized.substring("/DataUser/".length());
+        }
+
+        if (normalized.startsWith("DataUser/")) {
+            return dataUserPath + normalized.substring("DataUser/".length());
+        }
+
+        File directFile = new File(normalized);
+        if (directFile.exists()) {
+            return directFile.getAbsolutePath();
+        }
+
+        return dataUserPath + normalized.replaceFirst("^/+", "");
+    }
+
+    private String bytesToHex(byte[] bytes) {
+        StringBuilder hex = new StringBuilder(bytes.length * 2 + bytes.length / 32 + 8);
+        for (int i = 0; i < bytes.length; i++) {
+            if (i % 32 == 0) {
+                hex.append('\n');
+            }
+            int num = bytes[i] & 0xFF;
+            hex.append(Character.forDigit((num >> 4) & 0x0F, 16));
+            hex.append(Character.forDigit(num & 0x0F, 16));
+        }
+        return hex.toString();
+    }
+
+    private String getRtfImageType(String fileName, String meta) {
+        String lower = "";
+        if (!DataType.IsNullOrEmpty(fileName)) {
+            lower = fileName.toLowerCase();
+        } else if (!DataType.IsNullOrEmpty(meta)) {
+            lower = meta.toLowerCase();
+        }
+
+        if (lower.contains("png")) {
+            return "\\pngblip";
+        }
+        return "\\jpegblip";
+    }
+
+    private String toRtfPict(String hex, int width, int height, String imageType, Attr attr) {
+        if (DataType.IsNullOrEmpty(hex) || width <= 0 || height <= 0) {
+            return null;
+        }
+
+        int[] targetSize = this.resolveTargetImageSize(width, height, attr);
+        StringBuilder pict = new StringBuilder(hex.length() + 96);
+        pict.append("\n");
+        pict.append("{\\pict");
+        pict.append(imageType);
+        pict.append("\\picw").append(width);
+        pict.append("\\pich").append(height);
+        pict.append("\\picscalex100");
+        pict.append("\\picscaley100");
+        pict.append("\\picwgoal").append(targetSize[0] * 15);
+        pict.append("\\pichgoal").append(targetSize[1] * 15);
+        pict.append(hex).append("}");
+        pict.append("\n");
+        return pict.toString();
+    }
+
+    private int[] resolveTargetImageSize(int width, int height, Attr attr) {
+        int maxWidth = 160;
+        int maxHeight = 90;
+
+        if (attr != null) {
+            if (attr.getUIWidth() > 20) {
+                maxWidth = Math.round(attr.getUIWidth());
+            }
+
+            int configuredHeight = attr.getUIHeight() > 0 ? attr.getUIHeight() / 10 : 0;
+            if (configuredHeight > 20) {
+                maxHeight = configuredHeight;
+            }
+
+            if (attr.getUIContralType() == UIContralType.HandWriting) {
+                maxWidth = Math.max(maxWidth, 180);
+                maxHeight = Math.max(maxHeight, 60);
+            }
+        }
+
+        double scale = Math.min(1D, Math.min((double) maxWidth / width, (double) maxHeight / height));
+        int targetWidth = Math.max(1, (int) Math.round(width * scale));
+        int targetHeight = Math.max(1, (int) Math.round(height * scale));
+        return new int[]{targetWidth, targetHeight};
     }
 
     private String readRtfTemplateKeepLines(String templatePath) throws IOException {

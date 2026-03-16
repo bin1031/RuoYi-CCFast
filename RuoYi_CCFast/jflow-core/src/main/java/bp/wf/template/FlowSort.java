@@ -157,6 +157,12 @@ public class FlowSort extends EntityTree
 
 		///#endregion 创建节点.
 
+        public String ClearStartFlows()
+        {
+            DBAccess.RunSQL("UPDATE  WF_Emp Set StartFlows =''");
+            return "";
+        }
+
 
 	/** 
 	 创建的时候，给他增加一个OrgNo。

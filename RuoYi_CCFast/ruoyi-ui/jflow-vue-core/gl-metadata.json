@@ -1,5 +1,17 @@
 [
   {
+    "classId": "GL_InfoList",
+    "pageTitle": "通知公告",
+    "className": "GL_InfoList",
+    "filePath": "src/App/CCOA/CCInfo/GL_InfoList.ts"
+  },
+  {
+    "classId": "GL_Knowledge",
+    "pageTitle": "知识库",
+    "className": "GL_Knowledge",
+    "filePath": "src/App/CCOA/KnowledgeManagement/GL_Knowledge.ts"
+  },
+  {
     "classId": "GL_EchartsBoxsDemo",
     "pageTitle": "GL_EchartsBoxsDemo",
     "className": "GL_EchartsBoxsDemo",
@@ -430,6 +442,12 @@
     "pageTitle": "挂起",
     "className": "GL_HungupList",
     "filePath": "src/WF/GenerList/GL_HungupList.ts"
+  },
+  {
+    "classId": "GL_LinkRefBill",
+    "pageTitle": "关联单据",
+    "className": "GL_LinkRefBill",
+    "filePath": "src/WF/GenerList/GL_LinkRefBill.ts"
   },
   {
     "classId": "GL_LinkRefFlow",

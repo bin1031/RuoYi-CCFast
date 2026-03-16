@@ -1,0 +1,1 @@
+import{dO as e,fO as t}from"./mobile-app-B7PGQM-Z.js";export{e as createAppProviderContext,t as useAppProviderContext};

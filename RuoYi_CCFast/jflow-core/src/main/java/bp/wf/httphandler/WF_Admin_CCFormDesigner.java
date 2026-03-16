@@ -249,7 +249,14 @@ public class WF_Admin_CCFormDesigner extends bp.difference.handler.DirectoryPage
 
         try {
             md.setName(name);
-            md.setNo(DataType.ParseStringForNo(no, 100));
+            // FrmEntityNoName(EntityType=5) 使用 classId 作为 FrmID，classId 含有点号
+            // 必须保留点号，否则运行时按 classId 查 Sys_MapData 找不到记录
+            int entityTypeInt = this.GetRequestValInt("EntityType");
+            if (entityTypeInt == 5) {
+                md.setNo(no); // 直接用原始 classId，保留点号
+            } else {
+                md.setNo(DataType.ParseStringForNo(no, 100));
+            }
             md.setHisFrmTypeInt(this.GetRequestValInt("DDL_FrmType"));
             String ptable = this.GetRequestVal("TB_PTable");
 
@@ -363,7 +370,6 @@ public class WF_Admin_CCFormDesigner extends bp.difference.handler.DirectoryPage
             {
                 FrmEntityNoName entityDict = new FrmEntityNoName(md.getNo());
                 entityDict.setBillNoFormat("3"); //编码格式.001,002,003.
-                //entityDict.setBtnNewModel(0);
                 //设置默认的查询条件.
                 entityDict.SetPara("IsSearchKey", 1);
                 entityDict.SetPara("DTSearchWay", 0);
@@ -372,13 +378,24 @@ public class WF_Admin_CCFormDesigner extends bp.difference.handler.DirectoryPage
                 entityDict.SetValByKey("EntityType", 5);
 
                 entityDict.Update();
-                entityDict.CheckEnityTypeAttrsFor_EntityNoName();
+
+                // IsExtendForTSEntity=1 跳过默认字段
+                boolean isExtendForTSEntity = this.GetRequestValInt("IsExtendForTSEntity") == 1;
+                entityDict.CheckEnityTypeAttrsFor_EntityNoName(isExtendForTSEntity);
 
                 //生成按钮.
                 entityDict.InsertToolbarBtns();
                 md.RetrieveFromDBSources();
-                md.SetValByKey("EnPK", "No");
+
+                // 读取前端传入的主键字段名（No/OID/MyPK），与原实体保持一致
+                String enPK = this.GetRequestVal("EnPK");
+                if (DataType.IsNullOrEmpty(enPK)) enPK = "No";
+                md.SetValByKey("EnPK", enPK);
                 md.Update();
+
+                // 绑定到原实体物理表：仅 ALTER TABLE ADD 缺失的动态列，不会删除任何原有字段
+                GEEntity gEEntity = new GEEntity(md.getNo());
+                gEEntity.CheckPhysicsTable();
 
 
                 return "info@实体EntityNoName创建成功.";

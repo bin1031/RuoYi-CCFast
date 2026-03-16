@@ -1,1 +1,0 @@
-import{j as a}from"./antd-CUTIsBG-.js";import{d as o,a0 as r,a1 as s,U as n,G as l,a4 as d,k as c,u as i}from"./vue-B_nnECRD.js";const p={class:"edit-header-cell"},f=o({name:"EditTableHeaderIcon",__name:"EditTableHeaderIcon",props:{title:{type:String,default:""}},setup(e){return(t,m)=>(r(),s("span",p,[n(t.$slots,"default"),l(" "+d(e.title)+" ",1),c(i(a))]))}});export{f as _};

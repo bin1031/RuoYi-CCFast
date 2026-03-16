@@ -2,8 +2,8 @@ package bp.tools;
 
 import bp.da.*;
 import bp.difference.SystemConfig;
-import com.alibaba.fastjson.JSON;
-import com.alibaba.fastjson.parser.Feature;
+import com.fasterxml.jackson.databind.JsonNode;
+import com.fasterxml.jackson.databind.ObjectMapper;
 import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;
 import com.google.gson.TypeAdapter;
@@ -22,6 +22,8 @@ import java.util.*;
 
 public class Json
 {
+	private static final ObjectMapper JSON_MAPPER = new ObjectMapper();
+
 	/**
 	 * 对象转换为Json字符串
 	 */
@@ -665,47 +667,83 @@ public class Json
 	 * @return 序列化的datatable
 	 */
 	public static DataTable ToDataTable(String strJson) throws Exception {
-		if (strJson.trim().indexOf('[') != 0)
-		{
-			strJson = "[" + strJson + "]";
-		}
-		strJson = strJson.replace("\\\\\"", "'");
 		DataTable tb = new DataTable();
-		DataRow row = null;
-		DataColumn dc = null;
-		String key = "";
-		Object value  = null;
-		//转换json格式
-		JSONArray json = JSONArray.fromObject(strJson);
-		tb = new DataTable();
 		tb.TableName = "";
-		int idx=0;
-		for(int i = 0;i < json.size();i++) {
-			JSONObject pjson = (JSONObject)json.get(i);
-			@SuppressWarnings("unchecked")
-			Iterator<String> iterator = pjson.keys();
-			row = tb.NewRow();
-			dc = new DataColumn();
-			if(idx == 0){
-				while(iterator.hasNext())
+		if (DataType.IsNullOrEmpty(strJson))
+		{
+			return tb;
+		}
+
+		String normalized = strJson.trim();
+		if (normalized.length() == 0)
+		{
+			return tb;
+		}
+		if (normalized.indexOf('[') != 0)
+		{
+			normalized = "[" + normalized + "]";
+		}
+		normalized = normalized.replace("\\\\\"", "'");
+
+		JsonNode root = JSON_MAPPER.readTree(normalized);
+		if (root == null || root.isNull() || !root.isArray())
+		{
+			return tb;
+		}
+
+		int idx = 0;
+		for (JsonNode item : root)
+		{
+			DataRow row = tb.NewRow();
+			if (item != null && item.isObject())
+			{
+				Iterator<Map.Entry<String, JsonNode>> iterator = item.fields();
+				while (iterator.hasNext())
 				{
-					key = (String) iterator.next();
-					dc.ColumnName = key;
-					value = pjson.get(key);
-					tb.Columns.Add(dc.ColumnName,value.getClass());
+					Map.Entry<String, JsonNode> entry = iterator.next();
+					String key = entry.getKey();
+					Object value = jsonNodeToDataValue(entry.getValue());
+
+					if (idx == 0)
+					{
+						tb.Columns.Add(key, value == null ? Object.class : value.getClass());
+					}
 					row.setValue(key, value);
 				}
 			}
+			tb.Rows.add(idx, row);
 			idx++;
-			while(iterator.hasNext())
-			{
-				key = (String) iterator.next();
-				value = pjson.get(key);
-				row.setValue(key, value);
-			}
-			tb.Rows.add(i, row);
 		}
 		return tb;
+	}
+
+	private static Object jsonNodeToDataValue(JsonNode node) {
+		if (node == null || node.isNull() || node.isMissingNode())
+		{
+			return "";
+		}
+		if (node.isTextual())
+		{
+			return node.asText();
+		}
+		if (node.isBoolean())
+		{
+			return node.asBoolean();
+		}
+		if (node.isInt())
+		{
+			return node.intValue();
+		}
+		if (node.isLong())
+		{
+			return node.longValue();
+		}
+		if (node.isBigInteger() || node.isBigDecimal() || node.isFloat() || node.isDouble())
+		{
+			return node.decimalValue();
+		}
+		// 复杂结构保留为JSON字符串，避免引入json-lib对象类型。
+		return node.toString();
 	}
 
 	/**
@@ -1147,52 +1185,53 @@ public class Json
 	public static DataSet ToDataSet(String json) throws Exception {
 		if(DataType.IsNullOrEmpty(json)==true)
 			return null;
-		JSON.DEFAULT_PARSER_FEATURE |= Feature.UseBigDecimal.getMask();
-		com.alibaba.fastjson.JSONObject obj = com.alibaba.fastjson.JSON.parseObject(json,  Feature.UseBigDecimal);
-		//JSONObject obj =  JSONObject.fromObject(json);
+
+		JsonNode obj = JSON_MAPPER.readTree(json);
+		if (obj == null || obj.isNull() || !obj.isObject())
+		{
+			Log.DebugWriteError("err@字符串[" + json + "]转DataSet失败");
+			throw new Exception("err@字符串转DataSet失败");
+		}
+
 		DataSet ds = new DataSet();
-		DataTable dt = null;
-		DataRow row = null;
-		DataColumn dc = null;
-		String key = "";
-		Object value  = "";
-		//最外层的数据
-		for (Object k : obj.keySet()){
-			Object v = obj.get(k);
-			//如果内层不是json数组，数据格式有错误，不能转成DataTable
-			if(v instanceof com.alibaba.fastjson.JSONArray == false){
+		// 最外层: tableName -> rows[]
+		Iterator<Map.Entry<String, JsonNode>> tableIterator = obj.fields();
+		while (tableIterator.hasNext())
+		{
+			Map.Entry<String, JsonNode> tableEntry = tableIterator.next();
+			String tableName = tableEntry.getKey();
+			JsonNode tableRows = tableEntry.getValue();
+
+			// 如果内层不是json数组，数据格式有错误，不能转成DataTable
+			if (tableRows == null || !tableRows.isArray())
+			{
 				Log.DebugWriteError("err@字符串["+json+"]转DataTable失败");
 				throw new Exception("err@字符串转DataTable失败");
 			}
-			com.alibaba.fastjson.JSONArray array = (com.alibaba.fastjson.JSONArray)v;
-			dt = new DataTable(k.toString());
-			int idx=0;
-			for(int i = 0;i < array.size();i++) {
-				com.alibaba.fastjson.JSONObject pjson = (com.alibaba.fastjson.JSONObject)array.get(i);
-				@SuppressWarnings("unchecked")
-				Iterator<Map.Entry<String, Object>> iterator = pjson.entrySet().iterator();
-				row = dt.NewRow();
-				dc = new DataColumn();
-				if(idx == 0){
-					while(iterator.hasNext())
+
+			DataTable dt = new DataTable(tableName);
+			int idx = 0;
+			for (JsonNode tableRow : tableRows)
+			{
+				DataRow row = dt.NewRow();
+				if (tableRow != null && tableRow.isObject())
+				{
+					Iterator<Map.Entry<String, JsonNode>> rowIterator = tableRow.fields();
+					while (rowIterator.hasNext())
 					{
-						Map.Entry<String, Object> entry = iterator.next();
-						key = entry.getKey();
-						dc.ColumnName = key;
-						value =entry.getValue();
-						dt.Columns.Add(dc.ColumnName,value.getClass());
+						Map.Entry<String, JsonNode> entry = rowIterator.next();
+						String key = entry.getKey();
+						Object value = jsonNodeToDataValue(entry.getValue());
+
+						if (idx == 0)
+						{
+							dt.Columns.Add(key, value == null ? Object.class : value.getClass());
+						}
 						row.setValue(key, value);
 					}
 				}
+				dt.Rows.add(idx, row);
 				idx++;
-				while(iterator.hasNext())
-				{
-					Map.Entry<String, Object> entry = iterator.next();
-					key = entry.getKey();
-					value =entry.getValue();
-					row.setValue(key, value);
-				}
-				dt.Rows.add(i, row);
 			}
 
 			ds.Tables.add(dt);
@@ -1231,37 +1270,6 @@ public class Json
 	public static DataTable ConvertToDataTable(JSONArray dataArr) throws Exception {
 		if (dataArr == null || dataArr.size() <= 0)
 			return null;
-		DataTable dt = new DataTable();
-		DataRow row = null;
-		DataColumn dc = null;
-		int idx=0;
-		String key ="";
-		Object value=null;
-		for(int i = 0;i < dataArr.size();i++) {
-			JSONObject pjson = (JSONObject)dataArr.get(i);
-			@SuppressWarnings("unchecked")
-			Iterator<String> iterator = pjson.keys();
-			row = dt.NewRow();
-			dc = new DataColumn();
-			if(idx == 0){
-				while(iterator.hasNext())
-				{
-					key = (String) iterator.next();
-					dc.ColumnName = key;
-					value = pjson.get(key);
-					dt.Columns.Add(dc.ColumnName,value.getClass());
-					row.setValue(key, value);
-				}
-			}
-			idx++;
-			while(iterator.hasNext())
-			{
-				key = (String) iterator.next();
-				value = pjson.get(key);
-				row.setValue(key, value);
-			}
-			dt.Rows.add(i, row);
-		}
-		return dt;
+		return ToDataTable(dataArr.toString());
 	}
 }

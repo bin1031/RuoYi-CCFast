@@ -1,0 +1,1 @@
+import{lE as e,tO as t,yB as n}from"./mobile-app-B7PGQM-Z.js";var r=n({name:`Authority`,props:{value:{type:[Number,Array,String],default:``}},setup(n,{slots:r}){let{hasPermission:i}=e();function a(){let{value:e}=n;return e?i(e)?t(r):null:t(r)}return()=>a()}});export{r as default};

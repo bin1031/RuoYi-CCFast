@@ -1,1 +1,0 @@
-import{CSOptions as i}from"./index-CAqJwXG2.js";import{at as a,au as n,av as t,aw as e}from"./antd-CUTIsBG-.js";import"./vue-B_nnECRD.js";const s=[{id:i.Enabled,icon:a,name:"启用"},{id:i.Disabled,icon:n,name:"禁用"},{id:i.Readonly,icon:t,name:"只读"},{id:i.Attribute,icon:e,name:"组件属性"},{id:i.BatchSet,icon:e,name:"批量设置"},{id:i.Assist,icon:e,name:"帮助"}];export{s as checkStatus};

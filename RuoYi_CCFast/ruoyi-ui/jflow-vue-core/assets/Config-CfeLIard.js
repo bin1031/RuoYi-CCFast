@@ -1,0 +1,1 @@
+import{Qj as e,Zj as t}from"./mobile-app-B7PGQM-Z.js";export{t as SubTablePosition,e as SubTablePostion};

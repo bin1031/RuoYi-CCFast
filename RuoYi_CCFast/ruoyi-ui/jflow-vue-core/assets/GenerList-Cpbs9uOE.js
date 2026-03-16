@@ -1,0 +1,1 @@
+import{NB as e,pB as t,yB as n}from"./mobile-app-B7PGQM-Z.js";var r={class:`gener-list-stub`},i=n({__name:`GenerList`,props:{params:{}},setup(n){return(n,i)=>(e(),t(`div`,r,`审批常用短语列表（占位）`))}});export{i as t};

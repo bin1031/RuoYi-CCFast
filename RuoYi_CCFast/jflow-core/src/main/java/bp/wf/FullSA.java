@@ -120,7 +120,7 @@ public class FullSA
 
 			}
 		}else{
-			toNode = currWorkNode.NodeSend_GenerNextStepNode_Ext(currND); //NodeSend_GenerNextStepNode();
+			toNode = currWorkNode.NodeSend_GenerNextStepNode_Ext(currND,false); //NodeSend_GenerNextStepNode();
 		}
 
 		//1.调用处理下一个节点的接收人.
@@ -138,7 +138,7 @@ public class FullSA
 		DBAccess.RunSQL("UPDATE WF_SelectAccper SET EmpName = (SELECT Name FROM Port_Emp WHERE NO=WF_SelectAccper.FK_Emp ) WHERE WF_SelectAccper.WorkID=" + this.WorkID);
 	}
 	private final Node GetNomarlORHLNode(WorkNode currWN,Node currNode) throws Exception {
-		Node toNode = currWN.NodeSend_GenerNextStepNode_Ext(currNode);
+		Node toNode = currWN.NodeSend_GenerNextStepNode_Ext(currNode,false);
 		if(toNode.getItIsSubThread())
 			toNode = GetNomarlORHLNode(currWN,toNode);
 		return toNode;
@@ -176,10 +176,6 @@ public class FullSA
 			WebUserCopy currentWebUser = task.webUser;
 			String currentNodeType = task.nodeType;
 
-			// 如果到达最后一个节点，跳过处理
-			if (targetNd.getItIsEndNode()) {
-				continue;
-			}
 
 			//工作节点.
 			WorkNode town = new WorkNode(this.wk, targetNd);
@@ -294,6 +290,11 @@ public class FullSA
 
 					}
 				}
+				// 如果到达最后一个节点，跳过处理
+				if (targetNd.getItIsEndNode()) {
+					continue;
+				}
+
 				if(toNodeToID == 0){
 					if(toNode.getHisRunModel() == RunModel.FL || toNode.getHisRunModel() == RunModel.FHL){
 						Nodes toNodes  = town.Func_GenerNextStepNodes();
@@ -307,11 +308,12 @@ public class FullSA
 
 						}
 					}else{
-						toNodeTo = town.NodeSend_GenerNextStepNode_Ext(toNode);
+						toNodeTo = town.NodeSend_GenerNextStepNode_Ext(toNode,false);
 					}
 				}
 				// 将下一个节点任务加入队列
-				if (toNodeTo != null && !toNodeTo.getItIsEndNode()) {
+//				if (toNodeTo != null && !toNodeTo.getItIsEndNode()) {
+				if (toNodeTo != null ) {
 					taskQueue.offer(new NodeTask(town, toNodeTo, myWebUser, currentNodeType));
 				}
 			}else{
@@ -319,9 +321,9 @@ public class FullSA
 
 				// 将所有下一个节点任务加入队列
 				for (Node toNodeTo : toNodes.ToJavaList()) {
-					if (!toNodeTo.getItIsEndNode()) {
+//					if (!toNodeTo.getItIsEndNode()) {
 						taskQueue.offer(new NodeTask(town, toNodeTo, myWebUser, currentNodeType));
-					}
+//					}
 				}
 			}
 		}

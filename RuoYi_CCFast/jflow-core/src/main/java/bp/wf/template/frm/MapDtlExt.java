@@ -91,11 +91,11 @@ public class MapDtlExt extends EntityNoName
 	/**
 	 工作模式
 	*/
-	public final DtlModel getDtlModel() {
-		return DtlModel.forValue(this.GetValIntByKey(MapDtlAttr.Model));
+	public final DtlModel getDtlWorkModel() {
+		return DtlModel.forValue(this.GetValIntByKey(MapDtlAttr.WorkModel));
 	}
-	public final void setDtlModel(DtlModel value){
-		this.SetValByKey(MapDtlAttr.Model, value.getValue());
+	public final void setDtlWorkModel(DtlModel value){
+		this.SetValByKey(MapDtlAttr.WorkModel, value.getValue());
 	}
 	/**
 	 是否启用行锁定.
@@ -652,7 +652,7 @@ public class MapDtlExt extends EntityNoName
 
 		map.AddTBString(MapDtlAttr.FEBD, null, "事件类实体类", true, true, 0, 100, 20, false);
 
-		map.AddDDLSysEnum(MapDtlAttr.Model, 0, "工作模式", true, true, MapDtlAttr.Model, "@0=普通@1=固定行");
+		map.AddDDLSysEnum(MapDtlAttr.WorkModel, 0, "工作模式", true, true, MapDtlAttr.WorkModel, "@0=普通@1=固定行");
 		map.AddDDLSysEnum(MapDtlAttr.DtlVer, 0, "使用版本", true, true, MapDtlAttr.DtlVer, "@0=2017传统版");
 
 
@@ -1138,7 +1138,7 @@ public class MapDtlExt extends EntityNoName
 			attr.setMyPK(this.getNo() + "_" + attr.getKeyOfEn());
 			attr.setFrmID( this.getNo());
 			attr.setGroupID(gf.getOID());
-			attr.Insert();
+			attr.DirectInsert();
 			//存在字段附件
 			if (attr.getUIContralType() == UIContralType.AthShow)
 			{

@@ -904,86 +904,89 @@ public class WF extends bp.difference.handler.DirectoryPageBase
 			return json;
 		}
 
-		//定义容器.
-		DataSet ds = new DataSet();
+        //定义容器.
+        DataSet ds = new DataSet();
 
-		//获得能否发起的流程.
-		DataTable dtStart = Dev2Interface.DB_StarFlows(userNo);
-		dtStart.TableName = "Start";
-		if (SystemConfig.getAppCenterDBFieldCaseModel() == FieldCaseModel.UpperCase)
-		{
-			dtStart.Columns.get("No").ColumnName = "No";
-			dtStart.Columns.get("NAME").ColumnName = "Name";
-			dtStart.Columns.get("ISBATCHSTART").ColumnName = "IsBatchStart";
-			dtStart.Columns.get("FK_FLOWSORT").ColumnName = "FK_FlowSort";
-			dtStart.Columns.get("FK_FLOWSORTTEXT").ColumnName = "FK_FlowSortText";
-			dtStart.Columns.get("doMainExt").ColumnName = "DomainExt";
-			dtStart.Columns.get("ISSTARTINMOBILE").ColumnName = "IsStartInMobile";
-			dtStart.Columns.get("IDX").ColumnName = "Idx";
-			dtStart.Columns.get("WORKMODEL").ColumnName = "WorkModel";
+        //获得能否发起的流程.
+        DataTable dtStart = Dev2Interface.DB_StarFlows(userNo);
+        dtStart.TableName = "Start";
+        if (SystemConfig.getAppCenterDBFieldCaseModel() == FieldCaseModel.UpperCase)
+        {
+            dtStart.Columns.get("No").ColumnName = "No";
+            dtStart.Columns.get("NAME").ColumnName = "Name";
+            dtStart.Columns.get("ISBATCHSTART").ColumnName = "IsBatchStart";
+            dtStart.Columns.get("FK_FLOWSORT").ColumnName = "FK_FlowSort";
+            dtStart.Columns.get("FK_FLOWSORTTEXT").ColumnName = "FK_FlowSortText";
+            dtStart.Columns.get("DOMAINEXT").ColumnName = "DomainExt";
+            dtStart.Columns.get("ISSTARTINMOBILE").ColumnName = "IsStartInMobile";
+            dtStart.Columns.get("IDX").ColumnName = "Idx";
+            dtStart.Columns.get("WORKMODEL").ColumnName = "WorkModel";
 
-		}
-		if (SystemConfig.getAppCenterDBFieldCaseModel() == FieldCaseModel.Lowercase)
-		{
-			dtStart.Columns.get("No").ColumnName = "No";
-			dtStart.Columns.get("NAME").ColumnName = "Name";
-			dtStart.Columns.get("ISBATCHSTART").ColumnName = "IsBatchStart";
-			dtStart.Columns.get("FK_FLOWSORT").ColumnName = "FK_FlowSort";
-			dtStart.Columns.get("FK_FLOWSORTTEXT").ColumnName = "FK_FlowSortText";
-			dtStart.Columns.get("doMainExt").ColumnName = "DomainExt";
-			dtStart.Columns.get("ISSTARTINMOBILE").ColumnName = "IsStartInMobile";
-			dtStart.Columns.get("IDX").ColumnName = "Idx";
-			dtStart.Columns.get("WORKMODEL").ColumnName = "WorkModel";
-		}
-		ds.Tables.add(dtStart);
+        }
+        if (SystemConfig.getAppCenterDBFieldCaseModel() == FieldCaseModel.Lowercase)
+        {
+            dtStart.Columns.get("no").ColumnName = "No";
+            dtStart.Columns.get("name").ColumnName = "Name";
+            dtStart.Columns.get("isbatchstart").ColumnName = "IsBatchStart";
+            dtStart.Columns.get("fk_flowsort").ColumnName = "FK_FlowSort";
+            dtStart.Columns.get("fk_flowsorttext").ColumnName = "FK_FlowSortText";
+            dtStart.Columns.get("domainext").ColumnName = "DomainExt";
+            dtStart.Columns.get("isstartinmobile").ColumnName = "IsStartInMobile";
+            dtStart.Columns.get("idx").ColumnName = "Idx";
+            dtStart.Columns.get("workmodel").ColumnName = "WorkModel";
+        }
+        ds.Tables.add(dtStart);
 
 
-			///#region 动态构造 流程类别.
-		DataTable dtSort = new DataTable("Sort");
-		dtSort.Columns.Add("No", String.class);
-		dtSort.Columns.Add("Name", String.class);
-		dtSort.Columns.Add("DomainExt", String.class);
-		dtSort.Columns.Add("MobileColorType", Integer.class);
+        ///#region 动态构造 流程类别.
+        DataTable dtSort = new DataTable("Sort");
+        dtSort.Columns.Add("No", String.class);
+        dtSort.Columns.Add("Name", String.class);
+        dtSort.Columns.Add("DomainExt", String.class);
+        dtSort.Columns.Add("MobileColorType", Integer.class);
+        dtSort.Columns.Add("Icon", String.class);
 
-		String nos = "";
-		for (DataRow dr : dtStart.Rows)
-		{
-			String no = dr.getValue("FK_FlowSort").toString();
-			if (nos.contains(no) == true)
-			{
-				continue;
-			}
+        String nos = "";
+        for (DataRow dr : dtStart.Rows)
+        {
+            String no = dr.getValue("FK_FlowSort").toString();
+            if (nos.contains(no) == true)
+            {
+                continue;
+            }
 
-			String name = dr.getValue("FK_FlowSortText").toString();
-			String domainExt = dr.getValue("DomainExt").toString();
-			String mobileColorType = dr.getValue("MobileColorType").toString();
+            String name = dr.getValue("FK_FlowSortText").toString();
+            String domainExt = dr.getValue("DomainExt").toString();
+            String mobileColorType = dr.getValue("MobileColorType").toString();
+            String flowSortIcon = dr.getValue("FlowSortIcon").toString();
 
-			nos += "," + no;
+            nos += "," + no;
 
-			DataRow mydr = dtSort.NewRow();
-			mydr.setValue(0, no);
-			mydr.setValue(1, name);
-			mydr.setValue(2, domainExt);
-			mydr.setValue(3, DataType.IsNullOrEmpty(mobileColorType)== true?0:Integer.parseInt(mobileColorType));
-			dtSort.Rows.add(mydr);
-		}
+            DataRow mydr = dtSort.NewRow();
+            mydr.setValue(0, no);
+            mydr.setValue(1, name);
+            mydr.setValue(2, domainExt);
+            mydr.setValue(3, DataType.IsNullOrEmpty(mobileColorType) == true ? 0 : Integer.parseInt(mobileColorType));
+            mydr.setValue(4, flowSortIcon);
+            dtSort.Rows.add(mydr);
+        }
 
-		dtSort.TableName = "Sort";
-		ds.Tables.add(dtSort);
+        dtSort.TableName = "Sort";
+        ds.Tables.add(dtSort);
 
-			///#endregion 动态构造 流程类别.
+        ///#endregion 动态构造 流程类别.
 
-		//返回组合
-		json = Json.ToJson(ds);
+        //返回组合
+        json = Json.ToJson(ds);
 
-		//把json存入数据表，避免下一次再取.
-		if (dtStart.Rows.size() > 0)
-		{
-			DBAccess.SaveBigTextToDB(json, "WF_Emp", "No", userNo, "StartFlows");
-		}
+        //把json存入数据表，避免下一次再取.
+        if (dtStart.Rows.size() > 0)
+        {
+            DBAccess.SaveBigTextToDB(json, "WF_Emp", "No", userNo, "StartFlows");
+        }
 
-		//返回组合
-		return json;
+        //返回组合
+        return json;
 	}
 	/**
 	 获得发起列表
@@ -1649,6 +1652,8 @@ public class WF extends bp.difference.handler.DirectoryPageBase
 				return "err@流程编号["+flowNo+"]获取节点信息失败";
 			String refFrmID = nd.getNodeFrmID();
 
+			Flow flow = nd.getHisFlow();
+
             MapData md = new MapData(refFrmID);
             String pTable = md.getPTable();
             MapAttr mapAttr = new MapAttr();
@@ -1683,13 +1688,24 @@ public class WF extends bp.difference.handler.DirectoryPageBase
 
 				String filterCond = mapAttr.GetValStrByKey("Tag"); // 过滤数据条件
 				Paras  ps = new Paras();
-				ps.SQL = "SELECT *,OID AS WorkID,'" + flowNo + "' AS FK_Flow FROM " + pTable + " WHERE WFState=3";
-				if (!DataType.IsNullOrEmpty(filterCond)){
-					ps.SQL = "SELECT *,OID AS WorkID,'" + flowNo + "' AS FK_Flow FROM " + pTable + " WHERE WFState=3 AND (" + filterCond + ")";
+				if(flow.getPTable().equals(md.getPTable())){
+					ps.SQL = "SELECT *,OID AS WorkID,'" + flowNo + "' AS FK_Flow FROM " + pTable + "  WHERE WFState=3";
+					if (!DataType.IsNullOrEmpty(filterCond)){
+						ps.SQL = "SELECT *,OID AS WorkID,'" + flowNo + "' AS FK_Flow FROM " + pTable + " WHERE WFState=3 AND (" + filterCond + ")";
+					}
+					if(!DataType.IsNullOrEmpty(workIDs)){
+						ps.SQL += " AND OID IN (" + workIDs + ")";
+					}
+				}else{
+					ps.SQL = "SELECT A.*,A.OID AS WorkID,'" + flowNo + "' AS FK_Flow FROM " + pTable + " A,WF_GenerWorkFlow B  WHERE A.OID=B.WorkID AND  WFState=3";
+					if (!DataType.IsNullOrEmpty(filterCond)){
+						ps.SQL = "SELECT A.*,A.OID AS WorkID,'" + flowNo + "' AS FK_Flow FROM " + pTable + " A,WF_GenerWorkFlow B  WHERE A.OID=B.WorkID AND  WFState=3 AND (" + filterCond + ")";
+					}
+					if(!DataType.IsNullOrEmpty(workIDs)){
+						ps.SQL += " AND A.OID IN (" + workIDs + ")";
+					}
 				}
-                if(!DataType.IsNullOrEmpty(workIDs)){
-                    ps.SQL += " AND OID IN (" + workIDs + ")";
-                }
+
 				DataTable dt = DBAccess.RunSQLReturnTable(ps);
                 // 兼容PGSQL 大小写问题
                 if (SystemConfig.getAppCenterDBFieldCaseModel() != FieldCaseModel.None)
@@ -1739,6 +1755,78 @@ public class WF extends bp.difference.handler.DirectoryPageBase
             throw new RuntimeException(e);
         }
     }
+
+	public final String BillRefLinkList_Init()
+	{
+		String keyOfEn = this.GetRequestVal("KeyOfEn");
+		String frmID = this.GetRequestVal("FrmID");
+		String refFrmID = this.GetRequestVal("RefFrmID");
+		String workIDs = this.GetRequestVal("WorkIDs");
+		try {
+			// 关联流程的数据 以及 显示列的数据
+			DataSet ds = new DataSet();
+			MapData md = new MapData(frmID);
+			String pTable = md.getPTable();
+			MapAttr mapAttr = new MapAttr();
+			mapAttr.setMyPK(frmID + "_" + keyOfEn);
+			if (mapAttr.RetrieveFromDBSources() == 1) {
+				String defaultColumns = ",OID,BillNo,Title,RDT";
+				String columns = mapAttr.GetValStrByKey("Tag3"); // 显示的列
+				columns += defaultColumns;
+				columns = columns.replace("，", ",");
+				// 按逗号分割字符串
+				String[] parts = columns.split(",");
+				// 拼接单引号和逗号
+				StringBuilder result = new StringBuilder();
+				for (int i = 0; i < parts.length; i++) {
+					String item = parts[i].trim();
+					if (item.isEmpty()) {
+						continue;
+					}
+					result.append("'").append(item).append("'");
+					// 最后一个元素后不加逗号
+					if (i != parts.length - 1) {
+						result.append(",");
+					}
+				}
+				MapAttrs mapAttrs = new MapAttrs();
+				QueryObject qo = new QueryObject(mapAttrs);
+				qo.AddWhere("FK_MapData",refFrmID);
+				qo.addAnd();
+				qo.AddWhereIn("KeyOfEn","(" + result.toString() + ")");
+				qo.DoQuery();
+				ds.Tables.add(mapAttrs.ToDataTableField("Sys_MapAttr"));
+
+				String filterCond = mapAttr.GetValStrByKey("Tag"); // 过滤数据条件
+				GEEntityOIDs ens = new GEEntityOIDs(refFrmID);
+				qo = new QueryObject(ens);
+				qo.AddWhereIn("BillState","(100,200)");
+				if (!DataType.IsNullOrEmpty(filterCond)){
+					qo.addAnd();
+					qo.addSQL(filterCond);
+				}
+				if(!DataType.IsNullOrEmpty(workIDs)){
+					qo.addAnd();
+					qo.AddWhereIn("OID",workIDs);
+				}
+				qo.DoQuery();
+				DataTable dt = ens.ToDataTableField("MainData");
+				dt.Columns.Add("FrmID");
+				dt.Columns.Add("WorkID");
+				for(DataRow dr:dt.Rows){
+					dr.setValue("FrmID",refFrmID);
+					dr.setValue("WorkID",dr.getValue("OID"));
+				}
+				ds.Tables.add(dt);
+				//获取枚举值
+				SysEnums sysEnums = md.getSysEnums();
+				ds.Tables.add(sysEnums.ToDataTableField("Sys_Enum"));
+			}
+			return bp.tools.Json.ToJson(ds);
+		} catch (Exception e) {
+			throw new RuntimeException(e);
+		}
+	}
 	/**
 	 协作模式待办
 
@@ -3177,6 +3265,9 @@ public class WF extends bp.difference.handler.DirectoryPageBase
 
         String FK_SFTable = this.GetRequestVal("FK_SFTable");
 
+        String PageName = this.GetRequestVal("PageName");
+        String PageType = this.GetRequestVal("PageType");
+
 		//高代码 FixedUrl
 		String FixedUrl = this.GetRequestVal("FixedUrl");
 
@@ -3646,12 +3737,22 @@ public class WF extends bp.difference.handler.DirectoryPageBase
 		if (this.getDoWhat().equals(DoWhatList.GPN) == true)
 			return "url@/WF/Comm/UIEntity/GroupPageNew.htm?EnName="+ enName +"&SortNo=" + sortNo +"&No=" + WebUser.getNo() + "&Token=" + token;
 
+        //vue3-字典NoName
         if (this.getDoWhat().equals(DoWhatList.SFTableNoName) == true)
             return "url@/WF/Comm/SFTable/SFTableNoName.htm?FK_SFTable=" + FK_SFTable  + "&Token=" + token;
 
+		//vue3-字典树
         if (this.getDoWhat().equals(DoWhatList.SFTableTree) == true)
             return "url@/WF/Comm/SFTable/SFTableTree.htm?FK_SFTable=" + FK_SFTable + "&Token=" + token;
-
+		
+		if (this.getDoWhat().equals("ToolBar")) {
+            long workID = this.GenerWorkIDByEntityPK();
+            if (workID == 0) {
+                return "err@需要WorkID.";
+            }
+            return "url@/WF/Comm/ToolBar/ToolBar.htm?FK_Flow=" + flowNo + "&WorkID=" + workID + "&NodeID=" + this.getNodeID() + "&PageType=" + PageType + "&Token=" + token;
+        }
+		
 		//我的关注
 		if (this.getDoWhat().equals(DoWhatList.MyFocus) == true)
 			return "url@Focus.htm?Token=" + token + "&UserNo=" + WebUser.getNo();
@@ -3858,13 +3959,7 @@ public class WF extends bp.difference.handler.DirectoryPageBase
 		ht.put("isCanDo", isCan);
 		return bp.tools.Json.ToJson(ht);
 	}
-	public String getLinkFlowInfo() throws Exception{
-		String billNo=this.GetRequestVal("BillNo");
-		GenerWorkFlow gwf=new GenerWorkFlow();
-		gwf.Retrieve(GenerWorkFlowAttr.BillNo,billNo);
-		Hashtable ht=new Hashtable();
-		ht.put("FlowNo",gwf.getFlowNo());
-		ht.put("WorkID",gwf.getWorkID());
-		return bp.tools.Json.ToJson(ht,false);
-	}
+
+	
+
 }

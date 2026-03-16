@@ -1,0 +1,1 @@
+import{t as e}from"./FrmAttachment-BvIxgfez.js";export{e as FrmAttachment};

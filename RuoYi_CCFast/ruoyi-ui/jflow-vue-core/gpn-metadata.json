@@ -1,5 +1,38 @@
 [
   {
+    "classId": "GPN_Topic",
+    "pageTitle": "新建专题",
+    "relateEntity": "TS.CCOA.CCInfo.Topic",
+    "className": "GPN_Topic",
+    "filePath": "src/App/CCOA/CCInfo/GPN_Topic.ts"
+  },
+  {
+    "classId": "GPN_CalendarDBSrc",
+    "pageTitle": "新建任务",
+    "relateEntity": "TS.CCOA.CalendarDBSrc",
+    "className": "GPN_CalendarDBSrc",
+    "filePath": "src/App/CCOA/Calendar/GPN_CalendarDBSrc.ts"
+  },
+  {
+    "classId": "GPN_KMDtl",
+    "pageTitle": "新建知识",
+    "className": "GPN_KMDtl",
+    "filePath": "src/App/CCOA/KnowledgeManagement/GPN_KMDtl.ts"
+  },
+  {
+    "classId": "GPN_NetDiskNewDtl",
+    "pageTitle": "新建文件",
+    "relateEntity": "TS.CCOA.NetDisk.FileDtl",
+    "className": "GPN_NetDiskNewDtl",
+    "filePath": "src/App/CCOA/NetDisk/GPN_NetDiskNewDtl.ts"
+  },
+  {
+    "classId": "GPN_Notepad",
+    "pageTitle": "新建记事本",
+    "className": "GPN_Notepad",
+    "filePath": "src/App/CCOA/Notepad/GPN_Notepad.ts"
+  },
+  {
     "classId": "GPN_Demo",
     "pageTitle": "新建Demo - GPN组件示例",
     "className": "GPN_Demo",
@@ -17,6 +50,13 @@
     "pageTitle": "从表重写类",
     "className": "FrmDtlBtnClick",
     "filePath": "src/App/Demo/Portal/OverrideFiles/FrmDtlBtnClick.ts"
+  },
+  {
+    "classId": "GPN_ZiChan",
+    "pageTitle": "新建资产",
+    "relateEntity": "TS.Demo.ZiChan",
+    "className": "GPN_ZiChan",
+    "filePath": "src/App/Soc/ZiCan/GPN_ZiChan.ts"
   },
   {
     "classId": "GPN_SearchFKEnum",
@@ -742,6 +782,12 @@
     "pageTitle": "表单AI白色大屏",
     "className": "GPN_AIRpt",
     "filePath": "src/WF/Admin/GPN_AIRpt.ts"
+  },
+  {
+    "classId": "GPN_HardCode",
+    "pageTitle": "高代码",
+    "className": "GPN_HardCode",
+    "filePath": "src/WF/Admin/GPN_HardCode.ts"
   },
   {
     "classId": "GPN_EditDepts",

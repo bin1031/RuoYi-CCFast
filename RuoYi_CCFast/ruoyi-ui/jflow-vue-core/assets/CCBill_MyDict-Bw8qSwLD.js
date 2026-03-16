@@ -1,0 +1,1 @@
+function e(e){return{beforeSave:async(e,t,n)=>!0,beforeDelete:async(e,t,n)=>!0}}export{e as userCCBillSelfLoader};

@@ -109,11 +109,11 @@ public class MapDtl extends EntityNoName
 	/**
 	 工作模式
 	*/
-	public final DtlModel getDtlModel() {
-		return DtlModel.forValue(this.GetValIntByKey(MapDtlAttr.Model));
+	public final DtlModel getDtlWorkModel() {
+		return DtlModel.forValue(this.GetValIntByKey(MapDtlAttr.WorkModel));
 	}
-	public final void setDtlModel(DtlModel value){
-		this.SetValByKey(MapDtlAttr.Model, value.getValue());
+	public final void setDtlWorkModel(DtlModel value){
+		this.SetValByKey(MapDtlAttr.WorkModel, value.getValue());
 	}
 	/**
 	 是否启用行锁定.
@@ -767,9 +767,9 @@ public class MapDtl extends EntityNoName
 		map.AddTBString(MapDtlAttr.FEBD, null, "映射的事件实体类", true, false, 0, 100, 20);
 
 		// @0=普通@1=固定行
-		map.AddTBInt(MapDtlAttr.Model, 0, "工作模式", false, false);
-		//map.AddDDLSysEnum(MapDtlAttr.Model, 0, "工作模式", true, true,
-		//MapDtlAttr.Model, "@0=普通@1=固定行");
+		map.AddTBInt(MapDtlAttr.WorkModel, 0, "工作模式", false, false);
+		//map.AddDDLSysEnum(MapDtlAttr.WorkModel, 0, "工作模式", true, true,
+		//MapDtlAttr.WorkModel, "@0=普通@1=固定行");
 
 		map.AddTBInt(MapDtlAttr.DtlVer, 0, "使用版本", false, false);
 		// map.AddDDLSysEnum(MapDtlAttr.DtlVer, 0, "使用版本", true, true, MapDtlAttr.DtlVer, "@0=2017传统版@1=2019EasyUI版本");

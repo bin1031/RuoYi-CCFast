@@ -1,0 +1,1 @@
+import{XO as e,ZO as t}from"./mobile-app-B7PGQM-Z.js";export{t as THIRDPART_SYSTEM_ROUTES,e as default};

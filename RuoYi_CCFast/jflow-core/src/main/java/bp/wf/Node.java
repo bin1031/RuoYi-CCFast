@@ -814,6 +814,8 @@ public class Node extends Entity
 		{
 			String stas = dr.getValue(0).toString();
 			String nodes = "";
+			if(DataType.IsNullOrEmpty(stas))
+				continue;
 			for (Node nd : nds.ToJavaList())
 			{
 				if (Objects.equals(nd.getHisStas(), stas))
@@ -2738,7 +2740,7 @@ public class Node extends Entity
 
 		map.AddTBString(BtnAttr.PreplaceWokerLab, "预置处理人", "预置处理人", true, false, 0, 20, 10);
 		map.AddTBInt(BtnAttr.PreplaceWokerEnable, 0, "规则", false, false);
-
+		map.AddTBInt("IsCanEdit", 0, "申请/审批后是否可以编辑数据", false, false);
 
 		//map.AddDDLSysEnum(FrmEventAttr.MsgCtrl, 0, "消息发送控制", true, true, FrmEventAttr.MsgCtrl,
 		//  "@0=不发送@1=按设置的发送范围自动发送@2=由本节点表单系统字段(IsSendEmail,IsSendSMS)来决定@3=由SDK开发者参数(IsSendEmail,IsSendSMS)来决定", true);

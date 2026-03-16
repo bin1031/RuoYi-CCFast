@@ -1,0 +1,1 @@
+import{$E as e,eD as t}from"./mobile-app-B7PGQM-Z.js";export{e as copyTextToClipboard,t as useCopyToClipboard};

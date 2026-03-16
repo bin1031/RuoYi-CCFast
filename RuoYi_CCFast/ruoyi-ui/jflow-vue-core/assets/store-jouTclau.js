@@ -1,0 +1,1 @@
+import{XP as e,ZP as t}from"./mobile-app-B7PGQM-Z.js";export{e as setupStore,t as store};

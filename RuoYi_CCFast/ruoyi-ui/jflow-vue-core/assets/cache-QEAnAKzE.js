@@ -1,0 +1,1 @@
+import{BP as e,LP as t,RP as n,VP as r,zP as i}from"./mobile-app-B7PGQM-Z.js";export{t as WebStorage,i as createLocalStorage,e as createSessionStorage,r as createStorage,n as default};

@@ -1,0 +1,1 @@
+var e=class{constructor(e){if(!e)throw Error(`扩展类必须传入相关实体的引用`);this.refEntity=e}refEntity;SearchOption={};DtlSearchOption={allowBatchEdit:!0};DtlBatchOption={allowBatchEdit:!0};EnOption={isFramework:!1};EnOnlyOption={};GPNClassName=``};export{e as t};

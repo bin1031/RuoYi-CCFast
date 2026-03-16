@@ -1,0 +1,1 @@
+import{aP as e,iP as t,rP as n}from"./mobile-app-B7PGQM-Z.js";export{n as i18n,t as setupI18n,e as translateText};

@@ -1,0 +1,1 @@
+function e(e){if(!e)return``;try{let t=typeof document<`u`?document.createElement(`canvas`):null;if(!t)return``;t.width=120,t.height=40;let n=t.getContext(`2d`);return n?(n.fillStyle=`#333`,n.font=`16px sans-serif`,n.fillText(String(e).slice(0,6),10,28),t.toDataURL(`image/png`)):``}catch{return``}}export{e as t};

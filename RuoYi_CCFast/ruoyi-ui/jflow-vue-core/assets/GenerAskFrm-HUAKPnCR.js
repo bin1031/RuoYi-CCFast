@@ -1,0 +1,1 @@
+import"./mobile-app-B7PGQM-Z.js";import{n as e,r as t}from"./GPE_Welcome-DvBFWPDo.js";export{e as GenerAskFrm,t as GenerAskFrms};

@@ -4039,6 +4039,8 @@ aaa	 @return
 			}
 
 			Entities ens = ClassFactory.GetEns(classID);
+			if (ens == null)
+				throw new RuntimeException("err@没有获取到实体类");
 			Entity en = ens.getNewEntity();
 			if (remark.equals("Ens"))
 			{

@@ -1,0 +1,1 @@
+import{NB as e,pB as t,uB as n,yB as r}from"./mobile-app-B7PGQM-Z.js";var i={class:`hand-writing-stub`},a=n(`p`,null,`手写签名（占位）`,-1),o=r({__name:`HandWriting`,props:{imageSrc:{}},emits:[`ChangeWriteImg`],setup(r){return(r,o)=>(e(),t(`div`,i,[a,n(`button`,{onClick:o[0]||=e=>r.$emit(`ChangeWriteImg`,r.imageSrc)},`确认`)]))}});export{o as t};

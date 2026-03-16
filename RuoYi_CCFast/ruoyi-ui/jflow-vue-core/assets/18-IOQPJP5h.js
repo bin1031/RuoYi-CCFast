@@ -1,0 +1,1 @@
+var e=`/assets/18-jl36DJV_.png`;export{e as default};

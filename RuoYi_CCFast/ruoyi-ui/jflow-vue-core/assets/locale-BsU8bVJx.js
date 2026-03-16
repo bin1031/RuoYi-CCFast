@@ -1,0 +1,1 @@
+import{cP as e,sP as t}from"./mobile-app-B7PGQM-Z.js";export{t as useLocaleStore,e as useLocaleStoreWithOut};

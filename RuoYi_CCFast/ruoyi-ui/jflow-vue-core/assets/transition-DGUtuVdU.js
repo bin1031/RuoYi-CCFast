@@ -1,0 +1,1 @@
+function e({route:e,openCache:t,cacheTabs:n,enableTransition:r,def:i}){if(!r)return;let a=n.includes(e.name),o=`fade-slide`,s=o;return t&&(s=a&&e.meta.loaded?o:void 0),s||e.meta.transitionName||i}export{e as getTransitionName};

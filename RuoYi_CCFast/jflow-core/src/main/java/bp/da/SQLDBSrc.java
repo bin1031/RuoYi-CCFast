@@ -2,6 +2,7 @@ package bp.da;
 
 import bp.difference.SystemConfig;
 import bp.sys.CCBPMRunModel;
+import bp.sys.SFTable;
 import bp.web.WebUser;
 
 import java.util.Hashtable;
@@ -138,6 +139,13 @@ public class SQLDBSrc {
             paras.Add("EnumKey", ht.get("Tag1"));
             return paras;
         }
+        //表单条件 CondFrmFK 外键 const 操作的值.
+        if (mark.equals("DBSrc_CondFrmFK") == true)
+        {
+            SFTable sfTable = new SFTable(ht.get("Tag1").toString());
+            paras.SQL = sfTable.getSelectStatement();
+            return paras;
+        }
         //请选择一个字典表 MapExt 请选择字典
         if (mark.equals("DBSrc_MapExtSelectSFTable") == true)
         {
@@ -180,6 +188,18 @@ public class SQLDBSrc {
         if (mark.equals("DBSrc_PopList") == true)
         {
             paras.SQL = "SELECT No,Name FROM Sys_SFTable WHERE No!='Blank' AND CodeStruct=0 AND IsPara=0";
+            return paras;
+        }
+
+        if (mark.equals("DBSrc_EnSFTable") == true)
+        {
+            if (SystemConfig.getCCBPMRunModel() == CCBPMRunModel.Single)
+            {
+                paras.SQL = "SELECT No,Name FROM Sys_SFTable WHERE DBSrcType='EnTable'";
+                return paras;
+            }
+            paras.SQL = "SELECT No,Name FROM Sys_SFTable  WHERE DBSrcType='EnTable' AND OrgNo=" + dbStr+ "OrgNo";
+            paras.Add("OrgNo", WebUser.getOrgNo());
             return paras;
         }
         throw new Exception("err@没有判断的标记:" + mark);

@@ -1,0 +1,1 @@
+import"./mobile-app-B7PGQM-Z.js";import{n as e,t}from"./MenuLang-baWoM5kk.js";export{t as MenuLang,e as MenuLangs};

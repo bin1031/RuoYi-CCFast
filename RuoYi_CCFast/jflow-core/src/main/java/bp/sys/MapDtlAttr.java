@@ -14,7 +14,7 @@ public class MapDtlAttr extends EntityNoNameAttr
 	/** 
 	 工作模式
 	*/
-	public static final String Model = "Model";
+	public static final String WorkModel = "WorkModel";
 	/** 
 	 使用的版本
 	*/

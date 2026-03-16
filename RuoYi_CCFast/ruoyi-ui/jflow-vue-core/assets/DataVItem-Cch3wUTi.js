@@ -1,0 +1,1 @@
+var e=class{Icon=`icon-people`;Name=`我的方块`;Docs=`中间内容`;EndTextLeft=`左侧文字`;EndTextRight=`右侧文字`},t=class extends Array{Add(e){this.push(e)}AddHtmlValDtl(t,n,r,i,a){let o=new e;o.Icon=t,o.Name=n,o.Docs=r,o.EndTextLeft=i,o.EndTextRight=a,this.push(o)}};export{e as ItemDV,t as ItemDVs};

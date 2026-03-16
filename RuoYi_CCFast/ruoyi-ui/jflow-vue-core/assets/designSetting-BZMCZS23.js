@@ -1,0 +1,1 @@
+import{CP as e,EP as t,SP as n,TP as r,bP as i,wP as a,xP as o}from"./mobile-app-B7PGQM-Z.js";export{i as APP_PRESET_COLOR_LIST,o as HEADER_PRESET_BG_COLOR_LIST,n as SIDE_BAR_BG_COLOR_LIST,e as darkMode,a as footerHeight,r as layoutMultipleHeadePlaceholderTime,t as prefixCls};

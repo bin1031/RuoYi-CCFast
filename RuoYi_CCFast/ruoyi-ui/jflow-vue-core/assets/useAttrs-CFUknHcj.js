@@ -1,0 +1,1 @@
+import{oE as e,sE as t}from"./mobile-app-B7PGQM-Z.js";export{e as entries,t as useAttrs};

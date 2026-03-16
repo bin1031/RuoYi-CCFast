@@ -1,0 +1,1 @@
+import{SN as e,xN as t}from"./mobile-app-B7PGQM-Z.js";var n=Symbol();function r(e){return t(e,n,{readonly:!1,native:!0})}function i(){return e(n)}export{i as n,r as t};

@@ -1,0 +1,1 @@
+import{nP as e,tP as t}from"./mobile-app-B7PGQM-Z.js";export{t,e as useI18n};

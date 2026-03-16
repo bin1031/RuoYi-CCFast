@@ -1,1 +1,0 @@
-function r(e,n={}){if(!e)return 0;const{chineseWidth:h=10,englishWidth:c=5}=n;let t=0;for(let i=0;i<e.length;i++){const l=e[i];/[\u4e00-\u9fa5，。！？；：""''（）【】《》]/.test(l)?t+=h:t+=c}return t}export{r as calculateTextWidth};

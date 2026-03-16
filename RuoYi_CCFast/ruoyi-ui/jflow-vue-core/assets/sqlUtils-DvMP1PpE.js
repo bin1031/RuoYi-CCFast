@@ -1,0 +1,1 @@
+var e=[`insert`,`update`,`delete`,`insert`],t=`uibind_code_`;const n=n=>{let r=n.trim().toLowerCase();return e.find(e=>r.startsWith(e))?t+window.btoa(n):n},r=e=>{let n=e.trim();if(n.startsWith(t)){let e=n.replace(t,``);return window.atob(e)}return e};export{r as decryptSQLStr,n as encryptSQLStr};

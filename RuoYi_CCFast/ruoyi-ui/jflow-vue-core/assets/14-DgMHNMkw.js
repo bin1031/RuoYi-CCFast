@@ -1,0 +1,1 @@
+var e=`/assets/14-CRc5-UmL.png`;export{e as default};

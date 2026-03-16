@@ -322,6 +322,9 @@ public class WF_CCBill extends bp.difference.handler.DirectoryPageBase {
             gb.SetPara("WorkIDOfFlow", String.valueOf(workid));
             gb.SetPara("FlowNo", md.getMethodID());
             gb.Update();
+            en.SetPara("WorkIDOfFlow", String.valueOf(workid));
+            en.SetPara("FlowNo", md.getMethodID());
+            en.Update();
         }
         //更新标记, 表示:该流程被谁发起.
         GenerWorkFlow gwf = new GenerWorkFlow(workid);
@@ -612,92 +615,48 @@ public class WF_CCBill extends bp.difference.handler.DirectoryPageBase {
         String doc = func.getMethodDocSQL();
         String workID = this.getWorkIDStr();
         String workids = this.GetRequestVal("WorkIDs");
-        GEEntity en = new GEEntity(func.getFrmID());
-        if (DataType.IsNullOrEmpty(workID) == true) {
+        String frmID = func.getFrmID();
+        if(func.GetParaBoolen("IsAth",false) == true)
+            frmID = this.getFrmID();
+        GEEntity en = new GEEntity(frmID);
+        if (DataType.IsNullOrEmpty(workID)) {
             //批量执行方法
-            if (DataType.IsNullOrEmpty(workids) == true)
+            if (DataType.IsNullOrEmpty(workids))
                 throw new Exception("err@执行方法获取到的WorkID或者WorkIDs不能为空");
             String[] strs = workids.split(",");
             workID = strs[0];
-            if(en.getPK().equals("No") == false)
-                doc = doc.replace("@WorkIDs", workids);
-            else
-                doc = doc.replace("@WorkIDs", workids.replace(",", "','"));
+            if(en.getPK().equals("No"))
+                workids = workids.replace(",", "','");
         }
         en.setPKVal(workID);
         en.RetrieveFromDBSources();
-        Hashtable ht = en.getRow();
-        if(DataType.IsNullOrEmpty(workids) == false)
+        Hashtable<String, Object> ht = en.getRow();
+        if(!DataType.IsNullOrEmpty(workids))
             ht.put("WorkIDs",workids);
         /// #region 替换参数变量.
-        String parasDesc = "";
         MapAttrs mattrs = new MapAttrs();
         mattrs.Retrieve(MapAttrAttr.FK_MapData, this.getMethodNo());
+        String parasDesc = "";
         for (MapAttr item : mattrs.ToJavaList()) {
-            if (doc.contains("@") == true)
-                doc = doc.replace("@" + item.getKeyOfEn(), this.GetRequestVal(item.getKeyOfEn()));
             parasDesc += "@" + item.getKeyOfEn() + "=" + this.GetRequestVal(item.getKeyOfEn());
             ht.put(item.getKeyOfEn(), this.GetRequestVal(item.getKeyOfEn()));
         }
-        /// #endregion 替换参数变量.
-        if (func.getMethodDocTypeOfFunc() == 0){
-            doc = bp.wf.Glo.DealExp(doc, en, null); //替换里面的内容.
-            String sql = MidStrEx(doc, "/*", "*/");
-            /// #region 开始执行SQLs.
-            try {
-                DBAccess.RunSQLs(sql);
-                if ("".equals(func.getMsgSuccess()))
-                    func.setMsgSuccess("执行成功.");
-                bp.ccbill.Dev2Interface.WriteTrack(this.getFrmID(), "", workID, "Func", "执行成功", parasDesc, func.getMethodID(), func.getName());
+        GenerDBSrc generDBSrc = new GenerDBSrc();;
+        generDBSrc.setMyPK("Method."+this.getMethodNo()+".Main");
+        generDBSrc.RetrieveFromDBSources();
+        try{
+            GloGenerDBSrc.ExecGenerDBSrc_SFProc(generDBSrc,ht);
+            bp.ccbill.Dev2Interface.WriteTrack(this.getFrmID(), "", workID, "Func", "执行成功", parasDesc, func.getMethodID(), func.getName());
+            return func.getMsgSuccess();
+        }catch(Exception ex){
 
-                return func.getMsgSuccess();
-            } catch (Exception ex) {
-                String de = DealException(ex, sql);
-                if (DataType.IsNullOrEmpty(de) == false) {
-                    return de;
-                }
-                if ("".equals(func.getMsgErr()))
-                    func.setMsgErr("执行失败.");
+            if ("".equals(func.getMsgErr()))
+                func.setMsgErr("执行失败.");
 
-                bp.ccbill.Dev2Interface.WriteTrack(this.getFrmID(), "", workID, "执行方法失败", func.getName() + func.getMsgErr());
+            bp.ccbill.Dev2Interface.WriteTrack(this.getFrmID(), "", workID, "执行方法失败", func.getName() + func.getMsgErr());
 
-                return "err@" + func.getMsgErr() + " @ " + ex.getMessage();
-            }
+            return "err@" + func.getMsgErr() + " @ " + ex.getMessage();
         }
-        //#region 执行存储过程
-        if (func.getMethodDocTypeOfFunc() == 3)
-        {
-            try
-            {
-                String proc = func.getDocs();
-                if (DataType.IsNullOrEmpty(proc) == true)
-                    return "err@数据存储过程为空,请联系管理员设置";
-                SFProc sfProc = new SFProc(proc);
-                sfProc.Exec(ht);
-                if (func.getMsgSuccess().equals(""))
-                    func.setMsgSuccess("执行成功.");
-                bp.ccbill.Dev2Interface.WriteTrack(this.getFrmID(), "", workID, "Func", "执行成功", parasDesc, func.getMethodID(), func.getName());
-                return func.getMsgSuccess();
-            }
-            catch (Exception ex)
-            {
-                if ("".equals(func.getMsgErr()))
-                    func.setMsgErr("执行失败.");
-
-                bp.ccbill.Dev2Interface.WriteTrack(this.getFrmID(), "", workID, "执行方法失败", func.getName() + func.getMsgErr());
-
-                return "err@" + func.getMsgErr() + " @ " + ex.getMessage();
-            }
-        }
-        //#endregion 执行存储过程
-        return "err@方法[" + func.getName() + "],类型[" + func.getMethodDocTypeOfFunc() + "]还未解析";
-
-        /// #endregion 开始执行SQLs.
-
-        //无法执行到这里
-        //bp.ccbill.Dev2Interface.WriteTrack(this.getFrmID(), workID, "执行方法", func.getName());
-
-        //return "err@" + func.getMethodDocTypeOfFunc() + ",执行的类型没有解析.";
     }
 
     /**
@@ -4345,11 +4304,12 @@ public class WF_CCBill extends bp.difference.handler.DirectoryPageBase {
         ds.Tables.add(dt);
 
         //处理参数.
-        Hashtable ht = new Hashtable();
-        ht.put("Key", DataType.IsNullOrEmpty(this.getKey())?"":this.getKey());
+        Hashtable<String, String> ht = this.getRequestParasHT();
+        if(!ht.containsKey("Key"))
+            ht.put("Key", DataType.IsNullOrEmpty(this.GetRequestVal("Key"))?"":this.GetRequestVal("Key"));
 
         GenerDBSrc src = new GenerDBSrc("Frm." + this.getFrmID() + ".Main");
-        dt = GloGenerDBSrc.ExecGenerDBSrc_SFTableSearch(src, this.getRequestParasHT());
+        dt = GloGenerDBSrc.ExecGenerDBSrc_SFTableSearch(src, ht);
         dt.setTableName("Data");
         if (DataType.IsNullOrEmpty(labContent) == false && DataType.IsNullOrEmpty(labField) == false) {
             labContent = "@" + labContent.replace(";", "@");
@@ -6230,7 +6190,7 @@ public class WF_CCBill extends bp.difference.handler.DirectoryPageBase {
         //加入外键.
         for (MapAttr mapAttr : mapAttrs.ToJavaList()) {
             String uiBindKey = mapAttr.getUIBindKey();
-            if (mapAttr.getLGType() != FieldTypeS.FK)
+            if (mapAttr.getLGType() == FieldTypeS.Enum)
                 continue;
 
             boolean UIVisible = mapAttr.getUIVisible();

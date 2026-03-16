@@ -1,0 +1,1 @@
+import{Ol as e,kl as t}from"./wf-app-BffwM3uj.js";import"./mobile-app-B7PGQM-Z.js";export{e as MapFrmFool,t as MapFrmFools};

@@ -1,0 +1,1 @@
+import"./mobile-app-B7PGQM-Z.js";import{n as e,r as t,t as n}from"./HtmlVarDtl-CgWm09BT.js";export{n as HtmlVarDtl,e as HtmlVarDtlAttr,t as HtmlVarDtls};

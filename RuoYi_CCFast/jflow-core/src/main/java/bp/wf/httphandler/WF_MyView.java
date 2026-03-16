@@ -3,6 +3,7 @@ package bp.wf.httphandler;
 import bp.ccfast.ccmenu.PowerCenter;
 import bp.ccfast.ccmenu.PowerCenters;
 import bp.da.*;
+import bp.pub.PubClass;
 import bp.sys.*;
 import bp.tools.Json;
 import bp.web.*;
@@ -59,7 +60,11 @@ public class WF_MyView extends bp.difference.handler.DirectoryPageBase
 		}
 		//根据TrackID从Sys_FrmDBVer表中获取历史数据
 		FrmDBVer ver = new FrmDBVer();
-		int i = ver.Retrieve(FrmDBVerAttr.TrackID, trackID);
+		int i = 0;
+		if(DataType.IsNullOrEmpty(this.getFrmID()))
+		 i = ver.Retrieve(FrmDBVerAttr.TrackID, trackID);
+		else
+			i = ver.Retrieve(FrmDBVerAttr.TrackID,trackID,"FrmID", this.getFrmID());
 		if (i == 1){
 			String mainData = DBAccess.GetBigTextFromDB("Sys_FrmDBVer", "MyPK", ver.getMyPK(), "FrmDB");
 			return mainData;
@@ -259,21 +264,27 @@ public class WF_MyView extends bp.difference.handler.DirectoryPageBase
 		{
 
 			DataRow dr = dt.NewRow();
-			/*if (this.IsMobile == false)
-			{
-			    dr["No"] = "Close";
-			    dr["Name"] = "关闭";
-			    dr["Oper"] = "Close();";
-			    dt.Rows.add(dr);
-			}*/
-
-
 			GenerWorkFlow gwf = new GenerWorkFlow(this.getWorkID());
-
 			Node nd = new Node(this.getNodeID());
+			//增加保存方法 ,有保存就不执行撤销，催办功能了，只保存，查看轨迹
+			if(gwf.getIsOver() == false && nd.GetValBooleanByKey("IsCanEdit",false) == true){
+				dr = dt.NewRow();
+				dr.setValue("No", "Save");
+				dr.setValue("Name", "保存");
+				dr.setValue("Oper", "");
+				dt.Rows.add(dr);
+				if (btnLab.GetValBooleanByKey(BtnAttr.TrackEnableMyView))
+				{
+					dr = dt.NewRow();
+					dr.setValue("No", "Track");
+					dr.setValue("Name", btnLab.getTrackLab());
+					dr.setValue("Oper", "");
+					dt.Rows.add(dr);
+				}
+				return bp.tools.Json.ToJson(dt);
+			}
 
-
-				///#region 根据流程权限控制规则获取可以操作的按钮功能
+			///#region 根据流程权限控制规则获取可以操作的按钮功能
 			String sql = "SELECT A.PowerFlag,A.EmpNo,A.EmpName FROM WF_PowerModel A WHERE PowerCtrlType =1" + " UNION " + "SELECT A.PowerFlag,B." + bp.sys.base.Glo.getUserNo() + ",B.Name FROM WF_PowerModel A, Port_Emp B, Port_DeptEmpStation C WHERE A.PowerCtrlType = 0 AND B.No=C.FK_Emp AND A.StaNo = C.FK_Station";
 			sql = "SELECT PowerFlag From(" + sql + ")D WHERE  D.EmpNo='" + WebUser.getNo() + "'";
 
@@ -988,7 +999,7 @@ public class WF_MyView extends bp.difference.handler.DirectoryPageBase
 		}
 		Node nd = new Node(gwf.getNodeID());
 
-		if (gwf.getWFState() == WFState.Blank) {
+		if (gwf.getWFState() == WFState.Draft && gwf.getStarter().equals(WebUser.getNo())){
 			if(gwf.getStarter().equals(WebUser.getNo())){
 				WF_MyFlow handler = new WF_MyFlow();
 				handler.isMyView=true;
@@ -1245,6 +1256,39 @@ public class WF_MyView extends bp.difference.handler.DirectoryPageBase
 			if(url.contains("PWorkID=")==false)
 				url+="&PWorkID="+gwf.getPWorkID();
 			return "url@" + url;
+		}
+		if(frmtype == NodeFormType.WordForm || frmtype == NodeFormType.ExcelForm){
+			String frmID = this.getCurrND().getNodeFrmID();
+			String appID="MyFlowExcel";
+			if (frmtype == NodeFormType.ExcelForm) {
+				gwf.SetPara("AppID", "MyFlowExcel");
+				gwf.Update();
+				return Glo.GetVSTOURL("excelform",appID,this.getFlowNo(),frmID,gwf.getWorkID(),"true");
+			}
+			if (frmtype == NodeFormType.WordForm) {
+				appID="MyFlowWord";
+				gwf.SetPara("AppID", "MyFlowWord");
+				gwf.Update();
+				return Glo.GetVSTOURL("wordform",appID,this.getFlowNo(),frmID,gwf.getWorkID(),"true");
+			}
+
+		}
+		if (frmtype == NodeFormType.RefOneFrmTree){
+			MapData md = new MapData(this.getCurrND().getNodeFrmID());
+			String appID="MyFlowExcel";
+			if (md.getHisFrmType() == FrmType.VSTOForExcel) {
+				gwf.SetPara("AppID", "MyFlowExcel");
+				gwf.Update();
+				return Glo.GetVSTOURL("excelform",appID,this.getFlowNo(),md.getNo(),gwf.getWorkID(),"true");
+
+			}
+			if (md.getHisFrmType() == FrmType.VSTOForWord) {
+				appID="MyFlowWord";
+				gwf.SetPara("AppID", "MyFlowWord");
+				gwf.Update();
+				return Glo.GetVSTOURL("wordform",appID,this.getFlowNo(),md.getNo(),gwf.getWorkID(),"true");
+			}
+
 		}
 		if (this.getCurrND().getHisFormType() == NodeFormType.EntityTS) {
 			String formUrl = this.getCurrND().getFormUrl();
@@ -1907,4 +1951,20 @@ public class WF_MyView extends bp.difference.handler.DirectoryPageBase
 		}
 	}
 
+	/**
+	 * 审批过后的数据编辑保存
+	 *
+	 * @return
+	 */
+	public final String Save() {
+		try {
+			String str = Dev2Interface.Node_SaveWork(this.getWorkID(), PubClass.GetMainTableHT(), null);
+			//增加保存日志
+			Node nd = this.getCurrND();
+			Dev2Interface.WriteTrack(nd.getFlowNo(),nd.getNodeID(),nd.getName(),this.getWorkID(),this.getFID(),"审批后数据编辑", ActionType.RecMainUpdate,"","","","",WebUser.getNo(),WebUser.getName(),WebUser.getNo(),WebUser.getName(),"","",null,"数据修改");
+			return str;
+		} catch (Exception ex) {
+			return "err@保存失败:" + ex.getMessage();
+		}
+	}
 }

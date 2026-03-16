@@ -8,7 +8,7 @@ import bp.tools.Json;
 import bp.tools.StringUtils;
 import bp.web.*;
 import bp.port.*;
-import bp.en.*; import bp.en.Map;
+import bp.en.*;
 import bp.wf.*;
 import bp.wf.template.*;
 import bp.difference.*;
@@ -18,7 +18,9 @@ import com.alibaba.fastjson.JSON;
 
 import javax.servlet.http.HttpServletRequest;
 import java.io.*;
+import java.util.ArrayList;
 import java.util.HashMap;
+import java.util.List;
 
 /** 
  页面功能实体
@@ -241,5 +243,62 @@ public class WF_TSDev2Interface extends bp.difference.handler.DirectoryPageBase
 		String logType = this.GetRequestVal("LogType");
 		bp.sys.base.Glo.WriteUserLog(msg,logType);
 		return "日志添加完成";
+	}
+
+	/**
+	 * 获取部门树数据（左树用），直接查询 Port_Dept 表，返回扁平列表：No, Name, ParentNo
+	 * 与 Port_Dept 表数据一致；非 Single 模式下按当前用户 OrgNo 过滤
+	 * @return JSON 数组
+	 */
+	public final String GetDeptTree() throws Exception {
+		String sql = "SELECT No, Name, ParentNo FROM Port_Dept";
+		if (bp.difference.SystemConfig.getCCBPMRunModel() != CCBPMRunModel.Single) {
+			String orgNo = WebUser.getOrgNo();
+			if (!DataType.IsNullOrEmpty(orgNo)) {
+				sql += " WHERE OrgNo='" + orgNo.replace("'", "''") + "'";
+			}
+		}
+		sql += " ORDER BY Idx, No";
+		DataTable dt = DBAccess.RunSQLReturnTable(sql);
+		List<java.util.Map<String, Object>> list = new ArrayList<>();
+		for (DataRow dr : dt.Rows) {
+			Object noVal = dr.getValue("No");
+			Object nameVal = dr.getValue("Name");
+			Object parentVal = dr.getValue("ParentNo");
+			java.util.Map<String, Object> m = new HashMap<>();
+			m.put("No", noVal != null ? noVal.toString() : "");
+			m.put("Name", nameVal != null ? nameVal.toString() : "");
+			m.put("ParentNo", parentVal != null && !DataType.IsNullOrEmpty(parentVal.toString()) ? parentVal.toString() : "");
+			list.add(m);
+		}
+		return Json.ToJson(list);
+	}
+
+	/**
+	 * 根据部门编号获取该部门下人员列表（右表用）
+	 * 数据来源：Port_DeptEmp（部门人员关系表）关联 Port_Emp（人员表），与 Port_Dept 部门树一致
+	 * @return JSON 数组，每项含 No, Name, FK_Dept
+	 */
+	public final String GetEmpsByDept() throws Exception {
+		String deptNo = this.GetRequestVal("DeptNo");
+		if (DataType.IsNullOrEmpty(deptNo)) {
+			return Json.ToJson(new ArrayList<>());
+		}
+		String safeDeptNo = deptNo.replace("'", "''");
+		String sql = "SELECT de.FK_Emp AS No, e.Name AS Name, de.FK_Dept AS FK_Dept FROM Port_DeptEmp de LEFT JOIN Port_Emp e ON e.No = de.FK_Emp WHERE de.FK_Dept='" + safeDeptNo + "' ORDER BY e.Name, de.FK_Emp";
+		DataTable dt = DBAccess.RunSQLReturnTable(sql);
+		List<java.util.Map<String, Object>> list = new ArrayList<>();
+		for (DataRow dr : dt.Rows) {
+			Object noVal = dr.getValue("No");
+			Object nameVal = dr.getValue("Name");
+			Object fkDeptVal = dr.getValue("FK_Dept");
+			if (noVal == null || DataType.IsNullOrEmpty(noVal.toString())) continue;
+			java.util.Map<String, Object> m = new HashMap<>();
+			m.put("No", noVal.toString());
+			m.put("Name", nameVal != null ? nameVal.toString() : noVal.toString());
+			m.put("FK_Dept", fkDeptVal != null ? fkDeptVal.toString() : safeDeptNo);
+			list.add(m);
+		}
+		return Json.ToJson(list);
 	}
 }

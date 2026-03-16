@@ -1,0 +1,1 @@
+import{$B as e,$R as t,QR as n,VL as r}from"./mobile-app-B7PGQM-Z.js";var i={props:{dataModel:{type:Object,default:()=>({})}},components:{AntInput:r,AntSelect:t,AntSelectOption:n},setup(t){return{modelVal:e(t.dataModel)}},template:`#form-html-content`};export{i as default};

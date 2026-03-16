@@ -361,7 +361,7 @@ public class FrmEntityNoName extends EntityNoName
 	/// <summary>
 	/// 检查enittyNoName类型的实体
 	/// </summary>
-	public void CheckEnityTypeAttrsFor_EntityNoName() throws Exception {
+	public void CheckEnityTypeAttrsFor_EntityNoName(boolean IsExtendForTSEntity) throws Exception {
 		//取出来全部的属性.
 		MapAttrs attrs = new MapAttrs(this.getNo());
 
@@ -390,7 +390,7 @@ public class FrmEntityNoName extends EntityNoName
 			attr.setMyDataType(DataType.AppString);
 			attr.setUIContralType(UIContralType.TB);
 			attr.setLGType(FieldTypeS.Normal);
-			attr.setUIVisible(true);
+			attr.setUIVisible(!IsExtendForTSEntity);
 			attr.setUIIsEnable(false);
 			attr.setUIIsLine(false);
 			attr.setMinLen(0);
@@ -412,7 +412,7 @@ public class FrmEntityNoName extends EntityNoName
 			attr.setMyDataType(DataType.AppString);
 			attr.setUIContralType(UIContralType.TB);
 			attr.setLGType(FieldTypeS.Normal);
-			attr.setUIVisible(true);
+			attr.setUIVisible(!IsExtendForTSEntity);
 			attr.setUIIsEnable(true);
 			attr.setUIIsLine(false);
 			attr.setMinLen(0);
@@ -443,6 +443,8 @@ public class FrmEntityNoName extends EntityNoName
 			attr.setGroupID(groupID);
 			attr.Insert();
 		}
+		// 如果是 TS 实体的扩展表单则不增加后续字段
+		if(IsExtendForTSEntity) return;
 
 		if (attrs.contains(this.getNo() + "_RecNo") == false)
 		{

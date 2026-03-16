@@ -2837,7 +2837,7 @@ public class MapData extends EntityNoName
 		this.Update();
 
 		FrmEntityNoName frm = new FrmEntityNoName(this.getNo());
-		frm.CheckEnityTypeAttrsFor_EntityNoName();
+		frm.CheckEnityTypeAttrsFor_EntityNoName(false);
 
 		DBAccess.RenameTableField(this.getPTable(),"BillNo","No");
 		DBAccess.RenameTableField(this.getPTable(),"FK_Dept","DeptNo");
@@ -2965,7 +2965,7 @@ public class MapData extends EntityNoName
 
 		//做字段检查.
 		FrmEntityNoName frm = new FrmEntityNoName(this.getNo());
-		frm.CheckEnityTypeAttrsFor_EntityNoName();
+		frm.CheckEnityTypeAttrsFor_EntityNoName(false);
 
 		DBAccess.RenameTableField(this.getPTable(), "BillNo", "No");
 		DBAccess.RenameTableField(this.getPTable(), "Title", "Name");

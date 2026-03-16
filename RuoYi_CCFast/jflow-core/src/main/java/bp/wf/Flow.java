@@ -2572,7 +2572,7 @@ public class Flow extends bp.en.EntityNoName
 		map.AddTBString(FlowAttr.SysType, null, "系统类别", true, false, 0, 3, 10);
 
 		map.AddTBInt(FlowAttr.FlowRunWay, 0, "运行方式", false, false);
-		map.AddTBInt(FlowAttr.WorkModel, 0, "WorkModel", false, false);
+		map.AddTBInt(FlowAttr.WorkModel, 0, "工作模式", false, false);
 
 		map.AddTBString(FlowAttr.RunObj, null, "运行内容", true, false, 0, 500, 10);
 		map.AddTBString(FlowAttr.Note, null, "备注", true, false, 0, 300, 10);
@@ -2698,6 +2698,8 @@ public class Flow extends bp.en.EntityNoName
 		map.AddTBString("TestSysPara", null, "流程系统参数", false, true, 0, 100, 10);
 		map.AddTBString("TestFrmPara", null, "表单填充数据", false, true, 0, 100, 10);
 		///#endregion 数据同步方案
+		map.AddBoolean(FlowAttr.IsWaterMark, false, "表单是否启用水印", true, true,true);
+		map.AddDDLSysEnum(FlowAttr.WaterMarkText,0, "水印默认展示", true, true, "WaterMarkText","@0=系统默认值@1=登录人员账号@2=登录人员名称@3=当前日期(yyyy年MM月dd日)@4=当前日期(yyyy年MM月dd日HH时mm分)@5=登录人员名称+当前日期(yyyy年MM月dd日)@6=登录人员名称+当前日期(yyyy年MM月dd日HH时mm分)");
 
 
 		RefMethod rm = new RefMethod();
@@ -3313,7 +3315,7 @@ public class Flow extends bp.en.EntityNoName
 	 @return
 	 */
 	public final String VerSetCurrentVer() throws Exception {
-		String sql = "SELECT FK_FlowSort,No FROM WF_Flow WHERE PTable='" + this.getPTable() + "' AND FK_FlowSort!='' ";
+		String sql = "SELECT FK_FlowSort,No,IsCanStart FROM WF_Flow WHERE PTable='" + this.getPTable() + "' AND FK_FlowSort!='' ";
 		DataTable dt = DBAccess.RunSQLReturnTable(sql);
 		if (dt.Rows.size() == 0)
 		{
@@ -3321,10 +3323,11 @@ public class Flow extends bp.en.EntityNoName
 		}
 		String flowSort = dt.Rows.get(0).getValue(0).toString();
 		String oldFlowNo = dt.Rows.get(0).getValue(1).toString();
+		String isCanStart = dt.Rows.get(0).getValue(2).toString();
 		sql = "UPDATE WF_Flow SET FK_FlowSort='',IsCanStart=0 WHERE PTable='" + this.getPTable() + "' ";
 		DBAccess.RunSQL(sql);
 
-		sql = "UPDATE WF_Flow SET FK_FlowSort='" + flowSort + "', IsCanStart=1 WHERE No='" + this.getNo() + "' ";
+		sql = "UPDATE WF_Flow SET FK_FlowSort='" + flowSort + "', IsCanStart="+Integer.parseInt(isCanStart)+" WHERE No='" + this.getNo() + "' ";
 		DBAccess.RunSQL(sql);
 
 		//清缓存
@@ -3374,7 +3377,7 @@ public class Flow extends bp.en.EntityNoName
 			dr.setValue("No", item.getNo());
 			dr.setValue("Name", item.getName());
 
-			if (item.getItIsCanStart()== false)
+			if (DataType.IsNullOrEmpty(item.getFlowSortNo()))
 			{
 				dr.setValue("IsRel", "0");
 			}

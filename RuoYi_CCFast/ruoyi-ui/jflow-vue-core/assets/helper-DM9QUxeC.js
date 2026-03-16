@@ -1,0 +1,1 @@
+import{fP as e,hP as t,mP as n,pP as r}from"./mobile-app-B7PGQM-Z.js";export{e as genMessage,r as loadLocalePool,n as setHtmlPageLang,t as setLoadLocalePool};

@@ -1,0 +1,1 @@
+var e=class{static Port_DeptLazily=`Port_DeptLazily`;static Port_GetEmpsByDeptNo=`Port_GetEmpsByDeptNo`};export{e as SQL_Port};

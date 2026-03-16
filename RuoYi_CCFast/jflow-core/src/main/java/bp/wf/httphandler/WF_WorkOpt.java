@@ -22,6 +22,7 @@ import bp.wf.template.sflow.*;
 import bp.wf.template.frm.*;
 import bp.wf.*;
 import com.aspose.words.*;
+import jodd.util.StringUtil;
 import org.apache.commons.lang3.tuple.Pair;
 import org.apache.poi.xwpf.usermodel.*;
 import org.apache.poi.xwpf.usermodel.ParagraphAlignment;
@@ -6211,7 +6212,23 @@ public class WF_WorkOpt extends bp.difference.handler.DirectoryPageBase
 
 			///#endregion 处理授权人.
 
+			Node nd = new Node(currNodeID);
+			if(nd.getHisFormType() == NodeFormType.SheetTree){
+				// 获取表单树的数据
+				WorkNode workNode = new WorkNode(this.getWorkID(),currNodeID);
+				Work treeWork = workNode.CopySheetTree();
+				Work wk = nd.getHisWork();
+				if (workid != 0) {
+					wk.setOID(workid);
+					wk.RetrieveFromDBSources();
+				}
 
+				if (treeWork != null) {
+					wk.Copy(treeWork);
+					wk.Update();
+				}
+
+			}
 			//执行发送.
 			SendReturnObjs objs = Dev2Interface.Node_SendWork(gwf.getFlowNo(), workid, toNodeID, selectEmps);
 			WebUser.setAuth("");
@@ -8051,5 +8068,170 @@ public class WF_WorkOpt extends bp.difference.handler.DirectoryPageBase
 		int nodeID = gwf.getNodeID();
 		Node nd = new Node(nodeID);
 		return PrintDoc_FormDoneIt(nd, gwf.getWorkID(), fid, frmID, template);
+	}
+
+	/*
+	 * 导入Excel
+	 */
+	public final String StartFlowByImpExcel() throws Exception {
+
+		HttpServletRequest request = getRequest();
+		long fileSize = 0;
+		try {
+			fileSize = CommonFileUtils.getFilesSize(request, "File_Upload");
+		} catch (Exception e) {
+			fileSize = CommonFileUtils.getFilesSize(request, "file");
+		}
+		if (fileSize == 0) {
+			return "err@请选择要导入的数据信息。";
+		}
+		String fileName = "";
+		try {
+			fileName = CommonFileUtils.getOriginalFilename(request, "File_Upload");
+		} catch (Exception e) {
+			fileName = CommonFileUtils.getOriginalFilename(request, "file");
+		}
+
+		String prefix = fileName.substring(fileName.lastIndexOf(".") + 1);
+		if (!prefix.equals("xls") && !prefix.equals("xlsx")) {
+
+			return "err@上传的文件必须是Excel文件.";
+		}
+
+		StringBuilder errInfo = new StringBuilder();
+		String ext = ".xls";
+		if (fileName.contains(".xlsx")) {
+			ext = ".xlsx";
+		}
+
+		// 设置文件名
+		String fileNewName = DateUtils.format(new Date(), "yyyyMMddHHmmss");
+
+		// 文件存放路径
+		String filePath = SystemConfig.getPathOfTemp() + "/" + fileNewName + ext;
+		try {
+			CommonFileUtils.upload(request, "File_Upload", new File(filePath));
+		} catch (Exception e) {
+			try {
+				CommonFileUtils.upload(request, "file", new File(filePath));
+			} catch (Exception e1) {
+				e1.printStackTrace();
+				return "err@执行失败";
+			}
+		}
+
+		// 从excel里面获得数据表.
+		DataTable dt = DBLoad.ReadExcelFileToDataTable(filePath, 0);
+		// 流程No.
+		String flowNo = this.GetRequestVal("FlowNo");
+
+		// 检查Excel是否有足够的数据行
+		if (dt.Rows.size() < 2) {
+			return "err@Excel文件至少需要包含标题行和字段英文名行";
+		}
+
+		// 获取字段名行（第二行）
+		DataRow fieldNameRow = dt.Rows.get(0);
+		List<String> fieldNames = new ArrayList<>();
+		for (int i = 0; i < dt.Columns.size(); i++) {
+			String fieldName = fieldNameRow.getValue(i).toString().trim();
+			if (!StringUtil.isEmpty(fieldName)) {
+				fieldNames.add(fieldName);
+			}
+		}
+
+		// 记录处理结果
+		int successCount = 0;
+		int failCount = 0;
+		StringBuilder resultMsg = new StringBuilder();
+
+		// 从第三行开始处理数据（索引2）
+		for (int rowIndex = 1; rowIndex < dt.Rows.size(); rowIndex++) {
+			try {
+				DataRow dataRow = dt.Rows.get(rowIndex);
+
+				// 构建keyVals字符串
+				StringBuilder keyValsBuilder = new StringBuilder();
+
+				for (int colIndex = 0; colIndex < fieldNames.size(); colIndex++) {
+					String fieldName = fieldNames.get(colIndex);
+					String cellValue = "";
+
+					// 获取单元格值，处理可能的空值
+					if (colIndex < dt.Columns.size() && dataRow.getValue(colIndex) != null) {
+						cellValue = dataRow.getValue(colIndex).toString().trim();
+					}
+
+					// 如果字段名不为空且值不为空，则添加到keyVals
+					if (!StringUtil.isEmpty(fieldName) && !StringUtil.isEmpty(cellValue)) {
+						keyValsBuilder.append("@").append(fieldName).append("=").append(cellValue);
+					}
+				}
+
+				String keyVals = keyValsBuilder.toString();
+
+				// 检查是否至少有一个有效字段
+				if (StringUtil.isEmpty(keyVals)) {
+					failCount++;
+					resultMsg.append("第").append(rowIndex + 1).append("行数据无效，跳过\n");
+					continue;
+				}
+				AtPara at = new AtPara(keyVals);
+				// 1. 创建空白Work
+				long workId = Dev2Interface.Node_CreateBlankWork(flowNo);
+				if (workId <= 0) {
+					failCount++;
+					resultMsg.append("第").append(rowIndex + 1).append("行创建Work失败\n");
+					continue;
+				}
+
+				// 2. 发送Work
+				Dev2Interface.Node_SendWork(flowNo, workId, at.getHisHT());
+
+				successCount++;
+
+			} catch (Exception e) {
+				failCount++;
+				resultMsg.append("第").append(rowIndex + 1).append("行处理异常：").append(e.getMessage()).append("\n");
+				e.printStackTrace();
+			}
+		}
+
+		// 返回处理结果
+		return String.format("导入完成：成功发起流程 %d 条，失败 %d 条\n%s",
+				successCount, failCount, resultMsg.toString());
+	}
+	private static boolean isRowEmpty(DataRow row) {
+		for (int i = 0; i < row.columns.size(); i++) {
+			Object value = row.getValue(i);
+			if (!isValueEmpty(value))
+				return false;
+		}
+		return true;
+	}
+	// 判断单个值是否为空
+	private static boolean isValueEmpty(Object value) {
+		if (value == null)
+			return true;
+		if (value instanceof String)
+			return ((String) value).trim().isEmpty();
+		if (value instanceof Collection)
+			return ((Collection<?>) value).isEmpty();
+		if (value instanceof Map)
+			return ((Map<?, ?>) value).isEmpty();
+		if (value instanceof Object[])
+			return ((Object[]) value).length == 0;
+		return false; // 其他类型视为非空
+	}
+
+	/*
+	 * 导入Excel发起流程列表
+	 */
+	public final String StartFlowByImpExcelList() throws Exception {
+		String flowNo = this.GetRequestVal("FlowNo");
+		String pTable = "ND" + Integer.parseInt(flowNo) + "Rpt";
+		String sql = "SELECT * FROM " + pTable + " WHERE WFState = 0 ";
+		DataTable dt = DBAccess.RunSQLReturnTable(sql);
+		return bp.tools.Json.ToJson(dt);
 	}
 }

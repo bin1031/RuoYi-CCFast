@@ -1,0 +1,1 @@
+import{Em as e,Tm as t}from"./mobile-app-B7PGQM-Z.js";export{t as FrmImg,e as FrmImgAttr};

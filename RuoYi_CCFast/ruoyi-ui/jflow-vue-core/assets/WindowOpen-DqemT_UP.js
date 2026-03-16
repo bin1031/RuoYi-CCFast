@@ -1,0 +1,1 @@
+import{t as e}from"./WindowOpen-gplzgt6R.js";export{e as windowOpen};

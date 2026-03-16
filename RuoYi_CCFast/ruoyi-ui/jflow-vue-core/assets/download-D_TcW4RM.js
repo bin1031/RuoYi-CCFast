@@ -1,0 +1,1 @@
+import{t as e}from"./download-C2gN7Hyq.js";export{e as downloadByUrl};

@@ -1,0 +1,6 @@
+import{Qa as e}from"./wf-app-BffwM3uj.js";import{GA as t,Sj as n,aM as r,nM as i,xj as a}from"./mobile-app-B7PGQM-Z.js";var o=class extends n{constructor(){super(`GPN_SFProc`),this.ForEntityClassID=`TS.FrmUI.SFProc`,this.PageTitle=`创建过程`}Init(){this.AddGroup(`A`,`新建过程`),this.TextBox3_NameNoNote(`SFProc`,`创建过程`,this.HelpSearch,`S`,`编号`,`名称`,`备注`,`我的过程`),this.SelectItemsByList(`SFProc.DBSrc`,`选择数据源`,this.HelpSearch,!1,i.srcDBSrc)}async GenerSorts(){return Promise.resolve([])}async Save_TextBox_X(n,i,o,s,c){if(n!=`SFProc.DBSrc`)return;let l=new e;if(l.No=this.RequestVal(`tb2`,`SFProc`),await l.IsExits()==1)return new a(r.Error,`编号已经存在`);l.Name=this.RequestVal(`tb1`,`SFProc`),l.FK_SFDBSrc=this.RequestVal(`tb1`,`SFProc.DBSrc`),l.Remark=this.RequestVal(`tb3`,`SFProc`);let u=new t(l.FK_SFDBSrc);await u.Retrieve(),u.DBSrcType==`WebApi`?(l.SetPara(`EnName`,`TS.FrmUI.SFProcWebApi`),l.ConnString=u.ConnString):l.SetPara(`EnName`,`TS.FrmUI.SFProcSQL`),await l.Insert();let d=`/@/WF/Comm/En.vue?EnName=`+l.GetParaString(`EnName`,``)+`&PKVal=`+l.No;return new a(r.GoToUrl,d)}HelpSearch=`
+  #### 帮助
+  - 查询与字典表不同，他需要参数据才能执行.
+  #### 用到场景
+  - 文本框自动完成, 级联下拉框、自动填充.
+  `};export{o as GPN_SFProc};

@@ -1,0 +1,1 @@
+import{r as e}from"./rolldown-runtime-DOOv7k7w.js";import{MA as t,SB as n,yB as r}from"./mobile-app-B7PGQM-Z.js";import{t as i}from"./SlaveTable-ChzLqrCy.js";var a=new Map([[`table`,i]]),o=r({name:`SlaveOptions`,setup(){let e=t();return()=>n(a.get(e.selectedWidget?.key+``))}}),s=e({default:()=>c},1),c=o;export{s as n,c as t};

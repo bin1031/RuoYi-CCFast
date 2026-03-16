@@ -1,0 +1,1 @@
+import{hh as e,mh as t}from"./mobile-app-B7PGQM-Z.js";export{t as AttrNum,e as AttrNums};

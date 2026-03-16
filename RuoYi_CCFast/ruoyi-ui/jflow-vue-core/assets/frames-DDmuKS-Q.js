@@ -1,0 +1,1 @@
+import{xn as e}from"./wf-app-BffwM3uj.js";export{e as widgetSchemas};

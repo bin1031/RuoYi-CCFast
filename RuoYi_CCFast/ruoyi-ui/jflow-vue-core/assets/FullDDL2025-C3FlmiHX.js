@@ -1,0 +1,4 @@
+import{SM as e,VT as t,_A as n,_j as r,aM as i,yj as a}from"./mobile-app-B7PGQM-Z.js";var o=class extends r{constructor(e){super(`TS.MapExt.FullDDL2025`),e&&(this.MyPK=e)}get HisUAC(){let t=new e;return t.IsDelete=!0,t.IsUpdate=!0,t.IsInsert=!0,t}get EnMap(){let e=new a(`Sys_MapExt`,`填充从表`);e.AddMyPK(),e.AddTBString(t.Tag1,null,`字段ID`,!0,!0,0,150,150,!1),e.AddTBString(t.Tag2,null,`字段名称`,!0,!0,0,150,150,!1);let r=n.UrlGPEExt(`GPE_GenerDBSrcSearch`,`@MyPK`,`&MarkID=FullDataDDL`);return e.AddLink(`Doc`,`设置-填充数据源`,r,!1,i.OpenUrlByDrawer50,this.help,`icon-settings`),this._enMap=e,this._enMap}help=`
+  #### 帮助
+  - 输入一个数据源SQL或者url，返回一个数据集合，列名与从表的列名对应就可以自动填充.
+  `;async beforeInsert(){return Promise.resolve(!0)}};export{o as FullDDL2025};

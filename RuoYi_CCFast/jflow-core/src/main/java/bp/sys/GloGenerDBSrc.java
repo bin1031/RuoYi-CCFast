@@ -186,9 +186,12 @@ public class GloGenerDBSrc {
                     dtt.Rows.add(dr);
                 }
                 return dtt;
+            }else{
+                dt.Columns.Add(doc);
+                dt.Rows.get(0).setValue(doc, data);
+                return dt;
             }
-
-            return bp.tools.Json.ToDataTable(data);
+//            return bp.tools.Json.ToDataTable(data);
         }
         throw new Exception("err@没有判断的数据");
     }

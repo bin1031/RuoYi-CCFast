@@ -1,0 +1,1 @@
+import"./mobile-app-B7PGQM-Z.js";import"./props-CTKPNibn.js";import"./MenuItemContent-DsrObVBO.js";import{t as e}from"./BasicMenuItem-ZFlSEONB.js";export{e as default};

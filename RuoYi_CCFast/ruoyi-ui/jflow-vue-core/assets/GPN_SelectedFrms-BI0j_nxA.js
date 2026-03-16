@@ -1,0 +1,4 @@
+import{Sj as e,Zr as t,aM as n,nM as r,nR as i,ui as a,xj as o}from"./mobile-app-B7PGQM-Z.js";var s=class extends e{Init(){this.PageTitle=`选择表单`,this.AddGroup(`A`,`选择表单`),this.SelectItemsByGroupList(`ByGroupList`,`选择表单`,this.Desc100,!0,r.srcFrmTree,r.srcFrmListByEntityType)}constructor(){super(`GPN_SelectedFrms`),this.ForEntityClassID=`TS.AttrNode.FrmNodeExt`}Desc100=`
+  #### 帮助
+  - 请按您的需要勾选表单，点击下一步按钮就可以绑定到该节点
+  `;async Save_TextBox_X(e,r,s,c,l){let u=this.RequestVal(`RefPKVal`),d=new t;d.NodeID=u,await d.Retrieve();let f=s.split(`,`),p=c.split(`,`);for(let e=0;e<f.length;e++){let t=f[e],n=new a;n.FK_Frm=t,n.FrmNameShow=p[e],n.FK_Node=u,n.FK_Flow=d.FK_Flow,n.MyPK=n.FK_Frm+`_`+n.FK_Node+`_`+d.FK_Flow,n.FrmEnableRole=0,n.SetPara(`EnName`,`TS.AttrNode.FrmNodeExt`),await n.IsExits()==0&&await n.Insert()}return i.info(`表单已经增加表单树.`),new o(n.CloseAndReload)}GenerSorts(){return Promise.resolve([])}};export{s as GPN_SelectedFrms};

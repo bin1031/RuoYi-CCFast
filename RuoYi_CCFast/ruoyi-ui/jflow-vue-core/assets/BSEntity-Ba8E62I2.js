@@ -1,0 +1,1 @@
+var e=class{constructor(e,t){this.EnName=e,this.PK=t}};export{e as default};

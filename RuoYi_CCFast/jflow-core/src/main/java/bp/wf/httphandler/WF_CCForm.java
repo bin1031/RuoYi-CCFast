@@ -1088,16 +1088,20 @@ public class WF_CCForm extends bp.difference.handler.DirectoryPageBase {
             }
         }
         ///#endregion 处理权限方案。
+        MapData mapData = new MapData(dtl.getFrmID());
+        String fid = "0";
+        if(mapData.getEntityType() != EntityType.FrmEntityNoName && mapData.getEntityType() != EntityType.FrmAsk)
+            fid = this.getRefPKVal();
         //给从表赋值.
         switch (dtl.getDtlOpenType()) {
             case ForEmp: // 按人员来控制.
-
                 en.SetValByKey("RefPK", this.getRefPKVal());
-                en.SetValByKey("FID", this.getRefPKVal());
+
+                en.SetValByKey("FID", fid);
                 break;
             case ForWorkID: // 按工作ID来控制
                 en.SetValByKey("RefPK", this.getRefPKVal());
-                en.SetValByKey("FID", this.getRefPKVal());
+                en.SetValByKey("FID", fid);
                 break;
             case ForFID: // 按流程ID来控制.
                 en.SetValByKey("RefPK", this.getRefPKVal());
@@ -1722,6 +1726,41 @@ public class WF_CCForm extends bp.difference.handler.DirectoryPageBase {
           //      #region 加入主表的数据.
             //增加主表数据.
             DataTable mainTable = en.ToDataTableField("MainTable");
+
+            // 补充动态列数据：GEEntityNoName 只有静态字段，CCForm 动态字段需要从物理表直接查
+            if (DataType.IsNullOrEmpty(pk) == false && mainTable.Rows.size() > 0) {
+                Attrs enAttrs = en.getEnMap().getAttrs();
+                MapAttrs dynamicAttrs = new MapAttrs();
+                dynamicAttrs.Retrieve(MapAttrAttr.FK_MapData, this.getEnsName());
+                String pTable = md.getPTable();
+                String enPK = md.getEnPK();
+                if (DataType.IsNullOrEmpty(enPK)) enPK = "No";
+
+                // 收集 GEEntityNoName 不包含的动态字段
+                StringBuilder sbCols = new StringBuilder();
+                for (MapAttr mAttr : dynamicAttrs.ToJavaList()) {
+                    String key = mAttr.getKeyOfEn();
+                    if (enAttrs.contains(key))
+                        continue;
+                    if (sbCols.length() > 0) sbCols.append(",");
+                    sbCols.append(key);
+                }
+
+                if (sbCols.length() > 0) {
+                    String sql = "SELECT " + sbCols + " FROM " + pTable + " WHERE " + enPK + "='" + pk.replace("'", "''") + "'";
+                    DataTable dtDyn = DBAccess.RunSQLReturnTable(sql);
+                    if (dtDyn.Rows.size() > 0) {
+                        DataRow drDyn = dtDyn.Rows.get(0);
+                        DataRow drMain = mainTable.Rows.get(0);
+                        for (DataColumn dc : dtDyn.Columns) {
+                            if (!mainTable.Columns.contains(dc.ColumnName))
+                                mainTable.Columns.Add(dc.ColumnName);
+                            drMain.setValue(dc.ColumnName, drDyn.getValue(dc.ColumnName));
+                        }
+                    }
+                }
+            }
+
             ds.Tables.add(mainTable);
             //    #endregion 加入主表的数据.
             // 执行表单事件. FrmLoadAfter .
@@ -1882,6 +1921,9 @@ public class WF_CCForm extends bp.difference.handler.DirectoryPageBase {
             }
 
             DataSet ds = bp.sys.CCFormAPI.GenerHisDataSet(frmID, null, null);
+
+            DataTable dtGroup = ds.GetTableByName("Sys_GroupField");
+
             //现在版本不是主版本的情况
             if (frmID.equals(this.getFrmID()) == false) {
                 DataTable mddt = ds.GetTableByName("Sys_MapData");

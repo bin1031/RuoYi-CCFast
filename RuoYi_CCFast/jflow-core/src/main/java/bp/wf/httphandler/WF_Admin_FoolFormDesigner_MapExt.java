@@ -783,16 +783,21 @@ public class WF_Admin_FoolFormDesigner_MapExt extends bp.difference.handler.Dire
 		///#endregion
 
 		///#region 单选按钮事件
-	/**
-	 返回信息。
-
-	 @return
-	*/
+    /**
+     * 选项联动控件-初始化数据
+     * @return
+     * @throws Exception
+     */
 	public final String RadioBtns_Init() throws Exception {
 		DataSet ds = new DataSet();
 
 		//放入表单字段.
-		MapAttrs attrs = new MapAttrs(this.getFrmID());
+		MapAttrs attrs = new MapAttrs();
+        QueryObject qo = new QueryObject(attrs);
+        qo.AddWhere(MapAttrAttr.FK_MapData, this.getFrmID());
+        qo.addAnd();
+        qo.AddWhere(MapAttrAttr.KeyOfEn, " != ", this.getKeyOfEn()); // 排除自身MapAttr
+        qo.DoQuery();
 		ds.Tables.add(attrs.ToDataTableField("Sys_MapAttr"));
 
 		//属性.

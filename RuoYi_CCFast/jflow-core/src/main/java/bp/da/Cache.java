@@ -484,6 +484,7 @@ public class Cache  implements Serializable {
                 en.CheckPhysicsTable();
             }
         } catch (Exception e) {
+            Log.error("SetMapTS执行CheckPhysicsTable失败, 实体类=[{}], 错误信息=[{}], 请检查该实体对应表的主键/索引是否与达梦库中已有对象冲突(如-2140索引已存在、-2109约束名无效)。", clName, e.getMessage(), e);
             throw new RuntimeException(e);
         }
 

@@ -1,0 +1,1 @@
+function e(e){typeof window<`u`&&e?.url&&window.open(e.url,`_blank`)}export{e as t};

@@ -1,0 +1,1 @@
+import{Cp as e,wp as t}from"./mobile-app-B7PGQM-Z.js";export{e as basicProps,t as modalProps};

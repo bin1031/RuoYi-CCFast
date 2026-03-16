@@ -1,0 +1,1 @@
+import{$B as e,iV as t}from"./mobile-app-B7PGQM-Z.js";function n(n){let r=e(!1);return async function(...e){if(!t(r)){r.value=!0;try{let t=await n(...e);return r.value=!1,t}catch(e){throw r.value=!1,e}}}}export{n as useLockFn};

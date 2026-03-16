@@ -3498,7 +3498,7 @@ public abstract class Entity extends EnObj implements Serializable
 			case DM:
 				if (table.indexOf(".") != -1)
 					table = table.split(".")[1];
-				i = sfdbSrc.RunSQLReturnValInt("SELECT COUNT(*) from user_indexes   WHERE table_name= upper('" + table + "') ");
+				i = sfdbSrc.RunSQLReturnValInt("SELECT COUNT(*) from user_indexes WHERE table_name=upper('" + table + "') AND index_name=upper('" + indexName + "')");
 				break;
 			case Oracle:
 			case KingBaseR3:
@@ -3506,7 +3506,7 @@ public abstract class Entity extends EnObj implements Serializable
 			case GBASE8CByOracle:
 				if (table.indexOf(".") != -1)
 					table = table.split(".")[1];
-				i = sfdbSrc.RunSQLReturnValInt("SELECT COUNT(*) from user_indexes   WHERE table_name= upper('" + table + "') ");
+				i = sfdbSrc.RunSQLReturnValInt("SELECT COUNT(*) from user_indexes WHERE table_name=upper('" + table + "') AND index_name=upper('" + indexName + "')");
 				break;
 
 			default:
@@ -4871,22 +4871,36 @@ public abstract class Entity extends EnObj implements Serializable
 	private void CheckPhysicsTable_Ora(SFDBSrc sfdbSrc) throws Exception
 	{
 		DataTable dt = new DataTable();
-		String sql = "SELECT LISTAGG(DISTINCT(column_name),',') AS Column_Name  FROM all_tab_cols WHERE table_name = '" + this.getEnMap().getPhysicsTable().toUpperCase() + "' AND owner='" +  SystemConfig.getUser().toUpperCase() + "'";
-		try{
-			if(this.getEnDBType() != DBType.Oracle){
-				sql = "SELECT WMSYS.WM_CONCAT(DISTINCT(column_name)) AS Column_Name  FROM all_tab_cols WHERE table_name = '" + this.getEnMap().getPhysicsTable().toUpperCase() + "' AND owner='" +  SystemConfig.getUser().toUpperCase() + "'";
+		String tableName = this.getEnMap().getPhysicsTable();
+		if (tableName.indexOf(".") != -1)
+			tableName = tableName.split("\\.", -1)[1];
+		tableName = tableName.toUpperCase();
+		String owner = SystemConfig.getUser().toUpperCase();
+		// 使用 all_tab_cols + LISTAGG（达梦/Oracle 验证可用）
+		String sql = "SELECT LISTAGG(DISTINCT(column_name),',') AS Column_Name FROM all_tab_cols WHERE table_name='" + tableName + "' AND owner='" + owner + "'";
+		try {
+			if (this.getEnDBType() != DBType.Oracle && this.getEnDBType() != DBType.DM) {
+				sql = "SELECT WMSYS.WM_CONCAT(DISTINCT(column_name)) AS Column_Name FROM all_tab_cols WHERE table_name='" + tableName + "' AND owner='" + owner + "'";
 			}
 			dt = sfdbSrc.RunSQLReturnTable(sql);
-		}catch(Exception e){
+		} catch (Exception e) {
 			Log.DebugWriteError("err@ORACLE执行SQL出错，SQL=[" + sql + "]");
 		}
 		if (dt.Rows.size() == 0)
 		{
 			return;
 		}
-
-		String fields = "," + dt.Rows.get(0).getValue(0).toString() + ",";
+		Object colVal = dt.Rows.get(0).getValue(0);
+		if (colVal == null || DataType.IsNullOrEmpty(colVal.toString()))
+		{
+			return; // 列聚合结果为 NULL/空，视为表不存在或查询异常，跳过后续检查避免误触发 CREATE INDEX
+		}
+		String fields = "," + colVal.toString() + ",";
 		fields = fields.toUpperCase();
+		if (fields.length() <= 2)
+		{
+			return; // fields 仅为 ",," 表示无有效列
+		}
 		//如果不存在.
 		for (Attr attr : this.getEnMap().getAttrs())
 		{

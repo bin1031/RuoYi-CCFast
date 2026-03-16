@@ -1,0 +1,1 @@
+import{$z as e,XF as t,_B as n}from"./mobile-app-B7PGQM-Z.js";import{t as r}from"./Functional-D3Dh6i_7.js";var i=null;function a(a){if(!t)return;let o={},s=document.createElement(`div`);return Object.assign(o,{show:!0,index:0,scaleStep:100},a),i=n(r,o),e(i,s),document.body.appendChild(s),i.component?.exposed}export{a as createImgPreview};

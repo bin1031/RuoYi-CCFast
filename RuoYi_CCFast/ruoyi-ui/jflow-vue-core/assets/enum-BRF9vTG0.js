@@ -1,0 +1,1 @@
+let e=function(e){return e.ZOOM_IN=`zoomIn`,e.ZOOM_OUT=`zoomOut`,e.RESET_ZOOM=`resetZoom`,e.UNDO=`undo`,e.REDO=`redo`,e.SNAPSHOT=`snapshot`,e.VIEW_DATA=`viewData`,e}({});export{e as t};

@@ -2766,4 +2766,18 @@ public class Glo
 			ids++;
 		}
 	}
+
+	/**
+	 * 访问VSTO路径
+	 * @param proUrl 协议  excelform:// 、wordform://
+	 * @param appID MyFlowExcel、MyFlowWord
+	 * @param flowNo 流程编号
+	 * @param frmID 表单编号
+	 * @param workID 流程实例WorkID
+	 * @param isReadonly 是否只读
+	 * @return
+	 */
+	public static String GetVSTOURL(String proUrl,String appID,String flowNo,String frmID,long workID,String isReadonly){
+		return proUrl+"://-fromccflow,AppID="+appID+",FlowNo=" + flowNo + ",FrmID=" + frmID + ",UserNo=" + WebUser.getNo() + ",WorkID=" + workID + ",Token=" + WebUser.getToken() + ",IsReadonly="+isReadonly;
+	}
 }

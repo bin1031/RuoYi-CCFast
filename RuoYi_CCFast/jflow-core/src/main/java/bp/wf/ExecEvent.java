@@ -196,6 +196,9 @@ public class ExecEvent
 		{
 			atPara += "@FK_Flow=" + wn.getHisNode().getFlowNo();
 		}
+		if(objs!=null && objs.getVarToNodeID()!=0 && atPara.contains("@ToNode") == false)
+			atPara += "@ToNode=" + objs.getVarToNodeID();
+
 		if(atPara.contains("@FWCView")==false &&  doType.equals(EventListNode.SendSuccess) == true){
 			//判断当前节点是否启用了审核组件并且启用了审核立场
 			if(wn.getHisNode().getFrmWorkCheckSta() == FrmWorkCheckSta.Enable){

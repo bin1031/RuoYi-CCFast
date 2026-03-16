@@ -1911,7 +1911,6 @@ public class DBAccess {
 	private static int RunSQL_20191230_DM(String sql, Paras paras)
 	{
 		try {
-			sql = bp.wf.Glo.DealDMSQLKey(sql);
 			sql = bp.wf.Glo.processSqlAlias(sql);
 			int result;
 			try (Connection conn = DBAccess.getGetAppCenterDBConn_Oracle()) {
@@ -2749,7 +2748,6 @@ public class DBAccess {
 			sql = sql.replace("WHERE", "");
 		}
 		try {
-			sql = bp.wf.Glo.DealDMSQLKey(sql);
 			sql = bp.wf.Glo.processSqlAlias(sql);
 			DataTable oratb = new DataTable("otb");
 			try (Connection conn = DBAccess.getGetAppCenterDBConn_Oracle()) {
@@ -3560,7 +3558,7 @@ public class DBAccess {
 			case DM:
 				if (table.indexOf(".") != -1)
 					table = table.split(".")[1];
-				i = DBAccess.RunSQLReturnValInt("SELECT COUNT(*) from user_indexes   WHERE table_name= upper('" + table + "') ");
+				i = DBAccess.RunSQLReturnValInt("SELECT COUNT(*) from user_indexes WHERE table_name=upper('" + table + "') AND index_name=upper('" + indexName + "')");
 				break;
 			case Oracle:
 			case KingBaseR3:
@@ -3568,7 +3566,7 @@ public class DBAccess {
 			case GBASE8CByOracle:
 				if (table.indexOf(".") != -1)
 					table = table.split(".")[1];
-				i = DBAccess.RunSQLReturnValInt("SELECT COUNT(*) from user_indexes   WHERE table_name= upper('" + table + "') ");
+				i = DBAccess.RunSQLReturnValInt("SELECT COUNT(*) from user_indexes WHERE table_name=upper('" + table + "') AND index_name=upper('" + indexName + "')");
 				break;
 
 			default:
@@ -3934,12 +3932,65 @@ public class DBAccess {
         		|| SystemConfig.getAppCenterDBType() == DBType.KingBaseR3
         		|| SystemConfig.getAppCenterDBType() == DBType.KingBaseR6
 				|| SystemConfig.getAppCenterDBType() == DBType.GBASE8CByOracle) {
-            Connection conn = DBAccess.getGetAppCenterDBConn_Oracle();
-            String strSQL = "SELECT " + fileSaveField + " FROM " + tableName + " WHERE " + tablePK + "='" + pkVal + "'";
-            PreparedStatement pstmt = conn.prepareStatement(strSQL);
+
+            Connection conn = null;
+            PreparedStatement pstmt = null;
             ResultSet rs = null;
-            // 执行它.
             try {
+                conn = DBAccess.getGetAppCenterDBConn_Oracle();
+                String strSQL = "SELECT " + fileSaveField + " FROM " + tableName + " WHERE " + tablePK + "='" + pkVal + "'";
+                pstmt = conn.prepareStatement(strSQL);
+                rs = pstmt.executeQuery();
+                byte[] byteFile = null;
+                if (rs.next()) {
+                    byteFile = rs.getBytes(fileSaveField);
+                }
+                return byteFile;
+            } catch (Exception ex) {
+                // 如果字段不存在，自动补充 blob 字段后返回 null，由上层按需重新写入数据
+                if (DBAccess.IsExitsTableCol(tableName, fileSaveField) == false) {
+                    String sql = "ALTER TABLE " + tableName + " ADD  " + fileSaveField + " blob ";
+                    DBAccess.RunSQL(sql);
+                    return null;
+                } else {
+                    // 字段存在但类型不正确，尝试自动修复为 blob 类型
+                    DBAccess.RunSQL("ALTER TABLE " + tableName + " RENAME COLUMN " + fileSaveField + " TO " + fileSaveField + "_bak");
+                    DBAccess.RunSQL("ALTER TABLE " + tableName + " ADD  " + fileSaveField + " blob ");
+                    DBAccess.RunSQL("UPDATE " + tableName + " SET " + fileSaveField + " = " + fileSaveField + "_bak");
+                    DBAccess.RunSQL("ALTER TABLE " + tableName + " DROP COLUMN " + fileSaveField + "_bak");
+                    if (isFirst == true) {
+                        // 再试一次，避免死循环
+                        return GetByteFromDB(tableName, tablePK, pkVal, fileSaveField, false);
+                    }
+                    throw new Exception("表:" + tableName + "查询字段" + fileSaveField + "失败" + ex.getMessage());
+                }
+            } finally {
+                try {
+                    if (rs != null)
+                        rs.close();
+                } catch (Exception e) {
+                }
+                try {
+                    if (pstmt != null)
+                        pstmt.close();
+                } catch (Exception e) {
+                }
+                try {
+                    if (conn != null)
+                        conn.close();
+                } catch (Exception e) {
+                }
+            }
+        }
+
+        if (bp.difference.SystemConfig.getAppCenterDBType() == DBType.MSSQL) {
+            Connection conn = null;
+            PreparedStatement pstmt = null;
+            ResultSet rs = null;
+            try {
+                conn = DBAccess.getGetAppCenterDBConn_MSSQL();
+                String strSQL = "SELECT " + fileSaveField + " FROM " + tableName + " WHERE " + tablePK + "='" + pkVal + "'";
+                pstmt = conn.prepareStatement(strSQL);
                 rs = pstmt.executeQuery();
                 byte[] byteFile = null;
                 if (rs.next()) {
@@ -3949,129 +4000,114 @@ public class DBAccess {
             } catch (Exception ex) {
                 if (DBAccess.IsExitsTableCol(tableName, fileSaveField) == false) {
                     /*如果没有此列，就自动创建此列.*/
-                    String sql = "ALTER TABLE " + tableName + " ADD  " + fileSaveField + " blob ";
+                    String sql = "ALTER TABLE " + tableName + " ADD  " + fileSaveField + " image ";
                     DBAccess.RunSQL(sql);
-					return null;
-                } else
-				{
-					//改变类型
-					DBAccess.RunSQL("ALTER TABLE " + tableName + " RENAME COLUMN " + fileSaveField + " TO " + fileSaveField + "_bak");
-
-					//添加 remark 字段，类型为 clob
-					DBAccess.RunSQL("ALTER TABLE " + tableName + " ADD  " + fileSaveField + " blob ");
-					//把XX_bar 字段赋值给XX字段
-					DBAccess.RunSQL("UPDATE " + tableName + " SET " + fileSaveField + " = " + fileSaveField + "_bak");
-					DBAccess.RunSQL("ALTER TABLE " + tableName + " DROP COLUMN " + fileSaveField + "_bak");
-					if (isFirst == true)
-						return GetByteFromDB(tableName, tablePK, pkVal, fileSaveField, false);
-				}
-                try{
-                    GetByteFromDB(tableName, tablePK,pkVal, fileSaveField, false);
-                }catch(Exception e){
-                    throw new Exception("表:"+tableName+"查询字段"+fileSaveField+"失败" + ex.getMessage());
+                    return null;
                 }
-
-				throw new Exception("@缺少此字段,有可能系统自动修复." + ex.getMessage() + "， 请检查该表[" + tableName + "]字段[" + fileSaveField + "]是否是  blob 类型.");
+                throw new Exception("@缺少此字段,有可能系统自动修复." + ex.getMessage());
             } finally {
-                if (rs != null)
-                    rs.close();
-                if (pstmt != null)
-                    pstmt.close();
-                if (conn != null)
-                    conn.close();
+                try {
+                    if (rs != null)
+                        rs.close();
+                } catch (Exception e) {
+                }
+                try {
+                    if (pstmt != null)
+                        pstmt.close();
+                } catch (Exception e) {
+                }
+                try {
+                    if (conn != null)
+                        conn.close();
+                } catch (Exception e) {
+                }
             }
         }
-
-        if (bp.difference.SystemConfig.getAppCenterDBType() == DBType.MSSQL) {
-			Connection conn = DBAccess.getGetAppCenterDBConn_MSSQL();
-			String strSQL = "SELECT " + fileSaveField + " FROM " + tableName + " WHERE " + tablePK + "='" + pkVal + "'";
-			PreparedStatement pstmt = conn.prepareStatement(strSQL);
-			ResultSet rs = null;
-			// 执行它.
-			try {
-				rs = pstmt.executeQuery();
-				byte[] byteFile = null;
-				if (rs.next()) {
-					byteFile = rs.getBytes(fileSaveField);
-				}
-				return byteFile;
-			} catch (Exception ex) {
-				if (DBAccess.IsExitsTableCol(tableName, fileSaveField) == false) {
-					/*如果没有此列，就自动创建此列.*/
-					String sql = "ALTER TABLE " + tableName + " ADD  " + fileSaveField + " image ";
-					DBAccess.RunSQL(sql);
-					return null;
-				}
-				throw new Exception("@缺少此字段,有可能系统自动修复." + ex.getMessage());
-			} finally {
-				if (rs != null)
-					rs.close();
-				if (pstmt != null)
-					pstmt.close();
-				if (conn != null)
-					conn.close();
-			}
-		}
-		if (bp.difference.SystemConfig.getAppCenterDBType() == DBType.MySQL || SystemConfig.getAppCenterDBType() == DBType.GBASE8CByMySQL || SystemConfig.getAppCenterDBType() == DBType.GBASE8A) {
-			Connection conn = DBAccess.getGetAppCenterDBConn_MySQL();
-			String strSQL = "SELECT " + fileSaveField + " FROM " + tableName + " WHERE " + tablePK + "='" + pkVal + "'";
-			PreparedStatement pstmt = conn.prepareStatement(strSQL);
-			ResultSet rs = null;
-			// 执行它.
-			try {
-				rs = pstmt.executeQuery();
-				byte[] byteFile = null;
-				if (rs.next()) {
-					byteFile = rs.getBytes(fileSaveField);
-				}
-				return byteFile;
-			} catch (Exception ex) {
-				if (DBAccess.IsExitsTableCol(tableName, fileSaveField) == false) {
-					/*如果没有此列，就自动创建此列.*/
-					String sql = "ALTER TABLE " + tableName + " ADD  " + fileSaveField + " longblob NULL ";
-					DBAccess.RunSQL(sql);
-					return null;
-				}
-				throw new Exception("@缺少此字段,有可能系统自动修复." + ex.getMessage() + "， 请检查该表[" + tableName + "]字段[" + fileSaveField + "]是否是  LONGBLOB 类型.");
-			} finally {
-				if (rs != null)
-					rs.close();
-				if (pstmt != null)
-					pstmt.close();
-				if (conn != null)
-					conn.close();
-			}
-		}
-		if (bp.difference.SystemConfig.getAppCenterDBType() == DBType.PostgreSQL ||bp.difference.SystemConfig.getAppCenterDBType() == DBType.HGDB) {
-			Connection conn = DBAccess.getGetAppCenterDBConn_PSQL();
-			String strSQL = "SELECT " + fileSaveField + " FROM " + tableName + " WHERE " + tablePK + "='" + pkVal + "'";
-			PreparedStatement pstmt = conn.prepareStatement(strSQL);
-			ResultSet rs = null;
-			// 执行它.
-			try {
-				rs = pstmt.executeQuery();
-				byte[] byteFile = null;
-				if (rs.next()) {
-					byteFile = rs.getBytes(fileSaveField);
-				}
-				return byteFile;
-			} catch (Exception ex) {
-				if (DBAccess.IsExitsTableCol(tableName, fileSaveField) == false) {
-					/*如果没有此列，就自动创建此列.*/
-					String sql = "ALTER TABLE " + tableName + " ADD  " + fileSaveField + " bytea  ";
-					DBAccess.RunSQL(sql);
-					return null;
-				}
-				throw new Exception("@缺少此字段,有可能系统自动修复." + ex.getMessage() + "， 请检查该表[" + tableName + "]字段[" + fileSaveField + "]是否是  LONGBLOB 类型.");
-			} finally {
-				if (rs != null)
-					rs.close();
-				if (pstmt != null)
-					pstmt.close();
-				if (conn != null)
-					conn.close();
-			}
-		}
+        if (bp.difference.SystemConfig.getAppCenterDBType() == DBType.MySQL
+                || SystemConfig.getAppCenterDBType() == DBType.GBASE8CByMySQL
+                || SystemConfig.getAppCenterDBType() == DBType.GBASE8A) {
+            Connection conn = null;
+            PreparedStatement pstmt = null;
+            ResultSet rs = null;
+            try {
+                conn = DBAccess.getGetAppCenterDBConn_MySQL();
+                String strSQL = "SELECT " + fileSaveField + " FROM " + tableName + " WHERE " + tablePK + "='" + pkVal + "'";
+                pstmt = conn.prepareStatement(strSQL);
+                rs = pstmt.executeQuery();
+                byte[] byteFile = null;
+                if (rs.next()) {
+                    byteFile = rs.getBytes(fileSaveField);
+                }
+                return byteFile;
+            } catch (Exception ex) {
+                if (DBAccess.IsExitsTableCol(tableName, fileSaveField) == false) {
+                    /*如果没有此列，就自动创建此列.*/
+                    String sql = "ALTER TABLE " + tableName + " ADD  " + fileSaveField + " longblob NULL ";
+                    DBAccess.RunSQL(sql);
+                    return null;
+                }
+                throw new Exception("@缺少此字段,有可能系统自动修复." + ex.getMessage()
+                        + "， 请检查该表[" + tableName + "]字段[" + fileSaveField + "]是否是  LONGBLOB 类型.");
+            } finally {
+                try {
+                    if (rs != null)
+                        rs.close();
+                } catch (Exception e) {
+                }
+                try {
+                    if (pstmt != null)
+                        pstmt.close();
+                } catch (Exception e) {
+                }
+                try {
+                    if (conn != null)
+                        conn.close();
+                } catch (Exception e) {
+                }
+            }
+        }
+        if (bp.difference.SystemConfig.getAppCenterDBType() == DBType.PostgreSQL
+                || bp.difference.SystemConfig.getAppCenterDBType() == DBType.HGDB) {
+            Connection conn = null;
+            PreparedStatement pstmt = null;
+            ResultSet rs = null;
+            try {
+                conn = DBAccess.getGetAppCenterDBConn_PSQL();
+                String strSQL = "SELECT " + fileSaveField + " FROM " + tableName + " WHERE " + tablePK + "='" + pkVal + "'";
+                pstmt = conn.prepareStatement(strSQL);
+                rs = pstmt.executeQuery();
+                byte[] byteFile = null;
+                if (rs.next()) {
+                    byteFile = rs.getBytes(fileSaveField);
+                }
+                return byteFile;
+            } catch (Exception ex) {
+                if (DBAccess.IsExitsTableCol(tableName, fileSaveField) == false) {
+                    /*如果没有此列，就自动创建此列.*/
+                    String sql = "ALTER TABLE " + tableName + " ADD  " + fileSaveField + " bytea  ";
+                    DBAccess.RunSQL(sql);
+                    return null;
+                }
+                throw new Exception("@缺少此字段,有可能系统自动修复." + ex.getMessage()
+                        + "， 请检查该表[" + tableName + "]字段[" + fileSaveField + "]是否是  LONGBLOB 类型.");
+            } finally {
+                try {
+                    if (rs != null)
+                        rs.close();
+                } catch (Exception e) {
+                }
+                try {
+                    if (pstmt != null)
+                        pstmt.close();
+                } catch (Exception e) {
+                }
+                try {
+                    if (conn != null)
+                        conn.close();
+                } catch (Exception e) {
+                }
+            }
+        }
         return null;
     }
 

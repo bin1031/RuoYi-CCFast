@@ -842,6 +842,39 @@ public class WF_MyFlow extends bp.difference.handler.DirectoryPageBase {
             return "url@" + url;
         }
 
+        if(frmtype == NodeFormType.WordForm || frmtype == NodeFormType.ExcelForm){
+            String frmID = this.getCurrND().getNodeFrmID();
+            String appID="MyFlowExcel";
+            if (frmtype == NodeFormType.ExcelForm) {
+                gwf.SetPara("AppID", "MyFlowExcel");
+                gwf.Update();
+                return Glo.GetVSTOURL("excelform",appID,this.getFlowNo(),frmID,gwf.getWorkID(),"false");
+            }
+            if (frmtype == NodeFormType.WordForm) {
+                appID="MyFlowWord";
+                gwf.SetPara("AppID", "MyFlowWord");
+                gwf.Update();
+                return Glo.GetVSTOURL("wordform",appID,this.getFlowNo(),frmID,gwf.getWorkID(),"false");
+            }
+
+        }
+        if (frmtype == NodeFormType.RefOneFrmTree){
+            MapData md = new MapData(this.getCurrND().getNodeFrmID());
+            String appID="MyFlowExcel";
+            if (md.getHisFrmType() == FrmType.VSTOForExcel) {
+                gwf.SetPara("AppID", "MyFlowExcel");
+                gwf.Update();
+                return Glo.GetVSTOURL("excelform",appID,this.getFlowNo(),md.getNo(),gwf.getWorkID(),"false");
+            }
+            if (md.getHisFrmType() == FrmType.VSTOForWord) {
+                appID="MyFlowWord";
+                gwf.SetPara("AppID", "MyFlowWord");
+                gwf.Update();
+                return Glo.GetVSTOURL("wordform",appID,this.getFlowNo(),md.getNo(),gwf.getWorkID(),"false");
+            }
+
+        }
+
         /// #endregion 内置表单类型的判断.
 
         String myurl = "MyFlowGener.htm";
@@ -3085,6 +3118,9 @@ public class WF_MyFlow extends bp.difference.handler.DirectoryPageBase {
         ds.Tables.add(formdt);
         ds.Tables.add(gwf.ToDataTableField("WF_GenerWorkFlow"));
 
+        Flow flow = new Flow(gwf.getFlowNo());
+        ds.Tables.add(flow.ToDataTableField("WF_Flow"));
+
         /// #region 处理流程-消息提示.
         boolean isReadonly = this.GetRequestValBoolen("IsReadonly");
         if (isReadonly == true) {
@@ -3368,6 +3404,37 @@ public class WF_MyFlow extends bp.difference.handler.DirectoryPageBase {
         TansEntitiesToGenerTree(appFlowFormTree, root.getNo(), "");
 
         return appendMenus.toString();
+    }
+
+
+    public final String FlowTree_SaveDraft() throws Exception {
+        //开始节点并且是保存草稿的状态生成标题
+        if(this.getCurrND().getItIsStartNode() && this.getHisGenerWorkFlow().getWFState()==WFState.Draft){
+            //如果设置了标题生成规则
+            String titleRole = this.getCurrFlow().GetValStringByKey(FlowAttr.TitleRole);
+            if(DataType.IsNullOrEmpty(titleRole)==false){
+                // 获取表单树的数据
+                WorkNode workNode = new WorkNode(this.getWorkID(),this.getNodeID());
+                Work treeWork = workNode.CopySheetTree();
+                Work wk = this.getCurrND().getHisWork();
+                if (this.getWorkID() != 0) {
+                    wk.setOID(this.getWorkID());
+                    wk.RetrieveFromDBSources();
+                }
+
+                if (treeWork != null) {
+                    wk.Copy(treeWork);
+                    wk.Update();
+                }
+                String title = WorkFlowBuessRole.GenerTitle(this.getCurrFlow(), wk);
+                wk.SetValByKey("Title", title);
+                wk.Update();
+                this.getHisGenerWorkFlow().setTitle(title);
+                this.getHisGenerWorkFlow().Update();
+            }
+
+        }
+        return "草稿标题设置成功";
     }
 
     /**

@@ -1,0 +1,1 @@
+import{NB as e,pB as t,uB as n,yB as r}from"./mobile-app-B7PGQM-Z.js";var i={style:{display:`flex`,"justify-content":`center`,"align-items":`center`,"margin-top":`10px`}},a=[n(`div`,{class:`xxx`},` 说明: 1. 该文件表达了如何调用通用Url的页面功能方法？ DoWhat=Port. `,-1)],o=r({__name:`GotoUrl`,setup(n){return(n,r)=>(e(),t(`div`,i,a))}});export{o as default};
