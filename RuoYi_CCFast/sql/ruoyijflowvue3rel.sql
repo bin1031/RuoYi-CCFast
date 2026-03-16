@@ -23916,7 +23916,7 @@ INSERT INTO `sys_enum` VALUES ('FrmSln_CH_2', '自定义方案', 'FrmSln', 2, 'C
 INSERT INTO `sys_enum` VALUES ('FrmTrackSta_CH_0', '禁用', 'FrmTrackSta', 0, 'CH', '', '', '', '#000', 1, '', '', '', '');
 INSERT INTO `sys_enum` VALUES ('FrmTrackSta_CH_1', '显示轨迹图', 'FrmTrackSta', 1, 'CH', '', '', '', '#000', 1, '', '', '', '');
 INSERT INTO `sys_enum` VALUES ('FrmTrackSta_CH_2', '显示轨迹表', 'FrmTrackSta', 2, 'CH', '', '', '', '#000', 1, '', '', '', '');
-INSERT INTO `sys_enum` VALUES ('FrmType_CH_0', '傻瓜表单', 'FrmType', 0, 'CH', '', '', '', '#000', 1, '', '', '', '');
+INSERT INTO `sys_enum` VALUES ('FrmType_CH_0', '经典表单', 'FrmType', 0, 'CH', '', '', '', '#000', 1, '', '', '', '');
 INSERT INTO `sys_enum` VALUES ('FrmType_CH_1', '自由表单', 'FrmType', 1, 'CH', '', '', '', '#000', 1, '', '', '', '');
 INSERT INTO `sys_enum` VALUES ('FrmType_CH_10', '章节表单', 'FrmType', 10, 'CH', '', '', '', '#000', 1, '', '', '', '');
 INSERT INTO `sys_enum` VALUES ('FrmType_CH_11', '累加表单', 'FrmType', 11, 'CH', '', '', '', '#000', 1, '', '', '', '');
@@ -24595,9 +24595,9 @@ INSERT INTO `sys_enum` VALUES ('ZZMM_CH_2', '党员', 'ZZMM', 2, 'CH', '', '', '
 INSERT INTO `sys_enum` VALUES ('ZZMM_CH_3', '无党派人士', 'ZZMM', 3, 'CH', '', '', '', 'green', 1, '', '', '', '');
 INSERT INTO `sys_enum` VALUES ('ZZMM_CH_4', '群众', 'ZZMM', 4, 'CH', '', '', '', '#000', 1, '', '', '', '');
 INSERT INTO `sys_enum` VALUES ('ZZMM_CH_5', 'WEIZHI', 'ZZMM', 5, 'CH', '', '', '', '#000', 1, '', '', '', '');
-INSERT INTO `sys_enum` VALUES ('傻瓜表单显示方式_CH_0', '4列', '傻瓜表单显示方式', 0, 'CH', '', '', '', '#000', 1, '', '', '', '');
-INSERT INTO `sys_enum` VALUES ('傻瓜表单显示方式_CH_1', '6列', '傻瓜表单显示方式', 1, 'CH', '', '', '', '#000', 1, '', '', '', '');
-INSERT INTO `sys_enum` VALUES ('傻瓜表单显示方式_CH_2', '上下模式3列', '傻瓜表单显示方式', 2, 'CH', '', '', '', '#000', 1, '', '', '', '');
+INSERT INTO `sys_enum` VALUES ('经典表单显示方式_CH_0', '4列', '经典表单显示方式', 0, 'CH', '', '', '', '#000', 1, '', '', '', '');
+INSERT INTO `sys_enum` VALUES ('经典表单显示方式_CH_1', '6列', '经典表单显示方式', 1, 'CH', '', '', '', '#000', 1, '', '', '', '');
+INSERT INTO `sys_enum` VALUES ('经典表单显示方式_CH_2', '上下模式3列', '经典表单显示方式', 2, 'CH', '', '', '', '#000', 1, '', '', '', '');
 INSERT INTO `sys_enum` VALUES ('实体表单显示列数_CH_0', '4列', '实体表单显示列数', 0, 'CH', '', '', '', '#000', 1, '', '', '', '');
 INSERT INTO `sys_enum` VALUES ('实体表单显示列数_CH_1', '6列', '实体表单显示列数', 1, 'CH', '', '', '', '#000', 1, '', '', '', '');
 INSERT INTO `sys_enum` VALUES ('经典表单显示方式_CH_0', '4列', '经典表单显示方式', 0, 'CH', '', '', '', '#000', 1, '', '', '', '');
@@ -37947,7 +37947,7 @@ CREATE TABLE `sys_mapdata`  (
   `UrlExt` varchar(500) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL,
   `Dtls` varchar(200) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '从表',
   `FrmW` int(11) NULL DEFAULT 900 COMMENT 'FrmW',
-  `TableCol` int(11) NULL DEFAULT 0 COMMENT '傻瓜表单显示的列',
+  `TableCol` int(11) NULL DEFAULT 0 COMMENT '经典表单显示的列',
   `Tag` varchar(50) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL,
   `FK_FormTree` varchar(200) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL COMMENT '表单树类别',
   `FrmType` int(11) NULL DEFAULT 0 COMMENT '表单类型',
