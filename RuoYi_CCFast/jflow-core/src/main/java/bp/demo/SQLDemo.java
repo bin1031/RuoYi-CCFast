@@ -59,12 +59,14 @@ public class SQLDemo {
                 return "SELECT count(*) as Num FROM Demo_Student";
             case "DemoStudent_DataV_StudentHome_ZZMM1": //团员数.
                 return "SELECT count(*) as Num FROM Demo_Student WHERE ZZMM=1";
+            case "DemoStudent_DataV_StudentHome_NlNum": //求年龄数据.
+                return "SELECT age, Count(*) as Num FROM Demo_Student  GROUP BY age";
             case "DemoStudent_DataV_StudentHome_XBNum": //求性别数据.
                 return "SELECT Count(*) as Num FROM Demo_Student WHERE XB='" + key + "' GROUP BY XB ";
             case "DemoStudent_DataV_StudentHome_GroupXB": //性别分布.
-                return "SELECT XB, Count(*) as Num FROM Demo_Student GROUP BY XB ";
+                return "SELECT enum.Lab, Count(*) as Num FROM Demo_Student ,sys_enum enum where zzmm = enum.IntKey and enum.EnumKey ='XB' GROUP BY enum.Lab ";
             case "DemoStudent_DataV_StudentHome_GroupZZMM": //政治面貌.
-                return "SELECT ZZMM, Count(*) as Num FROM Demo_Student GROUP BY ZZMM ";
+                return "SELECT enum.Lab, Count(*) as Num FROM Demo_Student,sys_enum enum where zzmm = enum.IntKey and enum.EnumKey ='ZZMM' GROUP BY enum.Lab ";
             default:
                 break;
         }

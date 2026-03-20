@@ -3597,7 +3597,7 @@ public class WF_CCBill extends bp.difference.handler.DirectoryPageBase {
 
 
             ///#region 外键或者枚举的查询
-
+            String keys = ",";
             //获得关键字.
             AtPara ap = new AtPara(ur.getVals());
             Attr ddattr = null;
@@ -3613,7 +3613,8 @@ public class WF_CCBill extends bp.difference.handler.DirectoryPageBase {
                 } else {
                     isFirst = false;
                 }
-
+                if(keys.contains(","+str+",")==false)
+                    keys+=str+",";
                 qo.addLeftBracket();
                 ddattr = attrs.GetAttrByKeyOfEn(str);
                 if (val.indexOf(",") != -1) {
@@ -3643,6 +3644,8 @@ public class WF_CCBill extends bp.difference.handler.DirectoryPageBase {
                     String defVal = row.get("DefVal").toString();
                     String key = row.get("KeyOfEn").toString();
                     qo.AddWhere(key, defVal);
+                    if(keys.contains(","+key+",")==false)
+                        keys+=key+",";
                 }
             }
             ///#endregion 外键或者枚举的查询
@@ -3693,6 +3696,8 @@ public class WF_CCBill extends bp.difference.handler.DirectoryPageBase {
                 if (DataType.IsNullOrEmpty(key) || key.equals("T") || key.equals("t") == true || key.equals("HttpHandlerName") == true || key.equals("DoMethod") == true || key.equals("DoType") == true) {
                     continue;
                 }
+                if(keys.contains(","+key+","))
+                    continue;
                 if (attrs.contains(key)) {
                     if (!isFirst) {
                         qo.addAnd();
@@ -3701,13 +3706,6 @@ public class WF_CCBill extends bp.difference.handler.DirectoryPageBase {
                 }
 
             }
-//            if(SystemConfig.getCCBPMRunModel()!=CCBPMRunModel.Single && attrs.contains("OrgNo")){
-//                if (isFirst == false) {
-//                    qo.addAnd();
-//                }
-//                qo.AddWhere("OrgNo", WebUser.getOrgNo());
-//            }
-
             //获取配置信息
             String fieldSet = frmBill.getFieldSet();
             String oper = "";
@@ -4794,33 +4792,31 @@ public class WF_CCBill extends bp.difference.handler.DirectoryPageBase {
 
     /// #region 单据导入
     public final String ImpData_Done() throws Exception {
-        if (SystemConfig.getCustomerNo().equals("ASSET")) {
-            return ImpData_ASSETDone();
-        }
-        
         // 上传并读取Excel文件
         DataTable dt = uploadAndReadExcelFile();
         if (dt == null || dt.Rows.isEmpty()) {
             return "err@没有获取到导入数据，请检查Excle模板表头是否按规范正确设置.";
         }
 
-        //获得entity.
-        FrmBill bill = new FrmBill(this.getFrmID());
-        if (bill.getEntityType() == EntityType.FrmEntityNoName) {
-            return EntityNoName_ImpData(dt, bill);
-        }
         // 初始化导入上下文
-        ImportContext context = initImportContext(bill, dt);
-        bp.sys.base.Glo.WriteUserLog("表单["+bill.getNo()+"-"+bill.getName()+"]数据导入","单据/实体导入");
+        MapData mapData = new MapData(this.getFrmID());
+        ImportContext context = initImportContext(mapData, dt);
+        bp.sys.base.Glo.WriteUserLog("表单["+mapData.getNo()+"-"+mapData.getName()+"]数据导入","单据/实体导入");
+
+        //实体导入
+        if (mapData.getEntityType() == EntityType.FrmEntityNoName) {
+            return EntityNoName_ImpData(dt,context);
+        }
+
         
         // 执行导入
-        ImportResult result = executeImport(dt, context, bill);
+        ImportResult result = executeImport(dt, context);
         
         return "errInfo=" + result.getErrInfo() + "@Split" + "count=" + result.getCount() + 
                "@Split" + "successInfo=" + result.getSuccessInfo() + "@Split" + "changeCount=" + result.getChangeCount();
     }
 
-    private String SetEntityAttrVal(String no, DataRow dr, Attrs attrs, GEEntity en, DataTable dt, int saveType, FrmBill fbill,SysEnums sysEnum,DataSet ds) throws Exception {
+    private String SetEntityAttrVal(String no, DataRow dr, ImportContext context,Attrs attrs, GEEntity en, DataTable dt, int saveType, FrmBill fbill,SysEnums sysEnum,DataSet ds) throws Exception {
 
         //单据数据不存在
         if (saveType == 0) {
@@ -4880,6 +4876,32 @@ public class WF_CCBill extends bp.difference.handler.DirectoryPageBase {
             }
 
             //外键处理.
+            if (item.getMyFieldType() == FieldType.Normal && item.getUIContralType() == UIContralType.DDL || item.getMyFieldType() == FieldType.FK) {
+                String val = dr.getValue(item.getDesc()).toString();
+                DataTable dtt = ds.GetTableByName(item.getUIBindKey());
+                if(dtt.Rows.isEmpty())
+                    dtt = ds.GetTableByName(item.getField());
+                if(dtt.Rows.isEmpty()) {
+                    errInfo.append("err@外键[").append(item.getKey()).append("][").append(item.getDesc()).append("]，值[").append(val).append("]不存在.");
+                    continue;
+                }
+                String fkNo = "";
+                for(DataRow drr : dtt.Rows){
+                    if(drr.getValue("Name").toString().equals(val)){
+                        fkNo = drr.getValue("No").toString();
+                        break;
+                    }
+                }
+                if (DataType.IsNullOrEmpty(fkNo)) {
+                    errInfo.append("err@外键[").append(item.getKey()).append("][").append(item.getDesc()).append("]，值[").append(val).append("]不存在");
+                    continue;
+                }
+
+                //把编号值给他.
+                en.SetValByKey(item.getKey(), fkNo);
+                en.SetValByKey(item.getKey()+"T", val);
+                continue;
+            } //外键处理.
             if (item.getMyFieldType() == FieldType.FK) {
                 String val = dr.getValue(item.getDesc()).toString();
                 DataTable dtt = ds.GetTableByName(item.getUIBindKey());
@@ -4927,6 +4949,11 @@ public class WF_CCBill extends bp.difference.handler.DirectoryPageBase {
         if (DataType.IsNullOrEmpty(en.GetValStrByKey("Title")) == true && DataType.IsNullOrEmpty(fbill.getTitleRole()) == false) {
             en.SetValByKey("Title", Dev2Interface.GenerTitle(fbill.getTitleRole(), en));
         }
+        String msg = ExecEvent.DoFrm(context.mapData, EventListFrm.OverBefore, en);
+        if (DataType.IsNullOrEmpty(msg) == false) {
+            errInfo.append("保存前事件:" + msg);
+            return errInfo.toString();
+        }
 
         // 设置单据状态为归档
         en.SetValByKey("BillState", BillState.FrmOver.getValue());
@@ -4959,32 +4986,25 @@ public class WF_CCBill extends bp.difference.handler.DirectoryPageBase {
             }
             gb.Update();
         }
-
+        msg = ExecEvent.DoFrm(context.mapData, EventListFrm.OverAfter, en);
+        if(DataType.IsNullOrEmpty(msg) == false)
+            errInfo.append("数据单据编号["+gb.getBillNo()+"],标题["+gb.getTitle()+"]数据保存成功，但执行保存后事件失败,请自行处理该数据,错误信息:"+msg);
         return errInfo.toString();
     }
 
-    private String EntityNoName_ImpData(DataTable dt, FrmBill bill) throws Exception {
-        // 初始化上下文
-        GEEntityNoNames rpts = new GEEntityNoNames(this.getFrmID());
-        GEEntityNoName en = new GEEntityNoName(this.getFrmID());
-        
-        Map map = en.getEnMap();
-        Attr attr = map.GetAttrByKey("No");
-        String noColName = attr.getDesc();
-        attr = map.GetAttrByKey("Name");
-        String nameColName = attr.getDesc();
-        Attrs attrs = map.getAttrs();
+    private String EntityNoName_ImpData(DataTable dt,ImportContext context) throws Exception {
+
         
         int impWay = this.GetRequestValInt("ImpWay");
         ImportResult result = new ImportResult();
         
         if (impWay == 0) {
             // 清空方式导入
-            rpts.ClearTable();
-            importEntityNoNameRows(dt, noColName, nameColName, attrs, bill, result, false);
+            context.getEntities().ClearTable();
+            importEntityNoNameRows(dt, context,result, false);
         } else if (impWay == 1 || impWay == 2) {
             // 更新方式导入
-            importEntityNoNameRows(dt, noColName, nameColName, attrs, bill, result, true);
+            importEntityNoNameRows(dt, context, result, true);
         }
         
         return "errInfo=" + result.getErrInfo() + "@Split" + "count=" + result.getCount() + 
@@ -4994,17 +5014,30 @@ public class WF_CCBill extends bp.difference.handler.DirectoryPageBase {
     /**
      * 导入EntityNoName数据行
      */
-    private void importEntityNoNameRows(DataTable dt, String noColName, String nameColName, 
-                                        Attrs attrs, FrmBill bill, ImportResult result, 
-                                        boolean isUpdateMode) throws Exception {
+    private void importEntityNoNameRows(DataTable dt,ImportContext context,ImportResult result, boolean isUpdateMode) throws Exception {
+        FrmEntityNoName frmEntityNoName = new FrmEntityNoName(context.getMapData().getNo());
         for (DataRow dr : dt.Rows) {
-            String no = getValueFromRow(dr, noColName, dt);
-            String name = getValueFromRow(dr, nameColName, dt);
-            
+            String no = getValueFromRow(dr, context.noColName, dt);
+            String name = getValueFromRow(dr, context.nameColName, dt);
+            if(DataType.IsNullOrEmpty(no) || no.equals("0")){
+                int noGenerModel = frmEntityNoName.GetValIntByKey("NoGenerModel");
+                if(noGenerModel == 0){
+                    GEEntityNoName rpt = new GEEntityNoName(context.getMapData().getNo());
+                    no =  rpt.GenerNewNoByKey("No");
+                }
+                if(noGenerModel == 1){
+                    no = bp.da.DataType.ParseStringToPinyin(name);
+                }
+                if(noGenerModel == 2 || noGenerModel == 3){
+                    no = Dev2Interface.GenerBillNoForEn(frmEntityNoName.getBillNoFormat(), null, context.getMapData().getNo());
+                }
+                if(noGenerModel == 4)
+                    no =  DBAccess.GenerGUID();
+            }
             if (isUpdateMode) {
-                importEntityNoNameRowForUpdate(no, name, dr, noColName, nameColName, attrs, bill, result, dt);
+                importEntityNoNameRowForUpdate(no, name, dr, context,result, dt);
             } else {
-                importEntityNoNameRowForInsert(no, name, dr, noColName, nameColName, attrs, bill, result, dt);
+                importEntityNoNameRowForInsert(no, name, dr, context,result, dt);
             }
         }
     }
@@ -5012,9 +5045,8 @@ public class WF_CCBill extends bp.difference.handler.DirectoryPageBase {
     /**
      * 导入EntityNoName行（插入模式）
      */
-    private void importEntityNoNameRowForInsert(String no, String name, DataRow dr, 
-                                               String noColName, String nameColName, Attrs attrs, 
-                                               FrmBill bill, ImportResult result, DataTable dt) throws Exception {
+    private void importEntityNoNameRowForInsert(String no, String name, DataRow dr,
+                                                ImportContext context, ImportResult result, DataTable dt) throws Exception {
         GEEntityNoName myen = new GEEntityNoName(this.getFrmID());
         myen.SetValByKey("No", no);
         
@@ -5023,51 +5055,51 @@ public class WF_CCBill extends bp.difference.handler.DirectoryPageBase {
             return;
         }
         
-        String errInfo = SetEntityNoNameAttrVal(no, dr, attrs, myen, dt, 0, bill);
+        String errInfo = SetEntityNoNameAttrVal(no, dr, context, myen, dt, 0);
         result.getErrInfo().append(errInfo);
         result.incrementCount();
-        result.getSuccessInfo().append("&nbsp;&nbsp;<span>").append(noColName)
+        result.getSuccessInfo().append("&nbsp;&nbsp;<span>").append(context.noColName)
                .append("为").append(myen.GetValStrByKey("No")).append("的导入成功</span><br/>");
     }
 
     /**
      * 导入EntityNoName行（更新模式）
      */
-    private void importEntityNoNameRowForUpdate(String no, String name, DataRow dr, 
-                                               String noColName, String nameColName, Attrs attrs, 
-                                               FrmBill bill, ImportResult result, DataTable dt) throws Exception {
+    private void importEntityNoNameRowForUpdate(String no, String name, DataRow dr,
+                                                ImportContext context, ImportResult result, DataTable dt) throws Exception {
         GEEntityNoNames rpts = new GEEntityNoNames(this.getFrmID());
         GEEntityNoName myen = (GEEntityNoName) rpts.getNewEntity();
         myen.SetValByKey("No", no);
         
         if (myen.Retrieve("No", no) == 1) {
-            String errInfo = SetEntityNoNameAttrVal(no, dr, attrs, myen, dt, 1, bill);
+            String errInfo = SetEntityNoNameAttrVal(no, dr, context, myen, dt, 1);
             result.getErrInfo().append(errInfo);
             result.incrementChangeCount();
-            result.getSuccessInfo().append("&nbsp;&nbsp;<span>").append(noColName)
-                   .append("为").append(no).append(",").append(nameColName)
+            result.getSuccessInfo().append("&nbsp;&nbsp;<span>").append(context.noColName)
+                   .append("为").append(no).append(",").append(context.nameColName)
                    .append("为").append(name).append("的更新成功</span><br/>");
         } else {
-            String errInfo = SetEntityNoNameAttrVal(no, dr, attrs, myen, dt, 0, bill);
+            String errInfo = SetEntityNoNameAttrVal(no, dr, context, myen, dt, 0);
             result.getErrInfo().append(errInfo);
             result.incrementCount();
-            result.getSuccessInfo().append("&nbsp;&nbsp;<span>").append(noColName)
+            result.getSuccessInfo().append("&nbsp;&nbsp;<span>").append(context.noColName)
                    .append("为").append(myen.GetValStrByKey("No")).append("的导入成功</span><br/>");
         }
     }
 
-    private String SetEntityNoNameAttrVal(String no, DataRow dr, Attrs attrs, GEEntityNoName en, DataTable dt, int saveType, FrmBill fbill) throws Exception {
+    private String SetEntityNoNameAttrVal(String no, DataRow dr, ImportContext context, GEEntityNoName en, DataTable dt, int saveType) throws Exception {
 
         //单据数据不存在
         if (saveType == 0) {
             if (DataType.IsNullOrEmpty(no) == true) {
-                no = bp.ccbill.Dev2Interface.CreateBlankEntityNoName(fbill.getNo(), WebUser.getNo(), null);
+                no = bp.ccbill.Dev2Interface.CreateBlankEntityNoName(context.mapData.getNo(), WebUser.getNo(), null);
                 en.setNo(no);
                 en.RetrieveFromDBSources();
             } else {
                 en.SetValByKey("RecNo", WebUser.getNo());
                 en.SetValByKey("RecName", WebUser.getName());
                 en.SetValByKey("DeptNo", WebUser.getDeptNo());
+                en.SetValByKey("DeptName", WebUser.getDeptName());
                 en.SetValByKey("OrgNo", WebUser.getOrgNo());
                 en.SetValByKey("RDT", DataType.getCurrentDate());
                 en.Insert();
@@ -5075,9 +5107,10 @@ public class WF_CCBill extends bp.difference.handler.DirectoryPageBase {
 
         }
 
-        String errInfo = "";
+        StringBuilder errInfo = new StringBuilder();
+        DataSet ds = context.getForeignKeyDataSet();
         //按照属性赋值.
-        for (Attr item : attrs) {
+        for (Attr item : context.attrs) {
             if (item.getKey().equals("No") && dt.Columns.contains(item.getDesc()) == true) {
                 en.SetValByKey(item.getKey(), no);
                 continue;
@@ -5094,36 +5127,56 @@ public class WF_CCBill extends bp.difference.handler.DirectoryPageBase {
             //枚举处理.
             if (item.getMyFieldType() == FieldType.Enum) {
                 String val = dr.getValue(item.getDesc()).toString();
+                String enumKey = item.getUIBindKey();
+                SysEnum se = null;
 
-                SysEnum se = new SysEnum();
-                int i = se.Retrieve(SysEnumAttr.EnumKey, item.getUIBindKey(), SysEnumAttr.Lab, val);
+                //从sysEnums集合中查找匹配的枚举项
+                for (SysEnum enumItem : context.sysEnums.ToJavaList()) {
+                    if (enumItem.getEnumKey().equals(enumKey) && enumItem.getLab().equals(val)) {
+                        se = enumItem;
+                        break;
+                    }
+                }
 
-                if (i == 0) {
-                    errInfo += "err@枚举[" + item.getKey() + "][" + item.getDesc() + "]，值[" + val + "]不存在.";
+                if (se == null) {
+                    errInfo.append("err@枚举[").append(item.getKey()).append("][").append(item.getDesc()).append("]，值[").append(val).append("]不存在.");
                     continue;
                 }
 
-                en.SetValByKey(item.getKey(), se.getIntKey());
+                //如果StrKey有值就使用StrKey，否则使用IntKey
+                if (!bp.da.DataType.IsNullOrEmpty(se.getStrKey())) {
+                    en.SetValByKey(item.getKey(), se.getStrKey());
+                } else {
+                    en.SetValByKey(item.getKey(), se.getIntKey());
+                }
                 continue;
             }
 
             //外键处理.
-            if (item.getMyFieldType() == FieldType.FK) {
+            if (item.getMyFieldType() == FieldType.Normal && item.getUIContralType() == UIContralType.DDL || item.getMyFieldType() == FieldType.FK) {
                 String val = dr.getValue(item.getDesc()).toString();
-                Entity attrEn = item.getHisFKEn();
-                int i = attrEn.Retrieve("Name", val);
-                if (i == 0) {
-                    errInfo += "err@外键[" + item.getKey() + "][" + item.getDesc() + "]，值[" + val + "]不存在.";
+                DataTable dtt = ds.GetTableByName(item.getUIBindKey());
+                if(dtt.Rows.isEmpty())
+                    dtt = ds.GetTableByName(item.getField());
+                if(dtt.Rows.isEmpty()) {
+                    errInfo.append("err@外键[").append(item.getKey()).append("][").append(item.getDesc()).append("]，值[").append(val).append("]不存在.");
                     continue;
                 }
-
-                if (i != 1) {
-                    errInfo += "err@外键[" + item.getKey() + "][" + item.getDesc() + "]，值[" + val + "]重复..";
+                String fkNo = "";
+                for(DataRow drr : dtt.Rows){
+                    if(drr.getValue("Name").toString().equals(val)){
+                        fkNo = drr.getValue("No").toString();
+                        break;
+                    }
+                }
+                if (DataType.IsNullOrEmpty(fkNo)) {
+                    errInfo.append("err@外键[").append(item.getKey()).append("][").append(item.getDesc()).append("]，值[").append(val).append("]不存在");
                     continue;
                 }
 
                 //把编号值给他.
-                en.SetValByKey(item.getKey(), attrEn.GetValByKey("No"));
+                en.SetValByKey(item.getKey(), fkNo);
+                en.SetValByKey(item.getKey()+"T", val);
                 continue;
             }
 
@@ -5140,17 +5193,15 @@ public class WF_CCBill extends bp.difference.handler.DirectoryPageBase {
             String myval = dr.getValue(item.getDesc()).toString();
             en.SetValByKey(item.getKey(), myval);
         }
-        /*if (DataType.IsNullOrEmpty(en.GetValStrByKey("BillNo")) == true && DataType.IsNullOrEmpty(fbill.getBillNoFormat()) == false) {
-            en.SetValByKey("BillNo", Dev2Interface.GenerBillNo(fbill.getBillNoFormat(), en.getOID(), en, fbill.getNo()));
-        }
-
-        if (DataType.IsNullOrEmpty(en.GetValStrByKey("Title")) == true && DataType.IsNullOrEmpty(fbill.getTitleRole()) == false) {
-            en.SetValByKey("Title", Dev2Interface.GenerTitle(fbill.getTitleRole(), en));
-        }*/
-
         en.SetValByKey("EntityState", DictState.Filing.getValue()); // 设置为归档状态
+        //执行保存前事件
+        ExecEvent.DoFrm(context.getMapData(), EventListFrm.SaveBefore, en, null);
         en.Update();
-        return errInfo;
+        //处理保存后的事件
+        Dev2Interface.WriteTrack(context.getMapData().getNo(),context.mapData.getName(), no, FrmActionType.Save, "信息保存",en);
+        //执行保存后事件
+        String result = ExecEvent.DoFrm(context.getMapData(), EventListFrm.SaveAfter, en, null);
+        return errInfo.toString();
     }
 
     /**
@@ -5217,12 +5268,13 @@ public class WF_CCBill extends bp.difference.handler.DirectoryPageBase {
     private static class ImportContext {
         private String noColName;
         private String nameColName;
+        private MapData mapData;
         private Attrs attrs;
         private SysEnums sysEnums;
         private DataSet foreignKeyDataSet;
         private GEEntitys entities;
         
-        public ImportContext(String noColName, String nameColName, Attrs attrs, 
+        public ImportContext(String noColName, String nameColName, MapData mapData, Attrs attrs,
                            SysEnums sysEnums, DataSet foreignKeyDataSet, GEEntitys entities) {
             this.noColName = noColName;
             this.nameColName = nameColName;
@@ -5230,10 +5282,12 @@ public class WF_CCBill extends bp.difference.handler.DirectoryPageBase {
             this.sysEnums = sysEnums;
             this.foreignKeyDataSet = foreignKeyDataSet;
             this.entities = entities;
+            this.mapData = mapData;
         }
         
         public String getNoColName() { return noColName; }
         public String getNameColName() { return nameColName; }
+        public MapData getMapData() { return mapData; }
         public Attrs getAttrs() { return attrs; }
         public SysEnums getSysEnums() { return sysEnums; }
         public DataSet getForeignKeyDataSet() { return foreignKeyDataSet; }
@@ -5261,26 +5315,35 @@ public class WF_CCBill extends bp.difference.handler.DirectoryPageBase {
     /**
      * 初始化导入上下文
      */
-    private ImportContext initImportContext(FrmBill bill, DataTable dt) throws Exception {
+    private ImportContext initImportContext(MapData mapData, DataTable dt) throws Exception {
         GEEntitys rpts = new GEEntitys(this.getFrmID());
         GEEntity en = new GEEntity(this.getFrmID());
         
         Map map = en.getEnMap();
-        Attr attr = map.GetAttrByKey("BillNo");
-        String noColName = attr.getDesc();
-        attr = map.GetAttrByKey("Title");
-        String nameColName = attr.getDesc();
+        String noColName = "";
+        String nameColName ="";
+        Attr attr = null;
+        if(mapData.getEntityType() == EntityType.FrmBill){
+            attr = map.GetAttrByKey("BillNo");
+            noColName = attr.getDesc();
+            attr = map.GetAttrByKey("Title");
+            nameColName = attr.getDesc();
+        }
+        if(mapData.getEntityType() == EntityType.FrmEntityNoName){
+            attr = map.GetAttrByKey("No");
+            noColName = attr.getDesc();
+            attr = map.GetAttrByKey("Name");
+            nameColName = attr.getDesc();
+        }
         
         Attrs attrs = map.getAttrs();
         
         // 获取表单的枚举、外键信息
-        MapData mapData = new MapData(this.getFrmID());
         SysEnums sysEnums = mapData.getSysEnums();
-        
         // 构建外键数据集
         DataSet ds = buildForeignKeyDataSet(attrs);
         
-        return new ImportContext(noColName, nameColName, attrs, sysEnums, ds, rpts);
+        return new ImportContext(noColName, nameColName,mapData, attrs, sysEnums, ds, rpts);
     }
 
     /**
@@ -5289,7 +5352,7 @@ public class WF_CCBill extends bp.difference.handler.DirectoryPageBase {
     private DataSet buildForeignKeyDataSet(Attrs attrs) throws Exception {
         DataSet ds = new DataSet();
         for (Attr attr1 : attrs) {
-            if (attr1.getMyFieldType() != FieldType.FK) {
+            if (attr1.getMyFieldType() != FieldType.FK && !(attr1.getMyFieldType() == FieldType.Normal && attr1.getUIContralType() == UIContralType.DDL)) {
                 continue;
             }
             
@@ -5323,10 +5386,10 @@ public class WF_CCBill extends bp.difference.handler.DirectoryPageBase {
     /**
      * 执行导入
      */
-    private ImportResult executeImport(DataTable dt, ImportContext context, FrmBill bill) throws Exception {
+    private ImportResult executeImport(DataTable dt, ImportContext context) throws Exception {
         ImportResult result = new ImportResult();
         int impWay = this.GetRequestValInt("ImpWay");
-        
+        FrmBill bill = new FrmBill(context.mapData.getNo());
         if (impWay == 0) {
             // 清空方式导入
             context.getEntities().ClearTable();
@@ -5385,7 +5448,7 @@ public class WF_CCBill extends bp.difference.handler.DirectoryPageBase {
         }
         
         // 设置属性值
-        String errInfo = SetEntityAttrVal(no, dr, context.getAttrs(), en, dt, 0, bill, 
+        String errInfo = SetEntityAttrVal(no, dr,context, context.getAttrs(), en, dt, 0, bill,
                                          context.getSysEnums(), context.getForeignKeyDataSet());
         result.getErrInfo().append(errInfo);
         result.incrementCount();
@@ -5403,7 +5466,7 @@ public class WF_CCBill extends bp.difference.handler.DirectoryPageBase {
         
         // 如果存在则更新，否则插入
         if (myen.Retrieve("BillNo", no) == 1 && bill.getEntityType() == EntityType.FrmDict) {
-            String errInfo = SetEntityAttrVal(no, dr, context.getAttrs(), myen, dt, 1, bill, 
+            String errInfo = SetEntityAttrVal(no, dr,context, context.getAttrs(), myen, dt, 1, bill,
                                             context.getSysEnums(), context.getForeignKeyDataSet());
             result.getErrInfo().append(errInfo);
             result.incrementChangeCount();
@@ -5411,7 +5474,7 @@ public class WF_CCBill extends bp.difference.handler.DirectoryPageBase {
                    .append("为").append(no).append(",").append(context.getNameColName())
                    .append("为").append(name).append("的更新成功</span><br/>");
         } else {
-            String errInfo = SetEntityAttrVal(no, dr, context.getAttrs(), myen, dt, 0, bill, 
+            String errInfo = SetEntityAttrVal(no, dr,context, context.getAttrs(), myen, dt, 0, bill,
                                             context.getSysEnums(), context.getForeignKeyDataSet());
             result.getErrInfo().append(errInfo);
             result.incrementCount();
@@ -5419,426 +5482,6 @@ public class WF_CCBill extends bp.difference.handler.DirectoryPageBase {
                    .append("为").append(myen.GetValStrByKey("BillNo")).append("的导入成功</span><br/>");
         }
     }
-
-
-    ///#endregion
-
-    /**
-     * 针对于北京农芯科技的单据导入的处理
-     */
-    public final String ImpData_ASSETDone() throws Exception {
-        HttpServletRequest request = getRequest();
-        if (CommonFileUtils.getFilesSize(request, "File_Upload") == 0) {
-            return "err@请选择要导入的数据信息。";
-        }
-
-        String fileName = CommonFileUtils.getOriginalFilename(request, "File_Upload");
-        String prefix = fileName.substring(fileName.lastIndexOf(".") + 1);
-        if (!prefix.equals("xls") && !prefix.equals("xlsx")) {
-
-            return "err@上传的文件必须是Excel文件.";
-        }
-
-        String errInfo = "";
-        String ext = ".xls";
-        if (fileName.contains(".xlsx")) {
-            ext = ".xlsx";
-        }
-
-
-        //设置文件名
-        String fileNewName = DateUtils.format(new Date(), "yyyyMMddHHmmss") + ext;
-
-        //文件存放路径
-        String filePath = SystemConfig.getPathOfTemp() + "/" + fileNewName;
-        try {
-            CommonFileUtils.upload(request, "File_Upload", new File(filePath));
-        } catch (Exception e) {
-            return "err@执行失败:"+e.getMessage();
-        }
-
-        //从excel里面获得数据表.
-        DataTable dt = DBLoad.ReadExcelFileToDataTable(filePath, 0);
-
-        //删除临时文件
-        (new File(filePath)).delete();
-
-        if (dt.Rows.size() == 0) {
-            return "err@无导入的数据";
-        }
-
-        //获得entity.
-        FrmBill bill = new FrmBill(this.getFrmID());
-        GEEntitys rpts = new GEEntitys(this.getFrmID());
-        GEEntity en = new GEEntity(this.getFrmID());
-
-
-        String noColName = ""; //编号(唯一值)
-        String nameColName = ""; //名称
-        Map map = en.getEnMap();
-        //获取表单的主键，合同类的(合同编号),人员信息类的(身份证号),其他(BillNo)
-        boolean isContractBill = false;
-        boolean isPersonBill = false;
-
-        if (dt.Columns.contains("合同编号") == true) {
-            noColName = "合同编号";
-            isContractBill = true;
-        } else if (dt.Columns.contains("身份证号") == true) {
-            noColName = "身份证号";
-            isPersonBill = true;
-        } else {
-
-            Attr attr = map.GetAttrByKey("BillNo");
-            noColName = attr.getDesc();
-            attr = map.GetAttrByKey("Title");
-            nameColName = attr.getDesc();
-        }
-
-
-        String codeStruct = bill.getEnMap().getCodeStruct();
-
-
-        //定义属性.
-        Attrs attrs = map.getAttrs();
-
-        int impWay = this.GetRequestValInt("ImpWay");
-
-
-        ///#region 清空方式导入.
-        //清空方式导入.
-        int count = 0; //导入的行数
-        int changeCount = 0; //更新的行数
-        String successInfo = "";
-        if (impWay == 0) {
-            rpts.ClearTable();
-            GEEntityOID myen = new GEEntityOID(this.getFrmID());
-
-            for (DataRow dr : dt.Rows) {
-                //如果是实体单据,导入的excel必须包含BillNo
-                if (bill.getEntityType() == EntityType.FrmDict && dt.Columns.contains(noColName) == false) {
-                    return "err@导入的excel不包含编号列";
-                }
-                String no = "";
-                if (dt.Columns.contains(noColName) == true) {
-                    no = dr.getValue(noColName).toString();
-                }
-                String name = "";
-                if (dt.Columns.contains(nameColName) == true) {
-                    name = dr.getValue(nameColName).toString();
-                }
-                myen.setOID(0);
-
-                if (isContractBill == false && isPersonBill == false) {
-                    //判断是否是自增序列，序列的格式
-                    if (DataType.IsNullOrEmpty(codeStruct) == false && DataType.IsNullOrEmpty(no) == false) {
-                        no = StringHelper.padLeft(no, Integer.parseInt(codeStruct), '0');
-                    }
-
-                    myen.SetValByKey("BillNo", no);
-                    if (bill.getEntityType() == EntityType.FrmDict) {
-                        if (myen.Retrieve("BillNo", no) == 1) {
-                            errInfo += "err@编号[" + no + "][" + name + "]重复.";
-                            continue;
-                        }
-                    }
-                }
-
-
-                //给实体赋值
-                errInfo += SetEntityAttrValForASSET(no, dr, attrs, myen, dt, 0, bill);
-                count++;
-                successInfo += "&nbsp;&nbsp;<span>" + noColName + "为" + no + "," + nameColName + "为" + name + "的导入成功</span><br/>";
-            }
-        }
-
-
-        ///#endregion 清空方式导入.
-
-
-        ///#region 更新方式导入
-        if (impWay == 1 || impWay == 2) {
-            for (DataRow dr : dt.Rows) {
-                //如果是实体单据,导入的excel必须包含BillNo
-                if (bill.getEntityType() == EntityType.FrmDict && dt.Columns.contains(noColName) == false) {
-                    return "err@导入的excel不包含编号列";
-                }
-                String no = "";
-                if (dt.Columns.contains(noColName) == true) {
-                    no = dr.getValue(noColName).toString();
-                }
-
-                String name = "";
-                if (dt.Columns.contains(nameColName) == true) {
-                    name = dr.getValue(nameColName).toString();
-                }
-
-                GEEntityOID tempVar = (GEEntityOID) rpts.getNewEntity();
-                GEEntityOID myen = tempVar instanceof GEEntityOID ? (GEEntityOID) tempVar : null;
-                //合同类
-                if (isContractBill == true || isPersonBill == true) {
-                    Attr attr = map.GetAttrByDesc(noColName);
-                    myen.SetValByKey(attr.getKey(), no);
-                    //存在就编辑修改数据
-                    if (myen.Retrieve(attr.getKey(), no) == 1) {
-                        //给实体赋值
-                        errInfo += SetEntityAttrValForASSET(no, dr, attrs, myen, dt, 1, bill);
-                        changeCount++;
-                        successInfo += "&nbsp;&nbsp;<span>" + noColName + "为" + no + "," + nameColName + "为" + name + "的更新成功</span><br/>";
-                        continue;
-                    } else {
-                        //给实体赋值
-                        errInfo += SetEntityAttrValForASSET(no, dr, attrs, myen, dt, 0, bill);
-                        count++;
-                        successInfo += "&nbsp;&nbsp;<span>" + noColName + "为" + no + "," + nameColName + "为" + name + "的导入成功</span><br/>";
-                        continue;
-                    }
-
-                } else {
-                    //判断是否是自增序列，序列的格式
-                    if (DataType.IsNullOrEmpty(codeStruct) == false && DataType.IsNullOrEmpty(no) == false) {
-                        no = StringHelper.padLeft(no, Integer.parseInt(codeStruct), '0');
-                    }
-                    myen.SetValByKey("BillNo", no);
-                    if (myen.Retrieve("BillNo", no) == 1 && bill.getEntityType() == EntityType.FrmDict) {
-                        //给实体赋值
-                        errInfo += SetEntityAttrValForASSET(no, dr, attrs, myen, dt, 1, bill);
-                        changeCount++;
-                        successInfo += "&nbsp;&nbsp;<span>" + noColName + "为" + no + "," + nameColName + "为" + name + "的更新成功</span><br/>";
-                        continue;
-                    }
-                }
-
-                //给实体赋值
-                errInfo += SetEntityAttrValForASSET(no, dr, attrs, myen, dt, 0, bill);
-                count++;
-                successInfo += "&nbsp;&nbsp;<span>" + noColName + "为" + no + "," + nameColName + "为" + name + "的导入成功</span><br/>";
-            }
-        }
-
-        ///#endregion
-
-        return "errInfo=" + errInfo + "@Split" + "count=" + count + "@Split" + "successInfo=" + successInfo + "@Split" + "changeCount=" + changeCount;
-    }
-
-    private String SetEntityAttrValForASSET(String no, DataRow dr, Attrs attrs, GEEntityOID en, DataTable dt, int saveType, FrmBill fbill) throws Exception {
-
-        //单据数据不存在
-        if (saveType == 0) {
-            long oid = 0;
-            if (fbill.getEntityType() == EntityType.FrmDict) {
-                oid = bp.ccbill.Dev2Interface.CreateBlankDictID(fbill.getNo(), WebUser.getNo(), null);
-            }
-            if (fbill.getEntityType() == EntityType.FrmBill) {
-                oid = bp.ccbill.Dev2Interface.CreateBlankBillID(fbill.getNo(), WebUser.getNo(), null);
-            }
-            en.setOID(oid);
-            en.RetrieveFromDBSources();
-        }
-
-        String errInfo = "";
-        //按照属性赋值.
-        for (Attr item : attrs) {
-            if (item.getKey().equals("BillNo") && dt.Columns.contains(item.getDesc()) == true) {
-                en.SetValByKey(item.getKey(), no);
-                continue;
-            }
-            if (item.getKey().equals("Title") && dt.Columns.contains(item.getDesc()) == true) {
-                en.SetValByKey(item.getKey(), dr.getValue(item.getDesc()).toString());
-                continue;
-            }
-
-            if (dt.Columns.contains(item.getDesc()) == false) {
-                continue;
-            }
-            String val = dr.getValue(item.getDesc()).toString();
-            //枚举处理.
-            if (item.getMyFieldType() == FieldType.Enum) {
-                SysEnum se = new SysEnum();
-                int i = se.Retrieve(SysEnumAttr.EnumKey, item.getUIBindKey(), SysEnumAttr.Lab, val);
-
-                if (i == 0) {
-                    errInfo += "err@枚举[" + item.getKey() + "][" + item.getDesc() + "]，值[" + val + "]不存在.";
-                    continue;
-                }
-
-                en.SetValByKey(item.getKey(), se.getIntKey());
-                //en.SetValByKey(item.getKey().replace("Code",""), val);
-                continue;
-            }
-
-
-            //外键处理.
-            if (item.getMyFieldType() == FieldType.FK) {
-                Entity attrEn = item.getHisFKEn();
-                int i = attrEn.Retrieve("Name", val);
-                if (i == 0) {
-                    errInfo += "err@外键[" + item.getKey() + "][" + item.getDesc() + "]，值[" + val + "]不存在.";
-                    continue;
-                }
-
-                if (i != 1) {
-                    errInfo += "err@外键[" + item.getKey() + "][" + item.getDesc() + "]，值[" + val + "]重复..";
-                    continue;
-                }
-
-                //把编号值给他.
-                en.SetValByKey(item.getKey(), attrEn.GetValByKey("No"));
-                if (item.getKey().endsWith("BaseCode") == true) {
-                    en.SetValByKey(item.getKey().replace("BaseCode", "BaseName"), val);
-                } else {
-                    en.SetValByKey(item.getKey().replace("Code", ""), val);
-                }
-                continue;
-            }
-            //外部数据源
-            if (item.getMyFieldType() == FieldType.Normal && item.getMyDataType() == DataType.AppString && item.getUIContralType() == UIContralType.DDL) {
-                String uiBindKey = item.getUIBindKey();
-                DataTable mydt = null;
-                if (uiBindKey.equals("CommGenerDBSrc")){
-                    GenerDBSrc generDBSrc = new GenerDBSrc();
-                    generDBSrc.setMyPK("Frm."+fbill.getNo()+"_"+item.getKey()+".Main");
-                    if(generDBSrc.RetrieveFromDBSources()==1 && generDBSrc.getDoWay().equals("None")==false){
-                        mydt = GloGenerDBSrc.ExecGenerDBSrc_SFTableSearch(generDBSrc,null);
-                    }
-                }else{
-                    mydt = bp.pub.PubClass.GetDataTableByUIBineKey(uiBindKey, null);
-                }
-                if (mydt == null || mydt.Rows.size() == 0) {
-                    errInfo += "err@外部数据源[" + item.getKey() + "][" + item.getDesc() + "],对应的外键没有获取到外键列表";
-                }
-                boolean isHave = false;
-
-                //给赋值名称
-                if (item.getKey().endsWith("BaseCode") == true) {
-                    en.SetValByKey(item.getKey().replace("BaseCode", "BaseName"), val);
-                } else {
-                    en.SetValByKey(item.getKey().replace("Code", ""), val);
-                }
-
-                en.SetValByKey(item.getKey() + "T", val);
-                for (DataRow mydr : mydt.Rows) {
-                    if (mydr.getValue("Name").toString().equals(val) == true) {
-                        en.SetValByKey(item.getKey(), mydr.getValue("No").toString());
-                        isHave = true;
-                        break;
-                    }
-                }
-
-                if (isHave == false) {
-                    errInfo += "err@外部数据源[" + item.getKey() + "][" + item.getDesc() + "],没有获取到" + val + "对应的Code值";
-                }
-
-
-                continue;
-            }
-
-            //boolen类型的处理..
-            if (item.getMyDataType() == DataType.AppBoolean) {
-                if (Objects.equals(val, "是") || Objects.equals(val, "有")) {
-                    en.SetValByKey(item.getKey(), 1);
-                } else {
-                    en.SetValByKey(item.getKey(), 0);
-                }
-                continue;
-            }
-            if (item.getMyDataType() == DataType.AppDate) {
-                if (DataType.IsNullOrEmpty(val) == false) {
-
-                }
-
-            }
-
-            if (item.getKey().endsWith("BaseName") == true) {
-                bp.port.Depts depts = new bp.port.Depts();
-                depts.Retrieve(bp.port.DeptAttr.Name, val, null);
-                if (!depts.isEmpty()) {
-                    en.SetValByKey(item.getKey().replace("BaseName", "BaseCode"), (depts.get(0) instanceof bp.port.Dept ? (bp.port.Dept) depts.get(0) : null).getNo());
-                }
-                en.SetValByKey(item.getKey(), val);
-                continue;
-            } else {
-                if (item.getKey().equals("CI_SmallBusinessFormatCode")) {
-                    String mypk = "MultipleChoiceSmall_" + fbill.getNo() + "_" + item.getKey();
-                    MapExt mapExt = new MapExt();
-                    mapExt.setMyPK(mypk);
-                    if (mapExt.RetrieveFromDBSources() == 1 && mapExt.getDoWay().equals("3") && DataType.IsNullOrEmpty(mapExt.getTag3()) == false) {
-                        String newVal = "," + val + ",";
-                        String keyVal = "";
-                        DataTable dataTable = bp.pub.PubClass.GetDataTableByUIBineKey(mapExt.getTag3(), null);
-                        for (DataRow drr : dataTable.Rows) {
-                            if (drr.getValue("Name") != null && newVal.contains("," + drr.getValue("Name").toString() + ",") == true) {
-                                keyVal += drr.getValue("No").toString() + ",";
-                            }
-                        }
-                        keyVal = keyVal.substring(0, keyVal.length() - 1);
-
-                        en.SetValByKey(item.getKey(), keyVal);
-                        en.SetValByKey(item.getKey().replace("Code", ""), val);
-                        en.SetValByKey(item.getKey() + "T", val);
-                    } else {
-                        en.SetValByKey(item.getKey(), val);
-                    }
-                } else {
-                    if (item.getItIsNum()) {
-                        if (DataType.IsNullOrEmpty(val) == true || val.equals("null") == true) {
-                            val = "0";
-                        }
-                    }
-                    en.SetValByKey(item.getKey(), val);
-                }
-
-
-            }
-
-
-        }
-        if (DataType.IsNullOrEmpty(en.GetValStrByKey("BillNo")) == true && DataType.IsNullOrEmpty(fbill.getBillNoFormat()) == false) {
-            en.SetValByKey("BillNo", Dev2Interface.GenerBillNo(fbill.getBillNoFormat(), String.valueOf(en.getOID()), en, fbill.getNo()));
-        }
-
-        if (DataType.IsNullOrEmpty(en.GetValStrByKey("Title")) == true && DataType.IsNullOrEmpty(fbill.getTitleRole()) == false) {
-            en.SetValByKey("Title", Dev2Interface.GenerTitle(fbill.getTitleRole(), en));
-        }
-        en.SetValByKey("Rec", WebUser.getNo());
-        en.SetValByKey("BillState", BillState.Editing.getValue());
-        en.SetValByKey("WFState", WFState.CompleteEnd);
-        en.Update();
-
-        GenerBill gb = new GenerBill();
-        gb.setWorkID(en.getOID());
-        if (gb.RetrieveFromDBSources() == 0) {
-            gb.setBillState(BillState.FrmOver); //初始化状态.
-            gb.setStarter(WebUser.getNo());
-            gb.setStarterName(WebUser.getName());
-            gb.setFrmName(fbill.getName()); //单据名称.
-            gb.setFrmID(fbill.getNo()); //单据ID
-            if (en.getRow().containsKey("Title") == true) {
-                gb.setTitle(en.GetValStringByKey("Title"));
-            }
-            if (en.getRow().containsKey("BillNo") == true) {
-                gb.setBillNo(en.GetValStringByKey("BillNo"));
-            }
-            gb.setFrmTreeNo(fbill.getFormTreeNo()); //单据类别.
-            gb.setRDT(DataType.getCurrentDateTime());
-//            gb.setIdx(1);
-//            gb.setIdxName("启动");
-            gb.Insert();
-
-        } else {
-            gb.setBillState(BillState.Editing);
-            if (en.getRow().containsKey("Title") == true) {
-                gb.setTitle(en.GetValStringByKey("Title"));
-            }
-            if (en.getRow().containsKey("BillNo") == true) {
-                gb.setBillNo(en.GetValStringByKey("BillNo"));
-            }
-            gb.Update();
-        }
-
-        return errInfo;
-    }
-
-
     ///#region 执行父类的重写方法.
 
     /**

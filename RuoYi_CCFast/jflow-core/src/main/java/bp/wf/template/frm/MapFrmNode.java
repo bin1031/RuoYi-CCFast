@@ -140,9 +140,9 @@ public class MapFrmNode extends EntityNoName
 
 
 			///#region 设计者信息.
-		map.AddTBString(MapFrmNodeAttr.Designer, null, "设计者", true, false, 0, 500, 20);
-		map.AddTBString(MapFrmNodeAttr.DesignerContact, null, "联系方式", true, false, 0, 500, 20);
-		map.AddTBString(MapFrmNodeAttr.DesignerUnit, null, "单位", true, false, 0, 500, 20, false);
+		map.AddTBString(MapFrmNodeAttr.Designer, null, "设计者", true, false, 0, 30, 20);
+		map.AddTBString(MapFrmNodeAttr.DesignerContact, null, "联系方式", true, false, 0, 30, 20);
+		map.AddTBString(MapFrmNodeAttr.DesignerUnit, null, "单位", true, false, 0, 100, 20, false);
 		map.AddTBString(MapFrmNodeAttr.GUID, null, "GUID", true, true, 0, 128, 20, false);
 		map.AddTBString(MapFrmNodeAttr.Ver, null, "版本号", true, true, 0, 30, 20);
 		map.AddTBStringDoc(MapFrmNodeAttr.Note, null, "备注", true, false, true, 10);

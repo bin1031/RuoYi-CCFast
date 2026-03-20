@@ -290,7 +290,7 @@ public class MethodFunc extends EntityNoName
 		map.AddTBString(MethodAttr.MsgSuccess, null, "成功提示信息", true, false, 0, 300, 10, true);
 		map.AddTBString(MethodAttr.MsgErr, null, "失败提示信息", true, false, 0, 300, 10, true);
 
-
+		map.AddTBAtParas(4000);
 			///#region 外观.
 		//  map.AddTBInt(MethodAttr.PopHeight, 100, "弹窗高度", true, false);
 		//    map.AddTBInt(MethodAttr.PopWidth, 260, "弹窗宽度", true, false);

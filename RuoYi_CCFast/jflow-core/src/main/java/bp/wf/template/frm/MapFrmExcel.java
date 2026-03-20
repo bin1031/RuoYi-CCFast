@@ -153,9 +153,9 @@ public class MapFrmExcel extends EntityNoName
 
 
 			///#region 设计者信息.
-		map.AddTBString(MapFrmExcelAttr.Designer, null, "设计者", true, false, 0, 500, 20);
-		map.AddTBString(MapFrmExcelAttr.DesignerContact, null, "联系方式", true, false, 0, 500, 20);
-		map.AddTBString(MapFrmExcelAttr.DesignerUnit, null, "单位", true, false, 0, 500, 20, true);
+		map.AddTBString(MapFrmExcelAttr.Designer, null, "设计者", true, false, 0, 50, 20);
+		map.AddTBString(MapFrmExcelAttr.DesignerContact, null, "联系方式", true, false, 0, 50, 20);
+		map.AddTBString(MapFrmExcelAttr.DesignerUnit, null, "单位", true, false, 0, 100, 20, true);
 		map.AddTBString(MapFrmExcelAttr.GUID, null, "GUID", true, true, 0, 128, 20, false);
 		map.AddTBString(MapFrmExcelAttr.Ver, null, "版本号", true, true, 0, 30, 20);
 	//	map.AddTBString(MapFrmFreeAttr.DesignerTool, null, "表单设计器", true, true, 0, 30, 20);

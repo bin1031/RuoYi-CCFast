@@ -147,9 +147,9 @@ public class MapFrmWord extends EntityNoName
 
 
 			///#region 设计者信息.
-		map.AddTBString(MapFrmWordAttr.Designer, null, "设计者", true, false, 0, 500, 20);
-		map.AddTBString(MapFrmWordAttr.DesignerContact, null, "联系方式", true, false, 0, 500, 20);
-		map.AddTBString(MapFrmWordAttr.DesignerUnit, null, "单位", true, false, 0, 500, 20, true);
+		map.AddTBString(MapFrmWordAttr.Designer, null, "设计者", true, false, 0, 30, 20);
+		map.AddTBString(MapFrmWordAttr.DesignerContact, null, "联系方式", true, false, 0, 30, 20);
+		map.AddTBString(MapFrmWordAttr.DesignerUnit, null, "单位", true, false, 0, 100, 20, true);
 		map.AddTBString(MapFrmWordAttr.GUID, null, "GUID", true, true, 0, 128, 20, false);
 		map.AddTBString(MapFrmWordAttr.Ver, null, "版本号", true, true, 0, 30, 20);
 	//	map.AddTBString(MapFrmFreeAttr.DesignerTool, null, "表单设计器", true, true, 0, 30, 20);

@@ -801,7 +801,8 @@ public class DataType {
             String errorMsg = "读取文件失败: " + filePath +
                     "  \njar包模式: " + SystemConfig.isJarRun() +
                     " \nisRunJar判断: " + isRunJar +
-                    "\n 请检查配置文件jflow.properties中IsStartJarPackage值配置是否正确"+
+//                    "\n 请检查配置文件jflow.properties中IsStartJarPackage值配置是否正确"+
+                    "\n 请检查SystemConfig.isJarRun()判断是否正确"+
                     "\n异常信息: " + e.getMessage();
             bp.da.Log.DebugWriteError(errorMsg);
             e.printStackTrace();

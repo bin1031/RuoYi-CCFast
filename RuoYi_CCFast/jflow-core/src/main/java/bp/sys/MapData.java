@@ -2044,10 +2044,23 @@ public class MapData extends EntityNoName
 				}
 				throw new Exception(msg);
 			}
-			sql = "SELECT COUNT(*) AS N FROM frm_generbill WHERE FrmID='"+this.getNo()+"' ";
-			int num = DBAccess.RunSQLReturnValInt(sql);
-			if (num != 0)
-				throw new Exception("该单据创建了[" + num + "]笔数据，您不能删除。");
+			if(this.getEntityType() == EntityType.FrmBill){
+				//删除空白的信息
+				DBAccess.RunSQL("Delete From "+ this.getPTable()+" WHERE BillState=0");
+				DBAccess.RunSQL("Delete From Frm_Generbill WHERE BillState=0");
+				sql = "SELECT COUNT(*) AS N FROM Frm_Generbill WHERE FrmID='"+this.getNo()+"' ";
+				int num = DBAccess.RunSQLReturnValInt(sql);
+				if (num != 0)
+					throw new Exception("该单据创建了[" + num + "]笔数据，您不能删除。");
+			}
+			if(this.getEntityType() == EntityType.FrmEntityNoName){
+				//删除空白的信息
+				DBAccess.RunSQL("Delete From "+ this.getPTable()+" WHERE EntityState=0");
+				sql = "SELECT COUNT(*) AS N FROM "+this.getPTable();
+				int num = DBAccess.RunSQLReturnValInt(sql);
+				if (num != 0)
+					throw new Exception("该实体创建了[" + num + "]笔数据，您不能删除。");
+			}
 
 
 			//检查是否被菜单引用.

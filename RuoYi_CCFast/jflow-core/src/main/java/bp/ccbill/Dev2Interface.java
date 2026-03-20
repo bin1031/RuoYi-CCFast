@@ -427,17 +427,15 @@ public class Dev2Interface
 		//设置编号生成规则.
 		rpt.getEnMap().setCodeStruct(fb.getBillNoFormat()); // "4";//  fb.BillNoFormat;
 		int noGenerModel = fb.GetValIntByKey("NoGenerModel");
-		if(noGenerModel == 0)
+		if(noGenerModel == 0){
 			rpt.SetValByKey("No", rpt.GenerNewNoByKey("No"));
+		}
+
 		if(noGenerModel == 2 || noGenerModel == 3){
 			rpt.SetValByKey("No", GenerBillNoForEn(fb.getBillNoFormat(), null, frmID));
 		}
-//		if(noGenerModel == 3){
-//			rpt.SetValByKey("No", rpt.GenerNewNoByKey("No")); //暂时处理
-//		}
 		if(noGenerModel == 4)
 			rpt.SetValByKey("No", DBAccess.GenerGUID());
-		//rpt.SetValByKey("Title", gb.Title);
 
 		rpt.ResetDefaultVal();
 		if(SystemConfig.getCCBPMRunModel()!=CCBPMRunModel.Single)
@@ -1142,11 +1140,11 @@ public class Dev2Interface
 	/// 保存工作
 	/// </summary>
 	/// <param name="workID">单据ID</param>
-	/// <param name="bodyData">主表数据:@Key1=Field1@Key2=Field2</param>
+	/// <param name="ht">主表数据</param>
 	/// <param name="dsDtls">从表:支持多个从表.</param>
 	/// <param name="dsAths">附件:支持多个附件.</param>
 	/// <returns>返回执行结果</returns>
-	public static String Bill_Save(long workID, String bodyData, DataSet dsDtls , DataSet dsAths) throws Exception {
+	public static String Bill_Save(long workID, Hashtable<String,Object> ht, DataSet dsDtls , DataSet dsAths) throws Exception {
          // 1. 赋值+保存主表数据.
 		GenerBill gb = new GenerBill(workID);
 		FrmBill fb = new FrmBill(gb.getFrmID());
@@ -1156,9 +1154,8 @@ public class Dev2Interface
 
 
 		GEEntityOID wk = new GEEntityOID(gb.getFrmID(), workID);
-		AtPara ap = new AtPara(bodyData);
-		//Attrs attrs = wk.EnMap.Attrs;
-		for (String str : ap.getHisHT().keySet())
+
+		for (String str : ht.keySet())
 		{
 			switch (str)
 			{
@@ -1175,11 +1172,11 @@ public class Dev2Interface
 			}
 			if (wk.getRow().containsKey(str))
 			{
-				wk.SetValByKey(str, ap.getHisHT().get(str));
+				wk.SetValByKey(str, ht.get(str));
 			}
 			else
 			{
-				wk.getRow().put(str, ap.getHisHT().get(str));
+				wk.getRow().put(str, ht.get(str));
 			}
 		}
 		wk.setOID(workID);

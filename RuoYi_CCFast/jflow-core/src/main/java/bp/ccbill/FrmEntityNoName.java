@@ -256,9 +256,9 @@ public class FrmEntityNoName extends EntityNoName
  		//#region 设计者信息.
 		map.AddGroupAttr("设计者信息");
 
-		map.AddTBString(MapDataAttr.Designer, null, "设计者", true, false, 0, 500, 20);
-		map.AddTBString(MapDataAttr.DesignerContact, null, "联系方式", true, false, 0, 500, 20);
-		map.AddTBString(MapDataAttr.DesignerUnit, null, "单位", true, false, 0, 500, 20, true);
+		map.AddTBString(MapDataAttr.Designer, null, "设计者", true, false, 0, 30, 20);
+		map.AddTBString(MapDataAttr.DesignerContact, null, "联系方式", true, false, 0, 20, 20);
+		map.AddTBString(MapDataAttr.DesignerUnit, null, "单位", true, false, 0, 100, 20, true);
 		map.AddTBString(MapDataAttr.GUID, null, "GUID", true, true, 0, 128, 20, false);
 		map.AddTBString(MapDataAttr.Ver, null, "版本号", true, true, 0, 30, 20);
 		map.AddTBStringDoc(MapDataAttr.Note, null, "备注", true, false, true);

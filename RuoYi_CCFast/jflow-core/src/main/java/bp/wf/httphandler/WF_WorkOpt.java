@@ -8125,31 +8125,35 @@ public class WF_WorkOpt extends bp.difference.handler.DirectoryPageBase
 		// 流程No.
 		String flowNo = this.GetRequestVal("FlowNo");
 
-		// 检查Excel是否有足够的数据行
-		if (dt.Rows.size() < 2) {
-			return "err@Excel文件至少需要包含标题行和字段英文名行";
-		}
+        // 检查Excel是否有足够的数据行（至少需要3行：标题行、字段英文名行、1行数据）
+        if (dt.Rows.size() < 3) {
+            return "err@Excel文件至少需要包含标题行、字段英文名行和一行数据";
+        }
 
-		// 获取字段名行（第二行）
-		DataRow fieldNameRow = dt.Rows.get(0);
-		List<String> fieldNames = new ArrayList<>();
-		for (int i = 0; i < dt.Columns.size(); i++) {
-			String fieldName = fieldNameRow.getValue(i).toString().trim();
-			if (!StringUtil.isEmpty(fieldName)) {
-				fieldNames.add(fieldName);
-			}
-		}
+        // 获取字段名行
+        DataRow fieldNameRow = dt.Rows.get(0);
+        List<String> fieldNames = new ArrayList<>();
+        for (int i = 0; i < dt.Columns.size(); i++) {
+            String fieldName = fieldNameRow.getValue(i).toString().trim();
+            if (!StringUtil.isEmpty(fieldName)) {
+                fieldNames.add(fieldName);
+            }
+        }
+
+		MapAttrs mapAttrs = new MapAttrs("ND"+Integer.parseInt(flowNo)+"RPT");
 
 		// 记录处理结果
 		int successCount = 0;
 		int failCount = 0;
 		StringBuilder resultMsg = new StringBuilder();
 
-		// 从第三行开始处理数据（索引2）
+		// 从第三行开始处理数据（索引1）
 		for (int rowIndex = 1; rowIndex < dt.Rows.size(); rowIndex++) {
 			try {
 				DataRow dataRow = dt.Rows.get(rowIndex);
-
+				if(isRowEmpty(dataRow)){
+					continue;
+				}
 				// 构建keyVals字符串
 				StringBuilder keyValsBuilder = new StringBuilder();
 
@@ -8162,10 +8166,37 @@ public class WF_WorkOpt extends bp.difference.handler.DirectoryPageBase
 						cellValue = dataRow.getValue(colIndex).toString().trim();
 					}
 
-					// 如果字段名不为空且值不为空，则添加到keyVals
-					if (!StringUtil.isEmpty(fieldName) && !StringUtil.isEmpty(cellValue)) {
-						keyValsBuilder.append("@").append(fieldName).append("=").append(cellValue);
+					// 如果字段名为空或值为空，则跳过
+					if (StringUtil.isEmpty(fieldName) || StringUtil.isEmpty(cellValue)) {
+						continue;
 					}
+					for(MapAttr mapAttr : mapAttrs.ToJavaList()) {
+
+						if (mapAttr.getKeyOfEn().equals(fieldName)) {
+							if (mapAttr != null && mapAttr.getLGType() == FieldTypeS.Enum) {
+								// 枚举类型处理：根据值获取枚举ID
+								String sql ="Select IntKey from Sys_Enum where Lab = '"+cellValue+"'";
+								int intKey = 0;
+								try {
+									intKey = DBAccess.RunSQLReturnValInt(sql);
+								}catch (Exception e){
+									// 枚举值未找到，记录警告并使用原值或跳过
+									resultMsg.append("第").append(rowIndex - 1).append("行字段[").append(fieldName)
+											.append("]的枚举值[").append(cellValue).append("]未找到对应ID，使用原值\n");
+									keyValsBuilder.append("@").append(fieldName).append("=").append(cellValue);
+									continue;
+								}
+
+								keyValsBuilder.append("@").append(fieldName).append("=").append(intKey);
+								keyValsBuilder.append("@").append(fieldName+"T").append("=").append(cellValue);
+							} else {
+								// 非枚举类型，直接使用原值
+								keyValsBuilder.append("@").append(fieldName).append("=").append(cellValue);
+							}
+                            break;  // 找到匹配的字段后跳出循环
+						}
+					}
+
 				}
 
 				String keyVals = keyValsBuilder.toString();
@@ -8173,7 +8204,7 @@ public class WF_WorkOpt extends bp.difference.handler.DirectoryPageBase
 				// 检查是否至少有一个有效字段
 				if (StringUtil.isEmpty(keyVals)) {
 					failCount++;
-					resultMsg.append("第").append(rowIndex + 1).append("行数据无效，跳过\n");
+					resultMsg.append("第").append(rowIndex - 1).append("行数据无效，跳过\n");
 					continue;
 				}
 				AtPara at = new AtPara(keyVals);
@@ -8181,7 +8212,7 @@ public class WF_WorkOpt extends bp.difference.handler.DirectoryPageBase
 				long workId = Dev2Interface.Node_CreateBlankWork(flowNo);
 				if (workId <= 0) {
 					failCount++;
-					resultMsg.append("第").append(rowIndex + 1).append("行创建Work失败\n");
+					resultMsg.append("第").append(rowIndex - 1).append("行创建Work失败\n");
 					continue;
 				}
 
@@ -8189,10 +8220,9 @@ public class WF_WorkOpt extends bp.difference.handler.DirectoryPageBase
 				Dev2Interface.Node_SendWork(flowNo, workId, at.getHisHT());
 
 				successCount++;
-
 			} catch (Exception e) {
 				failCount++;
-				resultMsg.append("第").append(rowIndex + 1).append("行处理异常：").append(e.getMessage()).append("\n");
+				resultMsg.append("第").append(rowIndex - 1).append("行处理异常：").append(e.getMessage()).append("\n");
 				e.printStackTrace();
 			}
 		}
@@ -8201,6 +8231,7 @@ public class WF_WorkOpt extends bp.difference.handler.DirectoryPageBase
 		return String.format("导入完成：成功发起流程 %d 条，失败 %d 条\n%s",
 				successCount, failCount, resultMsg.toString());
 	}
+
 	private static boolean isRowEmpty(DataRow row) {
 		for (int i = 0; i < row.columns.size(); i++) {
 			Object value = row.getValue(i);
@@ -8224,14 +8255,4 @@ public class WF_WorkOpt extends bp.difference.handler.DirectoryPageBase
 		return false; // 其他类型视为非空
 	}
 
-	/*
-	 * 导入Excel发起流程列表
-	 */
-	public final String StartFlowByImpExcelList() throws Exception {
-		String flowNo = this.GetRequestVal("FlowNo");
-		String pTable = "ND" + Integer.parseInt(flowNo) + "Rpt";
-		String sql = "SELECT * FROM " + pTable + " WHERE WFState = 0 ";
-		DataTable dt = DBAccess.RunSQLReturnTable(sql);
-		return bp.tools.Json.ToJson(dt);
-	}
 }

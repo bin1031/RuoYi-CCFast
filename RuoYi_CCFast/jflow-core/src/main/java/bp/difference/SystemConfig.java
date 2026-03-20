@@ -604,11 +604,18 @@ public class SystemConfig {
         //return AppSettings["RunOnPlant"] ?? "";
     }
 
+    //可执行 JAR 由 org.springframework.boot.loader.JarLauncher 启动，该类在打包后的 JAR 中存在，但在 WAR 中通常没有。
     public static boolean isJarRun() {
-        Object str = SystemConfig.getAppSettings().get("IsStartJarPackage");
-        if (str == null || str.toString().equals("0"))
+//        Object str = SystemConfig.getAppSettings().get("IsStartJarPackage");
+//        if (str == null || str.toString().equals("0"))
+//            return false;
+//        return true;
+        try {
+            Class.forName("org.springframework.boot.loader.JarLauncher");
+            return true;
+        } catch (ClassNotFoundException e) {
             return false;
-        return true;
+        }
     }
 
     public static boolean isBSsystem() {

@@ -29,6 +29,7 @@ import com.fasterxml.jackson.databind.ObjectMapper;
 import com.fasterxml.jackson.databind.node.JsonNodeType;
 import net.sf.json.JSONArray;
 import net.sf.json.JSONObject;
+import org.apache.commons.io.FileUtils;
 import org.springframework.scheduling.concurrent.ThreadPoolTaskExecutor;
 import org.springframework.web.context.request.RequestAttributes;
 import org.springframework.web.context.request.RequestContextHolder;
@@ -3597,7 +3598,7 @@ public class WF_CCForm extends bp.difference.handler.DirectoryPageBase {
         ///#endregion 从表保存前处理事件.
 
         //一直找不到refpk  值为null .
-        if (DataType.IsNullOrEmpty(dtl.getRefPK()) == true) {
+        if (DataType.IsNullOrEmpty(dtl.getRefPK()) == true || dtl.getRefPK().equals("0")) {
             dtl.setRefPK(this.getRefPKVal());
         }
 
@@ -4076,43 +4077,90 @@ public class WF_CCForm extends bp.difference.handler.DirectoryPageBase {
     }
     //#endregion DtlFrmGener
 
-    public String DtlBatchUpdate_EleDB() throws Exception {
+    public String DtlBatchFrm_UpDateContent() throws Exception {
         String oids = this.GetRequestVal("OIDs");
         if (DataType.IsNullOrEmpty(oids) == true)
             return "err@参数明细表的集合OIDs不能为空";
-        String keys = this.GetRequestVal("Keys");
-        if (DataType.IsNullOrEmpty(keys) == false && keys.endsWith(",") == true) {
-            keys = keys.substring(0, keys.length() - 1);
-            keys = "('" + keys.replace(",", "','") + "')";
+        String rowData = this.GetRequestVal("RowData");
+        String athKeys = this.GetRequestVal("AthKeys");
+        String imgKeys = this.GetRequestVal("ImgKeys");
+        String batchUpdatAttrs = this.GetRequestVal("BatchUpdatAttrs");
+        FrmAttachmentDBs athDBs = null;
+        if(DataType.IsNullOrEmpty(athKeys) == false){
+            athDBs =  new FrmAttachmentDBs();
+            athDBs.Retrieve("RefPKVal",this.GetRequestVal("BatchPKVal"));
         }
-        String[] strs = oids.trim().split(",");
-        FrmEleDBs eleDBs = new FrmEleDBs();
-        QueryObject qo = new QueryObject(eleDBs);
-        qo.AddWhere("RefPKVal", strs[0]);
-        qo.addAnd();
-        qo.AddWhere("FK_MapData", this.getEnsName());
-        qo.addAnd();
-        qo.AddWhereIn("EleID", keys);
-        qo.DoQuery();
-        if (eleDBs.size() == 0)
-            return "更新成功";
-        FrmEleDB eleDB = null;
-        for (int i = 1; i < strs.length; i++) {
-            if (DataType.IsNullOrEmpty(strs[i]))
-                continue;
-            //删除其他OID的Sys_EleDBs
-            String sql = "DELETE Sys_FrmEleDB WHERE FK_MapData='" + this.getEnsName() + "' AND RefPKVal='" + strs[i] + "' AND EleID IN" + keys;
-            DBAccess.RunSQL(sql);
-            for (FrmEleDB item : eleDBs.ToJavaList()) {
-                eleDB = item;
-                eleDB.setRefPKVal(strs[i]);
-                eleDB.setMyPK(eleDB.getEleID() + "_" + eleDB.getRefPKVal() + "_" + eleDB.getTag1());
-                eleDB.Insert();
+        FrmAttachmentDBs dbs = null;
+        String dtlNo = this.GetRequestVal("DtlNo");
+        ObjectMapper mapper = new ObjectMapper();
+        // 前端传入的一行批量数据，解析为键值对
+        Hashtable ht = mapper.readValue(rowData, Hashtable.class);
+        GEDtls dtls = new GEDtls(dtlNo);
+        dtls.RetrieveIn("OID",oids);
+        for(GEDtl dtlInfo : dtls.ToJavaList()){
+           for(Object item : ht.keySet()){
+               if(item!=null && DataType.IsNullOrEmpty(item.toString()) == true)
+                   continue;
+               String key = item.toString();
+               if(batchUpdatAttrs.contains(","+key+",")==false)
+                   continue;
+               dtlInfo.SetValByKey(key,ht.get(item));
+               if(ht.containsKey(key+"T"))
+                   dtlInfo.SetValByKey(key+"T",ht.get(key+"T"));
+               //包含当前字段是附件且上传了附件
+               if(athDBs!=null && (athKeys+",").contains(key+",")){
+                    //先判断athDBs中NoOfObj是否存在等于key的数据，
+                    // 有则执行下面的语句，先删除已经存在的附件数据集合，然后再根据筛选的数据修改RefPKVal为dtlInfo.getOID(),插入附件信息
+                   dbs = new FrmAttachmentDBs();
+                   // 删除当前明细行上同一控件(key)已有的附件记录
+                   dbs.Delete(FrmAttachmentDBAttr.FK_MapData, dtlNo, FrmAttachmentDBAttr.RefPKVal, String.valueOf(dtlInfo.getOID()), FrmAttachmentDBAttr.NoOfObj, key);
 
-            }
+                   // 从批量上传临时主键(BatchPKVal)对应的附件集合中，筛选出当前控件的附件并复制到每一行
+                   for (FrmAttachmentDB db : athDBs.ToJavaList()){
+                       if (!key.equals(db.getNoOfObj()))
+                           continue;
+                       FrmAttachmentDB newDB = new FrmAttachmentDB();
+                       newDB.Copy(db);
+                       newDB.setRefPKVal(String.valueOf(dtlInfo.getOID()));
+                       newDB.setFID(dtlInfo.getOID());
+                       newDB.setFrmID(dtlNo);
+                       newDB.setMyPK(DBAccess.GenerGUID(0, null, null));
+                       newDB.Insert();
+                   }
+
+               }
+               //图片附件
+               if((imgKeys+",").contains(key+",")){
+                    String myName = dtlNo + "_" + key + "_" + dtlInfo.getOID();
+                    String webPath = "/DataUser/ImgAth/Data/" + myName + ".png";
+                    String dataDir = SystemConfig.getPathOfDataUser() + "ImgAth/Data/";
+                    dataDir = dataDir.replace("\\", "/");
+                    File dir = new File(dataDir);
+                    if (!dir.exists()){
+                        dir.mkdirs();
+                    }
+                    // 从批量数据中取出原图片地址，按文件名从 Data 目录复制到新路径
+                    Object imgValObj = ht.get(item);
+                    if (imgValObj != null && DataType.IsNullOrEmpty(imgValObj.toString()) == false){
+                        String imgVal = imgValObj.toString();
+                        String oldFileName = imgVal.substring(imgVal.lastIndexOf('/') + 1);
+                        File srcFile = new File(dataDir + oldFileName);
+                        File destFile = new File(dataDir + myName + ".png");
+                        if (srcFile.exists() && srcFile.equals(destFile) == false){
+                            destFile.delete();
+                            FileUtils.copyFile(srcFile, destFile);
+                        }
+                    }
+                    dtlInfo.SetValByKey(key,webPath);
+               }
+           }
+
+            dtlInfo.Update();
         }
-        return bp.tools.Json.ToJson(eleDBs.ToDataTableField());
+        return "保存成功";
     }
+
+
 
     ///#region dtl.Card
 
