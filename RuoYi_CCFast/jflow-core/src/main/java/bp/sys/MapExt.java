@@ -1461,7 +1461,7 @@ public class MapExt extends EntityMyPK
 		}
 		else{
 			int fromPage = (pageIdx - 1) * pageSize;
-			if (SystemConfig.getAppCenterDBType() ==DBType.MySQL || SystemConfig.getAppCenterDBType() ==DBType.GBASE8CByMySQL || SystemConfig.getAppCenterDBType() ==DBType.GBASE8A)
+			if (SystemConfig.isMySQLFamily(SystemConfig.getAppCenterDBType()))
 			{
 				sql = "SELECT * From(" + sql + ") A LIMIT " + fromPage + ", " + pageSize;
 			}

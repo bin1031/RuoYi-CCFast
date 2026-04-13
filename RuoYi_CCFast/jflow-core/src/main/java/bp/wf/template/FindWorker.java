@@ -280,7 +280,7 @@ public class FindWorker
 						.append(dbStr)
 						.append("OID ORDER BY OID")
 						.toString();
-					if (bp.difference.SystemConfig.getAppCenterDBType() == DBType.MySQL)
+					if (bp.difference.SystemConfig.isMySQLFamily(bp.difference.SystemConfig.getAppCenterDBType()))
 					{
 						ps.SQL = new StringBuilder("SELECT ")
 							.append(empFild)

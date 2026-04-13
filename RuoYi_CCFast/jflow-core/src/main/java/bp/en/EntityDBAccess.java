@@ -75,6 +75,7 @@ public class EntityDBAccess
 			case KingBaseR3:
 			case KingBaseR6:
 			case MySQL:
+			case KingBaseR6ForMySQL:
 			case PostgreSQL:
 			case HGDB:
 			case GBASE8CByOracle:

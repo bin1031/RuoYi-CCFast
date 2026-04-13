@@ -46,6 +46,15 @@ public class DBRole extends EntityMyPK {
         this.SetValByKey(DBRoleAttr.Docs, value);
     }
 
+    public final String getDocsT()
+    {
+        return this.GetValStringByKey(DBRoleAttr.DocsT);
+    }
+    public final void setDocsT(String value)
+    {
+        this.SetValByKey(DBRoleAttr.DocsT, value);
+    }
+
     /**
      * 顺序号
      */
@@ -86,6 +95,7 @@ public class DBRole extends EntityMyPK {
         map.AddTBString(DBRoleAttr.MarkID, null, "权限标记", true, true, 0, 50, 10);
         map.AddTBString(DBRoleAttr.MarkName, null, "权限标记", true, true, 0, 50, 10);
         map.AddTBString(DBRoleAttr.Docs, null, "控制内容", true, true, 0, 50, 10);
+        map.AddTBString(DBRoleAttr.DocsT, null, "控制内容名称", true, true, 0, 500, 10);
         map.AddTBString("Objs", null, "字段", true, false, 0, 5000, 10, true, null);
 
         map.AddBoolean(DBRoleAttr.IsEnable, true, "IsEnable", true, true);

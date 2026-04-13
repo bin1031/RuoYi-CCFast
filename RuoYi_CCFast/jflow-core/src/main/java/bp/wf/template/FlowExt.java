@@ -213,6 +213,7 @@ public class FlowExt extends EntityNoName
 		// 草稿
 		map.AddDDLSysEnum(FlowAttr.Draft, DraftRole.None.getValue(), "草稿规则", true, true, FlowAttr.Draft, "@0=无(不设草稿)@1=保存到待办@2=保存到草稿箱");
 		map.SetHelperUrl(FlowAttr.Draft, "https://gitee.com/opencc/JFlow/wikis/pages/preview?sort_id=3661878&doc_id=31094");
+		map.AddDDLSysEnum(FlowAttr.ShareSln, 0, "流程共享方案", true, true, FlowAttr.ShareSln, "@0=不共享@1=共享给所有组织@2=共享给指定组织@3=共享给下级组织");
 
 		//为 莲荷科技增加一个系统类型, 用于存储当前所在流程树的第2级流程树编号.
 		map.AddTBString(FlowAttr.SysType, null, "系统类型", false, false, 0, 50, 10, false);

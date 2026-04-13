@@ -155,6 +155,7 @@ public class QueryObject
 			case Access:
 				return ":";
 			case MySQL:
+			case KingBaseR6ForMySQL:
 				return ":";
 			case Informix:
 				return "?";
@@ -1506,6 +1507,7 @@ public class QueryObject
 						this.Top= pageSize;
 						return this.doEntitiesQuery();
 					case MySQL:
+					case KingBaseR6ForMySQL:
 					case HGDB:
 					case GBASE8CByMySQL:
 					case GBASE8A:
@@ -1912,6 +1914,7 @@ public class QueryObject
 				break;
 			case MSSQL:
 			case MySQL:
+			case KingBaseR6ForMySQL:
 			case GBASE8CByMySQL:
 			case GBASE8A:
 			default:

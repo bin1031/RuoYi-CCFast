@@ -16,7 +16,11 @@ import java.util.*;
 */
 public class WF_Admin_CCBPMDesigner2018 extends bp.difference.handler.DirectoryPageBase
 {
-	/** 
+	private void ensureFlowDesignAllowed(String flowNo, String action)
+	{
+		FlowCheckState.assertDesignAllowed(flowNo, action);
+	}
+	/**
 	 构造函数
 	*/
 	public WF_Admin_CCBPMDesigner2018()
@@ -28,6 +32,7 @@ public class WF_Admin_CCBPMDesigner2018 extends bp.difference.handler.DirectoryP
 	public final String CreateCCNode() throws Exception {
 		try
 		{
+			ensureFlowDesignAllowed(this.getFlowNo(), "设计流程");
 			String x = this.GetRequestVal("X");
 			String y = this.GetRequestVal("Y");
 			String icon = this.GetRequestVal("icon");
@@ -73,6 +78,7 @@ public class WF_Admin_CCBPMDesigner2018 extends bp.difference.handler.DirectoryP
 	public final String CreateSubFlowNode() throws Exception {
 		try
 		{
+			ensureFlowDesignAllowed(this.getFlowNo(), "设计流程");
 			String x = this.GetRequestVal("X");
 			String y = this.GetRequestVal("Y");
 			String icon = this.GetRequestVal("icon");
@@ -112,6 +118,7 @@ public class WF_Admin_CCBPMDesigner2018 extends bp.difference.handler.DirectoryP
 	/// </summary>
 	/// <returns></returns>
 	public String CopyNode() throws Exception {
+		ensureFlowDesignAllowed(this.getFlowNo(), "设计流程");
 		Node node = new Node(this.getNodeID());
 
 		int idx = DBAccess.RunSQLReturnValInt("SELECT COUNT(NodeID) FROM WF_Node WHERE FK_Flow='" + this.getFlowNo() + "'", 0);
@@ -270,6 +277,7 @@ public class WF_Admin_CCBPMDesigner2018 extends bp.difference.handler.DirectoryP
 	 @return 执行结果
 	*/
 	public final String DeleteNode() throws Exception {
+		ensureFlowDesignAllowed(this.getFlowNo(), "设计流程");
 		try
 		{
 			Node node = new Node();

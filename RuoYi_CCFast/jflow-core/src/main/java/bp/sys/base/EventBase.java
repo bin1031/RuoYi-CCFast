@@ -147,6 +147,8 @@ public abstract class EventBase
 	*/
 	public final String GetValStr(String key)
 	{
+		Object obj = this.getSysPara().GetValByKey(key);
+		if (obj == null) return "";
 		return this.getSysPara().GetValByKey(key).toString();
 	}
 	/** 

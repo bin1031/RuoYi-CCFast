@@ -9,6 +9,7 @@ import java.text.DecimalFormat;
 import java.text.SimpleDateFormat;
 import java.util.Calendar;
 import java.util.Date;
+import java.util.Locale;
 
 /**
  * DBLoad 的摘要说明。
@@ -82,7 +83,15 @@ public class DBLoad
 			int style = cell.getCellStyle().getDataFormat();
 			// 判断是否是日期格式
 			if (DateUtil.isCellDateFormatted(cell)) {
-				Date date = cell.getDateCellValue();
+				// Excel 的日期时间本质是一个 double：整数部分是日期，小数部分是时间。
+				// 为了拿到“实际数据”，先看是否包含时间小数部分。
+				double numericVal = cell.getNumericCellValue();
+				Date date = DateUtil.getJavaDate(numericVal);
+				double fraction = numericVal - Math.floor(numericVal);
+				boolean hasTimePart = Math.abs(fraction) > 0.0000001d;
+				if (hasTimePart) {
+					return new SimpleDateFormat("yyyy/M/d HH:mm:ss").format(date);
+				}
 				// 对不同格式的日期类型做不同的输出，与单元格格式保持一致
 				switch (style) {
 					case 178:
@@ -101,7 +110,8 @@ public class DBLoad
 						return new SimpleDateFormat(" yyyy/MM/dd HH:mm:ss ").format(date);
 
 					default:
-						break;
+						// 兜底：按 Excel 单元格原始显示格式输出，兼容 style=176 等自定义日期格式。
+						return new DataFormatter(Locale.CHINA).formatCellValue(cell);
 				}
 			} else {
 				switch (style) {

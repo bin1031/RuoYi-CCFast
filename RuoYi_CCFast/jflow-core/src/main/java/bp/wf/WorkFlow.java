@@ -1443,7 +1443,7 @@ public class WorkFlow
 				.append("OID")
 				.toString();
 		}
-		else if (SystemConfig.getAppCenterDBType() == DBType.MySQL  ||  SystemConfig.getAppCenterDBType() == DBType.GBASE8CByMySQL  ||  SystemConfig.getAppCenterDBType() == DBType.GBASE8A)
+		else if (SystemConfig.isMySQLFamily(SystemConfig.getAppCenterDBType()))
 		{
 			ps.SQL = new StringBuilder("UPDATE ")
 				.append(this.getHisFlow().getPTable())
@@ -1501,6 +1501,8 @@ public class WorkFlow
 		else
 			gwf.SetPara("StopFlowType", 0); //结束流程类型.
 		gwf.SetPara("EndFlowRDT",DataType.getCurrentDateTimess());
+		gwf.setSender(WebUser.getNo()+","+WebUser.getName());
+		gwf.setSendDT(DataType.getCurrentDateTimess());
 		gwf.Update();
 
 		//生成关键字.

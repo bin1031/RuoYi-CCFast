@@ -288,8 +288,15 @@ public class WF_MyView extends bp.difference.handler.DirectoryPageBase
 			String sql = "SELECT A.PowerFlag,A.EmpNo,A.EmpName FROM WF_PowerModel A WHERE PowerCtrlType =1" + " UNION " + "SELECT A.PowerFlag,B." + bp.sys.base.Glo.getUserNo() + ",B.Name FROM WF_PowerModel A, Port_Emp B, Port_DeptEmpStation C WHERE A.PowerCtrlType = 0 AND B.No=C.FK_Emp AND A.StaNo = C.FK_Station";
 			sql = "SELECT PowerFlag From(" + sql + ")D WHERE  D.EmpNo='" + WebUser.getNo() + "'";
 
-			String powers = DBAccess.RunSQLReturnStringIsNull(sql, "");
-			switch (gwf.getWFState())
+            String powers = null;
+            try {
+                powers = DBAccess.RunSQLReturnStringIsNull(sql, "");
+            } catch (Exception e) {
+                PowerModel pm = new PowerModel();
+				pm.CheckPhysicsTable();
+				powers = DBAccess.RunSQLReturnStringIsNull(sql, "");
+            }
+            switch (gwf.getWFState())
 			{
 				case Runing: // 运行时
 				case Hungup:
@@ -469,8 +476,8 @@ public class WF_MyView extends bp.difference.handler.DirectoryPageBase
 				case CompleteEnd: // 完成.
 				case CompleteByNode: // 完成.
 				case Delete: // 逻辑删除..
-					/*恢复使用流程*/
-					if (WebUser.getNo().equals("admin") == true || powers.contains("FlowDataRollback") == true || (gwf.getEmps().contains(WebUser.getNo()) == true && btnLab.GetValBooleanByKey(BtnAttr.RollbackEnable) == true))
+					/* 回滚权限统一由流程属性(RollbackPower)控制 */
+					if (this.canRollbackByPower(gwf))
 					{
 						dr = dt.NewRow();
 						dr.setValue("No", "Rollback");
@@ -711,6 +718,157 @@ public class WF_MyView extends bp.difference.handler.DirectoryPageBase
 			toolbar = "err@" + ex.getMessage();
 		}
 		return bp.tools.Json.ToJson(dt);
+	}
+
+	/**
+	 * 回滚权限(流程级)：
+	 * 0=管理员
+	 * 1=流程参与人
+	 * 2=流程指定的节点处理人（RollbackSpecNodes）
+	 * 3=指定角色（RollbackSpecStations）
+	 * 4=指定人员（RollbackSpecEmps）
+	 */
+	private boolean canRollbackByPower(GenerWorkFlow gwf) throws Exception {
+		String userNo = WebUser.getNo();
+		RollbackPowers rules = new RollbackPowers();
+		rules.Retrieve(RollbackPowerAttr.FlowNo, gwf.getFlowNo(), null);
+		// 新模型：支持配置多条规则，命中任意一条即允许回滚
+		if (rules.size() > 0) {
+			for (int i = 0; i < rules.size(); i++) {
+				RollbackPower rule = (RollbackPower) rules.get(i);
+				switch (rule.getRuleType()) {
+					case 0:
+						if (WebUser.getNo().equals("admin") || WebUser.getIsAdmin())
+							return true;
+						break;
+					case 1:
+						if (gwf.getStarter().equals(userNo)
+							|| gwf.getTodoEmps().contains(userNo + ",")
+							|| gwf.getEmps().contains("@" + userNo + ","))
+							return true;
+						break;
+					case 2:
+						if (this.isUserHandledInSpecNodes(gwf, rule.getSpecNodes(), userNo))
+							return true;
+						break;
+					case 3:
+						if (this.isUserInSpecStations(rule.getSpecStations(), userNo))
+							return true;
+						break;
+					case 4:
+						if (this.isUserInSpecEmps(rule.getSpecEmps(), userNo))
+							return true;
+						break;
+					default:
+						break;
+				}
+			}
+			return false;
+		}
+
+		// 兼容旧模型（单条 RollbackPower + 参数）
+		Flow flow = new Flow(gwf.getFlowNo());
+		int rollbackPower = flow.GetValIntByKey("RollbackPower");
+		switch (rollbackPower) {
+			case 0:
+				return WebUser.getNo().equals("admin") || WebUser.getIsAdmin();
+			case 1:
+				return gwf.getStarter().equals(userNo)
+					|| gwf.getTodoEmps().contains(userNo + ",")
+					|| gwf.getEmps().contains("@" + userNo + ",");
+			case 2:
+				return this.isUserHandledInSpecNodes(gwf, flow.GetParaString("RollbackSpecNodes"), userNo);
+			case 3:
+				return this.isUserInSpecStations(flow.GetParaString("RollbackSpecStations"), userNo);
+			case 4:
+				return this.isUserInSpecEmps(flow.GetParaString("RollbackSpecEmps"), userNo);
+			default:
+				return false;
+		}
+	}
+
+	private boolean isUserInSpecEmps(String specEmps, String userNo) {
+		if (DataType.IsNullOrEmpty(specEmps))
+			return false;
+		String emps = "," + specEmps.replace(";", ",").replace(" ", "") + ",";
+		return emps.contains("," + userNo + ",");
+	}
+
+	private boolean isUserInSpecStations(String specStations, String userNo) throws Exception {
+		if (DataType.IsNullOrEmpty(specStations))
+			return false;
+		String stations = "," + specStations.replace(";", ",").replace(" ", "") + ",";
+		DataTable dtSta = DBAccess.RunSQLReturnTable("SELECT FK_Station FROM Port_DeptEmpStation WHERE FK_Emp='" + userNo + "'");
+		for (DataRow dr : dtSta.Rows) {
+			String sta = dr.getValue(0).toString();
+			if (stations.contains("," + sta + ","))
+				return true;
+		}
+		return false;
+	}
+
+	private boolean isUserHandledInSpecNodes(GenerWorkFlow gwf, String specNodes, String userNo) throws Exception {
+		// 回滚权限 - 指定节点处理人：
+		// 以轨迹表 ND{FlowNo}Track 为准：
+		// 1) 过滤 ActionType=1
+		// 2) 过滤 NDFrom 在已勾选节点集合中
+		// 3) 按 RDT 倒序取“最新”的 EmpFrom
+		// 4) 若最新 EmpFrom == 当前用户，则返回 true
+		if (DataType.IsNullOrEmpty(specNodes))
+			return false;
+
+		String nodesStr = specNodes.replace(";", ",").replace(" ", "");
+		if (DataType.IsNullOrEmpty(nodesStr))
+			return false;
+
+		String trackTable = "ND" + Integer.parseInt(gwf.getFlowNo()) + "Track";
+
+		String[] nodeArr = nodesStr.split(",", -1);
+		for (String nodeID : nodeArr) {
+			if (DataType.IsNullOrEmpty(nodeID))
+				continue;
+
+			String sql = "";
+			switch (SystemConfig.getAppCenterDBType()) {
+				case MSSQL:
+					sql = "SELECT TOP 1 EmpFrom FROM " + trackTable + " WHERE WorkID=" + gwf.getWorkID()
+						+ " AND NDFrom='" + nodeID + "' AND ActionType=1 ORDER BY RDT DESC";
+					break;
+				case Oracle:
+				case DM:
+				case KingBaseR3:
+				case KingBaseR6:
+				case GBASE8CByOracle:
+					// Oracle 系列需要用子查询保证 ORDER BY 生效
+					sql = "SELECT EmpFrom FROM (SELECT EmpFrom FROM " + trackTable + " WHERE WorkID=" + gwf.getWorkID()
+						+ " AND NDFrom='" + nodeID + "' AND ActionType=1 ORDER BY RDT DESC) WHERE rownum=1";
+					break;
+				case MySQL:
+				case PostgreSQL:
+				case UX:
+				case HGDB:
+				case GBASE8CByMySQL:
+				case GBASE8A:
+				case KingBaseR6ForMySQL:
+					sql = "SELECT EmpFrom FROM " + trackTable + " WHERE WorkID=" + gwf.getWorkID()
+						+ " AND NDFrom='" + nodeID + "' AND ActionType=1 ORDER BY RDT DESC LIMIT 0,1";
+					break;
+				default:
+					// 兜底：按 MySQL 语法取最新
+					sql = "SELECT EmpFrom FROM " + trackTable + " WHERE WorkID=" + gwf.getWorkID()
+						+ " AND NDFrom='" + nodeID + "' AND ActionType=1 ORDER BY RDT DESC LIMIT 0,1";
+					break;
+			}
+
+			DataTable dtNode = DBAccess.RunSQLReturnTable(sql);
+			if (dtNode == null || dtNode.Rows == null || dtNode.Rows.size() == 0)
+				continue;
+			String empFrom = dtNode.Rows.get(0).getValue(0).toString();
+			if (userNo.equals(empFrom))
+				return true;
+		}
+
+		return false;
 	}
 
 	public final String MyFrm_InitToolBar() throws Exception {

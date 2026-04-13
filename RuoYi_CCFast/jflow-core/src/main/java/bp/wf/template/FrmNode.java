@@ -423,7 +423,7 @@ public class FrmNode extends EntityMyPK
 		//签批字段不可见
 		map.AddTBString(NodeWorkCheckAttr.CheckField, null, "签批字段", false, false, 0, 50, 10, false);
 		map.AddTBString(NodeWorkCheckAttr.BillNoField, null, "单据编号字段", false, false, 0, 50, 10, false);
-
+		map.AddTBAtParas(500);
 		this.set_enMap(map);
 		return this.get_enMap();
 	}

@@ -13,6 +13,7 @@ import org.slf4j.LoggerFactory;
 
 import java.io.Serializable;
 import java.math.BigDecimal;
+import java.math.BigInteger;
 import java.util.*;
 
 /**
@@ -854,6 +855,7 @@ public abstract class Entity extends EnObj implements Serializable
 				case GBASE8A:
 					sql = "SELECT CONVERT(MAX(CAST(" + field + " AS SIGNED INTEGER)),SIGNED) +1 AS No FROM " + this.getEnMap().getPhysicsTable();
 					break;
+				case KingBaseR6ForMySQL:
                 case PostgreSQL:
                     sql = "SELECT COALESCE(LPAD((MAX(" + field + "::INTEGER) + 1)::TEXT, 3, '0'), '001') AS No FROM " + this.getEnMap().getPhysicsTable();
                     break;
@@ -914,6 +916,7 @@ public abstract class Entity extends EnObj implements Serializable
 				sql = "SELECT MAX( :f )+1 AS No FROM " + this.getEnMap().getPhysicsTable() + " WHERE " + this.getHisDBVarStr() + "groupKey=" + this.getHisDBVarStr() + "groupVal ";
 				break;
 			case MySQL:
+			case KingBaseR6ForMySQL:
 			case GBASE8CByMySQL:
 			case GBASE8A:
 				sql = "SELECT MAX(" + field + ") +1 AS Num FROM " + this.getEnMap().getPhysicsTable() + " WHERE " + attrGroupKey + "='" + attrGroupVal + "'";
@@ -1720,6 +1723,7 @@ public abstract class Entity extends EnObj implements Serializable
 				case Access:
 					return sfdbSrc.RunSQL(this.getSQLCache().Insert, SqlBuilder.GenerParas(this, null));
 				case MySQL:
+				case KingBaseR6ForMySQL:
 				case Informix:
 				default:
 					return sfdbSrc.RunSQL(this.getSQLCache().Insert.replace("[", "").replace("]", ""), SqlBuilder.GenerParas(this, null));
@@ -2080,6 +2084,7 @@ public abstract class Entity extends EnObj implements Serializable
 					selectSQL += SqlBuilder.GetKeyConditionOfInformixForPara(this);
 					break;
 				case MySQL:
+				case KingBaseR6ForMySQL:
 				case GBASE8CByMySQL:
 				case GBASE8A:
 					selectSQL += SqlBuilder.GetKeyConditionOfMS(this);
@@ -2341,6 +2346,7 @@ public abstract class Entity extends EnObj implements Serializable
 			case Oracle:
 			case KingBaseR3:
 			case KingBaseR6:
+			case KingBaseR6ForMySQL:
 			case DM:
 			case MSSQL:
 			case MySQL:
@@ -3238,7 +3244,7 @@ public abstract class Entity extends EnObj implements Serializable
 				sql = "ALTER TABLE " + this.getEnMap().getPhysicsTable() + " ADD " + saveToField + " Image NULL ";
 			}
 
-			if (DBAccess.getAppCenterDBType() == DBType.MySQL || DBAccess.getAppCenterDBType() == DBType.GBASE8CByMySQL || DBAccess.getAppCenterDBType() == DBType.GBASE8A)
+			if (bp.difference.SystemConfig.isMySQLFamily(DBAccess.getAppCenterDBType()))
 			{
 				sql = "ALTER TABLE " + this.getEnMap().getPhysicsTable() + " ADD " + saveToField + " Image NULL ";
 			}
@@ -3280,7 +3286,7 @@ public abstract class Entity extends EnObj implements Serializable
 				sql = "ALTER TABLE " + this.getEnMap().getPhysicsTable() + " ADD " + saveToField + " Blob NULL ";
 			}
 
-			if (DBAccess.getAppCenterDBType() == DBType.MySQL || DBAccess.getAppCenterDBType() == DBType.GBASE8CByMySQL  || DBAccess.getAppCenterDBType() == DBType.GBASE8A)
+			if (bp.difference.SystemConfig.isMySQLFamily(DBAccess.getAppCenterDBType()))
 			{
 				sql = "ALTER TABLE " + this.getEnMap().getPhysicsTable() + " ADD " + saveToField + " MediumBlob NULL ";
 			}
@@ -3449,6 +3455,7 @@ public abstract class Entity extends EnObj implements Serializable
 			case MySQL:
 			case GBASE8CByMySQL:
 			case GBASE8A:
+			case KingBaseR6ForMySQL:
 				sql = SqlBuilder.GenerCreateTableSQLOfMySQL(this);
 				break;
 			case Access:
@@ -3481,6 +3488,10 @@ public abstract class Entity extends EnObj implements Serializable
 		{
 			case MSSQL:
 				i = sfdbSrc.RunSQLReturnValInt("SELECT COUNT(*) FROM sys.indexes  WHERE object_id=OBJECT_ID('" + table + "', N'U') and NAME='" + indexName + "'", 0);
+				break;
+			case KingBaseR6ForMySQL:
+				sql = "SELECT COUNT(*) FROM pg_indexes WHERE schemaname = '" + bp.difference.SystemConfig.getAppCenterDBDatabase() + "' AND tablename = '" + table + "' AND indexname = '" + indexName + "' ";
+				i = sfdbSrc.RunSQLReturnValInt(sql);
 				break;
 			case MySQL:
 			case GBASE8CByMySQL:
@@ -4199,6 +4210,7 @@ public abstract class Entity extends EnObj implements Serializable
 			case GBASE8CByOracle:
 				break;
 			case MySQL:
+			case KingBaseR6ForMySQL:
 			case GBASE8CByMySQL:
 			case GBASE8A:
 				break;
@@ -4383,6 +4395,7 @@ public abstract class Entity extends EnObj implements Serializable
 					this.CheckPhysicsTable_Ora(sfdbSrc);
 					break;
 				case MySQL:
+				case KingBaseR6ForMySQL:
 				case GBASE8CByMySQL:
 				case GBASE8A:
 					this.CheckPhysicsTable_MySQL(sfdbSrc);
@@ -4702,7 +4715,7 @@ public abstract class Entity extends EnObj implements Serializable
 			}
 			//字符类型转数字
 			if(attr.getMyDataType() == DataType.AppInt || attr.getMyDataType() == DataType.AppBoolean){
-				if(dc.DataType != Integer.class){
+				if(dc.DataType != Integer.class && dc.DataType != BigInteger.class){
 					if(attr.getDefaultVal() == null || attr.getDefaultVal().toString().trim().isEmpty())
 						sfdbSrc.RunSQL("ALTER TABLE " + this.getEnMap().getPhysicsTable() + " MODIFY " + attr.getField() + " INT DEFAULT NULL COMMENT '" + attr.getDesc() + "'");
 					else {
@@ -4727,16 +4740,27 @@ public abstract class Entity extends EnObj implements Serializable
 				continue;
 			}*/
 			if(attr.getMyDataType() == DataType.AppDouble  || attr.getMyDataType() == DataType.AppFloat){
-				if(dc.DataType != Float.class){
+				// 金仓 MySQL 兼容：驱动常把浮点列映射为 Double.class，仅认 Float 会导致反复 MODIFY
+				boolean jdbcFloatOk = (dc.DataType == Float.class);
+				if (SystemConfig.getAppCenterDBType() == DBType.KingBaseR6ForMySQL && dc.DataType == Double.class)
+					jdbcFloatOk = true;
+				if (!jdbcFloatOk){
+					String modifyCloumn = "ALTER TABLE " + this.getEnMap().getPhysicsTable() + " MODIFY " + attr.getField() + " DOUBLE(13,2)";
+					if(this.getEnDBType() == DBType.KingBaseR6ForMySQL){
+						modifyCloumn = "ALTER TABLE " + this.getEnMap().getPhysicsTable() + " MODIFY " + attr.getField() + " FLOAT(26)";
+					}
 					if(attr.getDefaultVal() == null)
-						sfdbSrc.RunSQL("ALTER TABLE " + this.getEnMap().getPhysicsTable() + " MODIFY " + attr.getField() + " DOUBLE(13,2) DEFAULT  NULL COMMENT '" + attr.getDesc() + "'");
+						sfdbSrc.RunSQL(modifyCloumn + " DEFAULT  NULL COMMENT '" + attr.getDesc() + "'");
 					else
-						sfdbSrc.RunSQL("ALTER TABLE " + this.getEnMap().getPhysicsTable() + " MODIFY " + attr.getField() + " DOUBLE(13,2) DEFAULT '" + attr.getDefaultVal() + "' NULL COMMENT '" + attr.getDesc() + "'");
+						sfdbSrc.RunSQL(modifyCloumn + " DEFAULT '" + attr.getDefaultVal() + "' NULL COMMENT '" + attr.getDesc() + "'");
 				}
 				continue;
 			}
 			if(attr.getMyDataType() == DataType.AppMoney ){
-				if(dc.DataType != Float.class){
+				boolean jdbcMoneyOk = (dc.DataType == Float.class);
+				if (SystemConfig.getAppCenterDBType() == DBType.KingBaseR6ForMySQL)
+					jdbcMoneyOk = jdbcMoneyOk || dc.DataType == Double.class || dc.DataType == java.math.BigDecimal.class;
+				if(!jdbcMoneyOk){
 					if(attr.getDefaultVal() == null)
 						sfdbSrc.RunSQL("ALTER TABLE " + this.getEnMap().getPhysicsTable() + " MODIFY " + attr.getField() + " DECIMAL (20,"+attr.getDefaultDecimalLen()+") DEFAULT  NULL COMMENT '" + attr.getDesc() + "'");
 					else
@@ -4748,41 +4772,49 @@ public abstract class Entity extends EnObj implements Serializable
 
 
 			///检查字段长度是否符合最低要求
-		for (Attr attr : this.getEnMap().getAttrs())
+		// 金仓 MySQL 兼容：information_schema 中 character_maximum_length / 类型与标准 MySQL 不一致，
+		// 常见表现为已够长仍判短，每次 CheckPhysicsTable 都 alter modify，刷屏；极端时会尝试缩短列触发唯一索引失败（如 WF_Emp.No）。
+		// 字符串列长度请依赖建表脚本或手工维护；浮点/金额等已在上方字段类型不一致分支按 KingBase 做了兼容。
+		if (SystemConfig.getAppCenterDBType() != DBType.KingBaseR6ForMySQL)
 		{
-			if (attr.getMyFieldType() == FieldType.RefText)
+			for (Attr attr : this.getEnMap().getAttrs())
 			{
-				continue;
-			}
-			if (attr.getMyDataType() == DataType.AppDouble || attr.getMyDataType() == DataType.AppFloat || attr.getMyDataType() == DataType.AppInt || attr.getMyDataType() == DataType.AppMoney || attr.getMyDataType() == DataType.AppBoolean)
-			{
-				continue;
-			}
-
-			int maxLen = attr.getMaxLength();
-			dt = new DataTable();
-			sql = "select character_maximum_length as Len, table_schema as OWNER FROM information_schema.columns WHERE TABLE_SCHEMA='" + SystemConfig.getAppCenterDBDatabase() + "' AND table_name ='" + this.getEnMap().getPhysicsTable() + "' and column_Name='" + attr.getField() + "' AND character_maximum_length < " + attr.getMaxLength();
-			dt = this.RunSQLReturnTable(sql);
-			if (dt.Rows.size() == 0)
-			{
-				continue;
-			}
-			for (DataRow dr : dt.Rows)
-			{
-				try
+				if (attr.getMyFieldType() == FieldType.RefText)
 				{
-					if (attr.getMaxLength() < 3000)
-					{
-						sfdbSrc.RunSQL("alter table " + dr.getValue("OWNER") + "." + this.getEnMap().getPhysicsTableExt() + " modify " + attr.getField() + " NVARCHAR(" + attr.getMaxLength() + ")");
-					}
-					else
-					{
-						sfdbSrc.RunSQL("alter table " + dr.getValue("OWNER") + "." + this.getEnMap().getPhysicsTableExt() + " modify " + attr.getField() + " text");
-					}
+					continue;
 				}
-				catch (RuntimeException ex)
+				if (attr.getMyDataType() == DataType.AppDouble || attr.getMyDataType() == DataType.AppFloat || attr.getMyDataType() == DataType.AppInt || attr.getMyDataType() == DataType.AppMoney || attr.getMyDataType() == DataType.AppBoolean)
 				{
-					bp.da.Log.DebugWriteWarning(ex.getMessage());
+					continue;
+				}
+
+				int maxLen = attr.getMaxLength();
+				dt = new DataTable();
+				sql = "select character_maximum_length as Len, table_schema as OWNER FROM information_schema.columns WHERE TABLE_SCHEMA='" + SystemConfig.getAppCenterDBDatabase() + "' AND table_name ='" + this.getEnMap().getPhysicsTableExt() + "' and column_Name='" + attr.getField() + "' AND character_maximum_length IS NOT NULL AND character_maximum_length < " + attr.getMaxLength();
+				dt = this.RunSQLReturnTable(sql);
+				if (dt.Rows.size() == 0)
+				{
+					continue;
+				}
+				for (DataRow dr : dt.Rows)
+				{
+					try
+					{
+						if (dr.getValue("Len") == null)
+							continue;
+						if (attr.getMaxLength() < 3000)
+						{
+							sfdbSrc.RunSQL("alter table " + dr.getValue("OWNER") + "." + this.getEnMap().getPhysicsTableExt() + " modify " + attr.getField() + " NVARCHAR(" + attr.getMaxLength() + ")");
+						}
+						else
+						{
+							sfdbSrc.RunSQL("alter table " + dr.getValue("OWNER") + "." + this.getEnMap().getPhysicsTableExt() + " modify " + attr.getField() + " text");
+						}
+					}
+					catch (RuntimeException ex)
+					{
+						bp.da.Log.DebugWriteWarning(ex.getMessage());
+					}
 				}
 			}
 		}

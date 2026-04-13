@@ -1,12 +1,12 @@
 package bp.ccbill;
 
+import bp.ccbill.template.DBRole;
+import bp.ccbill.template.DBRoleAttr;
+import bp.ccbill.template.DBRoles;
 import bp.da.*;
 import bp.da.DBType;
 import bp.difference.SystemConfig;
-import bp.en.Attr;
-import bp.en.Attrs;
-import bp.en.Map;
-import bp.en.QueryObject;
+import bp.en.*;
 import bp.sys.EntityType;
 import bp.sys.MapData;
 import bp.web.WebUser;
@@ -182,7 +182,7 @@ public class CheckDBRoleUtil {
                             // 根据数据库类型构建字符串连接表达式
                             DBType dbType = SystemConfig.getAppCenterDBType();
                             String likePattern;
-                            if (dbType == DBType.MySQL || dbType == DBType.GBASE8CByMySQL || dbType == DBType.GBASE8A) {
+                            if (SystemConfig.isMySQLFamily(dbType)) {
                                 // MySQL使用CONCAT函数
                                 likePattern = "CONCAT('%,'," + fieldName + ",'%,')";
                             } else if (dbType == DBType.MSSQL) {
@@ -485,5 +485,86 @@ public class CheckDBRoleUtil {
             Log.DebugWriteError("检查部门领导权限失败: " + e.getMessage());
             return false;
         }
+    }
+
+    /**
+     * 判断分组是否有权限
+     * @param dbRoles
+     * @return
+     * @throws Exception
+     */
+    public static  String CheckDB(DBRoles dbRoles) throws Exception {
+        if (dbRoles.size() == 0)
+            return "";
+        Entity en  = dbRoles.GetEntityByKey(DBRoleAttr.MarkID,"None") ;
+        if(en!=null)
+            return "";
+        if(WebUser.getNo().equals("admin"))
+            return "";
+        //获取是否存在管理员，二级管理员
+        en  = dbRoles.GetEntityByKey(DBRoleAttr.MarkID,"Adminer") ;
+        if(en !=null && WebUser.getNo().equals("admin"))
+            return "";
+        String groups = ",";
+        for (DBRole dbRole : dbRoles.ToJavaList())
+        {
+            String strs = ","+dbRole.getDocs()+",";
+            String sql = "";
+            //二级管理员
+            if (dbRole.getMarkID().equals("Admin2") == true)
+            {
+                if (WebUser.getIsAdmin() == true)
+                {
+                    groups += dbRole.GetValStringByKey("Objs") + ",";
+                    break;
+                }
+            }
+            //如果是部门.
+            if (dbRole.getMarkID().equals("ByDepts") == true)
+            {
+                sql = "SELECT FK_Dept FROM Port_DeptEmp WHERE FK_Emp='" + WebUser.getNo() + "'";
+                sql += " UNION ";
+                sql += "SELECT FK_Dept FROM Port_DeptEmpStation WHERE FK_Emp='" + WebUser.getNo() + "'";
+
+                DataTable mydt = DBAccess.RunSQLReturnTable(sql);
+                for (DataRow mydr : mydt.Rows)
+                {
+                    String myNo = mydr.getValue(0).toString();
+                    if (strs.contains("," + myNo + ",") == true)
+                    {
+                        groups+=dbRole.GetValStringByKey("Objs")+",";
+                        break;
+                    }
+                }
+            }
+
+            //如果标记是岗位.
+            if (dbRole.getMarkID().equals("ByStations") == true)
+            {
+                sql = "SELECT FK_Station FROM Port_DeptEmpStation WHERE FK_Emp='" + WebUser.getNo() + "'";
+                DataTable mydt = DBAccess.RunSQLReturnTable(sql);
+                for (DataRow mydr : mydt.Rows)
+                {
+                    String myNo = mydr.getValue(0).toString();
+                    if (strs.contains("," + myNo + ",") == true)
+                    {
+                        groups+=dbRole.GetValStringByKey("Objs")+",";
+                        break;
+                    }
+                }
+            }
+
+            //指定的人是否可以查看全部数据?.
+            if (dbRole.getMarkID().equals("ByEmps") == true)
+            {
+                if (strs.contains("," + WebUser.getNo() + ",") == true)
+                {
+                    groups+=dbRole.GetValStringByKey("Objs")+",";
+                    break;
+                }
+            }
+
+        }
+        return groups;
     }
 }

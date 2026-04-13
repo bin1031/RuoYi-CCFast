@@ -99,13 +99,6 @@ public class Install {
         logInstallStep(STEP_CHECK_PERMISSION, "开始检查数据库权限...");
         long startTime = System.currentTimeMillis();
 
-        if (SystemConfig.getRunOnPlant().equals("JFlow") == true)
-        {
-            if (SystemConfig.getAppCenterDSN().contains("/" + SystemConfig.getAppCenterDBDatabase() + "?") == false)
-                throw new RuntimeException(buildErrorMessage(STEP_CHECK_PERMISSION,
-                        "配置验证", "数据库配置错误，配置的数据库名称必须包含在链接串里面。"));
-        }
-
         logInstallStep(STEP_CHECK_PERMISSION, "数据库类型: " + SystemConfig.getAppCenterDBType());
         logInstallStep(STEP_CHECK_PERMISSION, "数据库名称: " + SystemConfig.getAppCenterDBDatabase());
 
@@ -413,6 +406,7 @@ public class Install {
                         sql = "ALTER TABLE  WF_EMP add StartFlows BLOB";
                         break;
                     case MySQL:
+                    case KingBaseR6ForMySQL:
                     case GBASE8CByMySQL:
                     case GBASE8CByOracle:
                     case GBASE8A:
@@ -1497,7 +1491,7 @@ public class Install {
      */
     private static boolean supportsComments() {
         DBType dbType = SystemConfig.getAppCenterDBType();
-        return dbType == DBType.MySQL || dbType == DBType.GBASE8CByMySQL || dbType == DBType.GBASE8CByOracle || dbType == DBType.GBASE8A;
+        return SystemConfig.isMySQLFamily(dbType) || dbType == DBType.GBASE8CByOracle;
     }
 
     /**
@@ -1581,6 +1575,7 @@ public class Install {
                     sqlscript = "META-INF/resources/WF/Data/Install/SQLScript/InitView_SQL" + prix + ".sql";
                     break;
                 case MySQL:
+                case KingBaseR6ForMySQL:
                     sqlscript = "META-INF/resources/WF/Data/Install/SQLScript/InitView_MySQL" + prix + ".sql";
                     break;
                 case PostgreSQL:
@@ -1606,6 +1601,7 @@ public class Install {
                     sqlscript = bp.difference.SystemConfig.getPathOfData() + "Install/SQLScript/InitView_SQL" + prix + ".sql";
                     break;
                 case MySQL:
+                case KingBaseR6ForMySQL:
                     sqlscript = bp.difference.SystemConfig.getPathOfData() + "Install/SQLScript/InitView_MySQL" + prix + ".sql";
                     break;
                 case PostgreSQL:

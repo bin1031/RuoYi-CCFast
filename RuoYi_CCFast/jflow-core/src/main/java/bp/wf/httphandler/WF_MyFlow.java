@@ -2034,7 +2034,7 @@ public class WF_MyFlow extends bp.difference.handler.DirectoryPageBase {
                     sql = "SELECT * FROM (SELECT FK_Dept,StaNo From WF_GenerWorkerList WHERE FK_Emp='" + WebUser.getNo()
                             + "' AND FK_Node=" + btnLab.getNodeID()
                             + " AND IsPass=1 Order By RDT DESC ) WHERE ROWNUM =1";
-                } else if (SystemConfig.getAppCenterDBType() == DBType.MySQL || SystemConfig.getAppCenterDBType() == DBType.GBASE8CByMySQL || SystemConfig.getAppCenterDBType() == DBType.GBASE8A) {
+                } else if (SystemConfig.isMySQLFamily(SystemConfig.getAppCenterDBType())) {
                     sql = "SELECT FK_Dept,StaNo From WF_GenerWorkerList WHERE FK_Emp='" + WebUser.getNo()
                             + "' AND FK_Node=" + btnLab.getNodeID() + " AND IsPass=1 Order By RDT DESC limit 1,1";
                 } else if (SystemConfig.getAppCenterDBType() == DBType.PostgreSQL

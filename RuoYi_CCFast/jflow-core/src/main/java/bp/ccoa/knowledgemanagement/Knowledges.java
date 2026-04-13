@@ -171,6 +171,7 @@ public class Knowledges extends EntitiesNoName
 		switch (SystemConfig.getAppCenterDBType())
 		{
 			case MySQL:
+			case KingBaseR6ForMySQL:
 			case PostgreSQL:
 			case HGDB:
 			case GBASE8CByMySQL:

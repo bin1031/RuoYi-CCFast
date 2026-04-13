@@ -141,6 +141,7 @@ public class WF_CCBill_Admin_DBList extends bp.difference.handler.DirectoryPageB
                             sql = "EXEC " + sql + " null";
                             break;
                         case MySQL:
+                        case KingBaseR6ForMySQL:
                             sql = "CALL " + sql + "(null)";
                             break;
                         default:

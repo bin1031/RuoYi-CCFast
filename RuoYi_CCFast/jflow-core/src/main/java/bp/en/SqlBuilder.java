@@ -8,6 +8,7 @@ import bp.web.WebUser;
 import java.io.Serializable;
 import java.math.*;
 import java.util.Arrays;
+import java.util.HashSet;
 
 public class SqlBuilder  implements Serializable {
     private static final long serialVersionUID = 1L;
@@ -338,6 +339,7 @@ public class SqlBuilder  implements Serializable {
         switch (en.getEnMap().getEnDBUrl().getDBType()) {
             case MSSQL:
             case MySQL:
+            case KingBaseR6ForMySQL:
             case GBASE8CByMySQL:
             case GBASE8A:
                 sql = SqlBuilder.SelectSQLOfMS(en, 1) + "   AND (" + SqlBuilder.GenerWhereByPK(en, ":") + " )";
@@ -371,6 +373,7 @@ public class SqlBuilder  implements Serializable {
                 sql = SqlBuilder.SelectSQLOfMS(en, 1) + " AND " + SqlBuilder.GenerWhereByPK(en, ":");
                 break;
             case MySQL:
+            case KingBaseR6ForMySQL:
             case GBASE8CByMySQL:
             case GBASE8A:
                 sql = SqlBuilder.SelectSQLOfMySQL(en, 1) + " AND " + SqlBuilder.GenerWhereByPK(en, ":");
@@ -408,6 +411,7 @@ public class SqlBuilder  implements Serializable {
         switch (en.getEnMap().getEnDBUrl().getDBType()) {
             case MSSQL:
             case MySQL:
+            case KingBaseR6ForMySQL:
             case Access:
             case GBASE8CByMySQL:
             case GBASE8A:
@@ -474,7 +478,7 @@ public class SqlBuilder  implements Serializable {
         if (en.getEnMap().getHisFKAttrs().size() == 0) {
             return from + " WHERE (1=1) ";
         }
-
+        HashSet<String> fkTables = new HashSet<>();
         String mytable = en.getEnMap().getPhysicsTable();
         from += ",";
         // 产生外键表列表。
@@ -493,7 +497,11 @@ public class SqlBuilder  implements Serializable {
                 String noCol = strs[1];
                 String nameCol = strs[2];
                 ptable = ptable + " T" + attr.getKey();
-                from += ptable + " ,";
+                if(fkTables.contains(ptable)==false){
+                    from += ptable + " ,";
+                    fkTables.add(ptable);
+                }
+
             }
             else
             {
@@ -501,12 +509,12 @@ public class SqlBuilder  implements Serializable {
                 String fktable = attr.getHisFKEn().getEnMap().getPhysicsTable();
 
                 fktable = fktable + " T" + attr.getKey();
-                from += fktable + " ,";
+                if(fkTables.contains(fktable)==false){
+                    from += fktable + " ,";
+                    fkTables.add(fktable);
+                }
             }
-//            String fktable = attr.getHisFKEn().getEnMap().getPhysicsTable();
-//
-//            fktable = fktable + " T" + attr.getKey();
-//            from += fktable + " ,";
+
         }
 
         from = from.substring(0, from.length() - 1);
@@ -1010,7 +1018,12 @@ public class SqlBuilder  implements Serializable {
             }
         }
         sql = sql.substring(0, sql.length() - 1);
-        sql += ") default charset=utf8 ";
+        sql += ")";
+
+        DBType dbType = SystemConfig.getAppCenterDBType();
+        if (dbType == DBType.MySQL || dbType == DBType.GBASE8CByMySQL || dbType == DBType.GBASE8A) {
+            sql += " default charset=utf8 ";
+        }
 
         return sql;
     }
@@ -1483,6 +1496,7 @@ public class SqlBuilder  implements Serializable {
             case MSSQL:
                 return SqlBuilder.SelectSQLOfMS(en, topNum);
             case MySQL:
+            case KingBaseR6ForMySQL:
             case GBASE8CByMySQL:
             case GBASE8A:
                 return SqlBuilder.SelectSQLOfMySQL(en, topNum);
@@ -2534,6 +2548,7 @@ public class SqlBuilder  implements Serializable {
                         + SqlBuilder.GenerWhereByPK(en, ":");
                 break;
             case MySQL:
+            case KingBaseR6ForMySQL:
             case GBASE8CByMySQL:
             case GBASE8A:
                 sql = "UPDATE " + en.getEnMap().getPhysicsTable() + " SET " + val.substring(1) + " WHERE "
@@ -2922,6 +2937,7 @@ public class SqlBuilder  implements Serializable {
             case MSSQL:
             case Access:
             case MySQL:
+            case KingBaseR6ForMySQL:
             case PostgreSQL:
             case HGDB:
             case GBASE8CByMySQL:
@@ -3177,6 +3193,7 @@ public class SqlBuilder  implements Serializable {
             case GBASE8CByOracle:
                 return " NVL(" + expression + "," + isNullBack + ")";
             case MySQL:
+            case KingBaseR6ForMySQL:
             case GBASE8CByMySQL:
             case GBASE8A:
                 return " IFNULL(" + expression + "," + isNullBack + ")";

@@ -18,6 +18,7 @@ public class PushMsgAttr
 	 事件
 	*/
 	public static final String EventNo = "EventNo";
+	public static final String EventName = "EventName";
 	/**
 	 推送方式
 	*/
@@ -101,6 +102,8 @@ public class PushMsgAttr
 	 企业微信消息是否发送
 	 */
 	public static final String WeChat = "WeChat";
+
+	public static final String RefPKVal="RefPKVal";
 	/**
 	 Msg 站内消息 发送方式是否开启
 	 */

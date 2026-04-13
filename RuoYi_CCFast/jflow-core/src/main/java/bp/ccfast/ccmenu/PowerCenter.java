@@ -87,13 +87,16 @@ public class PowerCenter extends EntityMyPK
 
 		//AnyOne,Adminer,Depts
 		map.AddTBString(PowerCenterAttr.CtrlModel, null, "控制模式", true, false, 0, 300, 20);
+		map.AddTBString("CtrlModelT", null, "控制模式", true, false, 0, 300, 20);
 
 		map.AddTBStringDoc(PowerCenterAttr.IDs, null, "主键s(Stas,Depts等)", true, false);
+		map.AddTBStringDoc("IDsT", null, "主键s(Stas,Depts等)", true, false);
+
 		map.AddTBStringDoc(PowerCenterAttr.IDNames, null, "IDNames", true, false);
 
 		map.AddTBString(PowerCenterAttr.OrgNo, null, "编号", true, false, 0, 100, 20);
 		map.AddTBString(PowerCenterAttr.Idx, null, "Idx", true, false, 0, 100, 20);
-
+		map.AddTBAtParas(500);
 		this.set_enMap(map);
 		return this.get_enMap();
 	}

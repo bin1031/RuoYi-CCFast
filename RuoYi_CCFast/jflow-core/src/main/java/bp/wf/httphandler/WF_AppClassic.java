@@ -468,7 +468,7 @@ public class WF_AppClassic extends bp.difference.handler.DirectoryPageBase
 		ds.Tables.add(TodoListReturnByDept);
 
 		//3.逾期的数据
-		if (SystemConfig.getAppCenterDBType() == DBType.MySQL || SystemConfig.getAppCenterDBType() == DBType.GBASE8CByMySQL || SystemConfig.getAppCenterDBType() == DBType.GBASE8A)
+		if (SystemConfig.isMySQLFamily(SystemConfig.getAppCenterDBType()))
 		{
 			sql = "SELECT B.Name, count(DISTINCT C.WorkID) as Num FROM WF_GenerWorkerList A,Port_Dept B,WF_GenerWorkFlow C WHERE A.FK_Dept=B.No AND A.WorkID=C.WorkID  and STR_TO_DATE(A.SDT,'%Y-%m-%d %H:%i') <STR_TO_DATE(C.SDTOfNode,'%Y-%m-%d %H:%i') GROUP BY B.Name";
 
@@ -536,7 +536,7 @@ public class WF_AppClassic extends bp.difference.handler.DirectoryPageBase
 		ds.Tables.add(TodoListReturnByFlow);
 
 		//3.逾期的数据
-		if (SystemConfig.getAppCenterDBType() == DBType.MySQL || SystemConfig.getAppCenterDBType() == DBType.GBASE8CByMySQL || SystemConfig.getAppCenterDBType() == DBType.GBASE8A)
+		if (SystemConfig.isMySQLFamily(SystemConfig.getAppCenterDBType()))
 		{
 			sql = "SELECT B.FlowName AS Name, count(DISTINCT A.WorkID) as Num FROM WF_GenerWorkerList A,WF_GenerWorkFlow B WHERE A.FK_Flow=B.FK_Flow AND A.WorkID=B.WorkID  and STR_TO_DATE(A.SDT,'%Y-%m-%d %H:%i') <STR_TO_DATE(B.SDTOfNode,'%Y-%m-%d %H:%i') GROUP BY B.FlowName";
 
@@ -600,7 +600,7 @@ public class WF_AppClassic extends bp.difference.handler.DirectoryPageBase
 		ds.Tables.add(TodoListReturnByEmp);
 
 		//3.逾期的数据
-		if (SystemConfig.getAppCenterDBType() == DBType.MySQL || SystemConfig.getAppCenterDBType() == DBType.GBASE8CByMySQL || SystemConfig.getAppCenterDBType() == DBType.GBASE8A)
+		if (SystemConfig.isMySQLFamily(SystemConfig.getAppCenterDBType()))
 		{
 			sql = "SELECT A.EmpName AS Name, count( A.WorkID) as Num FROM WF_GenerWorkerList A,WF_GenerWorkFlow B WHERE  A.FK_Dept='" + WebUser.getDeptNo() + "' AND A.WorkID=B.WorkID  and STR_TO_DATE(A.SDT,'%Y-%m-%d %H:%i') <STR_TO_DATE(B.SDTOfNode,'%Y-%m-%d %H:%i') GROUP BY A.EmpName";
 
@@ -756,7 +756,7 @@ public class WF_AppClassic extends bp.difference.handler.DirectoryPageBase
 		ds.Tables.add(TodoListReturnByDept);
 
 		//3.逾期的数据
-		if (SystemConfig.getAppCenterDBType() == DBType.MySQL || SystemConfig.getAppCenterDBType() == DBType.GBASE8CByMySQL || SystemConfig.getAppCenterDBType() == DBType.GBASE8A)
+		if (SystemConfig.isMySQLFamily(SystemConfig.getAppCenterDBType()))
 		{
 			sql = "SELECT B.Name, count(DISTINCT C.WorkID) as Num FROM WF_GenerWorkerList A,Port_Dept B,WF_GenerWorkFlow C WHERE A.FK_Dept=B.No AND A.WorkID=C.WorkID  and STR_TO_DATE(A.SDT,'%Y-%m-%d %H:%i') <STR_TO_DATE(C.SDTOfNode,'%Y-%m-%d %H:%i') GROUP BY B.Name";
 
@@ -824,7 +824,7 @@ public class WF_AppClassic extends bp.difference.handler.DirectoryPageBase
 		ds.Tables.add(TodoListReturnByFlow);
 
 		//3.逾期的数据
-		if (SystemConfig.getAppCenterDBType() == DBType.MySQL|| SystemConfig.getAppCenterDBType() == DBType.GBASE8CByMySQL || SystemConfig.getAppCenterDBType() == DBType.GBASE8A)
+		if (SystemConfig.isMySQLFamily(SystemConfig.getAppCenterDBType()))
 		{
 			sql = "SELECT B.FlowName AS Name, count(DISTINCT A.WorkID) as Num FROM WF_GenerWorkerList A,WF_GenerWorkFlow B WHERE A.FK_Flow=B.FK_Flow AND A.WorkID=B.WorkID  and STR_TO_DATE(A.SDT,'%Y-%m-%d %H:%i') <STR_TO_DATE(B.SDTOfNode,'%Y-%m-%d %H:%i') GROUP BY B.FlowName";
 
@@ -891,7 +891,7 @@ public class WF_AppClassic extends bp.difference.handler.DirectoryPageBase
 		ds.Tables.add(TodoListReturnByEmp);
 
 		//3.逾期的数据
-		if (SystemConfig.getAppCenterDBType() == DBType.MySQL|| SystemConfig.getAppCenterDBType() == DBType.GBASE8CByMySQL || SystemConfig.getAppCenterDBType() == DBType.GBASE8A)
+		if (SystemConfig.isMySQLFamily(SystemConfig.getAppCenterDBType()))
 		{
 			sql = "SELECT A.EmpName AS Name, count( A.WorkID) as Num FROM WF_GenerWorkerList A,WF_GenerWorkFlow B WHERE  A.FK_Dept='" + WebUser.getDeptNo() + "' AND A.WorkID=B.WorkID  and STR_TO_DATE(A.SDT,'%Y-%m-%d %H:%i') <STR_TO_DATE(B.SDTOfNode,'%Y-%m-%d %H:%i') GROUP BY A.EmpName";
 

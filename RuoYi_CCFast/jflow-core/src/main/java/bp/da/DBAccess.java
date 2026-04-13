@@ -55,6 +55,7 @@ public class DBAccess {
 		switch (SystemConfig.getAppCenterDBType())
 		{
 			case MySQL:
+			case KingBaseR6ForMySQL:
 			case KingBaseR3:
 			case KingBaseR6:
 			case PostgreSQL:
@@ -126,6 +127,7 @@ public class DBAccess {
                 sql = "SELECT DATA_TYPE as FTYPE FROM all_tab_columns WHERE table_name = upper('" + tableName + "') AND UPPER(COLUMN_NAME)='" + colName.toUpperCase() + "'";
 				break;
 			case MySQL:
+			case KingBaseR6ForMySQL:
 				sql = "SELECT DATA_TYPE FTYPE FROM information_schema.columns WHERE table_name='" + tableName + "' AND column_name='"+colName+"' and TABLE_SCHEMA='" + sfdbsrc.GetTableSchema() + "'";
 				break;
 			default:
@@ -178,6 +180,7 @@ public class DBAccess {
 					}
 					break;
 				case MySQL:
+				case KingBaseR6ForMySQL:
 					toType = dataType.equals("String") ? " VARCHAR(20)" : " INT";
 					if (dataType.equals("String") || dataType.equals("Int"))
 						sfdbsrc.RunSQL("alter table  " + tableName + " modify " + colName + toType);
@@ -210,7 +213,7 @@ public class DBAccess {
 		{
 		}
 
-		if (dbType == DBType.MySQL || dbType == DBType.GBASE8CByMySQL || dbType == DBType.GBASE8A)
+		if (SystemConfig.isMySQLFamily(dbType))
 		{
 
 		}
@@ -269,7 +272,7 @@ public class DBAccess {
 
 		}
 
-		if (dbType == DBType.MySQL || dbType == DBType.GBASE8CByMySQL || dbType == DBType.GBASE8A)
+		if (SystemConfig.isMySQLFamily(dbType))
 		{
 
 		}
@@ -337,7 +340,7 @@ public class DBAccess {
 			) {
 				conn = DBAccess.getGetAppCenterDBConn_Oracle();
 				pstmt = conn.prepareStatement(sql);
-			} else if (SystemConfig.getAppCenterDBType() == DBType.MySQL  || SystemConfig.getAppCenterDBType() == DBType.GBASE8CByMySQL || SystemConfig.getAppCenterDBType() == DBType.GBASE8A) {
+			} else if (SystemConfig.isMySQLFamily(SystemConfig.getAppCenterDBType())) {
 				conn = DBAccess.getGetAppCenterDBConn_MySQL();
 				pstmt = conn.prepareStatement(sql);
 			} else if (SystemConfig.getAppCenterDBType() == DBType.PostgreSQL ||SystemConfig.getAppCenterDBType() == DBType.HGDB) {
@@ -398,7 +401,7 @@ public class DBAccess {
 
 				}
 			}
-			if (SystemConfig.getAppCenterDBType().getValue() == DBType.MySQL.getValue()  || SystemConfig.getAppCenterDBType() == DBType.GBASE8CByMySQL || SystemConfig.getAppCenterDBType() == DBType.GBASE8A){
+			if (SystemConfig.isMySQLFamily(SystemConfig.getAppCenterDBType())){
 				if (DBAccess.IsExitsTableCol(tableName, saveToFileField) == false)
 				{
 					/*如果没有此列，就自动创建此列.*/
@@ -564,7 +567,7 @@ public class DBAccess {
 			strSQL = strSQL.replace("[", "").replace("]", "");
 		}
 
-		if (SystemConfig.getAppCenterDBType() == DBType.MySQL  || SystemConfig.getAppCenterDBType() == DBType.GBASE8CByMySQL || SystemConfig.getAppCenterDBType() == DBType.GBASE8A) {
+		if (SystemConfig.isMySQLFamily(SystemConfig.getAppCenterDBType())) {
 			strSQL = strSQL.replace("[", "`").replace("]", "`");
 		}
 		DataTable dt = new DataTable();
@@ -705,6 +708,7 @@ public class DBAccess {
 		case MSSQL:
 			throw new RuntimeException("@没有实现...");
 		case MySQL:
+		case KingBaseR6ForMySQL:
 		case GBASE8CByMySQL:
 		case GBASE8A:
 			throw new RuntimeException("@没有实现...");
@@ -738,6 +742,7 @@ public class DBAccess {
 		case MSSQL:
 			throw new RuntimeException("@没有实现...");
 		case MySQL:
+		case KingBaseR6ForMySQL:
 		case GBASE8CByMySQL:
 		case GBASE8A:
 			throw new RuntimeException("@没有实现...");
@@ -1347,6 +1352,7 @@ public class DBAccess {
 				sql = "ALTER TABLE " + tab.toUpperCase() + " ADD CONSTRAINT  PRIMARY KEY(" + pk + ") CONSTRAINT " + tab + "pk ";
 				break;
 			case MySQL:
+			case KingBaseR6ForMySQL:
 				sql = "ALTER TABLE " + tab + " ADD CONSTRAINT  " + tab + "px PRIMARY KEY(" + pk + ")";
 				break;
             case DM:
@@ -1521,6 +1527,7 @@ public class DBAccess {
 
 		String str = DataType.ReadTextFile(sqlOfScriptFilePath);
 		if (SystemConfig.getAppCenterDBType() == DBType.KingBaseR3
+				|| SystemConfig.getAppCenterDBType() == DBType.KingBaseR6ForMySQL
 				|| SystemConfig.getAppCenterDBType() == DBType.KingBaseR8
 				|| SystemConfig.getAppCenterDBType() == DBType.KingBaseR6)
 			str = str.replace("Sys_Enum", "Sys_Enums");
@@ -1681,6 +1688,7 @@ public class DBAccess {
 				result = RunSQL_200705_Ora(sql.replace("]", "").replace("[", ""), paras);
 				break;
 			case MySQL:
+			case KingBaseR6ForMySQL:
 			case GBASE8A:
 			case GBASE8CByMySQL:
 				result = RunSQL_200705_MySQL(sql, paras);
@@ -1952,6 +1960,7 @@ public class DBAccess {
 				dt = RunSQLReturnTable_200705_Ora(sql, paras);
 				break;
 			case MySQL:
+			case KingBaseR6ForMySQL:
 			case GBASE8A:
 			case GBASE8CByMySQL:
 				dt = RunSQLReturnTable_200705_MySQL(sql, paras);
@@ -2766,8 +2775,8 @@ public class DBAccess {
 				}
 			}
 			if (Log.isLoggerDebugEnabled()) {
-				Log.DefaultLogWriteLineDebug("SQL: " + sql);
-				Log.DefaultLogWriteLineDebug("Param: " + (paras==null?"":paras.getDebugInfo()) + ", Result: Rows=" + oratb.Rows.size());
+				Log.DebugWriteInfo("SQL: " + sql);
+				Log.DebugWriteInfo("Param: " + (paras==null?"":paras.getDebugInfo()) + ", Result: Rows=" + oratb.Rows.size());
 			}
 			return oratb;
 		} catch (Exception ex) {
@@ -3317,6 +3326,7 @@ public class DBAccess {
 				dt = DBAccess.RunSQLReturnTable_200705_SQL(sql, paras);
 				break;
 			case MySQL:
+			case KingBaseR6ForMySQL:
 			case GBASE8CByMySQL:
 			case GBASE8A:
 				dt = DBAccess.RunSQLReturnTable_200705_MySQL(sql, paras);
@@ -3356,6 +3366,7 @@ public class DBAccess {
 			dt = DBAccess.RunSQLReturnTable_200705_SQL(sql, new Paras());
 			break;
 		case MySQL:
+		case KingBaseR6ForMySQL:
 		case GBASE8CByMySQL:
 		case GBASE8A:
 			dt = DBAccess.RunSQLReturnTable_200705_MySQL(sql, new Paras());
@@ -3427,6 +3438,7 @@ public class DBAccess {
 			sql = "SELECT constraint_name, constraint_type,search_condition, r_constraint_name  from user_constraints WHERE table_name = upper(:Tab) AND constraint_type = 'P'";
 			break;
 		case MySQL:
+		case KingBaseR6ForMySQL:
 			sql = "SELECT column_name, table_name, CONSTRAINT_NAME from INFORMATION_SCHEMA.KEY_COLUMN_USAGE WHERE table_name =:Tab and table_schema='"
 					+ SystemConfig.getAppCenterDBDatabase() + "' ";
 			break;
@@ -3496,6 +3508,7 @@ public class DBAccess {
 				case Informix:
 					return IsExits("select tabname from systables where tabname = '" + obj.toLowerCase() + "'");
 				case MySQL:
+				case KingBaseR6ForMySQL:
 				case GBASE8A:
 				case GBASE8CByMySQL:
 					/*如果不是检查的PK.*/
@@ -3541,6 +3554,10 @@ public class DBAccess {
 		{
 			case MSSQL:
 				i = DBAccess.RunSQLReturnValInt("SELECT COUNT(*) FROM sys.indexes  WHERE object_id=OBJECT_ID('" + table + "', N'U') and NAME='" + indexName + "'", 0);
+				break;
+			case KingBaseR6ForMySQL:
+				sql = "SELECT COUNT(*) FROM pg_indexes WHERE schemaname = '" + bp.difference.SystemConfig.getAppCenterDBDatabase() + "' AND tablename = '" + table + "' AND indexname = '" + indexName + "' ";
+				i = DBAccess.RunSQLReturnValInt(sql);
 				break;
 			case MySQL:
 			case GBASE8CByMySQL:
@@ -3600,6 +3617,7 @@ public class DBAccess {
 					+ table + "' AND COLUMN_NAME='" + col + "'", 0);
 			break;
 		case MySQL:
+		case KingBaseR6ForMySQL:
 		case GBASE8CByMySQL:
 		case GBASE8A:
 			String sql = "select count(*) FROM information_schema.columns WHERE TABLE_SCHEMA='"
@@ -3663,6 +3681,7 @@ public class DBAccess {
 					+ tableName + "')";
 			break;
 		case MySQL:
+		case KingBaseR6ForMySQL:
 		case GBASE8CByMySQL:
 		case GBASE8A:
 			sql = "SELECT COLUMN_NAME FName,DATA_TYPE FType,CHARACTER_MAXIMUM_LENGTH FLen,COLUMN_COMMENT FDesc FROM information_schema.columns WHERE table_name='"
@@ -3756,6 +3775,7 @@ public class DBAccess {
 				sql = "ALTER TABLE " + table.toLowerCase() + " ALTER COLUMN " + fieldName.toLowerCase() + " SET DATA TYPE BIGINT";
 				break;
 			case MySQL:
+			case KingBaseR6ForMySQL:
 			case GBASE8CByMySQL:
 			case GBASE8A:
 				sql = "ALTER TABLE " + table + " MODIFY " + fieldName + " bigint(64)";
@@ -3792,8 +3812,11 @@ public class DBAccess {
 			break;
 		case PostgreSQL:
 		case HGDB:
-				sql = "ALTER TABLE " + table.toLowerCase() + " DROP CONSTRAINT " + pkName.toLowerCase();
-				break;
+			sql = "ALTER TABLE " + table.toLowerCase() + " DROP CONSTRAINT " + pkName.toLowerCase();
+			break;
+		case KingBaseR6ForMySQL:
+			sql = "ALTER TABLE " + table.toLowerCase() + " DROP CONSTRAINT " + pkName;
+			break;
 		case MySQL:
 		case GBASE8CByMySQL:
 		case GBASE8A:
@@ -3833,6 +3856,16 @@ public class DBAccess {
             sql = "SELECT constraint_name, constraint_type,search_condition, r_constraint_name  from user_constraints WHERE " +
                     "owner = '" + SystemConfig.getAppCenterDBDatabase() + "' AND table_name = '" + table.toUpperCase() + "' AND constraint_type = 'P'";
             break;
+		case KingBaseR6ForMySQL:
+			sql = "SELECT kcu.CONSTRAINT_NAME\n" +
+					"FROM information_schema.table_constraints tc\n" +
+					"JOIN information_schema.key_column_usage kcu \n" +
+					"  ON tc.constraint_name = kcu.constraint_name\n" +
+					"  AND tc.table_schema = kcu.table_schema\n" +
+					"WHERE tc.constraint_type = 'PRIMARY KEY'\n" +
+					"  AND tc.table_schema = '" + SystemConfig.getAppCenterDBDatabase() + "'\n" +
+					"  AND tc.table_name = '" + table.toUpperCase() + "'";
+			break;
 		case MySQL:
 		case GBASE8CByMySQL:
 		case GBASE8A:
@@ -4023,9 +4056,7 @@ public class DBAccess {
                 }
             }
         }
-        if (bp.difference.SystemConfig.getAppCenterDBType() == DBType.MySQL
-                || SystemConfig.getAppCenterDBType() == DBType.GBASE8CByMySQL
-                || SystemConfig.getAppCenterDBType() == DBType.GBASE8A) {
+        if (SystemConfig.isMySQLFamily(bp.difference.SystemConfig.getAppCenterDBType())) {
             Connection conn = null;
             PreparedStatement pstmt = null;
             ResultSet rs = null;
@@ -4173,6 +4204,7 @@ public class DBAccess {
 			case KingBaseR6:
 			case DM:
 			case MySQL:
+			case KingBaseR6ForMySQL:
 			case GBASE8CByOracle:
 			case GBASE8CByMySQL:
 			case GBASE8A:
@@ -4218,6 +4250,7 @@ public class DBAccess {
 		case GBASE8CByOracle:
 			return RunSQLReturnTable_201612_Ora(sql, pageSize, pageIdx, orderKey, orderType);
 		case MySQL:
+		case KingBaseR6ForMySQL:
 		case GBASE8CByMySQL:
 		case GBASE8A:
 			return RunSQLReturnTable_201612_MySql(sql, pageSize, pageIdx, key, orderKey, orderType);
@@ -4480,6 +4513,7 @@ public class DBAccess {
 				return false;
 			}
 		case MySQL:
+		case KingBaseR6ForMySQL:
 		case GBASE8CByMySQL:
 		case GBASE8A:
 			sql = "SELECT Table_Type FROM information_schema.TABLES WHERE UPPER(table_name)='" + tabelOrViewName.toUpperCase()
@@ -4566,6 +4600,7 @@ public class DBAccess {
 					dt = RunProcReturnTable_SQL(sql, paras);
 					break;
 				case MySQL:
+				case KingBaseR6ForMySQL:
 				case GBASE8CByMySQL:
 				case GBASE8A:
 					dt = RunProcReturnTable_MySQL(sql, paras);
@@ -4828,6 +4863,7 @@ public class DBAccess {
 					}
 					break;
 				case MySQL:
+				case KingBaseR6ForMySQL:
 				case GBASE8CByMySQL:
 				case GBASE8A:
 					/*不存在此列 , 就增加此列。*/
@@ -5040,6 +5076,7 @@ public class DBAccess {
 				sql = "EXEC sp_rename '" + oldTable + "','" + newTableName + "','OBJECT'";
 				break;
 			case MySQL:
+			case KingBaseR6ForMySQL:
 			case DM:
 				sql = "RENAME TABLE " + oldTable + " TO " + newTableName;
 				break;
@@ -5079,6 +5116,7 @@ public class DBAccess {
 				break;
 
 			case MySQL:
+			case KingBaseR6ForMySQL:
 			case DM:
 			case GBASE8CByMySQL:
 			case GBASE8A:
@@ -5334,6 +5372,7 @@ public class DBAccess {
 					}
 					break;
 				case MySQL:
+				case KingBaseR6ForMySQL:
 				case GBASE8CByMySQL:
 				case GBASE8A:
 					// 添加LIMIT分页

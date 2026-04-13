@@ -1391,6 +1391,10 @@ public class Flow extends bp.en.EntityNoName
 		gwf.setDeptName(WebUser.getDeptName());
 		gwf.setRDT(DataType.getCurrentDateTimess());
 		gwf.setSendDT("");
+		gwf.setSDTOfFlow("");
+		gwf.setSDTOfNode("");
+		gwf.setSDTOfFlowWarning("");
+		gwf.setSendDT("");
 		gwf.setTitle(rpt.getTitle());
 		gwf.setBillNo(rpt.getBillNo());
 		if (gwf.getTitle().contains("@") == true)
@@ -1746,8 +1750,23 @@ public class Flow extends bp.en.EntityNoName
 	 @return
 	 */
 	public final String DoCheck() throws Exception {
-		FlowCheckError en = new FlowCheckError(this);
-		return en.DoCheck();
+		if (FlowCheckState.tryBeginCheck(this.getNo()) == false)
+		{
+			return FlowCheckError.GenerCheckingResult("当前流程正在执行检查，请等待本次检查完成后再重试。");
+		}
+		try
+		{
+			FlowCheckError en = new FlowCheckError(this);
+			return en.DoCheck();
+		}
+		finally
+		{
+			FlowCheckState.endCheck(this.getNo());
+		}
+	}
+
+	public final String IsChecking() throws Exception {
+		return FlowCheckState.isChecking(this.getNo()) ? "1" : "0";
 	}
 
 
@@ -2673,6 +2692,7 @@ public class Flow extends bp.en.EntityNoName
 		map.AddTBString(FlowAttr.Ver, null, "版本号", true, true, 0, 20, 10);
 
 		map.AddTBString(FlowAttr.OrgNo, null, "OrgNo", true, true, 0, 50, 10);
+		map.AddTBInt(FlowAttr.ShareSln, 0, "流程共享方案", true, false);
 
 		map.AddTBDateTime(FlowAttr.CreateDate, null, "创建日期", true, true);
 		map.AddTBString(FlowAttr.Creater, null, "创建人", true, true, 0, 100, 10, true);
@@ -2681,6 +2701,12 @@ public class Flow extends bp.en.EntityNoName
 		map.AddTBInt(FlowAttr.DevModelType, 0, "设计模式", false, false);
 		map.AddTBString(FlowAttr.DevModelPara, null, "设计模式参数", false, false, 0, 50, 10, false);
 		//  map.AddTBString(FlowAttr.DomainExt, null, "DomainExt", true, true, 0, 50, 10);
+
+		map.AddDDLSysEnum("RollbackPower", 0, "回滚权限", true, true, "RollbackPower", "@0=管理员@1=流程参与人@2=指定节点处理人@3=指定角色@4=指定人员");
+		map.AddTBString("RollbackSpecNodes", null, "指定节点", true, false, 0, 500, 10, true);
+		map.AddTBString("RollbackSpecStations", null, "指定角色", true, false, 0, 500, 10, true);
+		map.AddTBString("RollbackSpecEmps", null, "指定人员", true, false, 0, 500, 10, true);
+
 		//参数.
 		map.AddTBAtParas(1000);
 
@@ -2923,6 +2949,7 @@ public class Flow extends bp.en.EntityNoName
 
 		//删除缓存数据.
 		this.ClearAutoNumCache(false);
+		DBAccess.RunSQL("UPDATE WF_Emp SET StartFlows=''");
 
 		this.setVer(DataType.getCurrentDateTimess());
 		return super.beforeUpdate();

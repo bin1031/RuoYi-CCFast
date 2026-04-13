@@ -286,7 +286,7 @@ public class WorkNodePlus
 	*/
 	public static void AddNodeFrmTrackDB(Flow fl, Node nd, Track track, Work wk) throws Exception {
 		//流程是否启用了版本控制
-		if (fl.GetValBooleanByKey("IsEnableDBVer") == false)
+		if (fl.GetValBooleanByKey("IsEnableDBVer") == false && track.getHisActionType()!=ActionType.RecMainUpdate)
 		{
 			return;
 		}
@@ -322,7 +322,7 @@ public class WorkNodePlus
 			{
 				if(ver!=0){
 					FrmDBVer frmDBVer = new FrmDBVer();
-					frmDBVer.Retrieve("FrmID", nd.getNodeFrmID(), "RefPKVal", track.getWorkID(), "FrmVer", ver);
+					frmDBVer.Retrieve("FrmID", nd.getNodeFrmID(), "RefPKVal", String.valueOf(track.getWorkID()), "FrmVer", ver);
 					String mypk = frmDBVer.getMyPK();
 					frmDBVer.SetValByKey("NodeID",nd.getNodeID());
 					frmDBVer.SetValByKey("NodeName", nd.getName());
@@ -404,7 +404,7 @@ public class WorkNodePlus
 					ver = DBAccess.RunSQLReturnValInt(ps, 0);
 					if(ver!=0){
 						FrmDBVer frmDBVer = new FrmDBVer();
-						frmDBVer.Retrieve("FrmID", fn.getFrmID(), "RefPKVal", track.getWorkID(), "FrmVer", ver);
+						frmDBVer.Retrieve("FrmID", fn.getFrmID(), "RefPKVal", String.valueOf(track.getWorkID()), "FrmVer", ver);
 						MapData mapData = new MapData(fn.getFrmID());
 						String mypk = frmDBVer.getMyPK();
 						frmDBVer.SetValByKey("NodeID",nd.getNodeID());
@@ -1112,9 +1112,7 @@ public class WorkNodePlus
 	public static String GenerWorkerListDelRole(Node nd, GenerWorkFlow gwf) throws Exception {
 		String emps="";
 		if (nd.getGenerWorkerListDelRole() == 0)
-		{
 			return emps;
-		}
 
 		//按照部门删除,同部门下的人员+兼职部门.
 		if (nd.getGenerWorkerListDelRole() == 1 || nd.getGenerWorkerListDelRole() == 3 || nd.getGenerWorkerListDelRole() == 4)

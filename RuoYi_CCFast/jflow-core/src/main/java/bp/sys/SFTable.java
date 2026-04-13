@@ -712,7 +712,7 @@ public class SFTable extends EntityNoName
 			attr.setUIVisible(true);
 			attr.setUIIsEnable(false);
 			attr.setMinLen(0);
-			attr.setMaxLen(400);
+			attr.setMaxLen(191);
 			attr.setIdx(-100);
 			attr.setGroupID(0); //其他字段都有.
 			attr.SetPara("EnName", "TS.FrmUI.MapAttrString");
@@ -1540,7 +1540,7 @@ public class SFTable extends EntityNoName
 				sql += " AS ";
 				sql += "SELECT " + this.getColumnValue() + " No," + this.getColumnText() + " Name" + (this.getCodeStruct() == bp.sys.CodeStruct.Tree ? ("," + this.getParentValue() + " ParentNo") : "") + " FROM " + this.getSrcTable() + (DataType.IsNullOrEmpty(this.getSelectStatement()) ? "" : (" WHERE " + this.getSelectStatement()));
 
-				if (SystemConfig.getAppCenterDBType() == DBType.MySQL)
+				if (SystemConfig.isMySQLFamily(SystemConfig.getAppCenterDBType()))
 				{
 					sql = sql.replace("[", "`").replace("]", "`");
 				}

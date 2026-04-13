@@ -99,6 +99,7 @@ public class Conds extends Entities
 					sql = " SELECT TOP 1 No FROM WF_Emp WHERE " + exp;
 					break;
 				case MySQL:
+				case KingBaseR6ForMySQL:
 				case PostgreSQL:
 				case UX:
 				case HGDB:

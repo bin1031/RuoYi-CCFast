@@ -10,6 +10,10 @@ public class SQLApp {
 		String key = null;
 		if (ht != null && ht.containsKey("Key") == true)
 			key = ht.get("Key").toString();
+
+		if(mark.startsWith("App_Info_Keywords")){
+			return "SELECT No,Name FROM OA_Keyword ORDER BY Idx ";
+		}
 		// 产品规范管理
 		if (mark.startsWith("App_Product_Plan") == true) {
 			return productPlan(mark, ht);

@@ -365,12 +365,12 @@ public class GenerWorkerList extends Entity
 		map.AddTBString(GenerWorkerListAttr.FK_Dept, null, "部门", true, false, 0, 100, 100);
 
 		//如果是流程属性来控制的就按流程属性来计算。
-		map.AddTBDateTime(GenerWorkerListAttr.SDT, "应完成日期", false, false);
-		map.AddTBDateTime(GenerWorkerListAttr.DTOfWarning, "警告日期", false, false);
+		map.AddTBDateTime(GenerWorkerListAttr.SDT, null,"应完成日期", false, false);
+		map.AddTBDateTime(GenerWorkerListAttr.DTOfWarning, null,"警告日期", false, false);
 		map.AddTBDateTime(GenerWorkerListAttr.RDT, "记录时间(接受工作日期)", false, false);
 
 		//完成日期.
-		map.AddTBDateTime(GenerWorkerListAttr.CDT, "完成时间", false, false);
+		map.AddTBDateTime(GenerWorkerListAttr.CDT, null,"完成时间", false, false);
 
 		//用于分配工作.
 		map.AddTBInt(GenerWorkerListAttr.IsEnable, 1, "是否可用", true, true);

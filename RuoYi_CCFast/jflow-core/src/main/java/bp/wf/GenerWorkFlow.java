@@ -811,7 +811,7 @@ public class GenerWorkFlow extends Entity
 
 		map.AddTBDateTime(GenerWorkFlowAttr.RDT, "记录日期", true, true);
 		map.AddTBString(GenerWorkFlowAttr.HungupTime, null, "挂起日期", true, false, 0, 50, 10);
-		map.AddTBDateTime(GenerWorkFlowAttr.SendDT, "流程活动时间", true, true);
+		map.AddTBDateTime(GenerWorkFlowAttr.SendDT, null,"流程活动时间", true, true);
 		map.AddTBInt(GenerWorkFlowAttr.FK_Node, 0, "节点", true, false);
 		map.AddTBString(GenerWorkFlowAttr.NodeName, null, "节点名称", true, false, 0, 100, 10);
 
@@ -819,7 +819,7 @@ public class GenerWorkFlow extends Entity
 		map.AddTBString(GenerWorkFlowAttr.DeptName, null, "部门名称", true, false, 0, 100, 10);
 		map.AddTBInt(GenerWorkFlowAttr.PRI, 1, "优先级", true, true);
 
-		map.AddTBDateTime(GenerWorkFlowAttr.SDTOfNode, "节点应完成时间", true, true);
+		map.AddTBDateTime(GenerWorkFlowAttr.SDTOfNode, null,"节点应完成时间", true, true);
 		map.AddTBDateTime(GenerWorkFlowAttr.SDTOfFlow, null, "流程应完成时间", true, true);
 		map.AddTBDateTime(GenerWorkFlowAttr.SDTOfFlowWarning, null, "流程预警时间", true, true);
 

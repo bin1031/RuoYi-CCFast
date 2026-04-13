@@ -37,7 +37,7 @@ public class GenerWorkFlows extends Entities
 			qo.addAnd();
 			if (Objects.equals(bp.difference.SystemConfig.getAppCenterDBVarStr(), "@") || Objects.equals(bp.difference.SystemConfig.getAppCenterDBVarStr(), "?"))
 			{
-				qo.AddWhere("Title", " LIKE ", bp.difference.SystemConfig.getAppCenterDBType() == DBType.MySQL ? (" CONCAT('%'," + bp.difference.SystemConfig.getAppCenterDBVarStr() + "Title" + ",'%')") : (" '%'+" + bp.difference.SystemConfig.getAppCenterDBVarStr() + "Title" + "+'%'"));
+				qo.AddWhere("Title", " LIKE ", bp.difference.SystemConfig.isMySQLFamily(bp.difference.SystemConfig.getAppCenterDBType()) ? (" CONCAT('%'," + bp.difference.SystemConfig.getAppCenterDBVarStr() + "Title" + ",'%')") : (" '%'+" + bp.difference.SystemConfig.getAppCenterDBVarStr() + "Title" + "+'%'"));
 			}
 			else
 			{

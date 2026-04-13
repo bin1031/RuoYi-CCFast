@@ -236,7 +236,7 @@ public class FlowTabs extends EntitiesMyPK
 					qo.addLeftBracket();
 					if (Objects.equals(bp.difference.SystemConfig.getAppCenterDBVarStr(), "@") || Objects.equals(bp.difference.SystemConfig.getAppCenterDBVarStr(), "?"))
 					{
-						qo.AddWhere(attr.getKey(), " LIKE ", bp.difference.SystemConfig.getAppCenterDBType() == DBType.MySQL ? (" CONCAT('%'," + bp.difference.SystemConfig.getAppCenterDBVarStr() + "SKey,'%')") : (" '%'+" + bp.difference.SystemConfig.getAppCenterDBVarStr() + "SKey+'%'"));
+						qo.AddWhere(attr.getKey(), " LIKE ", bp.difference.SystemConfig.isMySQLFamily(bp.difference.SystemConfig.getAppCenterDBType()) ? (" CONCAT('%'," + bp.difference.SystemConfig.getAppCenterDBVarStr() + "SKey,'%')") : (" '%'+" + bp.difference.SystemConfig.getAppCenterDBVarStr() + "SKey+'%'"));
 					}
 					else
 					{
@@ -249,7 +249,7 @@ public class FlowTabs extends EntitiesMyPK
 
 				if (Objects.equals(bp.difference.SystemConfig.getAppCenterDBVarStr(), "@") || Objects.equals(bp.difference.SystemConfig.getAppCenterDBVarStr(), "?"))
 				{
-					qo.AddWhere(attr.getKey(), " LIKE ", bp.difference.SystemConfig.getAppCenterDBType() == DBType.MySQL ? ("CONCAT('%'," + bp.difference.SystemConfig.getAppCenterDBVarStr() + "SKey,'%')") : ("'%'+" + bp.difference.SystemConfig.getAppCenterDBVarStr() + "SKey+'%'"));
+					qo.AddWhere(attr.getKey(), " LIKE ", bp.difference.SystemConfig.isMySQLFamily(bp.difference.SystemConfig.getAppCenterDBType()) ? ("CONCAT('%'," + bp.difference.SystemConfig.getAppCenterDBVarStr() + "SKey,'%')") : ("'%'+" + bp.difference.SystemConfig.getAppCenterDBVarStr() + "SKey+'%'"));
 				}
 				else
 				{
@@ -295,7 +295,7 @@ public class FlowTabs extends EntitiesMyPK
 					qo.addLeftBracket();
 					if (Objects.equals(bp.difference.SystemConfig.getAppCenterDBVarStr(), "@") || Objects.equals(bp.difference.SystemConfig.getAppCenterDBVarStr(), "?"))
 					{
-						qo.AddWhere(field, " LIKE ", bp.difference.SystemConfig.getAppCenterDBType() == DBType.MySQL ? (" CONCAT('%'," + bp.difference.SystemConfig.getAppCenterDBVarStr() + field + ",'%')") : (" '%'+" + bp.difference.SystemConfig.getAppCenterDBVarStr() + field + "+'%'"));
+						qo.AddWhere(field, " LIKE ", bp.difference.SystemConfig.isMySQLFamily(bp.difference.SystemConfig.getAppCenterDBType()) ? (" CONCAT('%'," + bp.difference.SystemConfig.getAppCenterDBVarStr() + field + ",'%')") : (" '%'+" + bp.difference.SystemConfig.getAppCenterDBVarStr() + field + "+'%'"));
 					}
 					else
 					{
@@ -308,7 +308,7 @@ public class FlowTabs extends EntitiesMyPK
 
 				if (Objects.equals(bp.difference.SystemConfig.getAppCenterDBVarStr(), "@") || Objects.equals(bp.difference.SystemConfig.getAppCenterDBVarStr(), "?"))
 				{
-					qo.AddWhere(field, " LIKE ", bp.difference.SystemConfig.getAppCenterDBType() == DBType.MySQL ? ("CONCAT('%'," + bp.difference.SystemConfig.getAppCenterDBVarStr() + field + ",'%')") : ("'%'+" + bp.difference.SystemConfig.getAppCenterDBVarStr() + field + "+'%'"));
+					qo.AddWhere(field, " LIKE ", bp.difference.SystemConfig.isMySQLFamily(bp.difference.SystemConfig.getAppCenterDBType()) ? ("CONCAT('%'," + bp.difference.SystemConfig.getAppCenterDBVarStr() + field + ",'%')") : ("'%'+" + bp.difference.SystemConfig.getAppCenterDBVarStr() + field + "+'%'"));
 				}
 				else
 				{

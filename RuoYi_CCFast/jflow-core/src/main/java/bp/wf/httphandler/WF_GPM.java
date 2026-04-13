@@ -173,7 +173,7 @@ public class WF_GPM extends bp.difference.handler.DirectoryPageBase
 				continue;
 			}
 
-			Module en = new Module();
+			bp.ccfast.ccmenu.Module en = new bp.ccfast.ccmenu.Module();
 			en.setSystemNo(system.getNo());
 			en.setName(name);
 			en.setIcon("icon-folder");

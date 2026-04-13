@@ -296,6 +296,22 @@ public class WF_Comm extends bp.difference.handler.DirectoryPageBase
 	{
 		return this.GetRequestVal("EnName");
 	}
+	private void ensureFlowDesignAllowed(Entity en, String action) throws Exception
+	{
+		FlowCheckState.assertDesignAllowed(en, action);
+	}
+	private void ensureFlowDesignAllowed(String action, String key1, String val1, String key2, String val2)
+	{
+		if (Objects.equals(key1, "FK_Flow") || Objects.equals(key1, "FlowNo"))
+		{
+			FlowCheckState.assertDesignAllowed(val1, action);
+			return;
+		}
+		if (Objects.equals(key2, "FK_Flow") || Objects.equals(key2, "FlowNo"))
+		{
+			FlowCheckState.assertDesignAllowed(val2, action);
+		}
+	}
 	/**
 	 获得实体
 
@@ -364,6 +380,7 @@ public class WF_Comm extends bp.difference.handler.DirectoryPageBase
 
 			if (DataType.IsNullOrEmpty(key1) == false && key1.equals("undefined") == false)
 			{
+				ensureFlowDesignAllowed("删除设计元素", key1, val1, key2, val2);
 				int num = 0;
 				if (DataType.IsNullOrEmpty(key2) == false && key2.equals("undefined") == false)
 				{
@@ -447,6 +464,7 @@ public class WF_Comm extends bp.difference.handler.DirectoryPageBase
 			{
 				return "err@类" + this.getEnName() + "不存在,请检查是不是拼写错误";
 			}
+			ensureFlowDesignAllowed(en, "保存设计");
 			en.setPKVal(this.getPKVal());
 			en.RetrieveFromDBSources();
 
@@ -593,6 +611,7 @@ public class WF_Comm extends bp.difference.handler.DirectoryPageBase
 			{
 				return "err@实体类名错误[" + this.getEnName() + "].";
 			}
+			ensureFlowDesignAllowed(en, "保存设计");
 
 			en.setPKVal(this.getPKVal());
 			en.RetrieveFromDBSources();
@@ -2170,6 +2189,7 @@ aaa	 @return
 	private String buildLikeExpression(String paramName) {
 		switch (CACHED_DB_TYPE) {
 			case MySQL:
+			case KingBaseR6ForMySQL:
 				return "CONCAT('%'," + CACHED_DB_VAR_STR + paramName + ",'%')";
 			case MSSQL:
 				return "'%'+" + CACHED_DB_VAR_STR + paramName + "+'%'";
@@ -2498,7 +2518,7 @@ aaa	 @return
 				}
 				catch (RuntimeException ex)
 				{
-					if (SystemConfig.getAppCenterDBType() == DBType.MySQL)
+					if (SystemConfig.isMySQLFamily(SystemConfig.getAppCenterDBType()))
 					{
 						throw new RuntimeException("err@请在web.config中数据库连接配置中增加Allow User Variables=True;");
 					}

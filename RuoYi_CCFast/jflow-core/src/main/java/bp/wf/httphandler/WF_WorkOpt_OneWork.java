@@ -907,7 +907,7 @@ public class WF_WorkOpt_OneWork extends bp.difference.handler.DirectoryPageBase 
                 String trackTable = "ND" + Integer.parseInt(fk_flow) + "Track";
                 sql = "SELECT FID,NDFrom,NDFromT,NDTo,NDToT,ActionType,ActionTypeText,Msg,RDT,EmpFrom,EmpFromT,EmpToT,EmpTo,NodeData,MyPK FROM " + trackTable +
                         " WHERE WorkID=" + workid + (fid == 0 ? (" " + "OR FID=" + workid) : (" " + "OR WorkID=" + fid + " OR FID=" + fid)) +
-                        " ORDER BY RDT DESC";
+                        " ORDER BY RDT DESC, MyPK DESC";
 
                 dt = DBAccess.RunSQLReturnTable(sql);
                 //把列名转化成区分大小写.
@@ -930,96 +930,7 @@ public class WF_WorkOpt_OneWork extends bp.difference.handler.DirectoryPageBase 
                     dt.Columns.get(14).ColumnName = "MyPK";
                 }
                 DataTable dtt = dt.copy();
-                DataTable newdt = new DataTable();
-                newdt = dt.clone();
-
-                //现在轨迹中有路由节点撤销节点的处理
-                List<DataRow> selectRow = dt.select("ActionType=5");
-                if(!selectRow.isEmpty()){
-                    for(int k=0;k<selectRow.size();k++){
-                        DataTable curDt = dt.copy();
-                        int idx = 0;
-                        for(DataRow dr : dt.Rows){
-                            ActionType actionType = ActionType.forValue(Integer.parseInt(dr.getValue("ActionType").toString()));
-                            if(actionType== ActionType.UnSend){
-                                //获取退回到的节点
-                                String ndT = dr.getValue("NDTo").toString();
-                                String ndF = dr.getValue("NDFrom").toString();
-                                //循环要移除的数据
-                                boolean isBreak = false;
-                                for(int dIdx=idx+1;dIdx<dt.Rows.size(); dIdx++){
-                                    DataRow ddr = dt.Rows.get(idx+1);
-                                    actionType = ActionType.forValue(Integer.parseInt(ddr.getValue("ActionType").toString()));
-                                    String ndF1 = ddr.getValue("NDFrom").toString();
-                                    String ndT1 = ddr.getValue("NDTo").toString();
-                                    if(actionType == ActionType.Forward || actionType == ActionType.Skip || actionType == ActionType.Order){
-                                        if(ndF1.equals(ndT)==true && ndT1.equals(ndF)==true){
-                                            dt.Rows.remove(idx+1);
-                                            break;
-                                        }
-                                        //如果出现跳转，NDF是撤销到的节点也break
-                                        if(ndF1.equals(ndT)==true){
-                                            dt.Rows.remove(idx+1);
-                                            break;
-                                        }
-                                    }
-                                    dt.Rows.remove(idx+1);
-
-                                }
-                                //移除当前的节点
-                                dt.Rows.remove(idx);
-                                break;
-                            }
-                            idx++;
-                        }
-                    }
-                }
-
-                //判断轨迹数据中，最后一步是否是撤销或退回状态的，如果是，则删除最后2条数据
-                if (dt.Rows.size() > 0) {
-                    int actionType = Integer.parseInt(dt.Rows.get(0).getValue("ActionType").toString());
-                    if (actionType == ActionType.Return.getValue() || actionType == ActionType.UnSend.getValue()) {
-                        if (dt.Rows.size() > 1) {
-                            dt.Rows.remove(1);
-                            dt.Rows.remove(0);
-                        } else {
-                            dt.Rows.remove(0);
-                        }
-
-                        newdt = dt;
-                    } else if (dt.Rows.size() > 1 && (Integer.parseInt(dt.Rows.get(1).getValue("ActionType").toString()) == ActionType.Return.getValue() || Integer.parseInt(dt.Rows.get(1).getValue("ActionType").toString()) == ActionType.UnSend.getValue())) {
-                        //删除已发送的节点，
-                        if (dt.Rows.size() > 3) {
-                            dt.Rows.remove(1);
-                            dt.Rows.remove(1);
-                        } else {
-                            dt.Rows.remove(1);
-                        }
-
-                        String fk_node = "";
-                        if (dt.Rows.get(0).getValue("NDFrom").equals(dt.Rows.get(0).getValue("NDTo"))) {
-                            fk_node = dt.Rows.get(0).getValue("NDFrom").toString();
-                        }
-                        if (DataType.IsNullOrEmpty(fk_node) == false) {
-                            //如果是跳转页面，则需要删除中间跳转的节点
-                            for (DataRow dr : dt.Rows) {
-                                if (Objects.equals(dr.getValue("ACTIONTYPE"), ActionType.Skip.getValue()) && dr.getValue("NDFrom").toString().equals(fk_node)) {
-                                    continue;
-                                }
-                                DataRow newdr = newdt.NewRow();
-                                //修复轨迹图不显示
-                                for(int i=0;i<newdr.columns.stream().count();i++){
-                                    newdr.setValue(i, dr.getValue(newdr.columns.get(i).ColumnName));
-                                }
-                                newdt.Rows.add(newdr);
-                            }
-                        } else {
-                            newdt = dt.copy();
-                        }
-                    } else {
-                        newdt = dt.copy();
-                    }
-                }
+                DataTable newdt = BuildChartTrackTable(dt);
 
                 newdt.TableName = "Track";
                 ds.Tables.add(newdt);
@@ -1085,6 +996,36 @@ public class WF_WorkOpt_OneWork extends bp.difference.handler.DirectoryPageBase 
         } catch (Exception ex) {
             return "err@" + ex.getMessage();
         }
+    }
+
+    static DataTable BuildChartTrackTable(DataTable source) {
+        DataTable result = source == null ? new DataTable() : source.clone();
+        if (source == null) {
+            return result;
+        }
+
+        /*
+         * 轨迹图前端需要完整的轨迹历史来推导:
+         * 1. 路由节点实际走过的出口.
+         * 2. 退回/撤销发送路径.
+         * 3. 分流/合流后的当前可见路径.
+         *
+         * 这里不能再按“最后两条记录”或“当前位置”做破坏性裁剪，
+         * 否则路由、分合流、退回/撤销发送场景会丢失关键的 NDFrom/NDTo 对，
+         * 前端就无法渲染连接线。
+         */
+        for (DataRow row : source.Rows) {
+            result.Rows.add(CopyRow(result, row));
+        }
+        return result;
+    }
+
+    static DataRow CopyRow(DataTable target, DataRow source) {
+        DataRow copied = target.NewRow();
+        for (DataColumn column : target.Columns) {
+            copied.setValue(column.ColumnName, source.getValue(column.ColumnName));
+        }
+        return copied;
     }
 
     /**
@@ -1356,7 +1297,7 @@ public class WF_WorkOpt_OneWork extends bp.difference.handler.DirectoryPageBase 
      */
     public String GetFutureNodes() throws Exception {
         long workid = this.getWorkID();
-        if(workid == 0)
+        if(workid==0)
             workid = this.getFID();
         DataSet ds = new DataSet();
         GenerWorkFlow gwf = new GenerWorkFlow(workid);
@@ -1364,7 +1305,7 @@ public class WF_WorkOpt_OneWork extends bp.difference.handler.DirectoryPageBase 
             return bp.tools.Json.ToJson(ds);
 
         SelectAccpers accpers = new SelectAccpers();
-        accpers.Retrieve(SelectAccperAttr.WorkID, workid);
+        accpers.Retrieve(SelectAccperAttr.WorkID, gwf.getFID()>0?gwf.getFID():this.getWorkID());
         SelectAccpers selectAccpers = new SelectAccpers();
         int currNodeID = gwf.getNodeID();
         //获取未来处理人的节点
@@ -1385,7 +1326,7 @@ public class WF_WorkOpt_OneWork extends bp.difference.handler.DirectoryPageBase 
             if (nd == null)
                 break;
             nds.AddEntity(nd);
-            curaccpers = (SelectAccpers)accpers.GetEntitiesByKey(SelectAccperAttr.WorkID, workid, SelectAccperAttr.FK_Node, nd.getNodeID());
+            curaccpers = (SelectAccpers)accpers.GetEntitiesByKey(SelectAccperAttr.WorkID, gwf.getFID()>0?gwf.getFID():this.getWorkID(), SelectAccperAttr.FK_Node, nd.getNodeID());
             if (curaccpers != null)
             {
                 selectAccpers.AddEntities(curaccpers);

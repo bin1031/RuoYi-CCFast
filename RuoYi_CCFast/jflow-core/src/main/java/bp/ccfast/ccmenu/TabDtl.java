@@ -64,7 +64,7 @@ public class TabDtl extends EntityNoName
 		map.AddTBString(TabDtlAttr.Name, null, "Tab名称", true, false, 0, 300, 200, true);
 		map.AddTBString(TabDtlAttr.UrlExt, null, "链接", true, false, 0, 50, 50, true);
 
-		map.AddTBString(TabDtlAttr.Model, null, "模式", true, false, 0, 50, 50, true);
+		map.AddTBString(TabDtlAttr.TabModel, null, "标签模式", true, false, 0, 50, 50, true);
 
 		map.AddTBInt(TabDtlAttr.Idx, 0, "Idx", true, false);
 

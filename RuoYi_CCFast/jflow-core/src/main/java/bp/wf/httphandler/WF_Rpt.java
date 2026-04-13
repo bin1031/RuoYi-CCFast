@@ -190,6 +190,17 @@ public class WF_Rpt extends bp.difference.handler.DirectoryPageBase {
             attr.setMyPK(attr.getFrmID() + "_" + attr.getKeyOfEn());
             attr.DirectInsert();
         }
+        if (attr.IsExit(MapAttrAttr.FK_MapData, frmID, MapAttrAttr.KeyOfEn, "PRI") == false) {
+            attr = new MapAttr();
+            attr.setFrmID(frmID);
+            attr.SetValByKey(MapAttrAttr.KeyOfEn, "PRI");
+            attr.setName("优先级");
+            attr.setIdx(-95);
+            attr.setUIVisible(false);
+            attr.setMyDataType(DataType.AppInt);
+            attr.setMyPK(attr.getFrmID() + "_" + attr.getKeyOfEn());
+            attr.DirectInsert();
+        }
     }
 
     /**
@@ -310,10 +321,9 @@ public class WF_Rpt extends bp.difference.handler.DirectoryPageBase {
         }
 
         Attrs attrs = ges.getNewEntity().getEnMap().getAttrs();
-        if(attrs.contains("WFState")==false)
+        if(attrs.contains("WFState")==false || attrs.contains("FlowEndNode")==false || attrs.contains("PRI")==false)
             SearchFlow_InitFields();
-        if(attrs.contains("FlowEndNode")==false)
-            SearchFlow_InitFields();
+
         //设置查询条件.
         QueryObject qo = new QueryObject(ges);
         qo.clear();

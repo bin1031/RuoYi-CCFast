@@ -2220,10 +2220,10 @@ public class CCFormAPI extends Dev2Interface
 				String val = object.get(attr.getKeyOfEn())==null?"":object.getString(attr.getKeyOfEn());
 				if(DataType.IsNullOrEmpty(val) == false){
 					qo.addAnd();
-					if (SystemConfig.getAppCenterDBVarStr().equals("@") || SystemConfig.getAppCenterDBType( ) == DBType.MySQL || SystemConfig.getAppCenterDBType( ) == DBType.MSSQL)
+					if (SystemConfig.getAppCenterDBVarStr().equals("@") || SystemConfig.isMySQLFamily(SystemConfig.getAppCenterDBType()) || SystemConfig.getAppCenterDBType( ) == DBType.MSSQL)
 					{
 						String dbVarStr = SystemConfig.getAppCenterDBVarStr();
-						String likeExpr = SystemConfig.getAppCenterDBType( ) == DBType.MySQL ? 
+						String likeExpr = SystemConfig.isMySQLFamily(SystemConfig.getAppCenterDBType()) ? 
 							(new StringBuilder("CONCAT('%',").append(dbVarStr).append(attr.getKeyOfEn()).append(", '%')").toString()) : 
 							(new StringBuilder("'%'+").append(dbVarStr).append(attr.getKeyOfEn()).append("+'%'").toString());
 						qo.AddWhere(attr.getKeyOfEn(), " LIKE ", likeExpr);
@@ -2333,10 +2333,10 @@ public class CCFormAPI extends Dev2Interface
 					String val = object.get(attr.getKeyOfEn())==null?"":object.getString(attr.getKeyOfEn());
 					if(DataType.IsNullOrEmpty(val) == false){
 						qo.addAnd();
-						if (SystemConfig.getAppCenterDBVarStr().equals("@") || SystemConfig.getAppCenterDBType( ) == DBType.MySQL || SystemConfig.getAppCenterDBType( ) == DBType.MSSQL)
+						if (SystemConfig.getAppCenterDBVarStr().equals("@") || SystemConfig.isMySQLFamily(SystemConfig.getAppCenterDBType()) || SystemConfig.getAppCenterDBType( ) == DBType.MSSQL)
 						{
 							String dbVarStr = SystemConfig.getAppCenterDBVarStr();
-							String likeExpr = SystemConfig.getAppCenterDBType( ) == DBType.MySQL ? 
+							String likeExpr = SystemConfig.isMySQLFamily(SystemConfig.getAppCenterDBType()) ? 
 								(new StringBuilder("CONCAT('%',").append(dbVarStr).append(attr.getKeyOfEn()).append(", '%')").toString()) : 
 								(new StringBuilder("'%'+").append(dbVarStr).append(attr.getKeyOfEn()).append("+'%'").toString());
 							qo.AddWhere(attr.getKeyOfEn(), " LIKE ", likeExpr);

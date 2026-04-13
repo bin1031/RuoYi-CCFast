@@ -2402,7 +2402,7 @@ public class WF_WorkOpt extends bp.difference.handler.DirectoryPageBase
 				ps.Add("NDFrom", this.getNodeID());
 				ps.Add("NDTo", toNodeID);
 			}
-			else if (SystemConfig.getAppCenterDBType() == DBType.MySQL || SystemConfig.getAppCenterDBType() == DBType.GBASE8CByMySQL || SystemConfig.getAppCenterDBType() == DBType.GBASE8A)
+			else if (SystemConfig.isMySQLFamily(SystemConfig.getAppCenterDBType()))
 			{
 				ps.SQL = new StringBuilder("SELECT Tag,EmpTo FROM ")
 					.append(trackTable)
@@ -2718,7 +2718,7 @@ public class WF_WorkOpt extends bp.difference.handler.DirectoryPageBase
 				{
 					sql = "SELECT A.No,A.Name || '/' || B.Name AS Name FROM Port_Emp A,Port_Dept B  WHERE  (A.FK_Dept=B.No) AND (A.No LIKE '%" + emp + "%' OR A.NAME  LIKE '%" + emp + "%'  OR A.PinYin LIKE '%," + emp.toLowerCase() + "%') AND ROWNUM<=12 ";
 				}
-				if (SystemConfig.getAppCenterDBType() == DBType.MySQL || SystemConfig.getAppCenterDBType() == DBType.PostgreSQL || SystemConfig.getAppCenterDBType() == DBType.HGDB || SystemConfig.getAppCenterDBType() == DBType.UX || SystemConfig.getAppCenterDBType() == DBType.GBASE8CByMySQL || SystemConfig.getAppCenterDBType() == DBType.GBASE8A)
+				if (SystemConfig.isMySQLFamily(SystemConfig.getAppCenterDBType()) || SystemConfig.getAppCenterDBType() == DBType.PostgreSQL || SystemConfig.getAppCenterDBType() == DBType.HGDB || SystemConfig.getAppCenterDBType() == DBType.UX)
 				{
 					sql = "SELECT A.No,CONCAT(A.Name,'/',B.Name) AS Name FROM Port_Emp A,Port_Dept B  WHERE  (A.FK_Dept=B.No) AND (A.No LIKE '%" + emp + "%' OR A.NAME  LIKE '%" + emp + "%'  OR A.PinYin LIKE '%," + emp.toLowerCase() + "%') LIMIT 12";
 				}
@@ -2741,7 +2741,7 @@ public class WF_WorkOpt extends bp.difference.handler.DirectoryPageBase
 				{
 					sql = "SELECT A.No,A.Name || '/' || B.Name AS Name FROM Port_Emp A,Port_Dept B  WHERE  (A.FK_Dept=B.No) AND ( A.No LIKE '%" + emp + "%' OR A.NAME  LIKE '%" + emp + "%'  OR  A.PinYin LIKE '%," + emp.toLowerCase() + "%') AND ROWNUM<=12 ";
 				}
-				if (SystemConfig.getAppCenterDBType() == DBType.MySQL || SystemConfig.getAppCenterDBType() == DBType.PostgreSQL || SystemConfig.getAppCenterDBType() == DBType.HGDB || SystemConfig.getAppCenterDBType() == DBType.UX || SystemConfig.getAppCenterDBType() == DBType.GBASE8CByMySQL || SystemConfig.getAppCenterDBType() == DBType.GBASE8A)
+				if (SystemConfig.isMySQLFamily(SystemConfig.getAppCenterDBType()) || SystemConfig.getAppCenterDBType() == DBType.PostgreSQL || SystemConfig.getAppCenterDBType() == DBType.HGDB || SystemConfig.getAppCenterDBType() == DBType.UX)
 				{
 					if (SystemConfig.getCCBPMRunModel() != CCBPMRunModel.Single)
 					{
@@ -2772,7 +2772,7 @@ public class WF_WorkOpt extends bp.difference.handler.DirectoryPageBase
 			{
 				sql = "SELECT A.No,A.Name || '/' || B.Name AS Name FROM Port_Emp A,Port_Dept B  WHERE  (A.FK_Dept=B.No) AND (A.No LIKE '%" + emp + "%' OR A.NAME  LIKE '%" + emp + "%') AND ROWNUM<=12 ";
 			}
-			if (SystemConfig.getAppCenterDBType() == DBType.MySQL || SystemConfig.getAppCenterDBType() == DBType.PostgreSQL || SystemConfig.getAppCenterDBType() == DBType.HGDB || SystemConfig.getAppCenterDBType() == DBType.UX || SystemConfig.getAppCenterDBType() == DBType.GBASE8CByMySQL || SystemConfig.getAppCenterDBType() == DBType.GBASE8A)
+			if (SystemConfig.isMySQLFamily(SystemConfig.getAppCenterDBType()) || SystemConfig.getAppCenterDBType() == DBType.PostgreSQL || SystemConfig.getAppCenterDBType() == DBType.HGDB || SystemConfig.getAppCenterDBType() == DBType.UX)
 			{
 				//@lyc
 				if (SystemConfig.getCCBPMRunModel() == CCBPMRunModel.Single)
@@ -5785,6 +5785,7 @@ public class WF_WorkOpt extends bp.difference.handler.DirectoryPageBase
 				sql = "SELECT top 1 MyPK FROM WF_WorkOpt WHERE NodeID=" + this.getNodeID() + " AND ToNodeID=" + this.getToNodeID() + " AND EmpNo='" + WebUser.getNo() + "' AND WorkID!=" + this.getWorkID() + " ORDER BY StartRDT DESC ";
 				break;
 			case MySQL:
+			case KingBaseR6ForMySQL:
 			case UX:
 			case PostgreSQL:
 			case HGDB:
@@ -6074,7 +6075,7 @@ public class WF_WorkOpt extends bp.difference.handler.DirectoryPageBase
 				{
 					sql = "SELECT * FROM (SELECT  Tag,EmpTo,WorkID FROM ND" + Integer.parseInt(nd.getFlowNo()) + "Track A WHERE A.NDFrom=" + this.getNodeID() + " AND A.NDTo=" + toNodeID + " AND ActionType=1 ORDER BY WorkID DESC ) WHERE ROWNUM =1";
 				}
-				else if (SystemConfig.getAppCenterDBType() == DBType.MySQL || SystemConfig.getAppCenterDBType() == DBType.GBASE8CByMySQL || SystemConfig.getAppCenterDBType() == DBType.GBASE8A)
+				else if (SystemConfig.isMySQLFamily(SystemConfig.getAppCenterDBType()))
 				{
 					sql = "SELECT  Tag,EmpTo FROM ND" + Integer.parseInt(nd.getFlowNo()) + "Track A WHERE A.NDFrom=" + this.getNodeID() + " AND A.NDTo=" + toNodeID + " AND ActionType=1 ORDER BY WorkID  DESC limit 1,1 ";
 				}
@@ -6559,7 +6560,7 @@ public class WF_WorkOpt extends bp.difference.handler.DirectoryPageBase
 			ps.Add("FK_Flow", this.getFlowNo(), false);
 			ps.Add("Starter", WebUser.getNo(), false);
 		}
-		if (SystemConfig.getAppCenterDBType() == DBType.MySQL || SystemConfig.getAppCenterDBType() == DBType.PostgreSQL || SystemConfig.getAppCenterDBType() == DBType.HGDB || SystemConfig.getAppCenterDBType() == DBType.UX || SystemConfig.getAppCenterDBType() == DBType.GBASE8CByMySQL || SystemConfig.getAppCenterDBType() == DBType.GBASE8A)
+		if (SystemConfig.isMySQLFamily(SystemConfig.getAppCenterDBType()) || SystemConfig.getAppCenterDBType() == DBType.PostgreSQL || SystemConfig.getAppCenterDBType() == DBType.HGDB || SystemConfig.getAppCenterDBType() == DBType.UX)
 		{
 			ps.SQL = new StringBuilder("SELECT WorkID,Title FROM WF_GenerWorkFlow WHERE FK_Flow=")
 				.append(SystemConfig.getAppCenterDBVarStr())

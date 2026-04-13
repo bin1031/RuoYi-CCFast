@@ -305,6 +305,10 @@ public class FlowAttr
 	*/
 	public static final String OrgNo = "OrgNo";
 	/** 
+	 流程共享方案
+	*/
+	public static final String ShareSln = "ShareSln";
+	/** 
 	 创建日期
 	*/
 	public static final String RDT = "RDT";

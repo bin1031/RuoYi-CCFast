@@ -28,6 +28,10 @@ public class DBRoleAttr extends EntityMyPKAttr {
      * Idx
      */
     public static final String Docs = "Docs";
+    /**
+     * 与 Docs 按逗号位置一一对应的名称（如岗位名称）
+     */
+    public static final String DocsT = "DocsT";
     public static final String IsEnable = "IsEnable";
     public static final String Idx = "Idx";
 

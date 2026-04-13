@@ -8,6 +8,9 @@ import bp.en.*;
 import bp.sys.*;
 import bp.wf.template.sflow.*;
 
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.HashSet;
 import java.util.Objects;
 
 
@@ -19,6 +22,25 @@ import java.util.Objects;
  */
 public class FlowCheckError
 {
+	public static String GenerCheckingResult(String msg)
+	{
+		DataTable dt = new DataTable();
+		dt.Columns.Add("InfoType");
+		dt.Columns.Add("ChekOption");
+		dt.Columns.Add("Msg");
+		dt.Columns.Add("NodeID");
+		dt.Columns.Add("NodeName");
+
+		DataRow dr = dt.NewRow();
+		dr.setValue(0, "警告");
+		dr.setValue(1, "流程检查");
+		dr.setValue(2, msg);
+		dr.setValue(3, "");
+		dr.setValue(4, "");
+		dt.Rows.add(dr);
+		return bp.tools.Json.ToJson(dt);
+	}
+
 	///#region 构造方法与属性.
 	public DataTable dt = null;
 	/**
@@ -70,6 +92,49 @@ public class FlowCheckError
 		dt.Columns.Add("Msg");
 		dt.Columns.Add("NodeID");
 		dt.Columns.Add("NodeName");
+	}
+
+	private NodePosType CalcNodePosType(Node nd, String hisToNDs, HashMap<Integer, Node> nodeMap)
+	{
+		if (nd.getItIsSendBackNode())
+		{
+			return NodePosType.Mid;
+		}
+
+		String nodeId = String.valueOf(nd.getNodeID());
+		if (nodeId.substring(nodeId.length() - 2).equals("01"))
+		{
+			return NodePosType.Start;
+		}
+
+		if (DataType.IsNullOrEmpty(hisToNDs))
+		{
+			if (nd.getHisNodeType() == NodeType.UserNode)
+			{
+				return NodePosType.End;
+			}
+			if (nd.getHisNodeType() == NodeType.RouteNode)
+			{
+				throw new RuntimeException("err@流程设计错误:节点[" + nd.getNodeID() + "," + nd.getName() + "]是一个路由节点，但是没有链接到的节点。");
+			}
+			return NodePosType.Mid;
+		}
+
+		String[] toNodeIds = hisToNDs.split("[@]", -1);
+		for (String toNodeId : toNodeIds)
+		{
+			if (DataType.IsNullOrEmpty(toNodeId))
+			{
+				continue;
+			}
+
+			Node toNode = nodeMap.get(Integer.parseInt(toNodeId));
+			if (toNode != null && (toNode.getHisNodeType() == NodeType.UserNode || toNode.getHisNodeType() == NodeType.RouteNode))
+			{
+				return NodePosType.Mid;
+			}
+		}
+		return NodePosType.End;
 	}
 	/**
 	 信息
@@ -249,87 +314,219 @@ public class FlowCheckError
 
 	 */
 	public final void CheckMode_Gener() throws Exception {
-		//条件集合.
-		Conds conds = new Conds(this.flow.getNo());
-		//删除垃圾数据.
-		String sql = "DELETE FROM WF_Direction  WHERE Node NOT IN (SELECT NodeID FROM WF_Node WHERE FK_Flow='" + this.flow.getNo() + "') AND FK_Flow='" + this.flow.getNo() + "' ";
-		DBAccess.RunSQL(sql);
-		sql = "DELETE FROM WF_Direction  WHERE ToNode NOT IN (SELECT NodeID FROM WF_Node WHERE FK_Flow='" + this.flow.getNo() + "') AND FK_Flow='" + this.flow.getNo() + "' ";
-		DBAccess.RunSQL(sql);
-		boolean isHavePreplaceWokerBtn = false;
+		String flowNo = this.flow.getNo();
+		Conds conds = new Conds(flowNo);
+		HashMap<Integer, ArrayList<Cond>> condsByNode = new HashMap<Integer, ArrayList<Cond>>();
+		for (Cond cond : conds.ToJavaList())
+		{
+			ArrayList<Cond> list = condsByNode.get(cond.getNodeID());
+			if (list == null)
+			{
+				list = new ArrayList<Cond>();
+				condsByNode.put(cond.getNodeID(), list);
+			}
+			list.add(cond);
+		}
+
+		HashMap<Integer, Node> nodeMap = new HashMap<Integer, Node>();
+		HashMap<Integer, String> nodeRuleFormMap = new HashMap<Integer, String>();
+		StringBuilder nodeFormIdBuilder = new StringBuilder();
+		StringBuilder allFormIdBuilder = new StringBuilder();
+		HashSet<String> allFormIds = new HashSet<String>();
 		for (Node nd : nds.ToJavaList())
 		{
-			nd.CleanObject();
+			nodeMap.put(nd.getNodeID(), nd);
 
-			//流程是极简模式，设置每一个节点的NodeFrmID为开始节点表单
+			String nodeFormId = "ND" + nd.getNodeID();
+			if (nodeFormIdBuilder.length() > 0)
+			{
+				nodeFormIdBuilder.append(",");
+			}
+			nodeFormIdBuilder.append("'").append(nodeFormId).append("'");
+
+			String mapDataNo = nodeFormId;
+			if (nd.getHisFormType() == NodeFormType.RefOneFrmTree || nd.getHisFormType() == NodeFormType.RefNodeFrm)
+				mapDataNo = nd.getNodeFrmID();
+			if (nd.getHisFlow().getFlowDevModel() == FlowDevModel.JiJian && nd.getItIsStartNode() == false)
+				mapDataNo = nd.getNodeFrmID();
+			nodeRuleFormMap.put(nd.getNodeID(), mapDataNo);
+
+			if (allFormIds.add(nodeFormId))
+			{
+				if (allFormIdBuilder.length() > 0)
+					allFormIdBuilder.append(",");
+				allFormIdBuilder.append("'").append(nodeFormId).append("'");
+			}
+			if (allFormIds.add(mapDataNo))
+			{
+				if (allFormIdBuilder.length() > 0)
+					allFormIdBuilder.append(",");
+				allFormIdBuilder.append("'").append(mapDataNo).append("'");
+			}
+		}
+
+		String sql = "DELETE FROM WF_Direction  WHERE Node NOT IN (SELECT NodeID FROM WF_Node WHERE FK_Flow='" + flowNo + "') AND FK_Flow='" + flowNo + "' ";
+		DBAccess.RunSQL(sql);
+		sql = "DELETE FROM WF_Direction  WHERE ToNode NOT IN (SELECT NodeID FROM WF_Node WHERE FK_Flow='" + flowNo + "') AND FK_Flow='" + flowNo + "' ";
+		DBAccess.RunSQL(sql);
+
+		HashMap<Integer, String> toNodeMap = new HashMap<Integer, String>();
+		HashMap<Integer, Boolean> hasRouteTargetMap = new HashMap<Integer, Boolean>();
+		sql = "SELECT Node, ToNode FROM WF_Direction WHERE FK_Flow='" + flowNo + "' AND NodeType IN (0,1)";
+		DataTable directionDt = DBAccess.RunSQLReturnTable(sql);
+		for (DataRow dr : directionDt.Rows)
+		{
+			int nodeID = Integer.parseInt(dr.getValue(0).toString());
+			int toNodeID = Integer.parseInt(dr.getValue(1).toString());
+			String toNodeStr = toNodeMap.get(nodeID);
+			if (toNodeStr == null)
+				toNodeStr = "";
+			toNodeStr += "@" + toNodeID;
+			toNodeMap.put(nodeID, toNodeStr);
+
+			Node toNode = nodeMap.get(toNodeID);
+			if (toNode != null && toNode.getHisNodeType() == NodeType.RouteNode)
+				hasRouteTargetMap.put(nodeID, true);
+		}
+
+		HashSet<String> existingNodeFormIds = new HashSet<String>();
+		if (nodeFormIdBuilder.length() > 0)
+		{
+			sql = "SELECT No FROM Sys_MapData WHERE No IN (" + nodeFormIdBuilder + ")";
+			DataTable mapDataDt = DBAccess.RunSQLReturnTable(sql);
+			for (DataRow dr : mapDataDt.Rows)
+				existingNodeFormIds.add(dr.getValue(0).toString());
+		}
+
+		HashMap<String, HashSet<String>> attrKeyMapByForm = new HashMap<String, HashSet<String>>();
+		if (allFormIdBuilder.length() > 0)
+		{
+			sql = "SELECT FK_MapData, KeyOfEn FROM Sys_MapAttr WHERE FK_MapData IN (" + allFormIdBuilder + ")";
+			DataTable attrDt = DBAccess.RunSQLReturnTable(sql);
+			for (DataRow dr : attrDt.Rows)
+			{
+				String formId = dr.getValue(0).toString();
+				HashSet<String> keySet = attrKeyMapByForm.get(formId);
+				if (keySet == null)
+				{
+					keySet = new HashSet<String>();
+					attrKeyMapByForm.put(formId, keySet);
+				}
+				keySet.add(dr.getValue(1).toString());
+			}
+		}
+
+		HashMap<String, HashSet<String>> condFormAttrKeyCache = new HashMap<String, HashSet<String>>();
+		HashMap<String, FrmNode> frmNodeCache = new HashMap<String, FrmNode>();
+		HashMap<String, MapAttrs> mapAttrsCache = new HashMap<String, MapAttrs>();
+		boolean isHavePreplaceWokerBtn = false;
+		int totalDeliveryWayCount = nds.GetCountByKey("DeliveryWay",710) + nds.GetCountByKey("DeliveryWay",711);
+
+		for (Node nd : nds.ToJavaList())
+		{
+			nd.getRow().SetValByKey("FrmNodes", null);
+			nd.getRow().SetValByKey("HisToNodesSipm", null);
+			nd.getRow().SetValByKey("HisToNodes", null);
+			nd.getRow().SetValByKey("Flow", null);
+			nd.getRow().SetValByKey("PushMsg", null);
+			nd.getRow().SetValByKey("HisFromNodes", null);
+			nd.getRow().SetValByKey("NodeStations", null);
+			nd.getRow().SetValByKey("NodeDepts", null);
+			nd.getRow().SetValByKey("NodeEmps", null);
+			nd.getRow().SetValByKey("MapData", null);
+
+			String hisToNDs = toNodeMap.containsKey(nd.getNodeID()) ? toNodeMap.get(nd.getNodeID()) : "";
+			nd.setHisToNDs(hisToNDs);
+
 			if (this.flow.getFlowDevModel() == FlowDevModel.JiJian)
 			{
-				nd.SetValByKey(NodeAttr.NodeFrmID, "ND" + Integer.parseInt(this.flow.getNo()) + "01");
-				//如果启用了审核组件，FrmNode也启用审核组件
+				nd.SetValByKey(NodeAttr.NodeFrmID, "ND" + Integer.parseInt(flowNo) + "01");
 				String mypk = nd.getNodeFrmID() + "_" + nd.getNodeID() + "_" + nd.getFlowNo();
-				FrmNode frmNode = new FrmNode();
-				frmNode.setMyPK(mypk);
-				if (frmNode.RetrieveFromDBSources() == 1)
+				FrmNode frmNode = frmNodeCache.get(mypk);
+				if (frmNode == null)
+				{
+					frmNode = new FrmNode();
+					frmNode.setMyPK(mypk);
+					if (frmNode.RetrieveFromDBSources() == 1)
+						frmNodeCache.put(mypk, frmNode);
+					else
+						frmNode = null;
+				}
+				if (frmNode != null)
 				{
 					boolean isEnableFWC = frmNode.GetValBooleanByKey(FrmNodeAttr.IsEnableFWC);
-					if (nd.getFrmWorkCheckSta() == FrmWorkCheckSta.Disable && isEnableFWC == true)
+					boolean needUpdateFrmNode = false;
+					if (nd.getFrmWorkCheckSta() == FrmWorkCheckSta.Disable && isEnableFWC)
+					{
 						frmNode.SetValByKey(FrmNodeAttr.IsEnableFWC, 0);
-					if (nd.getFrmWorkCheckSta() != FrmWorkCheckSta.Disable && isEnableFWC == false)
+						needUpdateFrmNode = true;
+					}
+					if (nd.getFrmWorkCheckSta() != FrmWorkCheckSta.Disable && !isEnableFWC)
+					{
 						frmNode.SetValByKey(FrmNodeAttr.IsEnableFWC, 1);
-					frmNode.Update();
+						needUpdateFrmNode = true;
+					}
+					if (needUpdateFrmNode)
+						frmNode.Update();
 				}
 			}
 
-			///#region 设置路由节点或者用户节点到路由节点的转向规则为连接线
-			//路由节点
 			if (nd.getHisNodeType() == NodeType.RouteNode)
-			{
 				nd.setCondModel(DirCondModel.ByLineCond);
-			}
-			//按钮预置处理人是否显示的问题
+			if (Boolean.TRUE.equals(hasRouteTargetMap.get(nd.getNodeID())))
+				nd.setCondModel(DirCondModel.ByLineCond);
+
 			int preplaceWokerEnable = nd.GetValIntByKey("PreplaceWokerEnable");
-			/*if(nd.getItIsStartNode()==false && preplaceWokerEnable!=0){
-				nd.SetValByKey("PreplaceWokerEnable",0);
-				this.AddMsgInfo("节点预置处理","预置处理人只能开始节点启用,当前节点["+nd.getName()+"]不是开始节点,禁用预置处理人",nd);
-			}*/
-			if(preplaceWokerEnable!=0){
-				//判断其他节点是否启用了自由选择-预先选择的接收人功能
-				int count = nds.GetCountByKey("DeliveryWay",710);
-				count+=nds.GetCountByKey("DeliveryWay",711);
-				if(count == 0 ){
-					nd.SetValByKey("PreplaceWokerEnable",0);
-					preplaceWokerEnable = 0;
-					this.AddMsgInfo("节点预置处理","流程中的节点接收人未选择[人员选择器-预先选择],禁用预置处理人",nd);
-				}
-			}
-			isHavePreplaceWokerBtn = preplaceWokerEnable!=0?true:false;
-			//到达的节点
-			Nodes toNDs = nd.getHisToNodes();
-			for (Node toND : toNDs.ToJavaList())
+			if (preplaceWokerEnable != 0 && totalDeliveryWayCount == 0)
 			{
-				//获取当前节点到指定点的方向条件
-				Entities ens  = conds.GetEntitiesByKey(CondAttr.FK_Node,String.valueOf(nd.getNodeID()),CondAttr.ToNodeID,toND.getNodeID());
-				if(ens!=null){
-					Conds curConds = (Conds)ens ;
-					//检查方向条件的正确性
-					WF_Admin_Cond2020 cond2020 = new WF_Admin_Cond2020();
-					String msg = cond2020.List_DoCheckExt(2,nd.getNodeID(),toND.getNodeID());
+				nd.SetValByKey("PreplaceWokerEnable",0);
+				preplaceWokerEnable = 0;
+				this.AddMsgInfo("节点预置处理","流程中的节点接收人未选择[人员选择器-预先选择],禁用预置处理人",nd);
+			}
+			isHavePreplaceWokerBtn = preplaceWokerEnable != 0;
+
+			String[] toNodeIds = hisToNDs.split("[@]", -1);
+			for (String toNodeId : toNodeIds)
+			{
+				if (DataType.IsNullOrEmpty(toNodeId))
+					continue;
+				Node toND = nodeMap.get(Integer.parseInt(toNodeId));
+				if (toND == null)
+					continue;
+
+				ArrayList<Cond> curConds = new ArrayList<Cond>();
+				ArrayList<Cond> nodeConds = condsByNode.get(nd.getNodeID());
+				if (nodeConds != null)
+				{
+					for (Cond cond : nodeConds)
+					{
+						if (cond.getToNodeID() == toND.getNodeID())
+							curConds.add(cond);
+					}
+				}
+				if (curConds.size() != 0)
+				{
+					String msg = WF_Admin_Cond2020.List_DoCheckExt(2,nd.getNodeID(),toND.getNodeID());
 					if(msg.startsWith("info@") || msg.startsWith("err@"))
 						this.AddMsgError("方向条件",nd.getName()+"到"+toND.getName()+"方向条件错误:"+msg,nd);
-					for (Cond cond : curConds.ToJavaList())
+					for (Cond cond : curConds)
 					{
 						if (cond.getAttrKey().length() < 2)
 							continue;
 						String frmID = cond.GetValStringByKey(CondAttr.FrmID);
-						if (DataType.IsNullOrEmpty(frmID) == false)
+						if (DataType.IsNullOrEmpty(frmID))
+							continue;
+						HashSet<String> formAttrKeys = condFormAttrKeyCache.get(frmID);
+						if (formAttrKeys == null)
 						{
-							GEEntity en = new GEEntity(frmID);
-							if (en.getEnMap().getAttrs().contains(cond.getAttrKey()) == false)
-							{
-								this.AddMsgError("方向条件", "属性:" + cond.getAttrKey() + " , " + cond.getAttrName() + " 不存在。", nd);
-								continue;
-							}
+							formAttrKeys = new HashSet<String>();
+							MapAttrs formAttrs = new MapAttrs(frmID);
+							for (MapAttr attr : formAttrs.ToJavaList())
+								formAttrKeys.add(attr.getKeyOfEn());
+							condFormAttrKeyCache.put(frmID, formAttrKeys);
 						}
+						if (!formAttrKeys.contains(cond.getAttrKey()))
+							this.AddMsgError("方向条件", "属性:" + cond.getAttrKey() + " , " + cond.getAttrName() + " 不存在。", nd);
 					}
 				}
 				if (toND.getHisNodeType() == NodeType.RouteNode)
@@ -337,21 +534,27 @@ public class FlowCheckError
 					nd.setCondModel(DirCondModel.ByLineCond);
 					break;
 				}
-				//判断到达的节点是否改节点只返回到该节点
-				toND.CleanObject();
-				Nodes ttNDs = toND.getHisToNodes();
-				if(ttNDs.size()==1){
-					Node ttND = (Node)ttNDs.get(0) ;
-					if(ttND.getNodeID() == nd.getNodeID())
+				String reverseTargets = toNodeMap.get(toND.getNodeID());
+				if (!DataType.IsNullOrEmpty(reverseTargets))
+				{
+					String[] reverseNodeIds = reverseTargets.split("[@]", -1);
+					int reverseCount = 0;
+					int reverseNodeID = 0;
+					for (String reverseNodeId : reverseNodeIds)
+					{
+						if (DataType.IsNullOrEmpty(reverseNodeId))
+							continue;
+						reverseCount++;
+						reverseNodeID = Integer.parseInt(reverseNodeId);
+					}
+					if (reverseCount == 1 && reverseNodeID == nd.getNodeID())
 						this.AddMsgError("节点类型的判断","节点["+nd.getNodeID()+"-"+nd.getName()+"]与["+toND.getNodeID()+"-"+toND.getName()+"]出现双向连接线，缺少结束节点",  nd);
 				}
 			}
-			///#endregion 设置路由节点或者用户节点到路由节点的转向规则为连接线
 
 			try
 			{
-				//设置它的位置类型.
-				nd.SetValByKey(NodeAttr.NodePosType, nd.GetHisNodePosType().getValue());
+				nd.SetValByKey(NodeAttr.NodePosType, CalcNodePosType(nd, hisToNDs, nodeMap).getValue());
 			}
 			catch (RuntimeException ex)
 			{
@@ -359,10 +562,29 @@ public class FlowCheckError
 			}
 
 			this.AddMsgInfo("修复表单字段", "修复&检查节点信息", nd);
-			nd.RepareMap(this.flow);
+			String nodeFormId = "ND" + nd.getNodeID();
+			HashSet<String> nodeFormAttrKeys = attrKeyMapByForm.get(nodeFormId);
+			boolean needRepareMap = existingNodeFormIds.contains(nodeFormId) == false;
+			if (!needRepareMap && (nodeFormAttrKeys == null || !nodeFormAttrKeys.contains("OID")))
+				needRepareMap = true;
+			if (!needRepareMap && nd.getItIsSubThread())
+			{
+				String[] requiredKeys = new String[]{"FID", GERptAttr.RDT, GERptAttr.CDT, WorkAttr.Rec, WorkAttr.Emps, GERptAttr.FK_Dept};
+				for (String requiredKey : requiredKeys)
+				{
+					if (nodeFormAttrKeys == null || !nodeFormAttrKeys.contains(requiredKey))
+					{
+						needRepareMap = true;
+						break;
+					}
+				}
+				if (!needRepareMap && this.flow.getItIsMD5() && (nodeFormAttrKeys == null || !nodeFormAttrKeys.contains(WorkAttr.MD5)))
+					needRepareMap = true;
+			}
+			if (needRepareMap)
+				nd.RepareMap(this.flow);
 			nd.Update();
 
-			// 从表检查。
 			MapDtls dtls = new MapDtls("ND" + nd.getNodeID());
 			for (MapDtl dtl : dtls.ToJavaList())
 			{
@@ -370,65 +592,42 @@ public class FlowCheckError
 				dtl.getHisGEDtl().CheckPhysicsTable();
 			}
 
-			String mapDataNo = "ND" + nd.getNodeID();
-			if (nd.getHisFormType() == NodeFormType.RefOneFrmTree || nd.getHisFormType() == NodeFormType.RefNodeFrm)
-				mapDataNo = nd.getNodeFrmID();
-			if(nd.getHisFlow().getFlowDevModel() == FlowDevModel.JiJian && nd.getItIsStartNode() == false)
-				mapDataNo = nd.getNodeFrmID();
-			MapAttrs mattrs = new MapAttrs(mapDataNo);
+			String mapDataNo = nodeRuleFormMap.get(nd.getNodeID());
+			MapAttrs mattrs = mapAttrsCache.get(mapDataNo);
+			if (mattrs == null)
+			{
+				mattrs = new MapAttrs(mapDataNo);
+				mapAttrsCache.put(mapDataNo, mattrs);
+			}
 
-			///#region 对节点的访问规则进行检查
-
-			//this.AddMsgInfo("开始对节点的访问规则进行检查", nd);
 			if(nd.getHisNodeType() == NodeType.UserNode){
 				switch (nd.getHisDeliveryWay())
 				{
 					case ByStation:
 					case FindSpecDeptEmpsInStationlist:
 						if (nd.getNodeStations().size() == 0)
-						{
 							this.AddMsgError("接收人规则", "错误:您设置了该节点的访问规则是按角色，但是您没有为节点绑定角色。", nd);
-						}
 						break;
 					case ByDept:
 						if (nd.getNodeDepts().size() == 0)
-						{
 							this.AddMsgError("接收人规则", "设置了该节点的访问规则是按部门，但是您没有为节点绑定部门", nd);
-						}
-
 						break;
 					case ByBindEmp:
 						if (nd.getNodeEmps().size() == 0)
-						{
 							this.AddMsgError("接收人规则", "您设置了该节点的访问规则是按人员，但是您没有为节点绑定人员。", nd);
-						}
-
 						break;
-					case BySpecNodeEmp: //按指定的角色计算.
-					case BySpecNodeEmpStation: //按指定的角色计算.
+					case BySpecNodeEmp:
+					case BySpecNodeEmpStation:
 						if (nd.getDeliveryParas().trim().length() == 0)
-						{
 							this.AddMsgError("接收人规则", "您设置了该节点的访问规则是按指定的角色计算，但是您没有设置节点编号。", nd);
-						}
-						else
-						{
-							if (DataType.IsNumStr(nd.getDeliveryParas()) == false)
-							{
-								this.AddMsgError("接收人规则", "您没有设置指定角色的节点编号，目前设置的为{" + nd.getDeliveryParas() + "}", nd);
-							}
-						}
+						else if (!DataType.IsNumStr(nd.getDeliveryParas()))
+							this.AddMsgError("接收人规则", "您没有设置指定角色的节点编号，目前设置的为{" + nd.getDeliveryParas() + "}", nd);
 						break;
-					case ByDeptAndStation: //按部门与角色的交集计算.
-						String mysql = "";
-						//added by liuxc,2015.6.30.
-						//区别集成与BPM模式
-						mysql = "SELECT pdes.fk_emp AS No" + " FROM   Port_DeptEmpStation pdes" + "        INNER JOIN WF_NodeDept wnd" + "             ON  wnd.fk_dept = pdes.fk_dept" + "             AND wnd.fk_node = " + nd.getNodeID() + "        INNER JOIN WF_NodeStation wns" + "             ON  wns.FK_Station = pdes.fk_station" + "             AND wnd.fk_node =" + nd.getNodeID() + " ORDER BY" + "        pdes.fk_emp";
-
+					case ByDeptAndStation:
+						String mysql = "SELECT pdes.fk_emp AS No" + " FROM   Port_DeptEmpStation pdes" + "        INNER JOIN WF_NodeDept wnd" + "             ON  wnd.fk_dept = pdes.fk_dept" + "             AND wnd.fk_node = " + nd.getNodeID() + "        INNER JOIN WF_NodeStation wns" + "             ON  wns.FK_Station = pdes.fk_station" + "             AND wnd.fk_node =" + nd.getNodeID() + " ORDER BY" + "        pdes.fk_emp";
 						DataTable mydt = DBAccess.RunSQLReturnTable(mysql);
 						if (mydt.Rows.size() == 0)
-						{
 							this.AddMsgError("接收人规则", "按照角色与部门的交集计算错误，没有人员集合{" + mysql + "}", nd);
-						}
 						break;
 					case BySQL:
 					case BySQLAsSubThreadEmpsAndData:
@@ -442,32 +641,23 @@ public class FlowCheckError
 						for (MapAttr item : mattrs.ToJavaList())
 						{
 							if (item.getItIsNum())
-							{
 								sql = sql.replace("@" + item.getKeyOfEn(), "0");
-							}
 							else
-							{
 								sql = sql.replace("@" + item.getKeyOfEn(), "'0'");
-							}
 						}
-
 						sql = sql.replace("@WebUser.No", "'ss'");
 						sql = sql.replace("@WebUser.Name", "'ss'");
 						sql = sql.replace("@WebUser.FK_DeptName", "'ss'");
 						sql = sql.replace("@WebUser.DeptName", "'ss'");
 						sql = sql.replace("@WebUser.FK_Dept", "'ss'");
-                        sql = sql.replace("@WebUser.DeptNo", "'ss'");
-
-                        sql = sql.replace("@WorkID", "0"); //@hongyan.
-
-						sql = sql.replace("''''", "''").replace("''0''", "'0'"); //出现双引号的问题.
-
+						sql = sql.replace("@WebUser.DeptNo", "'ss'");
+						sql = sql.replace("@WorkID", "0");
+						sql = sql.replace("''''", "''").replace("''0''", "'0'");
 						if (sql.contains("@"))
 						{
 							this.AddMsgError("接收人规则", "您编写的sql变量填写不正确，实际执行中，没有被完全替换下来，确认是否是系统变量.:" + sql, nd);
 							continue;
 						}
-
 						DataTable testDB = null;
 						try
 						{
@@ -475,73 +665,49 @@ public class FlowCheckError
 						}
 						catch (RuntimeException ex)
 						{
-							//this.AddMsgError("接收人规则", "您设置了该节点的访问规则是按SQL查询,执行此语句错误." + sql + " err:" + ex.getMessage(), nd);
 							break;
 						}
-
 						if (testDB.Columns.contains("no") == false || testDB.Columns.contains("name") == false)
-						{
 							this.AddMsgError("接收人规则", "您设置了该节点的访问规则是按SQL查询，设置的sql不符合规则，此sql的要求是查询必须包含No,Name两个列，sql表达式里支持@+字段变量，详细参考开发手册.", nd);
-						}
-
 						break;
 					case ByPreviousNodeFormEmpsField:
 					case ByPreviousNodeFormStationsAI:
 					case ByPreviousNodeFormStationsOnly:
 					case ByPreviousNodeFormDepts:
-						//判断当前节点是否是绑定当前表单
 						if (nd.getHisFormType() == NodeFormType.RefOneFrmTree)
 						{
-							//获取绑定的表单ID
 							MapAttrs rptAttrs = new bp.sys.MapAttrs();
 							rptAttrs.Retrieve(MapAttrAttr.FK_MapData, nd.getNodeFrmID(), MapAttrAttr.KeyOfEn);
-
 							if (rptAttrs.contains(bp.sys.MapAttrAttr.KeyOfEn, nd.getDeliveryParas()) == false)
-							{
-								/*检查节点字段是否有FK_Emp字段*/
 								this.AddMsgError("接收人规则", "您设置的接收人规则中按照指定字段作为接收人，但是您没有在绑定的表单中设置指定的表单字段.", nd);
-							}
 						}
 						else {
-							//去rpt表中，查询是否有这个字段
 							String str = String.valueOf(nd.getNodeID()).substring(0, String.valueOf(nd.getNodeID()).length() - 2);
 							MapAttrs rptAttrs = new MapAttrs();
 							rptAttrs.Retrieve(MapAttrAttr.FK_MapData, "ND" + str + "Rpt", MapAttrAttr.KeyOfEn);
-
-							if (rptAttrs.contains(MapAttrAttr.KeyOfEn, nd.getDeliveryParas()) == false) {
-								//检查节点字段是否有FK_Emp字段
+							if (rptAttrs.contains(MapAttrAttr.KeyOfEn, nd.getDeliveryParas()) == false)
 								this.AddMsgError("接收人规则", "您设置了该节点的访问规则是[06.按上一节点表单指定的字段值作为本步骤的接受人]，但是您没有在节点属性的[访问规则设置内容]里设置指定的表单字段，详细参考开发手册.", nd);
-							}
 						}
 						break;
-					case BySelected: // 由上一步发送人员选择
+					case BySelected:
 						break;
-					case ByPreviousNodeEmp: // 与上一个节点人员相同.
+					case ByPreviousNodeEmp:
 						if (nd.getItIsStartNode())
-						{
 							this.AddMsgError("接收人规则", "节点访问规则设置错误:开始节点，不允许设置与上一节点的工作人员相同.", nd);
-							break;
-						}
 						break;
 					default:
 						break;
 				}
 			}
-
-			///#endregion
 		}
 
-		//按钮预置处理人是否显示的问题
-		int count = nds.GetCountByKey("DeliveryWay",710);
-		count+=nds.GetCountByKey("DeliveryWay",711);
-		if(count!=0 && isHavePreplaceWokerBtn == false){
-			Node nd = (Node)nds.GetEntityByKey(Integer.parseInt(Integer.parseInt(this.flow.getNo())+"01"));
-			if(nd.GetValIntByKey("PreplaceWokerEnable")==0){
+		if(totalDeliveryWayCount != 0 && isHavePreplaceWokerBtn == false){
+			Node nd = (Node)nds.GetEntityByKey(Integer.parseInt(Integer.parseInt(flowNo)+"01"));
+			if(nd != null && nd.GetValIntByKey("PreplaceWokerEnable")==0){
 				nd.SetValByKey("PreplaceWokerEnable",1);
 				nd.Update();
 				this.AddMsgInfo("节点预置处理","流程中的节点接收人选择了[人员选择器-预先选择],启用预置处理人",nd);
 			}
-
 		}
 	}
 

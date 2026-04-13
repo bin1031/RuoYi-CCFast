@@ -416,7 +416,8 @@ public class PushMsg extends EntityMyPK
 
 		map.AddTBString(PushMsgAttr.FlowNo, null, "流程", true, false, 0, 5, 10);
 		map.AddTBInt(PushMsgAttr.NodeID, 0, "节点", true, false);
-		map.AddTBString(PushMsgAttr.EventNo, null, "事件类型", true, false, 0, 20, 10);
+		map.AddTBString(PushMsgAttr.EventNo, null, "事件标记", true, false, 0, 20, 10);
+		map.AddTBString(PushMsgAttr.EventName, null, "事件名称", true, false, 0, 20, 10);
 
 		map.AddTBString(PushMsgAttr.PushWayNo, null, "推送方式编号", true, false, 0, 50, 10);
 		map.AddTBString(PushMsgAttr.PushWayName, null, "推送方式名称", true, false, 0, 100, 10);
@@ -445,7 +446,9 @@ public class PushMsg extends EntityMyPK
 		map.AddTBString(PushMsgAttr.ByEmps, null, "发送给指定的人员", true, false, 0, 100, 10);
 		map.AddTBString(PushMsgAttr.PushWayExp1, null, "表达式1", true, true, 0, 2000, 100);
 		map.AddTBString(PushMsgAttr.PushWayExp2, null, "表达式2", true, true, 0, 2000, 100);
-
+		map.AddTBString(PushMsgAttr.RefPKVal, null, "关联的PK", false, false, 0, 20, 10);
+		map.AddTBInt(PushMsgAttr.DD, 0, "钉钉", true, true);
+		map.AddTBInt(PushMsgAttr.WeChat, 0, "微信", true, true);
 		map.AddTBAtParas(500);
 
 
@@ -566,7 +569,7 @@ public class PushMsg extends EntityMyPK
 		}
 
 		//发送消息
-		String msg = this.SendMessage(title, en, currNode, workid, jumpToEmps, openWorkURl, objs, r);
+		String msg = this.SendMessage(title, en, currNode, workid, jumpToEmps, openWorkURl, objs, r, jumpToNode);
 
 		return msg;
 	}
@@ -583,11 +586,22 @@ public class PushMsg extends EntityMyPK
 	 param r 表单数据HashTable
 	 @return
 	 */
-	private String SendMessage(String title, Entity en, Node currNode, long workid, String jumpToEmps, String openUrl, SendReturnObjs objs, Row r) throws Exception {
+	private String SendMessage(String title, Entity en, Node currNode, long workid, String jumpToEmps, String openUrl, SendReturnObjs objs, Row r, Node jumpToNode) throws Exception {
         //推送类型开关
         String PushType="SMS"+this.getIsEnableSMS()+",EMAIL"+this.getIsEnableEmail()+",DD"+this.GetValIntByKey(PushMsgAttr.DD)+",WeChat"+this.GetValIntByKey(PushMsgAttr.WeChat)+",Msg"+this.GetValIntByKey(PushMsgAttr.Msg)+",WebServices"+this.GetValIntByKey(PushMsgAttr.WebServices);
+		// 节点提醒规则(来自WF_Node)，用于写入Sys_SMS与前端提醒.
+		int alertModel = currNode.GetValIntByKey("AlertModel");
+		int alertPlacement = currNode.GetValIntByKey("AlertPlacement");
+		int alertIsSound = currNode.GetValIntByKey("AlertIsSound");
+		int alertSpace = currNode.GetValIntByKey("AlertSpace");
+		if (alertSpace <= 0)
+			alertSpace = 30;
 		String atParas = "@FK_Flow=" + currNode.getFlowNo() + "@WorkID=" + workid + "@NodeID=" + currNode.getNodeID()
-				+ "@FK_Node=" + currNode.getNodeID()+ "@PushType=" + PushType;
+				+ "@FK_Node=" + currNode.getNodeID()+ "@PushType=" + PushType
+				+ "@AlertModel=" + alertModel
+				+ "@AlertPlacement=" + alertPlacement
+				+ "@AlertIsSound=" + alertIsSound
+				+ "@AlertSpace=" + alertSpace;
 
 
 		String generAlertMessage = ""; //定义要返回的提示消息.
@@ -603,9 +617,10 @@ public class PushMsg extends EntityMyPK
 		///#endregion 邮件标题
 
 		///#region  处理消息内容
+		String stayNodeName = resolveStayNodeDisplayName(currNode, jumpToNode, objs, workid);
 		smsDoc = smsDoc.replace("{Title}", title);
 		smsDoc = smsDoc.replace("{FlowName}", currNode.getFlowName());
-		smsDoc = smsDoc.replace("{NodeName}", currNode.getName());
+		smsDoc = smsDoc.replace("{NodeName}", stayNodeName);
 		smsDoc = smsDoc.replace("{Url}", openUrl);
 		smsDoc = smsDoc.replace("{url}", openUrl);
 		smsDoc = smsDoc.replace("@WebUser.No", WebUser.getNo());
@@ -619,9 +634,9 @@ public class PushMsg extends EntityMyPK
 			smsDoc = Glo.DealExp(smsDoc, en, null);
 		}
 
+		String returnMsgExtra = "";
 		if (this.getEventNo().equals(EventListNode.ReturnAfter))
 		{
-			//获取退回原因
 			Paras ps = new Paras();
 			if(DataType.IsNullOrEmpty(this.getFlowNo()))
 				this.setFlowNo(r.GetValStrByKey("FK_Flow"));
@@ -630,11 +645,16 @@ public class PushMsg extends EntityMyPK
 			DataTable retunWdt = DBAccess.RunSQLReturnTable(ps);
 			if (retunWdt.Rows.size() != 0)
 			{
-				String returnMsg = retunWdt.Rows.get(0).getValue(0).toString();
-				String returner = retunWdt.Rows.get(0).getValue(1).toString();
-				smsDoc = smsDoc.replace("ReturnMsg", returnMsg);
+				returnMsgExtra = retunWdt.Rows.get(0).getValue(0).toString();
+				if (DataType.IsNullOrEmpty(this.getSMSDocReal()) == false)
+					smsDoc = smsDoc.replace("ReturnMsg", returnMsgExtra);
 			}
 		}
+
+		if (DataType.IsNullOrEmpty(this.getMailTitleReal()))
+			mailTitle = buildFriendlyMailTitle(this.getEventNo(), currNode);
+		if (DataType.IsNullOrEmpty(this.getSMSDocReal()))
+			smsDoc = buildFriendlySmsDoc(this.getEventNo(), stayNodeName, returnMsgExtra);
 
 		///#endregion 处理消息内容
 
@@ -786,8 +806,12 @@ public class PushMsg extends EntityMyPK
 				String smsDocReal = tempVar3 instanceof String ? (String)tempVar3 : null;
 				smsDocReal = smsDocReal.replace("{EmpStr}", emp.getName());
 				openUrl = openUrl.replace("{EmpStr}", emp.getNo());
+				String receiveEmpNo = empNo;
+				if(bp.difference.SystemConfig.getCCBPMRunModel() == CCBPMRunModel.SAAS) {
+					receiveEmpNo = emp.getUserID();
+				}
 				//发送消息
-				Dev2Interface.Port_SendMessage(empNo, smsDocReal, mailTitle, this.getEventNo(), "WKAlt" + currNode.getNodeID() + "_" + workid, WebUser.getNo(), openUrl, this.getSMSPushModel(), workid, null, atParas);
+				Dev2Interface.Port_SendMessage(receiveEmpNo, smsDocReal, mailTitle, this.getEventNo(), "WKAlt" + currNode.getNodeID() + "_" + workid, WebUser.getNo(), openUrl, this.getSMSPushModel(), workid, null, atParas);
 				//处理短消息.
 				toEmpIDs += emp.getName() + ",";
 			}
@@ -840,7 +864,11 @@ public class PushMsg extends EntityMyPK
 				smsDocReal = smsDocReal.replace("{EmpStr}", empNo);
 				openUrl = openUrl.replace("{EmpStr}", empNo);
 				toEmpNames+=emp.getName()+",";
-				Dev2Interface.Port_SendMessage(empNo, smsDocReal, mailTitle, this.getEventNo(), "WKAlt" + currNode.getNodeID() + "_" + workid, WebUser.getNo(), openUrl, this.getSMSPushModel(), workid, null, atParas);
+				String receiveEmpNo = empNo;
+				if(bp.difference.SystemConfig.getCCBPMRunModel() == CCBPMRunModel.SAAS) {
+					receiveEmpNo = emp.getUserID();
+				}
+				Dev2Interface.Port_SendMessage(receiveEmpNo, smsDocReal, mailTitle, this.getEventNo(), "WKAlt" + currNode.getNodeID() + "_" + workid, WebUser.getNo(), openUrl, this.getSMSPushModel(), workid, null, atParas);
 			}
 			return "@已向:{" + toEmpNames + "}发送提醒信息.";
 		}
@@ -970,6 +998,198 @@ public class PushMsg extends EntityMyPK
 
 		return "";
 	}
+
+	private static String friendlyMsgPrefix(String eventNo) {
+		if (DataType.IsNullOrEmpty(eventNo))
+			return "通知";
+		switch (eventNo) {
+			case EventListNode.WorkArrive:
+			case EventListNode.SendSuccess:
+			case EventListNode.SendWhen:
+				return "待办";
+			case EventListNode.ReturnAfter:
+			case EventListNode.ReturnThisNode:
+				return "退回";
+			case EventListNode.UndoneAfter:
+				return "撤销";
+			case EventListNode.ShitAfter:
+				return "移交";
+			case EventListNode.AskerReAfter:
+			case EventListNode.AskerAfter:
+				return "加签";
+			case EventListNode.PressAfter:
+				return "催办";
+			case EventListNode.CCAfter:
+				return "抄送";
+			case EventListNode.WhenReadWork:
+				return "通知";
+			case EventListFlow.FlowOverAfter:
+				return "完成";
+			case EventListFlow.FlowOnCreateWorkID:
+				return "通知";
+			case EventListFlow.AfterFlowDel:
+				return "删除";
+			case EventListNode.NodeWarning:
+			case EventListNode.FlowWarning:
+				return "预警";
+			case EventListNode.NodeOverDue:
+			case EventListNode.FlowOverDue:
+				return "逾期";
+			case EventListNode.UnReturnAfter:
+				return "撤销退回";
+			default:
+				return "通知";
+		}
+	}
+
+	private static String friendlyBodyVerb(String eventNo) {
+		if (DataType.IsNullOrEmpty(eventNo))
+			return "发起";
+		switch (eventNo) {
+			case EventListNode.ReturnAfter:
+			case EventListNode.ReturnThisNode:
+				return "退回";
+			case EventListNode.UndoneAfter:
+				return "撤销";
+			case EventListNode.UnReturnAfter:
+				return "撤销退回";
+			case EventListNode.ShitAfter:
+				return "移交给您";
+			case EventListNode.AskerReAfter:
+				return "发起加签";
+			case EventListNode.PressAfter:
+				return "发起催办";
+			case EventListNode.CCAfter:
+				return "抄送给您";
+			case EventListNode.WorkArrive:
+			case EventListNode.SendSuccess:
+			case EventListNode.SendWhen:
+				return "发起";
+			case EventListFlow.FlowOverAfter:
+				return "完成处理";
+			case EventListFlow.FlowOnCreateWorkID:
+				return "创建流程实例";
+			case EventListFlow.AfterFlowDel:
+				return "删除流程";
+			case EventListNode.WhenReadWork:
+				return "打开工作";
+			case EventListNode.NodeWarning:
+			case EventListNode.FlowWarning:
+				return "触发预警";
+			case EventListNode.NodeOverDue:
+			case EventListNode.FlowOverDue:
+				return "已逾期";
+			default:
+				return "发起";
+		}
+	}
+
+	private static String friendlyBodyCta(String eventNo) {
+		if (DataType.IsNullOrEmpty(eventNo))
+			return "请「查看详情」。";
+		switch (eventNo) {
+			case EventListNode.ReturnAfter:
+			case EventListNode.ReturnThisNode:
+			case EventListNode.UndoneAfter:
+			case EventListNode.UnReturnAfter:
+				return "请「查看详情」了解具体情况。";
+			case EventListNode.CCAfter:
+			case EventListNode.PressAfter:
+			case EventListNode.WhenReadWork:
+			case EventListFlow.FlowOverAfter:
+			case EventListFlow.FlowOnCreateWorkID:
+			case EventListFlow.AfterFlowDel:
+			case EventListNode.NodeWarning:
+			case EventListNode.FlowWarning:
+			case EventListNode.NodeOverDue:
+			case EventListNode.FlowOverDue:
+				return "请「查看详情」。";
+			default:
+				return "请「立即处理」。";
+		}
+	}
+
+	private String buildFriendlyMailTitle(String eventNo, Node currNode) {
+		String prefix = friendlyMsgPrefix(eventNo);
+		String orgName = WebUser.getOrgName();
+		if (orgName == null)
+			orgName = "";
+		orgName = orgName.trim();
+		String flowName = currNode.getFlowName();
+		if (flowName == null)
+			flowName = "";
+		if (DataType.IsNullOrEmpty(orgName))
+			return "【" + prefix + "】" + flowName;
+		return "【" + prefix + "】" + orgName + " · " + flowName;
+	}
+
+	/**
+	 * 收件人视角下流程停留的节点名称：优先跳转目标节点、发送结果中的到达节点，其次实例当前节点。
+	 */
+	private String resolveStayNodeDisplayName(Node currNode, Node jumpToNode, SendReturnObjs objs, long workid) throws Exception {
+		if (jumpToNode != null) {
+			String n = jumpToNode.getName();
+			return n != null ? n : "";
+		}
+		if (objs != null) {
+			int toId = objs.getVarToNodeID();
+			if (toId != 0) {
+				String nm = objs.getVarToNodeName();
+				if (DataType.IsNullOrEmpty(nm) == false && nm.equals("没有找到变量.") == false)
+					return nm;
+				Node n = new Node(toId);
+				if (n.RetrieveFromDBSources() == 1) {
+					String name = n.getName();
+					return name != null ? name : "";
+				}
+			}
+		}
+		try {
+			GenerWorkFlow gwf = new GenerWorkFlow(workid);
+			String nm = gwf.getNodeName();
+			if (DataType.IsNullOrEmpty(nm) == false)
+				return nm;
+			int nid = gwf.getNodeID();
+			if (nid != 0) {
+				Node n = new Node(nid);
+				if (n.RetrieveFromDBSources() == 1) {
+					String name = n.getName();
+					return name != null ? name : "";
+				}
+			}
+		}
+		catch (java.lang.Exception ex) {
+			// 实例不存在等情况，退回发送侧节点名
+		}
+		String name = currNode.getName();
+		return name != null ? name : "";
+	}
+
+	private String buildFriendlySmsDoc(String eventNo, String stayNodeName, String returnMsgExtra) {
+		String senderName = WebUser.getName();
+		if (DataType.IsNullOrEmpty(senderName))
+			senderName = "系统";
+		String sendTime = DataType.getCurrentDateTime();
+		String deptFull = WebUser.getDeptNameOfFull();
+		if (DataType.IsNullOrEmpty(deptFull))
+			deptFull = WebUser.getDeptName();
+		if (deptFull == null)
+			deptFull = "";
+		deptFull = deptFull.trim();
+		String nodeName = stayNodeName;
+		if (nodeName == null)
+			nodeName = "";
+		StringBuilder sb = new StringBuilder();
+		sb.append(senderName);
+		if (DataType.IsNullOrEmpty(deptFull) == false)
+			sb.append("（").append(deptFull).append("）");
+		sb.append(" 于 ").append(sendTime).append(" ").append(friendlyBodyVerb(eventNo))
+				.append("，当前流程节点：").append(nodeName).append("。\n\n").append(friendlyBodyCta(eventNo));
+		if (DataType.IsNullOrEmpty(returnMsgExtra) == false)
+			sb.append("\n\n退回说明：").append(returnMsgExtra);
+		return sb.toString();
+	}
+
 	/**
 	 发送短信到其它节点的处理人.
 	 */

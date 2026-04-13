@@ -22,7 +22,7 @@ public class SQLFrm {
         //节点编号。
         if (mark.equals("Frm_NodeFrmList") == true)
         {
-            if (SystemConfig.getAppCenterDBType() == DBType.MySQL || SystemConfig.getAppCenterDBType() == DBType.MSSQL)
+            if (SystemConfig.isMySQLFamily(SystemConfig.getAppCenterDBType()) || SystemConfig.getAppCenterDBType() == DBType.MSSQL)
             {
                 paras.SQL = "SELECT CONCAT('ND',NodeID) as No, Name FROM WF_Node WHERE FK_Flow=" + dbStr + "FK_Flow";
                 paras.Add("FK_Flow", ht.get("FK_Flow"));

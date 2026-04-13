@@ -226,6 +226,15 @@ public class SystemConfig {
     public static String IsEnableUserLog() {
         return SystemConfig.GetValByKey("IsEnableLog", "0");
     }
+    /// <summary>
+    /// 是否开启定时任务
+    /// 0 否.
+    /// 1 是.
+    /// </summary>
+    public static boolean IsEnableScheduler() {
+        return SystemConfig.GetValByKeyBoolen("EnableScheduler", false);
+    }
+
 
     public static String getUserDefaultPass() {
         return SystemConfig.GetValByKey("UserDefaultPass", "123");
@@ -1084,6 +1093,8 @@ public class SystemConfig {
                 return bp.da.DBType.Oracle;
             } else if (dbType.equalsIgnoreCase("MySQL")) {
                 return bp.da.DBType.MySQL;
+            } else if (dbType.equalsIgnoreCase("KingBaseR6ForMySQL")) {
+                return bp.da.DBType.KingBaseR6ForMySQL;
             } else if (dbType.equalsIgnoreCase("DM")) {
                 return bp.da.DBType.DM;
             } else if (dbType.equalsIgnoreCase("KingBaseR3")) {
@@ -1120,6 +1131,7 @@ public class SystemConfig {
             case HGDB:
             case PostgreSQL:
             case MySQL:
+            case KingBaseR6ForMySQL:
             case GBASE8CByOracle:
             case GBASE8CByMySQL:
             case GBASE8A:
@@ -1197,6 +1209,7 @@ public class SystemConfig {
             case KingBaseR3:
             case KingBaseR6:
             case MySQL:
+            case KingBaseR6ForMySQL:
             case DM:
             case Informix:
             case GBASE8CByOracle:
@@ -1210,6 +1223,13 @@ public class SystemConfig {
 
     public static String getAppSavePath() {
         return SystemConfig.GetValByKey("SavaPath", "");
+    }
+
+    public static boolean isMySQLFamily(DBType dbType) {
+        return dbType == DBType.MySQL
+                || dbType == DBType.KingBaseR6ForMySQL
+                || dbType == DBType.GBASE8CByMySQL
+                || dbType == DBType.GBASE8A;
     }
 
     public static Hashtable<String, Object> CS_DBConnctionDic;
@@ -1273,7 +1293,7 @@ public class SystemConfig {
     }
 
     public static String getHostURL() {
-        return SystemConfig.GetValByKey("HostURL", getHostURLOfBS());
+        return SystemConfig.GetValByKey("HostURL", "");
     }
 
     public static String getHostURLVue3() {

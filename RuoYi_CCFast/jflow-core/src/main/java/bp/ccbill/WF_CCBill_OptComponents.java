@@ -130,7 +130,7 @@ public class WF_CCBill_OptComponents extends bp.difference.handler.DirectoryPage
             qo.addLeftBracket();
             String dbVarStr = bp.difference.SystemConfig.getAppCenterDBVarStr();
             if (Objects.equals(dbVarStr, "@") || Objects.equals(dbVarStr, "?")) {
-                String titleLikeExpr = bp.difference.SystemConfig.getAppCenterDBType() == DBType.MySQL ? 
+                String titleLikeExpr = bp.difference.SystemConfig.isMySQLFamily(bp.difference.SystemConfig.getAppCenterDBType()) ? 
                     (new StringBuilder(" CONCAT('%',").append(dbVarStr).append("SKey,'%')").toString()) : 
                     (new StringBuilder(" '%'+").append(dbVarStr).append("SKey+'%'").toString());
                 qo.AddWhere("Title", " LIKE ", titleLikeExpr);
@@ -140,7 +140,7 @@ public class WF_CCBill_OptComponents extends bp.difference.handler.DirectoryPage
             }
             qo.addOr();
             if (Objects.equals(dbVarStr, "@") || Objects.equals(dbVarStr, "?")) {
-                String billNoLikeExpr = bp.difference.SystemConfig.getAppCenterDBType() == DBType.MySQL ? 
+                String billNoLikeExpr = bp.difference.SystemConfig.isMySQLFamily(bp.difference.SystemConfig.getAppCenterDBType()) ? 
                     (new StringBuilder("CONCAT('%',").append(dbVarStr).append("SKey,'%')").toString()) : 
                     (new StringBuilder("'%'+").append(dbVarStr).append("SKey+'%'").toString());
                 qo.AddWhere("BillNo", " LIKE ", billNoLikeExpr);

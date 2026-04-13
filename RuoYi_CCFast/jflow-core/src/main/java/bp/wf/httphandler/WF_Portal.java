@@ -1181,11 +1181,14 @@ public class WF_Portal extends bp.difference.handler.DirectoryPageBase
         String msgType = this.GetRequestVal("MsgType");  //@hongyan. 下面的sql
         Paras ps = new Paras();
         String dbstr = SystemConfig.getAppCenterDBVarStr();
+		String empJoinKey = "B.No";
+		if (SystemConfig.getCCBPMRunModel() == CCBPMRunModel.SAAS)
+			empJoinKey = "B.UserID";
 
         if (DataType.IsNullOrEmpty(msgType) == true || msgType.equals("Info") == true) {
-            ps.SQL = "SELECT A.MyPK, A.EmailTitle,A.EmailDoc,A.EmailSta, A.RDT,A.Sender,B.Name AS SenderName, A.AtPara,A.MsgType,A.IsRead,B.Name,A.WorkID,A.SendTo FROM Sys_SMS A, Port_Emp B WHERE A.SendTo=" + dbstr + "SendTo AND A.Sender = B.No ORDER BY A.IsRead ";
+            ps.SQL = "SELECT A.MyPK, A.EmailTitle,A.EmailDoc,A.EmailSta, A.RDT,A.Sender,B.Name AS SenderName, A.AtPara,A.MsgType,A.IsRead,B.Name,A.WorkID,A.SendTo FROM Sys_SMS A, Port_Emp B WHERE A.SendTo=" + dbstr + "SendTo AND A.Sender = " + empJoinKey + " ORDER BY A.IsRead ";
         } else {
-            ps.SQL = "SELECT A.MyPK, A.EmailTitle,A.EmailDoc,A.EmailSta, A.RDT,A.Sender,B.Name AS SenderName, A.AtPara,A.MsgType,A.IsRead,B.Name,A.WorkID,A.SendTo FROM Sys_SMS A, Port_Emp B WHERE A.SendTo=" + dbstr + "SendTo AND A.MsgType=" + dbstr + "MsgType  AND A.Sender = B.No ORDER BY A.IsRead ";
+            ps.SQL = "SELECT A.MyPK, A.EmailTitle,A.EmailDoc,A.EmailSta, A.RDT,A.Sender,B.Name AS SenderName, A.AtPara,A.MsgType,A.IsRead,B.Name,A.WorkID,A.SendTo FROM Sys_SMS A, Port_Emp B WHERE A.SendTo=" + dbstr + "SendTo AND A.MsgType=" + dbstr + "MsgType  AND A.Sender = " + empJoinKey + " ORDER BY A.IsRead ";
             ps.Add("MsgType", msgType);
         }
 
@@ -1227,6 +1230,117 @@ public class WF_Portal extends bp.difference.handler.DirectoryPageBase
 		}
 		//返回信息.
 		return Json.ToJson(infos);
+	}
+
+	/**
+	 * 拉取当前用户待提醒的站内信
+	 */
+	public final String Message_PullUserAlerts() throws Exception {
+		Paras ps = new Paras();
+		String dbstr = SystemConfig.getAppCenterDBVarStr();
+		String gt = ">";
+		String le = "<=";
+		String sqlEmpty = new String(new char[] { '\'', '\'' });
+		String sqlPullAlerts = "SELECT A.MyPK,A.EmailTitle,A.EmailDoc,A.AlertModel,A.AlertPlacement,A.AlertIsSound,A.AlertSpace,A.AlertTimes,A.AlertState,A.AlertLastTime,A.AlertSDT,A.IsRead,A.RDT,A.WorkID,A.MsgType,A.AtPara,A.MsgFlag FROM Sys_SMS A WHERE A.SendTo=" + dbstr + "SendTo AND A.IsRead=0 AND A.AlertModel" + gt + "0 AND A.AlertState=0 AND (A.AlertModel=4 OR A.AlertModel" + gt + "A.AlertTimes) AND (A.AlertSDT IS NULL OR A.AlertSDT=" + sqlEmpty + " OR A.AlertSDT" + le + dbstr + "NowDT) ORDER BY A.AlertSDT,A.RDT";
+		ps.SQL = sqlPullAlerts;
+		ps.Add("SendTo", WebUser.getNo());
+		ps.Add("NowDT", DataType.getCurrentDateTime());
+		DataTable dt;
+		try {
+			dt = DBAccess.RunSQLReturnTable(ps);
+		} catch (Exception ex) {
+			// 兼容升级场景：字段不存在时先检查并修复物理表，再重试一次查询.
+			SMS sms = new SMS();
+			sms.CheckPhysicsTable();
+			dt = DBAccess.RunSQLReturnTable(ps);
+		}
+		dt.TableName = "Alerts";
+
+		if (SystemConfig.getAppCenterDBFieldCaseModel() == FieldCaseModel.Lowercase) {
+			dt.Columns.get("mypk").ColumnName = "MyPK";
+			dt.Columns.get("emailtitle").ColumnName = "EmailTitle";
+			dt.Columns.get("emaildoc").ColumnName = "EmailDoc";
+			dt.Columns.get("alertmodel").ColumnName = "AlertModel";
+			dt.Columns.get("alertplacement").ColumnName = "AlertPlacement";
+			dt.Columns.get("alertissound").ColumnName = "AlertIsSound";
+			dt.Columns.get("alertspace").ColumnName = "AlertSpace";
+			dt.Columns.get("alerttimes").ColumnName = "AlertTimes";
+			dt.Columns.get("alertstate").ColumnName = "AlertState";
+			dt.Columns.get("alertlasttime").ColumnName = "AlertLastTime";
+			dt.Columns.get("alertsdt").ColumnName = "AlertSDT";
+			dt.Columns.get("isread").ColumnName = "IsRead";
+			dt.Columns.get("rdt").ColumnName = "RDT";
+			dt.Columns.get("workid").ColumnName = "WorkID";
+			dt.Columns.get("msgtype").ColumnName = "MsgType";
+			dt.Columns.get("atpara").ColumnName = "AtPara";
+			dt.Columns.get("msgflag").ColumnName = "MsgFlag";
+		}
+		if (SystemConfig.getAppCenterDBFieldCaseModel() == FieldCaseModel.UpperCase) {
+			dt.Columns.get("MYPK").ColumnName = "MyPK";
+			dt.Columns.get("EMAILTITLE").ColumnName = "EmailTitle";
+			dt.Columns.get("EMAILDOC").ColumnName = "EmailDoc";
+			dt.Columns.get("ALERTMODEL").ColumnName = "AlertModel";
+			dt.Columns.get("ALERTPLACEMENT").ColumnName = "AlertPlacement";
+			dt.Columns.get("ALERTISSOUND").ColumnName = "AlertIsSound";
+			dt.Columns.get("ALERTSPACE").ColumnName = "AlertSpace";
+			dt.Columns.get("ALERTTIMES").ColumnName = "AlertTimes";
+			dt.Columns.get("ALERTSTATE").ColumnName = "AlertState";
+			dt.Columns.get("ALERTLASTTIME").ColumnName = "AlertLastTime";
+			dt.Columns.get("ALERTSDT").ColumnName = "AlertSDT";
+			dt.Columns.get("ISREAD").ColumnName = "IsRead";
+			dt.Columns.get("RDT").ColumnName = "RDT";
+			dt.Columns.get("WORKID").ColumnName = "WorkID";
+			dt.Columns.get("MSGTYPE").ColumnName = "MsgType";
+			dt.Columns.get("ATPARA").ColumnName = "AtPara";
+			dt.Columns.get("MSGFLAG").ColumnName = "MsgFlag";
+		}
+		return Json.ToJson(dt);
+	}
+
+	/**
+	 * 确认一条提醒已展示，推进提醒状态
+	 */
+	public final String Message_AckAlert() throws Exception {
+		String myPK = this.GetRequestVal("MyPK");
+		if (DataType.IsNullOrEmpty(myPK))
+			myPK = this.getMyPK();
+		if (DataType.IsNullOrEmpty(myPK))
+			return "err@参数MyPK不能为空";
+
+		SMS sms = new SMS();
+		sms.setMyPK(myPK);
+		if (sms.RetrieveFromDBSources() == 0)
+			return "err@消息不存在";
+		if (sms.getSendToEmpNo().equals(WebUser.getNo()) == false)
+			return "err@无权操作该消息";
+		if (sms.getItIsRead() == 1)
+			return "ok@消息已读";
+
+		String now = DataType.getCurrentDateTime();
+		int model = sms.getAlertModel();
+		int space = sms.getAlertSpace() <= 0 ? 30 : sms.getAlertSpace();
+		int times = sms.getAlertTimes() + 1;
+
+		sms.setAlertState(1);
+		sms.setAlertTimes(times);
+		sms.setAlertLastTime(now);
+		sms.setItIsAlert(1);
+
+		boolean shouldContinue = false;
+		if (model == 4)
+			shouldContinue = true;
+		if (model > 0 && model < 4 && times < model)
+			shouldContinue = true;
+
+		if (shouldContinue) {
+			Date next = Glo.AddMinutes(now, space);
+			sms.setAlertSDT(DataType.dateToStr(next, DataType.getSysDateTimeFormat()));
+			sms.setAlertState(0);
+		} else {
+			sms.setAlertSDT("");
+		}
+		sms.Update();
+		return "ok";
 	}
 
 		///#endregion 消息.

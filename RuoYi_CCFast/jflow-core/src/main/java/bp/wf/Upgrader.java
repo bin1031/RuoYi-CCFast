@@ -235,6 +235,7 @@ public class Upgrader {
                 continue;
             switch (SystemConfig.getAppCenterDBType()) {
                 case MySQL:
+                case KingBaseR6ForMySQL:
                 case DM:
                     DBAccess.RunSQL("ALTER TABLE " + tableTrack + " MODIFY MyPK BIGINT");
                     break;
@@ -449,6 +450,7 @@ public class Upgrader {
                         DBAccess.RunSQL("ALTER TABLE Sys_SFTable ADD DBSrcType VARCHAR(20) DEFAULT 'BPClass' NULL");
                         break;
                     case MySQL:
+                    case KingBaseR6ForMySQL:
                     case GBASE8CByMySQL:
                     case GBASE8A:
                         DBAccess.RunSQL("ALTER TABLE Sys_SFTable ADD DBSrcType NVARCHAR(20) DEFAULT 'BPClass' NULL");
@@ -491,6 +493,7 @@ public class Upgrader {
                     DBAccess.RunSQL("ALTER TABLE WF_Flow ADD FlowDevModel INTEGER NULL");
                     break;
                 case MySQL:
+                case KingBaseR6ForMySQL:
                 case GBASE8CByMySQL:
                 case GBASE8A:
                     DBAccess.RunSQL("ALTER TABLE WF_Flow ADD FlowDevModel INT NULL");
@@ -541,7 +544,7 @@ public class Upgrader {
         if (DBAccess.IsExitsTableCol("WF_NodeStation", "MyPK") == false) {
             //1.首先要删除主键.
             DBAccess.DropTablePK("WF_NodeStation");
-            if (Objects.equals(SystemConfig.getAppCenterDBType().toString(), "MySQL")) {
+            if (SystemConfig.isMySQLFamily(SystemConfig.getAppCenterDBType())) {
                 DBAccess.RunSQL("ALTER TABLE WF_NodeStation ADD COLUMN MyPK VARCHAR(100)");
                 DBAccess.RunSQL("UPDATE WF_NodeStation SET MyPK= CONCAT(FK_Node,'_',FK_Station)");
             } else {
@@ -563,7 +566,7 @@ public class Upgrader {
 
         if (DBAccess.IsExitsTableCol("WF_NodeTeam", "MyPK") == false) {
             DBAccess.DropTablePK("WF_NodeTeam");
-            if (SystemConfig.getAppCenterDBType() == DBType.MySQL) {
+            if (SystemConfig.isMySQLFamily(SystemConfig.getAppCenterDBType())) {
                 DBAccess.RunSQL("ALTER TABLE WF_NodeTeam ADD COLUMN MyPK VARCHAR(100)");
                 DBAccess.RunSQL("UPDATE WF_NodeTeam SET MyPK= CONCAT(FK_Node,'_',FK_Team)");
             } else if (SystemConfig.getAppCenterDBType() == DBType.MSSQL) {
@@ -576,7 +579,7 @@ public class Upgrader {
         if (DBAccess.IsExitsTableCol("WF_NodeEmp", "MyPK") == false) {
 
             DBAccess.DropTablePK("WF_NodeEmp");
-            if (Objects.equals(SystemConfig.getAppCenterDBType().toString(), "MySQL")) {
+            if (SystemConfig.isMySQLFamily(SystemConfig.getAppCenterDBType())) {
                 DBAccess.RunSQL("ALTER TABLE WF_NodeEmp ADD COLUMN MyPK VARCHAR(100)");
                 DBAccess.RunSQL("UPDATE WF_NodeEmp SET MyPK= CONCAT(FK_Node,'_',FK_Emp)");
             } else {
@@ -881,6 +884,7 @@ public class Upgrader {
         //更新groupField.
         switch (SystemConfig.getAppCenterDBType()) {
             case MySQL:
+            case KingBaseR6ForMySQL:
             case GBASE8CByMySQL:
             case GBASE8A:
                 sql = "UPDATE Sys_MapDtl, Sys_GroupField B SET Sys_MapDtl.GroupField=B.OID WHERE Sys_MapDtl.No=B.CtrlID AND Sys_MapDtl.GroupField=''";
@@ -902,7 +906,7 @@ public class Upgrader {
 
 
         ///#region 升级审核组件
-        if (SystemConfig.getAppCenterDBType() == DBType.MySQL || SystemConfig.getAppCenterDBType() == DBType.GBASE8CByMySQL || SystemConfig.getAppCenterDBType() == DBType.GBASE8A) {
+        if (SystemConfig.isMySQLFamily(SystemConfig.getAppCenterDBType())) {
             sql = "UPDATE WF_FrmNode F INNER JOIN(SELECT FWCSta,NodeID FROM WF_Node ) N on F.FK_Node = N.NodeID and  F.IsEnableFWC =1 SET F.IsEnableFWC = N.FWCSta;";
         }
         if (SystemConfig.getAppCenterDBType() == DBType.MSSQL) {
@@ -1081,6 +1085,7 @@ public class Upgrader {
                             DBAccess.RunSQL("ALTER TABLE WF_Node ADD FWCIsShowReturnMsg INTEGER NULL");
                             break;
                         case MySQL:
+                        case KingBaseR6ForMySQL:
                         case GBASE8CByMySQL:
                         case GBASE8A:
                             DBAccess.RunSQL("ALTER TABLE WF_Node ADD FWCIsShowReturnMsg INT NULL");
@@ -1209,7 +1214,7 @@ public class Upgrader {
                 DBAccess.RunSQL("UPDATE WF_FrmNode SET MyPK=FK_Frm||'_'||FK_Node||'_'||FK_Flow");
             }
 
-            if (SystemConfig.getAppCenterDBType() == DBType.MySQL || SystemConfig.getAppCenterDBType() == DBType.GBASE8CByMySQL || SystemConfig.getAppCenterDBType() == DBType.GBASE8A) {
+            if (SystemConfig.isMySQLFamily(SystemConfig.getAppCenterDBType())) {
                 // DBAccess.RunSQL("UPDATE WF_FrmNode SET MyPK=CONCAT(FK_Frm,'_',FK_Node,'_',FK_Flow)");
             }
 
@@ -1488,6 +1493,7 @@ public class Upgrader {
                 switch (SystemConfig.getAppCenterDBType())
                 {
                     case MySQL:
+                    case KingBaseR6ForMySQL:
                     case DM:
                         DBAccess.RunSQL("ALTER TABLE " + tableTrack + " MODIFY MyPK BIGINT");
                         break;

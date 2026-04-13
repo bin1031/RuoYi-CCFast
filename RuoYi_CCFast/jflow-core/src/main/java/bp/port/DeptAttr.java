@@ -24,6 +24,7 @@ public class DeptAttr extends EntityNoNameAttr
 	 部门编号
 	*/
 	public static final String Leader = "Leader";
+	public static final String LeaderT = "LeaderT";
 	/** 
 	 顺序号
 	*/

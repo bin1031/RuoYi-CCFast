@@ -44,9 +44,13 @@ public enum DBType
 	 */
 	KingBaseR3(8),
 	/**
-	 * 人大金仓R6
+	 * 人大金仓R6默认兼容Oracle
 	 */
 	KingBaseR6(9),
+	/**
+	 * 人大金仓R6仅兼容MySQL
+	 */
+	KingBaseR6ForMySQL(16),
 	/**
 	 * 优炫
 	 */

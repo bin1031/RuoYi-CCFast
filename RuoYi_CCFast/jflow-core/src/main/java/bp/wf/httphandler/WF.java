@@ -235,7 +235,7 @@ public class WF extends bp.difference.handler.DirectoryPageBase
 		ps.SQL = new StringBuilder(ps.SQL).append("  WHERE (Starter=").append(dbstr).append("Starter OR ").toString();
 		if (Objects.equals(SystemConfig.getAppCenterDBVarStr(), "@") || Objects.equals(SystemConfig.getAppCenterDBVarStr(), "?"))
 		{
-			if (SystemConfig.getAppCenterDBType() == DBType.MySQL)
+			if (SystemConfig.isMySQLFamily(SystemConfig.getAppCenterDBType()))
 			{
 				ps.SQL = new StringBuilder(ps.SQL).append(" Emps like CONCAT('%',").append(dbstr).append("Emps").append(",'%'))").toString();
 			}
@@ -256,7 +256,7 @@ public class WF extends bp.difference.handler.DirectoryPageBase
 		{
 			if (Objects.equals(SystemConfig.getAppCenterDBVarStr(), "@") || Objects.equals(SystemConfig.getAppCenterDBVarStr(), "?"))
 			{
-			if (SystemConfig.getAppCenterDBType() == DBType.MySQL)
+			if (SystemConfig.isMySQLFamily(SystemConfig.getAppCenterDBType()))
 			{
 				ps.SQL = new StringBuilder(ps.SQL).append(" AND Title like CONCAT('%',").append(dbstr).append("Title").append(",'%')").toString();
 			}
@@ -1053,6 +1053,7 @@ public class WF extends bp.difference.handler.DirectoryPageBase
 				sql = " SELECT TOP 100 * FROM WF_GenerWorkFlow  WHERE (Emps LIKE '%@" + empNo + "@%' OR Emps LIKE '%@" + empNo + ",%' OR Emps LIKE '%," + empNo + "@%')" + sqlWhere +" AND WFState >1 ORDER BY RDT DESC ";
 				break;
 			case MySQL:
+			case KingBaseR6ForMySQL:
 			case PostgreSQL:
 			case UX:
 			case HGDB:
@@ -2657,7 +2658,7 @@ public class WF extends bp.difference.handler.DirectoryPageBase
 		{
 			sql = "SELECT  TOP " + pageSize + " ISNULL(WorkID, 0) WorkID,ISNULL(FID, 0) FID ,FK_Flow,FlowName,Title, ISNULL(WFSta, 0) WFSta,WFState,  Starter, StarterName,Sender,ISNULL(RDT, '2018-05-04 19:29') RDT,ISNULL(FK_Node, 0) FK_Node,NodeName, TodoEmps FROM WF_GenerWorkFlow " + "where WorkID not in (select top(" + num + ") WorkID from WF_GenerWorkFlow where " + sqlWhere + ") AND" + sqlWhere;
 		}
-		else if (SystemConfig.getAppCenterDBType() == DBType.MySQL  || bp.difference.SystemConfig.getAppCenterDBType() == DBType.GBASE8CByMySQL  || bp.difference.SystemConfig.getAppCenterDBType() == DBType.GBASE8A)
+		else if (SystemConfig.isMySQLFamily(SystemConfig.getAppCenterDBType()))
 		{
 			sql = "SELECT IFNULL(WorkID, 0) WorkID,IFNULL(FID, 0) FID ,FK_Flow,FlowName,Title, IFNULL(WFSta, 0) WFSta,WFState,  Starter, StarterName,Sender,IFNULL(RDT, '2018-05-04 19:29') RDT,IFNULL(FK_Node, 0) FK_Node,NodeName, TodoEmps FROM WF_GenerWorkFlow where (1=1) AND " + sqlWhere + " LIMIT " + startIndex + "," + pageSize;
 		}
@@ -3271,6 +3272,9 @@ public class WF extends bp.difference.handler.DirectoryPageBase
 		//高代码 FixedUrl
 		String FixedUrl = this.GetRequestVal("FixedUrl");
 
+        //new-数据大屏
+        String ID = this.GetRequestVal("ID");
+
 		if(DataType.IsNullOrEmpty(examineMode)==true){
 			examineMode = "trackTimeMode";
 		}
@@ -3542,6 +3546,18 @@ public class WF extends bp.difference.handler.DirectoryPageBase
 		{
 			return "url@Runing.htm?FK_Flow=" + flowNo;
 		}
+
+        //new-数据大屏菜单.
+        if (this.getDoWhat().equals(DoWhatList.TemplateManager) == true)
+        {
+            return "url@WF/Admin/VisualDesigner/TemplateManager.htm?Token="+token;
+        }
+
+        //new-数据大屏独立.
+        if (this.getDoWhat().equals(DoWhatList.NewDesigner) == true)
+        {
+            return "url@NewDesigner.htm?Token="+token +"&id="+ ID;
+        }
 
 		//请求首页.
 		if (this.getDoWhat().equals("Home") == true)

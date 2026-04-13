@@ -215,6 +215,7 @@ public class WF_Admin extends bp.difference.handler.DirectoryPageBase
 							}
 							break;
 						case MySQL:
+						case KingBaseR6ForMySQL:
 						case KingBaseR3:
 						case KingBaseR6:
 						case GBASE8CByMySQL:

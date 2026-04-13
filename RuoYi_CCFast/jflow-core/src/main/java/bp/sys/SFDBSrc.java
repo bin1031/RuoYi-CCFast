@@ -1024,6 +1024,7 @@ public class SFDBSrc extends EntityNoName
 					return false;
 				}
 			case MySQL:
+			case KingBaseR6ForMySQL:
 			case GBASE8CByMySQL:
 			case GBASE8A:
 				sql = "SELECT Table_Type FROM information_schema.TABLES WHERE UPPER(table_name)='" + tabelOrViewName.toUpperCase()
@@ -1082,6 +1083,7 @@ public class SFDBSrc extends EntityNoName
 			case HGDB:
 			case PostgreSQL:
 			case MySQL:
+			case KingBaseR6ForMySQL:
 			case GBASE8CByOracle:
 			case GBASE8CByMySQL:
 			case GBASE8A:
@@ -1153,6 +1155,7 @@ public class SFDBSrc extends EntityNoName
 						+ table + "' AND COLUMN_NAME='" + col + "'", 0);
 				break;
 			case MySQL:
+			case KingBaseR6ForMySQL:
 			case GBASE8CByMySQL:
 			case GBASE8A:
 				String sql = "select count(*) FROM information_schema.columns WHERE TABLE_SCHEMA='"
@@ -1224,6 +1227,7 @@ public class SFDBSrc extends EntityNoName
                         "AND constraint_type = 'P'";
                 break;
 			case MySQL:
+			case KingBaseR6ForMySQL:
 			case GBASE8CByMySQL:
 			case GBASE8A:
 			case GBASE8CByOracle:
@@ -1279,6 +1283,7 @@ public class SFDBSrc extends EntityNoName
 				sql = "ALTER TABLE " + tab.toUpperCase() + " ADD CONSTRAINT  PRIMARY KEY(" + pk + ") CONSTRAINT " + tab + "pk ";
 				break;
 			case MySQL:
+			case KingBaseR6ForMySQL:
 				sql = "ALTER TABLE " + tab + " ADD CONSTRAINT  " + tab + "px PRIMARY KEY(" + pk + ")";
 				break;
 			case HGDB:
@@ -1418,6 +1423,7 @@ public class SFDBSrc extends EntityNoName
 			case Informix:
 				return "select tabname from systables where tabname = '" + objName.toLowerCase() + "'";
 			case MySQL:
+			case KingBaseR6ForMySQL:
 			case GBASE8A:
 			case GBASE8CByMySQL:
 				/*如果不是检查的PK.*/
@@ -1626,6 +1632,7 @@ public class SFDBSrc extends EntityNoName
 					dbType = DBSrcType.DM;
 					break;
 				case MySQL:
+				case KingBaseR6ForMySQL:
 					dbType = DBSrcType.MySQL;
 					break;
 				case Informix:
@@ -1766,6 +1773,7 @@ public class SFDBSrc extends EntityNoName
 					dbType = DBSrcType.DM;
 					break;
 				case MySQL:
+				case KingBaseR6ForMySQL:
 					dbType = DBSrcType.MySQL;
 					break;
 				case Informix:
@@ -2021,6 +2029,7 @@ public class SFDBSrc extends EntityNoName
 					dbType = DBSrcType.DM;
 					break;
 				case MySQL:
+				case KingBaseR6ForMySQL:
 					dbType = DBSrcType.MySQL;
 					break;
 				case Informix:
@@ -2149,6 +2158,7 @@ public class SFDBSrc extends EntityNoName
 					dbType = DBSrcType.DM;
 					break;
 				case MySQL:
+				case KingBaseR6ForMySQL:
 					dbType = DBSrcType.MySQL;
 					break;
 				case Informix:
@@ -2269,6 +2279,7 @@ public class SFDBSrc extends EntityNoName
 				sql = "SELECT COLUMN_NAME as FNAME,DATA_TYPE as FTYPE,DATA_LENGTH as FLEN,COLUMN_NAME as FDESC FROM all_tab_columns WHERE table_name = upper('" + tableName + "')";
 				break;
 			case MySQL:
+			case KingBaseR6ForMySQL:
 			case GBASE8CByMySQL:
 			case GBASE8A:
 				sql = "SELECT COLUMN_NAME FNAME,DATA_TYPE FTYPE,CHARACTER_MAXIMUM_LENGTH FLEN,COLUMN_COMMENT FDESC FROM information_schema.columns WHERE table_name='" + tableName + "' and TABLE_SCHEMA='" + GetTableSchema() + "'";
@@ -2328,6 +2339,7 @@ public class SFDBSrc extends EntityNoName
 					dbType = DBSrcType.DM;
 					break;
 				case MySQL:
+				case KingBaseR6ForMySQL:
 					dbType = DBSrcType.MySQL;
 					break;
 				case Informix:

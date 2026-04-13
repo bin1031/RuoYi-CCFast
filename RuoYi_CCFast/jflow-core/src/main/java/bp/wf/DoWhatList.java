@@ -133,4 +133,10 @@ public class DoWhatList
      */
     public static final String SFTableNoName = "SFTableNoName";
     public static final String SFTableTree = "SFTableTree";
+
+    /**
+     * 字典
+     */
+    public static final String TemplateManager = "TemplateManager";
+    public static final String NewDesigner = "NewDesigner";
 }

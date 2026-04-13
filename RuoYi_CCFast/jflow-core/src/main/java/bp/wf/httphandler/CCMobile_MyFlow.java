@@ -272,7 +272,7 @@ public class CCMobile_MyFlow extends bp.difference.handler.DirectoryPageBase
 					{
 						mysql = "SELECT * FROM ( SELECT  NDTo FROM ND" + Integer.parseInt(nd.getFlowNo()) + "Track A WHERE A.NDFrom=" + this.getNodeID() + " AND ActionType=1 ORDER BY WorkID DESC ) WHERE ROWNUM =1";
 					}
-					else if (SystemConfig.getAppCenterDBType() == DBType.MySQL || bp.difference.SystemConfig.getAppCenterDBType() == DBType.GBASE8CByMySQL  || bp.difference.SystemConfig.getAppCenterDBType() == DBType.GBASE8A)
+					else if (SystemConfig.isMySQLFamily(SystemConfig.getAppCenterDBType()))
 					{
 						mysql = "SELECT  NDTo FROM ND" + Integer.parseInt(nd.getFlowNo()) + "Track A WHERE A.NDFrom=" + this.getNodeID() + " AND ActionType=1 ORDER BY WorkID  DESC limit 1,1";
 					}

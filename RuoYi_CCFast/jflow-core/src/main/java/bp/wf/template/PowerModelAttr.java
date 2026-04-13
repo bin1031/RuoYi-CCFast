@@ -15,9 +15,9 @@ public class PowerModelAttr
 	*/
 	public static final String NodeID = "NodeID";
 	/** 
-	 模块
+	 权限所属模块
 	*/
-	public static final String Model = "Model";
+	public static final String PowerModule = "PowerModule";
 	/** <权限标识>
 	 权限标记
 	*/

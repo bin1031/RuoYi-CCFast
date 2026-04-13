@@ -14,6 +14,7 @@ import bp.tools.StringUtils;
 import bp.web.*;
 import bp.en.*;
 import bp.en.Map;
+import bp.wf.FlowCheckState;
 import bp.wf.template.*;
 import bp.difference.*;
 import com.fasterxml.jackson.databind.JsonNode;
@@ -66,6 +67,14 @@ public class WF_CommTS extends bp.difference.handler.DirectoryPageBase
 			str = str.replace("TS.", "BP.");
 		}
 		return str;
+	}
+	private void ensureFlowDesignAllowed(Entity en, String action) throws Exception
+	{
+		FlowCheckState.assertDesignAllowed(en, action);
+	}
+	private void ensureFlowDesignAllowedByParas(String action)
+	{
+		FlowCheckState.assertDesignAllowedByParas(this.getParas(), action);
 	}
 	public final String getKVs()
 	{
@@ -607,6 +616,7 @@ public class WF_CommTS extends bp.difference.handler.DirectoryPageBase
 
 	}
 	public final String Entity_Save() throws Exception {
+		ensureFlowDesignAllowedByParas("保存设计");
 		JsonNode json = parseRowJsonOrEmpty(this.GetRequestVal("Row"));
 		if (this.getPK().equals("No") == true)
 		{
@@ -667,6 +677,7 @@ public class WF_CommTS extends bp.difference.handler.DirectoryPageBase
 	 @return
 	*/
 	public String Entity_Update() throws Exception {
+		ensureFlowDesignAllowedByParas("保存设计");
 		JsonNode json = parseRowJsonOrEmpty(this.GetRequestVal("Row"));
 		bp.sys.base.Glo.WriteEntityLog("实体数据更新");
 		if (this.getPK().equals("No")) {
@@ -1747,6 +1758,7 @@ public class WF_CommTS extends bp.difference.handler.DirectoryPageBase
 	 @return
 	*/
 	public final String Entity_Delete() throws Exception {
+		ensureFlowDesignAllowedByParas("删除设计元素");
 		DBRoles dbRoles = new DBRoles();
 		dbRoles.Retrieve(DBRoleAttr.FrmID, this.getClassID(), DBRoleAttr.DBRole, "RecDelete", DBRoleAttr.IsEnable, 1);
 		if (dbRoles.size()>0 && CheckDBRole(dbRoles) == false)

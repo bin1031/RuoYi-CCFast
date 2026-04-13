@@ -756,83 +756,100 @@ public class Node extends Entity
 	 @return 返回检查信息
 	*/
 	public static String CheckFlow(Nodes nds, String flowNo) throws Exception {
-		String sql = "";
-		DataTable dt = null;
+		String sql = "SELECT FK_Node, FK_Station FROM WF_NodeStation WHERE FK_Node IN (SELECT NodeID FROM WF_Node WHERE FK_Flow='" + flowNo + "')";
+		DataTable dt = DBAccess.RunSQLReturnTable(sql);
+		HashMap<Integer, StringBuilder> stationMap = new HashMap<>();
+		for (DataRow dr : dt.Rows)
+		{
+			int nodeID = Integer.parseInt(dr.getValue(0).toString());
+			StringBuilder builder = stationMap.get(nodeID);
+			if (builder == null)
+			{
+				builder = new StringBuilder();
+				stationMap.put(nodeID, builder);
+			}
+			builder.append("@").append(dr.getValue(1).toString());
+		}
 
-		// 单据信息，角色，节点信息。
+		sql = "SELECT FK_Node, FK_Dept FROM WF_NodeDept WHERE FK_Node IN (SELECT NodeID FROM WF_Node WHERE FK_Flow='" + flowNo + "')";
+		dt = DBAccess.RunSQLReturnTable(sql);
+		HashMap<Integer, StringBuilder> deptMap = new HashMap<>();
+		for (DataRow dr : dt.Rows)
+		{
+			int nodeID = Integer.parseInt(dr.getValue(0).toString());
+			StringBuilder builder = deptMap.get(nodeID);
+			if (builder == null)
+			{
+				builder = new StringBuilder();
+				deptMap.put(nodeID, builder);
+			}
+			builder.append("@").append(dr.getValue(1).toString());
+		}
+
+		sql = "SELECT Node, ToNode FROM WF_Direction WHERE FK_Flow='" + flowNo + "'";
+		dt = DBAccess.RunSQLReturnTable(sql);
+		HashMap<Integer, StringBuilder> toNodeMap = new HashMap<>();
+		for (DataRow dr : dt.Rows)
+		{
+			int nodeID = Integer.parseInt(dr.getValue(0).toString());
+			StringBuilder builder = toNodeMap.get(nodeID);
+			if (builder == null)
+			{
+				builder = new StringBuilder();
+				toNodeMap.put(nodeID, builder);
+			}
+			builder.append("@").append(dr.getValue(1).toString());
+		}
+
+		HashMap<String, StringBuilder> groupNodeMap = new HashMap<>();
 		for (Node nd : nds.ToJavaList())
 		{
-			// 工作角色。
-			sql = "SELECT FK_Station FROM WF_NodeStation WHERE FK_Node=" + nd.getNodeID();
-			dt = DBAccess.RunSQLReturnTable(sql);
-			String strs = "";
-			for (DataRow dr : dt.Rows)
-			{
-				strs += "@" + dr.getValue(0).toString();
-			}
-			nd.setHisStas(strs);
+			String hisStas = stationMap.containsKey(nd.getNodeID()) ? stationMap.get(nd.getNodeID()).toString() : "";
+			String hisDeptStrs = deptMap.containsKey(nd.getNodeID()) ? deptMap.get(nd.getNodeID()).toString() : "";
+			String hisToNDs = toNodeMap.containsKey(nd.getNodeID()) ? toNodeMap.get(nd.getNodeID()).toString() : "";
 
-			// 工作部门。
-			sql = "SELECT FK_Dept FROM WF_NodeDept WHERE FK_Node=" + nd.getNodeID();
-			dt = DBAccess.RunSQLReturnTable(sql);
-			for (DataRow dr : dt.Rows)
-			{
-				strs += "@" + dr.getValue(0).toString();
-			}
-			nd.setHisDeptStrs(strs);
+			nd.setHisStas(hisStas);
+			nd.setHisDeptStrs(hisDeptStrs);
+			nd.setHisToNDs(hisToNDs);
 
-			// 节点方向.
-			strs = "";
-			Directions dirs = new Directions(nd.getNodeID());
-			for (Direction dir : dirs.ToJavaList())
-			{
-				strs += "@" + dir.getToNode();
-			}
-			nd.setHisToNDs(strs);
-
-
-			// 检查节点的位置属性。
 			nd.setHisNodePosType(nd.GetHisNodePosType());
 			if (nd.getItIsSendBackNode() == true)
 			{
 				nd.setNodePosType(NodePosType.Mid);
 			}
+
+			StringBuilder groupBuilder = groupNodeMap.get(hisStas);
+			if (groupBuilder == null)
+			{
+				groupBuilder = new StringBuilder();
+				groupNodeMap.put(hisStas, groupBuilder);
+			}
+			groupBuilder.append("@").append(nd.getNodeID());
+		}
+
+		sql = "UPDATE WF_Node SET NodePosType=" + SystemConfig.getAppCenterDBVarStr() + "NodePosType,"
+				+ "HisStas=" + SystemConfig.getAppCenterDBVarStr() + "HisStas,"
+				+ "HisDeptStrs=" + SystemConfig.getAppCenterDBVarStr() + "HisDeptStrs,"
+				+ "HisToNDs=" + SystemConfig.getAppCenterDBVarStr() + "HisToNDs,"
+				+ "GroupStaNDs=" + SystemConfig.getAppCenterDBVarStr() + "GroupStaNDs"
+				+ " WHERE NodeID=" + SystemConfig.getAppCenterDBVarStr() + "NodeID";
+		for (Node nd : nds.ToJavaList())
+		{
+			nd.setGroupStaNDs(groupNodeMap.containsKey(nd.getHisStas()) ? groupNodeMap.get(nd.getHisStas()).toString() : "");
 			try
 			{
-				nd.DirectUpdate();
+				Paras ps = new Paras();
+				ps.Add("NodePosType", nd.getNodePosType().getValue());
+				ps.Add("HisStas", nd.getHisStas());
+				ps.Add("HisDeptStrs", nd.getHisDeptStrs());
+				ps.Add("HisToNDs", nd.getHisToNDs());
+				ps.Add("GroupStaNDs", nd.getGroupStaNDs());
+				ps.Add("NodeID", nd.getNodeID());
+				DBAccess.RunSQL(sql, ps);
 			}
 			catch (RuntimeException ex)
 			{
 				throw new RuntimeException("err@" + ex.getMessage() + " node=" + nd.getName());
-			}
-		}
-
-		// 处理角色分组.
-		sql = "SELECT HisStas, COUNT(*) as NUM FROM WF_Node WHERE FK_Flow='" + flowNo + "' GROUP BY HisStas";
-		dt = DBAccess.RunSQLReturnTable(sql);
-		for (DataRow dr : dt.Rows)
-		{
-			String stas = dr.getValue(0).toString();
-			String nodes = "";
-			if(DataType.IsNullOrEmpty(stas))
-				continue;
-			for (Node nd : nds.ToJavaList())
-			{
-				if (Objects.equals(nd.getHisStas(), stas))
-				{
-					nodes += "@" + nd.getNodeID();
-				}
-			}
-
-			for (Node nd : nds.ToJavaList())
-			{
-				if (nodes.contains("@" + nd.getNodeID()) == false)
-				{
-					continue;
-				}
-
-				nd.setGroupStaNDs(nodes);
-				nd.DirectUpdate();
 			}
 		}
 		return "检查成功.";
@@ -2740,7 +2757,12 @@ public class Node extends Entity
 
 		map.AddTBString(BtnAttr.PreplaceWokerLab, "预置处理人", "预置处理人", true, false, 0, 20, 10);
 		map.AddTBInt(BtnAttr.PreplaceWokerEnable, 0, "规则", false, false);
-		map.AddTBInt("IsCanEdit", 0, "申请/审批后是否可以编辑数据", false, false);
+
+		// 提醒规则（节点消息的提醒规则）
+		map.AddDDLSysEnum("AlertModel", 0, "提醒模式", true, true, "AlertModel", "@0=不提醒@1=单次提醒@2=2次提醒@3=3次提醒@4=持续提醒");
+		map.AddDDLSysEnum("AlertPlacement", 0, "弹出位置", true, true, "AlertPlacement", "@0=右上角@1=左上角@2=右下角@3=左下角@4=上面@5=下面");
+		map.AddBoolean("AlertIsSound", false, "是否播放消息(语音播报)", true, true);
+		map.AddTBInt("AlertSpace", 30, "持续间隔(分钟)", true, false);
 
 		//map.AddDDLSysEnum(FrmEventAttr.MsgCtrl, 0, "消息发送控制", true, true, FrmEventAttr.MsgCtrl,
 		//  "@0=不发送@1=按设置的发送范围自动发送@2=由本节点表单系统字段(IsSendEmail,IsSendSMS)来决定@3=由SDK开发者参数(IsSendEmail,IsSendSMS)来决定", true);

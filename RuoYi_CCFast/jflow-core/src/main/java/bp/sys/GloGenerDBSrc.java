@@ -561,6 +561,19 @@ public class GloGenerDBSrc {
             }
             return en;
         }
+
+        //增加方法
+        sql = " SELECT No From Frm_Method WHERE No='" + pkVal + "' ";
+        dt = DBAccess.RunSQLReturnTable(sql);
+        if (dt.Rows.size() == 1){
+            en.setMyPK("Method." + pkVal + "." + markID);
+            if (en.RetrieveFromDBSources() == 0)
+            {
+                en.SetValByKey("ObjModel", "Method"); //模式.
+                en.Insert();
+            }
+            return en;
+        }
         throw new RuntimeException("err@没有判断模式:PKVal:" + pkVal + ",DBModel:" + dbModel + ",MarkID:" + markID);
     }
 
@@ -674,7 +687,7 @@ public class GloGenerDBSrc {
         if (en.getMarkID().equals("Pop.TablePageNum"))
             return sql;
         int fromPage = (pageIdx - 1) * pageSize;
-        if (SystemConfig.getAppCenterDBType() == DBType.MySQL) {
+        if (SystemConfig.isMySQLFamily(SystemConfig.getAppCenterDBType())) {
             sql = "SELECT * From(" + sql + ") A LIMIT " + fromPage + ", " + pageSize;
         }
         //不包含分页查询

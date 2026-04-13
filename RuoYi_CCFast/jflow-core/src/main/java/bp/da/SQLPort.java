@@ -54,14 +54,15 @@ public class SQLPort {
         {
             if (bp.difference.SystemConfig.getCCBPMRunModel() != CCBPMRunModel.SAAS)
             {
-                paras.SQL = " SELECT B.No,B.Name,B.UserID,A.DeptName ,A.StationNoT AS StationName FROM Port_DeptEmp A, Port_Emp B WHERE A.FK_Emp=B.No AND (Name LIKE " + dbStr + "SearchKey OR PinYin LIKE " + dbStr + "SearchKey) Order By B.Idx  ";
+                paras.SQL = " SELECT B.No,B.Name,B.UserID,A.DeptName ,A.StationNoT AS StationName FROM Port_DeptEmp A, Port_Emp B WHERE A.FK_Emp=B.No AND (B.Name LIKE " + dbStr + "SearchKey OR B.PinYin LIKE " + dbStr + "SearchKey) Order By B.Idx  ";
                 paras.Add("SearchKey", "%" + key + "%");
                 return paras;
             }
-            paras.SQL = "SELECT B.UserID AS No,B.Name,A.DeptName ,A.StationNoT AS StationName FROM Port_DeptEmp A, Port_Emp B WHERE A.FK_Emp=B.No AND (Name LIKE " + dbStr + "SearchKey OR PinYin LIKE " + dbStr + "SearchKey) AND OrgNo=" + dbStr + "OrgNo Order By Idx ";
+            paras.SQL = "SELECT B.UserID AS No,B.Name,A.DeptName ,A.StationNoT AS StationName FROM Port_DeptEmp A, Port_Emp B WHERE A.FK_Emp=B.No AND (B.Name LIKE " + dbStr + "SearchKey OR B.PinYin LIKE " + dbStr + "SearchKey) AND B.OrgNo=" + dbStr + "OrgNo Order By Idx ";
             paras.Add("SearchKey", "%" + key + "%");
-            paras.Add("OrgNo", WebUser.getNo());
-            return paras;}
+            paras.Add("OrgNo", WebUser.getOrgNo());
+            return paras;
+        }
 
 
         //部门

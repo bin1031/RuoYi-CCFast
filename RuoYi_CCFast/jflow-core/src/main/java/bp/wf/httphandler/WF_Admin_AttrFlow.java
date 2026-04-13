@@ -1723,7 +1723,7 @@ public class WF_Admin_AttrFlow extends bp.difference.handler.DirectoryPageBase
 		ht.put("ReturnNum", DBAccess.RunSQLReturnValInt("SELECT COUNT(WorkID) FROM WF_GenerWorkFlow WHERE WFState=5 AND Fk_flow = '" + fk_flow + "'"));
 
 		//说有逾期的数量.
-		if (SystemConfig.getAppCenterDBType() == DBType.MySQL || SystemConfig.getAppCenterDBType() == DBType.GBASE8CByMySQL || SystemConfig.getAppCenterDBType() == DBType.GBASE8A)
+		if (SystemConfig.isMySQLFamily(SystemConfig.getAppCenterDBType()))
 		{
 			ht.put("OverTimeNum", DBAccess.RunSQLReturnValInt("SELECT COUNT(*) FROM WF_EMPWORKS where STR_TO_DATE(SDT,'%Y-%m-%d %H:%i') < now() AND Fk_flow = '" + fk_flow + "'"));
 
@@ -1796,7 +1796,7 @@ public class WF_Admin_AttrFlow extends bp.difference.handler.DirectoryPageBase
 		ds.Tables.add(TodolistByDept);
 
 		//逾期的 - 人员分组.
-		if (SystemConfig.getAppCenterDBType() == DBType.MySQL || SystemConfig.getAppCenterDBType() == DBType.GBASE8CByMySQL || SystemConfig.getAppCenterDBType() == DBType.GBASE8A)
+		if (SystemConfig.isMySQLFamily(SystemConfig.getAppCenterDBType()))
 		{
 			sql = "SELECT  p.name,COUNT (w.WorkID) AS Num from Port_Emp p,WF_EmpWorks w  WHERE p. NO = w.FK_Emp AND WFState >1 and STR_TO_DATE(SDT,'%Y-%m-%d %H:%i') < now() AND Fk_flow = '" + fk_flow + "' GROUP BY p.name,w.FK_Emp";
 
@@ -1823,7 +1823,7 @@ public class WF_Admin_AttrFlow extends bp.difference.handler.DirectoryPageBase
 		}
 		ds.Tables.add(OverTimeByEmp);
 		//逾期的 - 部门分组.
-		if (SystemConfig.getAppCenterDBType() == DBType.MySQL|| SystemConfig.getAppCenterDBType() == DBType.GBASE8CByMySQL || SystemConfig.getAppCenterDBType() == DBType.GBASE8A)
+		if (SystemConfig.isMySQLFamily(SystemConfig.getAppCenterDBType()))
 		{
 			sql = "SELECT DeptName, count(WorkID) as Num FROM WF_EmpWorks WHERE WFState >1 and STR_TO_DATE(SDT,'%Y-%m-%d %H:%i') < now() AND Fk_flow = '" + fk_flow + "' GROUP BY DeptName";
 
@@ -1850,7 +1850,7 @@ public class WF_Admin_AttrFlow extends bp.difference.handler.DirectoryPageBase
 		}
 		ds.Tables.add(OverTimeByDept);
 		//逾期的 - 节点分组.
-		if (SystemConfig.getAppCenterDBType() == DBType.MySQL|| SystemConfig.getAppCenterDBType() == DBType.GBASE8CByMySQL || SystemConfig.getAppCenterDBType() == DBType.GBASE8A)
+		if (SystemConfig.isMySQLFamily(SystemConfig.getAppCenterDBType()))
 		{
 			sql = "Select NodeName,count(*) as Num from WF_EmpWorks WHERE WFState >1 and STR_TO_DATE(SDT,'%Y-%m-%d %H:%i') < now() AND Fk_flow = '" + fk_flow + "' GROUP BY NodeName";
 

@@ -3,6 +3,7 @@ package bp.da;
 import bp.difference.SystemConfig;
 import bp.sys.CCBPMRunModel;
 import bp.web.WebUser;
+import com.alibaba.fastjson2.JSON;
 
 import java.util.Hashtable;
 
@@ -72,7 +73,17 @@ public class SQLFlow {
         if (mark.equals("Flow_Nodes") == true)
         {
             paras.SQL = "SELECT NodeID as No,Name FROM WF_Node WHERE FK_Flow=" + dbStr + "FK_Flow Order by Step ";
-            paras.Add("FK_Flow", ht.get("FK_Flow"));
+            Object flowNoObj = ht.get("FK_Flow");
+            if (flowNoObj == null) {
+                flowNoObj = ht.get("FlowNo");
+            }
+            if (flowNoObj == null) {
+                flowNoObj = ht.get("No");
+            }
+            if(flowNoObj == null){
+                throw new Exception("err@没有传入流程编号，无法查询节点列表。打印传入的参数：【"+ JSON.toJSONString(ht) +"】");
+            }
+            paras.Add("FK_Flow", flowNoObj.toString());
             return paras;
         }
         if (mark.equals("Flow_NodesByKey") == true)

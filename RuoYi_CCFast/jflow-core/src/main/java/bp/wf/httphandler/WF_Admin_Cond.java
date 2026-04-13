@@ -276,7 +276,7 @@ public class WF_Admin_Cond extends bp.difference.handler.DirectoryPageBase
 			sql += " AND KeyOfEn Not IN (" + noteIn + ") ";
 			sql += " AND MyDataType NOT IN (6,7) ";
 		}
-		else if (SystemConfig.getAppCenterDBType() == DBType.MySQL|| SystemConfig.getAppCenterDBType() == DBType.GBASE8CByMySQL || SystemConfig.getAppCenterDBType() == DBType.GBASE8A)
+		else if (SystemConfig.isMySQLFamily(SystemConfig.getAppCenterDBType()))
 		{
 			sql = "SELECT KeyOfEn as No, CONCAT(KeyOfEn,' - ', Name ) as Name FROM Sys_MapAttr WHERE FK_MapData='" + frmID + "'";
 			sql += " AND KeyOfEn Not IN (" + noteIn + ") ";

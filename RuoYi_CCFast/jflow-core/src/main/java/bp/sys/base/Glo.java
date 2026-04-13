@@ -87,7 +87,7 @@ public class Glo
 	 */
 	public static String SysEnum()
 	{
-		if (SystemConfig.getAppCenterDBType().equals(DBType.KingBaseR3) || SystemConfig.getAppCenterDBType().equals(DBType.KingBaseR6))
+		if (SystemConfig.getAppCenterDBType().equals(DBType.KingBaseR3)|| SystemConfig.getAppCenterDBType().equals(DBType.KingBaseR6ForMySQL) || SystemConfig.getAppCenterDBType().equals(DBType.KingBaseR6))
 		{
 			return "Sys_Enums";
 		}

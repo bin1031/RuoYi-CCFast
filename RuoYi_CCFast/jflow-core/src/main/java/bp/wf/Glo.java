@@ -58,6 +58,7 @@ public class Glo
 		{
 			case MSSQL:
 			case MySQL:
+			case KingBaseR6ForMySQL:
 			case GBASE8CByMySQL:
 			case GBASE8A:
 				sql = "SELECT '' AS No, '-请选择-' as Name ";
@@ -90,6 +91,7 @@ public class Glo
 		{
 			case MSSQL:
 			case MySQL:
+			case KingBaseR6ForMySQL:
 			case GBASE8CByMySQL:
 			case GBASE8A:
 				sql = "SELECT '' AS No, '-请选择-' as Name ";
@@ -1699,6 +1701,7 @@ public class Glo
 					ps.SQL = "SELECT SDTOfNode, TodoEmps FROM WF_GenerWorkFlow  WHERE WorkID=" + dbstr + "WorkID  ";
 					break;
 				case MySQL:
+				case KingBaseR6ForMySQL:
 					ps.SQL = "SELECT SDTOfNode, TodoEmps FROM WF_GenerWorkFlow  WHERE WorkID=" + dbstr + "WorkID  ";
 					break;
 				case PostgreSQL:

@@ -33,7 +33,7 @@ public class WF_Admin_CCBPMDesigner extends bp.difference.handler.DirectoryPageB
 		DataSet ds = new DataSet();
 
 		String sql = "";
-		if (DBAccess.getAppCenterDBType() == DBType.MySQL)
+		if (SystemConfig.isMySQLFamily(DBAccess.getAppCenterDBType()))
 		{
 			sql = "SELECT CONCAT('F' , No) as No,Name, CONCAT('F' ,ParentNo) as ParentNo FROM WF_FlowSort WHERE No='" + fk_flowsort + "' OR ParentNo='" + fk_flowsort + "' ORDER BY Idx";
 		}
@@ -62,7 +62,7 @@ public class WF_Admin_CCBPMDesigner extends bp.difference.handler.DirectoryPageB
 
 		//sql = "SELECT No,Name, FK_Dept FROM Port_Emp WHERE FK_Dept='" + fk_dept + "' ";
 
-		if (DBAccess.getAppCenterDBType() == DBType.MySQL)
+		if (SystemConfig.isMySQLFamily(DBAccess.getAppCenterDBType()))
 		{
 
 			sql = "SELECT  No,CONCAT(NO ,'.',NAME) as Name, CONCAT('F',FK_FlowSort) as ParentNo, Idx FROM WF_Flow where FK_FlowSort='" + fk_flowsort + "' ";

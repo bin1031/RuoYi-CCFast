@@ -3,6 +3,8 @@ package bp.wf.dts;
 import bp.da.*;
 import bp.port.*;
 import bp.en.*; import bp.en.Map;
+import bp.sys.GenerDBSrc;
+import bp.sys.GloGenerDBSrc;
 import bp.web.*;
 import bp.*;
 import bp.wf.*;
@@ -71,7 +73,7 @@ public class DTS_DealDeferredWork extends Method
 	public Object Do() throws Exception {
 		//String sql = "SELECT * FROM WF_EmpWorks WHERE FK_Node IN (SELECT NodeID FROM WF_Node WHERE OutTimeDeal >0 ) AND SDT <='" + DataType.getCurrentDate() + "' ORDER BY FK_Emp";
 		//改成小于号SDT <'" + DataType.getCurrentDate()
-		String sql = "SELECT * FROM WF_EmpWorks WHERE FK_Node IN (SELECT NodeID FROM WF_Node WHERE OutTimeDeal >0 ) AND SDT <'" + DataType.getCurrentDate() + "' ORDER BY FK_Emp";
+		String sql = "SELECT * FROM WF_EmpWorks WHERE FK_Node IN (SELECT NodeID FROM WF_Node WHERE OutTimeDeal >0 ) AND SDT <'" + DataType.getCurrentDateTimess() + "' ORDER BY FK_Emp";
 		//String sql = "SELECT * FROM WF_EmpWorks WHERE FK_Node IN (SELECT NodeID FROM WF_Node WHERE OutTimeDeal >0 ) AND SDT <='2013-12-30' ORDER BY FK_Emp";
 		DataTable dt = DBAccess.RunSQLReturnTable(sql);
 		String msg = "";
@@ -179,6 +181,114 @@ public class DTS_DealDeferredWork extends Method
 					}
 					Dev2Interface.Port_SendMsg(emps, generateTitle(WebUser.getName(), nd.getName()),
 						generateMessage(WebUser.getName(), nd.getName()), "SpecEmp" + workid, SMSMsgType.Etc, fk_flow, fk_node, workid, fid);
+					break;
+				case SendMsgToCurrentNodeDeptLeader:
+					// 获取当前节点待办人员(WF_GenerWorkFlow.TodoEmps)所在的部门 -> 部门负责人(Port_Dept.Leader) -> 发消息
+					GenerWorkFlow gwfDeptLeader = new GenerWorkFlow(workid);
+					String[] todoEmpsDeptLeader = gwfDeptLeader.getTodoEmps().split("[;]", -1);
+					HashSet<String> deptLeaderSet = new HashSet<>();
+					for (String empItem : todoEmpsDeptLeader)
+					{
+						if (DataType.IsNullOrEmpty(empItem)) continue;
+						String[] empA = empItem.split("[,]", -1);
+						String empNo = empA[0] == null ? "" : empA[0].trim();
+						if (DataType.IsNullOrEmpty(empNo)) continue;
+
+						Emp emp = new Emp(empNo);
+						String deptNo = emp.getDeptNo();
+						if (DataType.IsNullOrEmpty(deptNo)) continue;
+
+						Dept dept = new Dept(deptNo);
+						String leader = dept.getLeader();
+						if (DataType.IsNullOrEmpty(leader) == false)
+						{
+							deptLeaderSet.add(leader.trim());
+						}
+					}
+					if (deptLeaderSet.isEmpty() == false)
+					{
+						StringBuilder toEmps = new StringBuilder();
+						for (String no : deptLeaderSet) toEmps.append(no).append(",");
+						Dev2Interface.Port_SendMsg(toEmps.toString(), generateTitle(WebUser.getName(), nd.getName()),
+								generateMessage(WebUser.getName(), nd.getName()), "SpecEmp" + workid, SMSMsgType.Etc, fk_flow, fk_node, workid, fid);
+					}
+					break;
+				case SendMsgToCurrentNodeEmpLeader:
+					// 获取当前节点待办人员(WF_GenerWorkFlow.TodoEmps)的直属领导(Port_Emp.Leader) -> 发消息
+					GenerWorkFlow gwfEmpLeader = new GenerWorkFlow(workid);
+					String[] todoEmpsEmpLeader = gwfEmpLeader.getTodoEmps().split("[;]", -1);
+					HashSet<String> empLeaderSet = new HashSet<>();
+					for (String empItem : todoEmpsEmpLeader)
+					{
+						if (DataType.IsNullOrEmpty(empItem)) continue;
+						String[] empA = empItem.split("[,]", -1);
+						String empNo = empA[0] == null ? "" : empA[0].trim();
+						if (DataType.IsNullOrEmpty(empNo)) continue;
+
+						Emp emp = new Emp(empNo);
+						String leaderNo = emp.GetValStrByKey(EmpAttr.Leader);
+						if (DataType.IsNullOrEmpty(leaderNo) == false)
+						{
+							empLeaderSet.add(leaderNo.trim());
+						}
+					}
+					if (empLeaderSet.isEmpty() == false)
+					{
+						StringBuilder toEmps = new StringBuilder();
+						for (String no : empLeaderSet) toEmps.append(no).append(",");
+						Dev2Interface.Port_SendMsg(toEmps.toString(), generateTitle(WebUser.getName(), nd.getName()),
+								generateMessage(WebUser.getName(), nd.getName()), "SpecEmp" + workid, SMSMsgType.Etc, fk_flow, fk_node, workid, fid);
+					}
+					break;
+				case SendMsgToCurrentNodeDeptSpecer:
+					// 获取当前节点待办人员(WF_GenerWorkFlow.TodoEmps)所在的部门 -> 部门协管/特约(Specer) -> 发消息
+					GenerWorkFlow gwfDeptSpecer = new GenerWorkFlow(workid);
+					String[] todoEmpsDeptSpecer = gwfDeptSpecer.getTodoEmps().split("[;]", -1);
+					HashSet<String> deptSpecerSet = new HashSet<>();
+					for (String empItem : todoEmpsDeptSpecer)
+					{
+						if (DataType.IsNullOrEmpty(empItem)) continue;
+						String[] empA = empItem.split("[,]", -1);
+						String empNo = empA[0] == null ? "" : empA[0].trim();
+						if (DataType.IsNullOrEmpty(empNo)) continue;
+
+						Emp emp = new Emp(empNo);
+						String deptNo = emp.getDeptNo();
+						if (DataType.IsNullOrEmpty(deptNo)) continue;
+
+						String specer = "";
+						if (DBAccess.IsExitsTableCol("Port_Dept", "Specer") == true)
+						{
+							specer = DBAccess.RunSQLReturnStringIsNull("SELECT Specer FROM Port_Dept WHERE No='" + deptNo + "'", "");
+						}
+						if (DataType.IsNullOrEmpty(specer) == false)
+						{
+							deptSpecerSet.add(specer.trim());
+						}
+					}
+					if (deptSpecerSet.isEmpty() == false)
+					{
+						StringBuilder toEmps = new StringBuilder();
+						for (String no : deptSpecerSet) toEmps.append(no).append(",");
+						Dev2Interface.Port_SendMsg(toEmps.toString(), generateTitle(WebUser.getName(), nd.getName()),
+								generateMessage(WebUser.getName(), nd.getName()), "SpecEmp" + workid, SMSMsgType.Etc, fk_flow, fk_node, workid, fid);
+					}
+					break;
+				case SendMsgToGenerDBSrc:
+					//获取节点执行的事件
+					String mypk = "Node."+nd.getNodeID()+".NodeOverDue";
+					GenerDBSrc dbSrc = new GenerDBSrc();
+					dbSrc.setMyPK(mypk);
+					if(dbSrc.RetrieveFromDBSources()==1){
+						Hashtable<String,Object> ht = new Hashtable<String,Object>();
+						ht.put("WorkID",workid);
+						ht.put("OID",workid);
+						ht.put("NodeID",nd.getNodeID());
+						ht.put("FlowNo",nd.getFlowNo());
+						ht.put("FID",fid);
+						ht.put("EventSource","NodeOverDue");
+						GloGenerDBSrc.ExecGenerDBSrc_SFProc(dbSrc,ht);
+					}
 					break;
 				case DeleteFlow: //删除流程.
 					msg += Dev2Interface.Flow_DoDeleteFlowByReal(workid, true);

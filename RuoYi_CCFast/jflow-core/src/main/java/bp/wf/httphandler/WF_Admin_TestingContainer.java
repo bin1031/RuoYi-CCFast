@@ -418,7 +418,7 @@ public class WF_Admin_TestingContainer extends bp.difference.handler.DirectoryPa
 				default:
 					break;
 			}
-			if (SystemConfig.getAppCenterDBType() == DBType.MySQL || SystemConfig.getAppCenterDBType() == DBType.PostgreSQL || SystemConfig.getAppCenterDBType() == DBType.HGDB)
+			if (SystemConfig.isMySQLFamily(SystemConfig.getAppCenterDBType()) || SystemConfig.getAppCenterDBType() == DBType.PostgreSQL || SystemConfig.getAppCenterDBType() == DBType.HGDB)
 			{
 				sql += " Limit 500";
 			}

@@ -3,6 +3,7 @@ package bp.ccfast;
 import bp.da.DBAccess;
 import bp.da.DataRow;
 import bp.da.DataTable;
+import bp.da.FieldCaseModel;
 import bp.difference.SystemConfig;
 import bp.difference.handler.DirectoryPageBase;
 import bp.sys.CCBPMRunModel;
@@ -169,7 +170,9 @@ public class DataV_OneFlow extends DirectoryPageBase
             orgExp = " AND OrgNo='" + WebUser.getOrgNo() + "'";
         }
         String sql = "SELECT DeptName, COUNT(*) AS Num  FROM WF_GenerWorkFlow WHERE DeptName!='' " + orgExp + " GROUP BY DeptName";
-        return DBAccess.RunSQLReturnTableJson(sql);
+        DataTable dt = DBAccess.RunSQLReturnTable(sql);
+        normalizeTwoColumnGroupStats(dt, "DeptName");
+        return bp.tools.Json.ToJson(dt);
     }
     public final String Admin_StartFlows()
     {
@@ -178,8 +181,10 @@ public class DataV_OneFlow extends DirectoryPageBase
         {
             orgExp = " AND OrgNo='" + WebUser.getOrgNo() + "'";
         }
-        String sql = "SELECT FlowName, COUNT(*) AS Num  FROM WF_GenerWorkFlow  WHERE FlowName!='' " + orgExp + "GROUP BY FlowName";
-        return DBAccess.RunSQLReturnTableJson(sql);
+        String sql = "SELECT FlowName, COUNT(*) AS Num  FROM WF_GenerWorkFlow  WHERE FlowName!='' " + orgExp + " GROUP BY FlowName";
+        DataTable dt = DBAccess.RunSQLReturnTable(sql);
+        normalizeTwoColumnGroupStats(dt, "FlowName");
+        return bp.tools.Json.ToJson(dt);
     }
     ///#endregion 管理员.
     /// <summary>
@@ -231,7 +236,9 @@ public class DataV_OneFlow extends DirectoryPageBase
     {
         String sql = "SELECT NodeName, Count(*) as Num FROM WF_GenerWorkerList WHERE IsPass=0 AND FK_Emp='@WebUser.No' group by NodeName";
         sql = bp.difference.Glo.DealExp(sql, null);
-        return DBAccess.RunSQLReturnTableJson(sql);
+        DataTable dt = DBAccess.RunSQLReturnTable(sql);
+        normalizeTwoColumnGroupStats(dt, "NodeName");
+        return bp.tools.Json.ToJson(dt);
     }
 
     /**
@@ -565,6 +572,7 @@ public class DataV_OneFlow extends DirectoryPageBase
         switch (SystemConfig.getAppCenterDBType())
         {
             case MySQL:
+            case KingBaseR6ForMySQL:
             case DM:
                 sql = "SELECT SendDT,Sender,WFState,TodoEmps,FlowName,NodeName,WorkID,Title,StarterName,Starter FROM WF_GenerWorkFlow WHERE WFState >1 AND TodoEmps LIKE '%" + WebUser.getNo() + ",%' ORDER BY SendDT DESC  LIMIT 20";
                 break;
@@ -581,6 +589,7 @@ public class DataV_OneFlow extends DirectoryPageBase
                 break;
         }
         DataTable dt = DBAccess.RunSQLReturnTable(sql);
+        normalizeMovementFlowColumns(dt);
         return bp.tools.Json.ToJson(dt);
     }
     /**
@@ -594,6 +603,7 @@ public class DataV_OneFlow extends DirectoryPageBase
         switch (SystemConfig.getAppCenterDBType())
         {
             case MySQL:
+            case KingBaseR6ForMySQL:
             case DM:
                 sql = "SELECT SendDT,Sender,WFState,TodoEmps,FlowName,NodeName,WorkID,Title,StarterName,Starter FROM WF_GenerWorkFlow WHERE WFState >1 AND TodoEmps LIKE '%" + WebUser.getNo() + ",%' ORDER BY SendDT DESC  LIMIT 20";
                 break;
@@ -610,7 +620,52 @@ public class DataV_OneFlow extends DirectoryPageBase
                 break;
         }
         DataTable dt = DBAccess.RunSQLReturnTable(sql);
+        normalizeMovementFlowColumns(dt);
         return bp.tools.Json.ToJson(dt);
+    }
+
+    /**
+     * 分组统计两列（名称 + Num）适配不同数据库返回的列名大小写
+     */
+    private static void normalizeTwoColumnGroupStats(DataTable dt, String nameColumnPascal) {
+        if (SystemConfig.getAppCenterDBFieldCaseModel() == FieldCaseModel.UpperCase) {
+            dt.Columns.get(nameColumnPascal.toUpperCase()).ColumnName = nameColumnPascal;
+            dt.Columns.get("NUM").ColumnName = "Num";
+        }
+        if (SystemConfig.getAppCenterDBFieldCaseModel() == FieldCaseModel.Lowercase) {
+            dt.Columns.get(nameColumnPascal.toLowerCase()).ColumnName = nameColumnPascal;
+            dt.Columns.get("num").ColumnName = "Num";
+        }
+    }
+
+    /**
+     * 流程动态查询列适配不同数据库返回的列名大小写
+     */
+    private static void normalizeMovementFlowColumns(DataTable dt) {
+        if (SystemConfig.getAppCenterDBFieldCaseModel() == FieldCaseModel.UpperCase) {
+            dt.Columns.get("SENDDT").ColumnName = "SendDT";
+            dt.Columns.get("SENDER").ColumnName = "Sender";
+            dt.Columns.get("WFSTATE").ColumnName = "WFState";
+            dt.Columns.get("TODOEMPS").ColumnName = "TodoEmps";
+            dt.Columns.get("FLOWNAME").ColumnName = "FlowName";
+            dt.Columns.get("NODENAME").ColumnName = "NodeName";
+            dt.Columns.get("WORKID").ColumnName = "WorkID";
+            dt.Columns.get("TITLE").ColumnName = "Title";
+            dt.Columns.get("STARTERNAME").ColumnName = "StarterName";
+            dt.Columns.get("STARTER").ColumnName = "Starter";
+        }
+        if (SystemConfig.getAppCenterDBFieldCaseModel() == FieldCaseModel.Lowercase) {
+            dt.Columns.get("senddt").ColumnName = "SendDT";
+            dt.Columns.get("sender").ColumnName = "Sender";
+            dt.Columns.get("wfstate").ColumnName = "WFState";
+            dt.Columns.get("todoemps").ColumnName = "TodoEmps";
+            dt.Columns.get("flowname").ColumnName = "FlowName";
+            dt.Columns.get("nodename").ColumnName = "NodeName";
+            dt.Columns.get("workid").ColumnName = "WorkID";
+            dt.Columns.get("title").ColumnName = "Title";
+            dt.Columns.get("startername").ColumnName = "StarterName";
+            dt.Columns.get("starter").ColumnName = "Starter";
+        }
     }
     ///#endregion 流程动态组件.
 }

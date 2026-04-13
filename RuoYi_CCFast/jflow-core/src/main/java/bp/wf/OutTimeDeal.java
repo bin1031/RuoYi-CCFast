@@ -43,7 +43,23 @@ public enum OutTimeDeal
 	/**
 	 * 向参与流程的所有人发消息
 	 */
-	SendMsgToAll(9);
+	SendMsgToAll(9),
+	/**
+	 * 向当前处理人的部门领导发消息
+	 */
+	SendMsgToCurrentNodeDeptLeader(10),
+	/**
+	 * 向当前处理人的直属领导发消息
+	 */
+	SendMsgToCurrentNodeEmpLeader(11),
+	/**
+	 * 向当前处理人的部门分管领导发消息
+	 */
+	SendMsgToCurrentNodeDeptSpecer(12),
+	/**
+	 * 执行事件
+	 */
+	SendMsgToGenerDBSrc(13);
 
 	public static final int SIZE = java.lang.Integer.SIZE;
 

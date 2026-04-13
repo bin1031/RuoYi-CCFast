@@ -1,6 +1,7 @@
 package bp.ents;
 
 import bp.da.*;
+import bp.difference.SystemConfig;
 import bp.en.*;
 import bp.en.Map;
 import bp.sys.*;
@@ -36,6 +37,12 @@ public class Glo
 
 			///#region 主表信息.
 		String physicsTable = json.path("PhysicsTable").asText("");
+		if (SystemConfig.getAppCenterDBType().equals(DBType.KingBaseR3)|| SystemConfig.getAppCenterDBType().equals(DBType.KingBaseR6ForMySQL) || SystemConfig.getAppCenterDBType().equals(DBType.KingBaseR6))
+		{
+			if (physicsTable.equals("Sys_Enum")) {
+				physicsTable += "s";
+			}
+		}
 		myMap.setPhysicsTable(physicsTable);
 		myMap.setEnDesc(json.path("EnDesc").asText(""));
 		myMap.setCodeStruct(json.path("CodeStruct").asText(""));

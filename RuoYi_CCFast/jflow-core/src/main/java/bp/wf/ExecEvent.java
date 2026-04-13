@@ -118,6 +118,9 @@ public class ExecEvent
 
 	public static String DoNode(String doType, Node nd, Work wk, SendReturnObjs objs, String atParas) throws Exception {
 		WorkNode wn = new WorkNode(wk, nd);
+		if(wk.getOID()!=0){
+			wn.setWorkID(wk.getOID());
+		}
 		return DoNode(doType, wn, objs, atParas);
 	}
 	/**
@@ -149,6 +152,11 @@ public class ExecEvent
 		{
 
 			WorkNodePlus.SendDraftSubFlow(wn); //执行自动发送子流程草稿.
+			//开始节点发送成功后修改审核单据的状态
+			GenerWorkFlow gwf = wn.getHisGenerWorkFlow();
+			if(gwf== null)
+				gwf = new GenerWorkFlow(wn.getWorkID());
+			bp.wf.CCBill_FlowEvent.DealFlowStartNode(gwf,wn.getHisNode());
 			//#region 处理公文流程.
 			String officeBtnEnable = wn.getHisNode().GetValStrByKey(BtnAttr.OfficeBtnEnable);
 			byte[] data = null;

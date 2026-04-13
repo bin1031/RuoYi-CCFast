@@ -452,6 +452,43 @@ public class Attr  implements Serializable {
         return DataType.GetDataTypeDese(this.getMyDataType());
     }
 
+    public final String getDateFormat(int dateType){
+        String dataFormat = "yyyy-MM-dd";
+        switch (dateType) {
+            case 0:
+                break;
+            case 1:
+                dataFormat = "yyyy-MM-dd HH";
+                break;
+            case 2:
+                dataFormat = "yyyy-MM-dd HH:mm";
+                break;
+            case 3:
+                dataFormat = "yyyy-MM-dd HH:mm:ss";
+                break;
+            case 4:
+                dataFormat = "yyyy-MM";
+                break;
+            case 5:
+                dataFormat = "HH:mm";
+                break;
+            case 6:
+                dataFormat = "HH:mm:ss";
+                break;
+            case 7:
+                dataFormat = "MM-dd";
+                break;
+            case 8:
+                dataFormat = "yyyy";
+                break;
+            case 9:
+                dataFormat = "MM";
+                break;
+            default:
+                throw new RuntimeException("没有找到指定的时间类型");
+        }
+        return dataFormat;
+    }
 
 
     /**

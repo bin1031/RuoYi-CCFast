@@ -955,43 +955,17 @@ public class TemplateGlo
 
 						nd.setFlowNo(fl.getNo());
 						nd.setFlowName(fl.getName());
-						//处理AtPara
-						AtPara ap = nd.getatPara();
-						if (ap.getHisHT().containsKey("ARDeptPara") && !DataType.IsNullOrEmpty(ap.GetValStrByKey("ARDeptPara"))){
-							String ardept = ap.GetValStrByKey("ARDeptPara");
-							ap.SetVal("ARDeptPara", flowID + ardept.substring(iOldFlowLength));
-							nd.SetValByKey("AtPara", ap.GenerAtParaStrs());
-						}
 						try
 						{
 
-							if (nd.getEnMap().getAttrs().contains("OfficePrintEnable"))
-							{
-								if (Objects.equals(nd.GetValStringByKey("OfficePrintEnable"), "打印"))
-								{
-									nd.SetValByKey("OfficePrintEnable", 0);
-								}
-							}
-
-							try
-							{
-								if(nd.RetrieveFromDBSources() == 0)
-								{
-									nd.DirectInsert();
-								}
-								else
-								{
-									nd.DirectUpdate();
-								}
-							}
-							catch (RuntimeException ex)
-							{
-								// var i2 = 11;
-							}
-
+							if (nd.getEnMap().getAttrs().contains("OfficePrintEnable") && nd.GetValStringByKey("OfficePrintEnable").equals("打印"))
+								nd.SetValByKey("OfficePrintEnable", 0);
+							if(nd.IsExits()==false)
+								nd.DirectInsert();
+							else
+								nd.DirectUpdate();
 							//把抄送的信息也导入里面去.
-							fwc.setFWCVer(1); //设置为2019版本. 2018版是1个节点1个人,仅仅显示1个意见.
-							fwc.DirectUpdate();
+							DBAccess.RunSQL("UPDATE WF_Node SET FWCVer=1 WHERE NodeID=" + nd.getNodeID());
 							DBAccess.RunSQL("DELETE FROM Sys_MapAttr WHERE FK_MapData='ND" + nd.getNodeID() + "'");
 						}
 						catch (RuntimeException ex)
@@ -1100,18 +1074,59 @@ public class TemplateGlo
 						}
 						nd.setFlowNo(fl.getNo());
 						//接收人规则，部门范围指定节点的
-						int deptModel = nd.GetParaInt("ARDeptModel");
-						String deptPara = nd.GetParaString("ARDeptPara");
+						AtPara atPara = nd.getatPara();
+						int deptModel = atPara.GetValIntByKey("ARDeptModel");
+						String deptPara = atPara.GetValStrByKey("ARDeptPara");
 						if(DataType.IsNullOrEmpty(deptPara)==false){
 							if(deptModel == 10 || deptModel==11 || deptModel==12){
 								deptPara = flowID + deptPara.substring(iOldFlowLength);
+								atPara.SetVal("ARDeptPara",deptPara);
 								nd.SetPara("ARDeptPara",deptPara);
 							}
 							if(deptModel == 20 || deptModel==21 || deptModel==22){
 								deptPara = deptPara.replace("ND"+oldFlowID+"Rpt","ND"+flowID+"Rpt");
 								nd.SetPara("ARDeptPara",deptPara);
+								atPara.SetVal("ARDeptPara",deptPara);
 							}
 						}
+						if (atPara.getHisHT().containsKey("ReturnNodes") && !DataType.IsNullOrEmpty(atPara.GetValStrByKey("ReturnNodes")))
+						{
+							String returnNodes = atPara.GetValStrByKey("ReturnNodes");
+							String[] strs = returnNodes.split(",");
+							String returnNodesStrs = "";
+							String returnNodesNames = "";
+							for(String str : strs)
+							{
+								if(DataType.IsNullOrEmpty(str))
+									continue;
+								returnNodesStrs += flowID + str.substring(iOldFlowLength) + ",";
+
+							}
+							if (returnNodesStrs.endsWith(","))
+								returnNodesStrs = returnNodesStrs.substring(0, returnNodesStrs.length() - 1);
+							atPara.SetVal("ReturnNodes", returnNodesStrs);
+							nd.SetPara("ReturnNodes",returnNodesStrs);
+						}
+						if (atPara.getHisHT().containsKey("CancelNodes") && !DataType.IsNullOrEmpty(atPara.GetValStrByKey("CancelNodes")))
+						{
+							String cancelNodes = atPara.GetValStrByKey("CancelNodes");
+							String[] strs = cancelNodes.split(",");
+							String cancelNodesStrs = "";
+							String cancelNodesNames = "";
+
+							for(String str : strs)
+							{
+								if(DataType.IsNullOrEmpty(str))
+									continue;
+								cancelNodesStrs += flowID + str.substring(iOldFlowLength) + ",";
+							}
+							if (cancelNodesStrs.endsWith(","))
+								cancelNodesStrs = cancelNodesStrs.substring(0, cancelNodesStrs.length() - 1);
+							nd.SetPara("CancelNodes", cancelNodesStrs);
+							atPara.SetVal("CancelNodes", cancelNodesStrs);
+
+						}
+						nd.SetValByKey("AtPara",atPara.GenerAtParaStrs());
 						nd.DirectUpdate();
 					}
 					break;
@@ -2008,6 +2023,12 @@ public class TemplateGlo
 		pm.setFlowNo(nd.getFlowNo());
 		pm.setPushWayNo("TodoEmps");
 		pm.setSMSPushModel("Email");
+
+		pm.SetValByKey("EventName","节点发送成功时");
+		pm.SetValByKey("PushWayName","下一步骤工作处理人");
+		pm.SetValByKey("RefPKVal",String.valueOf(nd.getNodeID()));
+		pm.SetPara("EnName","TS.WF.NMGener");
+
 		pm.setMyPK(DBAccess.GenerGUID(0, null, null));
 		pm.Insert();
 
@@ -2016,6 +2037,10 @@ public class TemplateGlo
 		pm.setNodeID(nd.getNodeID());
 		pm.setFlowNo(nd.getFlowNo());
 		pm.setPushWayNo("TodoEmps");
+		pm.SetValByKey("EventName","当节点退回后");
+		pm.SetValByKey("PushWayName","退回的工作接收人");
+		pm.SetValByKey("RefPKVal",String.valueOf(nd.getNodeID()));
+		pm.SetPara("EnName","TS.WF.NMGener");
 		pm.setMyPK(DBAccess.GenerGUID(0, null, null));
 		pm.Insert();
 
@@ -2024,6 +2049,10 @@ public class TemplateGlo
 		pm.setNodeID(nd.getNodeID());
 		pm.setFlowNo(nd.getFlowNo());
 		pm.setPushWayNo("TodoEmps");
+		pm.SetValByKey("EventName","当节点撤销发送后");
+		pm.SetValByKey("PushWayName","撤销前的工作处理人");
+		pm.SetValByKey("RefPKVal",String.valueOf(nd.getNodeID()));
+		pm.SetPara("EnName","TS.WF.NMGener");
 		pm.setMyPK(DBAccess.GenerGUID(0, null, null));
 		pm.Insert();
 	}

@@ -206,11 +206,11 @@ public class MySystems extends EntitiesNoName
 
 		//创建model.
 		dt = ds.GetTableByName("Modules");
-		Modules modules = new Modules();
+		bp.ccfast.ccmenu.Modules modules = new bp.ccfast.ccmenu.Modules();
 
 		for (DataRow dr : dt.Rows)
 		{
-			Module en = new Module();
+			bp.ccfast.ccmenu.Module en = new bp.ccfast.ccmenu.Module();
 			en.getRow().LoadDataTable(dt, dr);
 			en.setOrgNo(bp.web.WebUser.getOrgNo());
 			en.setSystemNo(system.getNo()); //重新赋值，有可能这个编号有变化。

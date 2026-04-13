@@ -63,6 +63,38 @@ public class SMSAttr extends EntityMyPKAttr
 	 是否提示过了
 	*/
 	public static final String IsAlert = "IsAlert";
+	/**
+	 * 提醒状态(0=未提醒,1=已提醒)
+	 */
+	public static final String AlertState = "AlertState";
+	/**
+	 * 提醒次数
+	 */
+	public static final String AlertTimes = "AlertTimes";
+	/**
+	 * 最后提醒时间
+	 */
+	public static final String AlertLastTime = "AlertLastTime";
+	/**
+	 * 下次提醒时间
+	 */
+	public static final String AlertSDT = "AlertSDT";
+	/**
+	 * 提醒模式(0~4)
+	 */
+	public static final String AlertModel = "AlertModel";
+	/**
+	 * 弹出位置(0~5)
+	 */
+	public static final String AlertPlacement = "AlertPlacement";
+	/**
+	 * 是否语音播报
+	 */
+	public static final String AlertIsSound = "AlertIsSound";
+	/**
+	 * 间隔分钟
+	 */
+	public static final String AlertSpace = "AlertSpace";
 	/** 
 	 消息类型
 	*/

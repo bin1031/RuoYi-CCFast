@@ -74,6 +74,7 @@ public class DBUrl implements Serializable
 			case Oracle:
 			case KingBaseR3:
 			case KingBaseR6:
+			case KingBaseR6ForMySQL:
 			case DM:
 			case PostgreSQL:
 			case HGDB:

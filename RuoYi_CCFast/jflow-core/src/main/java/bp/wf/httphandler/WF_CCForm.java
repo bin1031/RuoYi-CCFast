@@ -1,7 +1,10 @@
 package bp.wf.httphandler;
 
+import bp.ccbill.CheckDBRoleUtil;
 import bp.ccbill.DBList;
 import bp.ccbill.WF_CCBill;
+import bp.ccbill.template.DBRoleAttr;
+import bp.ccbill.template.DBRoles;
 import bp.ccbill.template.MethodAttr;
 import bp.ccbill.template.Methods;
 import bp.da.*;
@@ -30,6 +33,8 @@ import com.fasterxml.jackson.databind.node.JsonNodeType;
 import net.sf.json.JSONArray;
 import net.sf.json.JSONObject;
 import org.apache.commons.io.FileUtils;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.scheduling.concurrent.ThreadPoolTaskExecutor;
 import org.springframework.web.context.request.RequestAttributes;
 import org.springframework.web.context.request.RequestContextHolder;
@@ -59,6 +64,7 @@ import java.util.stream.Collectors;
  * 表单功能界面
  */
 public class WF_CCForm extends bp.difference.handler.DirectoryPageBase {
+    private static final Logger logger = LoggerFactory.getLogger(bp.sys.CCFormAPI.class);
     /**
      * 根据拼音
      *
@@ -1863,8 +1869,6 @@ public class WF_CCForm extends bp.difference.handler.DirectoryPageBase {
         if (this.getNodeID() != 0 && this.getNodeID() != 999999) {
             nd = new Node(this.getNodeID());
             nd.WorkID = this.getWorkID(); //为获取表单ID ( NodeFrmID )提供参数.
-            //if (nd.HisFormType== NodeFormType.FoolTruck)
-
             fn = new FrmNode(this.getNodeID(), this.getFrmID());
             isLoadData = fn.getItIsEnableLoadData();
         }
@@ -1924,7 +1928,26 @@ public class WF_CCForm extends bp.difference.handler.DirectoryPageBase {
             DataSet ds = bp.sys.CCFormAPI.GenerHisDataSet(frmID, null, null);
 
             DataTable dtGroup = ds.GetTableByName("Sys_GroupField");
-
+            DBRoles dbRoles = new DBRoles();
+            dbRoles.Retrieve(DBRoleAttr.FrmID, frmID, DBRoleAttr.DBRole, "ShowGroup", DBRoleAttr.IsEnable, 1);
+            String groups = CheckDBRoleUtil.CheckDB(dbRoles);
+            // CheckDB 返回形如 ",OID1,OID2,"，必须用两侧逗号匹配，避免 "0" 误匹配 "10" 等子串
+            if (!DataType.IsNullOrEmpty(groups)) {
+                DataTable groupdt = dtGroup.clone();
+                groupdt.setTableName("Sys_GroupField");
+                for (DataRow dr : dtGroup.Rows) {
+                    Object oidObj = dr.getValue("OID");
+                    String oid = oidObj == null ? "" : oidObj.toString();
+                    if (DataType.IsNullOrEmpty(oid)) {
+                        continue;
+                    }
+                    if (groups.contains("," + oid + ",")) {
+                        groupdt.Rows.AddRow(dr);
+                    }
+                }
+                ds.removeTableByName("Sys_GroupField");
+                ds.Tables.add(groupdt);
+            }
             //现在版本不是主版本的情况
             if (frmID.equals(this.getFrmID()) == false) {
                 DataTable mddt = ds.GetTableByName("Sys_MapData");
@@ -1940,13 +1963,9 @@ public class WF_CCForm extends bp.difference.handler.DirectoryPageBase {
                                 gfr[0].setValue("CtrlID", md.getNo() + "_" + dr.getValue("NoOfObj"));
                             }
                             dr.setValue("MyPK", md.getNo() + "_" + dr.getValue("NoOfObj"));
-
                         }
-
                     }
-
                 }
-
 
             }
 
@@ -1958,14 +1977,34 @@ public class WF_CCForm extends bp.difference.handler.DirectoryPageBase {
                 gwf.RetrieveFromDBSources();
                 ds.Tables.add(gwf.ToDataTableField("WF_GenerWorkFlow"));
             }
-
-
             ///#region 附加参数数据.
             if (SystemConfig.isBSsystem() == true) {
                 // 处理传递过来的参数。
                 for (String k : ContextHolderUtils.getRequest().getParameterMap().keySet()) {
                     if(DataType.IsNullOrEmpty(k) || k.equals("AtPara"))
                         continue;
+                    if (k.equals("RowData")) {
+                        String rowDataStr = this.GetRequestVal(k);
+                        if (DataType.IsNullOrEmpty(rowDataStr) == false) {
+                            ObjectMapper mapper = new ObjectMapper();
+                            JsonNode json = mapper.readTree(rowDataStr);
+                            if (json != null && json.isObject()) {
+                                Attrs enAttrs = en.getEnMap().getAttrs();
+                                for (Iterator<String> item = json.fieldNames(); item.hasNext(); ) {
+                                    String fieldKey = item.next();
+                                    JsonNode node = json.get(fieldKey);
+                                    if (node == null || node.isNull()) {
+                                        continue;
+                                    }
+                                    String valStr = (node.isObject() || node.isArray()) ? node.toString() : node.asText();
+                                    if (enAttrs.contains(fieldKey)==false) {
+                                        en.SetValByKey(fieldKey, valStr);
+                                    }
+                                }
+                            }
+                        }
+                        continue;
+                    }
                     en.SetValByKey(k, this.GetRequestVal(k));
                 }
             }
@@ -2035,7 +2074,8 @@ public class WF_CCForm extends bp.difference.handler.DirectoryPageBase {
             }
             ///#region 把外键表加入 DataSet.
             DataTable dtMapAttr = ds.GetTableByName("Sys_MapAttr");
-
+            GenerDBSrcs dbSrcs = new GenerDBSrcs();
+            dbSrcs.Retrieve("FrmID",md.getNo(),"MarkID","AutoFullDLL");
             DataTable ddlTable = new DataTable();
             ddlTable.Columns.Add("No");
             for (DataRow dr : dtMapAttr.Rows) {
@@ -2069,38 +2109,30 @@ public class WF_CCForm extends bp.difference.handler.DirectoryPageBase {
                 String fk_mapData = dr.getValue("FK_MapData").toString();
 
                 ///#region 处理下拉框数据范围. for 小杨.
-                Object tempVar5 = mes.GetEntityByKey(MapExtAttr.ExtType, MapExtXmlList.AutoFullDLL, MapExtAttr.AttrOfOper, keyOfEn);
-                me = tempVar5 instanceof MapExt ? (MapExt) tempVar5 : null;
-                if (me != null && me.getDoWay().equals("0") == false && me.getDoWay().equals("None")==false) {
-                    Object tempVar6 = me.getDoc();
-                    String fullSQL = tempVar6 instanceof String ? (String) tempVar6 : null;
-                    fullSQL = fullSQL.replace("~", ",");
-                    fullSQL = Glo.DealExp(fullSQL, en, null);
-                    if(DataType.IsNullOrEmpty(fullSQL)){
-                        continue;
-                    }
-
-                    DataTable dt = DBAccess.RunSQLReturnTable(fullSQL);
+                Object tempVar5 = dbSrcs.GetEntityByKey("MyPK","Frm."+fk_mapData+"_"+keyOfEn+".AutoFullDLL");
+                GenerDBSrc generDBSrc = tempVar5 instanceof GenerDBSrc ? (GenerDBSrc) tempVar5 : null;
+                if (generDBSrc != null && !generDBSrc.getDoWay().equals("0") && !generDBSrc.getDoWay().equals("None")) {
+                    DataTable dt= GloGenerDBSrc.ExecGenerDBSrc_SFTableSearch(generDBSrc, en.getRow());
                     if (SystemConfig.getAppCenterDBFieldCaseModel() == FieldCaseModel.UpperCase) {
-                        if (dt.Columns.contains("NO") == true) {
+                        if (dt.Columns.contains("NO")) {
                             dt.Columns.get("NO").ColumnName = "No";
                         }
-                        if (dt.Columns.contains("NAME") == true) {
+                        if (dt.Columns.contains("NAME")) {
                             dt.Columns.get("NAME").ColumnName = "Name";
                         }
-                        if (dt.Columns.contains("PARENTNO") == true) {
+                        if (dt.Columns.contains("PARENTNO")) {
                             dt.Columns.get("PARENTNO").ColumnName = "ParentNo";
                         }
                     }
 
                     if (SystemConfig.getAppCenterDBFieldCaseModel() == FieldCaseModel.Lowercase) {
-                        if (dt.Columns.contains("no") == true) {
+                        if (dt.Columns.contains("no")) {
                             dt.Columns.get("no").ColumnName = "No";
                         }
-                        if (dt.Columns.contains("name") == true) {
+                        if (dt.Columns.contains("name")) {
                             dt.Columns.get("name").ColumnName = "Name";
                         }
-                        if (dt.Columns.contains("parentno") == true) {
+                        if (dt.Columns.contains("parentno")) {
                             dt.Columns.get("parentno").ColumnName = "ParentNo";
                         }
                     }
@@ -2116,7 +2148,7 @@ public class WF_CCForm extends bp.difference.handler.DirectoryPageBase {
                     continue;
                 }
                 if(uiBindKey.equals("CommGenerDBSrc")){
-                    GenerDBSrc generDBSrc = new GenerDBSrc();
+                    generDBSrc = new GenerDBSrc();
                     generDBSrc.setMyPK("Frm."+fk_mapData+"_"+keyOfEn+".Main");
                     if(generDBSrc.RetrieveFromDBSources()==1 && generDBSrc.getDoWay().equals("None")==false){
                         DataTable dtt = GloGenerDBSrc.ExecGenerDBSrc_SFTableSearch(generDBSrc,null);
@@ -3425,6 +3457,7 @@ public class WF_CCForm extends bp.difference.handler.DirectoryPageBase {
 					.toString();
                 break;
             case MySQL:
+            case KingBaseR6ForMySQL:
             case GBASE8CByMySQL:
             case GBASE8A:
                 athSQL = new StringBuilder("UPDATE Sys_FrmAttachmentDB SET RefPKVal=SUBSTRING(RefPKVal,1,LOCATE('_', RefPKVal, LOCATE('_', RefPKVal)+1)-1)  WHERE RefPKVal LIKE CONCAT(")
@@ -3626,7 +3659,7 @@ public class WF_CCForm extends bp.difference.handler.DirectoryPageBase {
 						.append(dbstr)
 						.append("FK_MapData")
 						.toString();
-                } else if (SystemConfig.getAppCenterDBType() == DBType.MySQL || SystemConfig.getAppCenterDBType() == DBType.GBASE8CByMySQL || SystemConfig.getAppCenterDBType() == DBType.GBASE8A) {
+                } else if (SystemConfig.isMySQLFamily(SystemConfig.getAppCenterDBType())) {
                     paras.SQL = new StringBuilder("UPDATE Sys_FrmEleDB SET RefPKVal=")
 						.append(dbstr)
 						.append("RefPKVal,MyPK=CONCAT(EleID,'_',")
@@ -3726,7 +3759,7 @@ public class WF_CCForm extends bp.difference.handler.DirectoryPageBase {
 				.append(dbstr)
 				.append("OldRefPKVal")
 				.toString();
-        } else if (SystemConfig.getAppCenterDBType() == DBType.MySQL || SystemConfig.getAppCenterDBType() == DBType.GBASE8CByMySQL || SystemConfig.getAppCenterDBType() == DBType.GBASE8A) {
+        } else if (SystemConfig.isMySQLFamily(SystemConfig.getAppCenterDBType())) {
             paras.SQL = new StringBuilder("UPDATE Sys_FrmEleDB SET RefPKVal=")
 				.append(dbstr)
 				.append("RefPKVal,MyPK=CONCAT(EleID,'_','")
@@ -3941,42 +3974,63 @@ public class WF_CCForm extends bp.difference.handler.DirectoryPageBase {
     //#region DtlFrmGener
     public String DtlFrmGener_Init() throws Exception {
         DataSet myds = new DataSet();
-
         MapDtl dtl = new MapDtl(this.getEnsName());
+        ThreadPoolTaskExecutor threadPoolTaskExecutor = JflowThreadPoolTaskExecutor.getInstance();
+        ExecutorService executor = threadPoolTaskExecutor.getThreadPoolExecutor();
 
-        DataTable Sys_MapDtl = dtl.ToDataTableField("Sys_MapDtl");
-        myds.Tables.add(Sys_MapDtl);
-
-        //明细表的表单描述
-        MapAttrs attrs = dtl.getMapAttrs();
-        DataTable Sys_MapAttr = attrs.ToDataTableField("Sys_MapAttr");
-        myds.Tables.add(Sys_MapAttr);
-
-        //明细表的配置信息.
-        MapExts mes = dtl.getMapExts();
-        DataTable Sys_MapExt = mes.ToDataTableField("Sys_MapExt");
-        myds.Tables.add(Sys_MapExt);
-
-        //从表的字段附件
-        FrmAttachments aths = dtl.getFrmAttachments();
-        DataTable athDt = aths.ToDataTableField("Sys_FrmAttachment");
-        myds.Tables.add(athDt);
-        //#region 把从表的- 外键表/枚举 加入 DataSet.
+        List<Callable<DataTable>> tasks = new ArrayList<>();
+        tasks.add(AsyncTaskHelper.createTrackedTask(() -> {
+            MapData mapData = new MapData();
+            mapData.setNo(dtl.getNo());
+            mapData.RetrieveFromDBSources();
+            return mapData.ToDataTableField("Sys_MapData");
+        }, "Sys_MapData"));
+        tasks.add(AsyncTaskHelper.createTrackedTask(() -> dtl.ToDataTableField("Sys_MapDtl"), "Sys_MapDtl"));
+        tasks.add(AsyncTaskHelper.createTrackedTask(() -> dtl.getMapAttrs().ToDataTableField("Sys_MapAttr"), "Sys_MapAttr"));
+        tasks.add(AsyncTaskHelper.createTrackedTask(() -> Objects.requireNonNull(dtl.getMapExts()).ToDataTableField("Sys_MapExt"), "Sys_MapExt"));
+        tasks.add(AsyncTaskHelper.createTrackedTask(() -> Objects.requireNonNull(dtl.getFrmRBs()).ToDataTableField("Sys_FrmRB"), "Sys_FrmRB"));
+        tasks.add(AsyncTaskHelper.createTrackedTask(() -> Objects.requireNonNull(dtl.getFrmAttachments()).ToDataTableField("Sys_FrmAttachment"), "Sys_FrmAttachment"));
+        long totalStart = System.currentTimeMillis();
+        List<Future<DataTable>> futures = null;
+        boolean hasTimeoutOrCancellation = false;
+        try {
+            futures = executor.invokeAll(tasks, 5, TimeUnit.SECONDS); // 使用配置的超时时间
+            hasTimeoutOrCancellation = AsyncTaskHelper.isHasTimeoutOrCancellation(myds, futures, hasTimeoutOrCancellation, logger);
+            if (hasTimeoutOrCancellation) {
+                logger.warn("加载表单数据因超时或取消而失败。{}", JflowThreadPoolTaskExecutor.getPoolStatus());
+                throw new TimeoutException("加载表单数据超时或被取消，部分任务未能在规定时间内完成。");
+            }
+        } catch (InterruptedException ie) {
+            Thread.currentThread().interrupt();
+            logger.warn("加载表单数据的 invokeAll 操作被中断", ie);
+            if (futures != null) { for(Future<?> f : futures) { f.cancel(true); } }
+            throw new Exception("加载表单数据操作被中断。", ie);
+        } catch (RejectedExecutionException ree) {
+            logger.warn("任务提交被拒绝！线程池已满: {}", JflowThreadPoolTaskExecutor.getPoolStatus(), ree);
+            throw new Exception("系统当前繁忙，请稍后重试。", ree);
+        } catch (Exception e) {
+            if (!(e instanceof TimeoutException)) {
+                Log.DefaultLogWriteLineError("处理 GenerHisDataSet 时发生未预期错误", e);
+            }
+            throw e;
+        }
 
         MapExt me = null;
         DataTable ddlTable = new DataTable();
+        MapAttrs attrs = dtl.getMapAttrs();
+        MapExts mes = dtl.getMapExts();
         ddlTable.Columns.Add("No");
         for (MapAttr attr : attrs.ToJavaList()) {
 
             //没有绑定外键
             String uiBindKey = attr.getUIBindKey();
-            if (DataType.IsNullOrEmpty(uiBindKey) == true){
+            if (DataType.IsNullOrEmpty(uiBindKey)){
                 continue;
             }
             //#region 枚举字段
             if (attr.getLGType() == FieldTypeS.Enum) {
                 // 如果是枚举值, 判断是否存在.
-                if (myds.Tables.contains(uiBindKey) == true)
+                if (myds.Tables.contains(uiBindKey))
                     continue;
                 String mysql = "SELECT IntKey AS No, Lab as Name FROM " + bp.sys.base.Glo.SysEnum() + " WHERE EnumKey='" + uiBindKey + "' ORDER BY IntKey ";
                 DataTable dtEnum = DBAccess.RunSQLReturnTable(mysql);
@@ -3996,13 +4050,13 @@ public class WF_CCForm extends bp.difference.handler.DirectoryPageBase {
             //#region 处理下拉框数据范围. for 小杨.
             me = (MapExt) mes.GetEntityByKey(MapExtAttr.ExtType, MapExtXmlList.AutoFullDLL,
                     MapExtAttr.AttrOfOper, keyOfEn);
-            if (me != null && me.getDoWay().equals("0") == false && myds.Tables.contains(uiBindKey) == false) //是否存在.
+            if (me != null && !me.getDoWay().equals("0") && !myds.Tables.contains(uiBindKey)) //是否存在.
             {
                 String fullSQL = me.getDoc();
                 fullSQL = fullSQL.replace("~", "'");
                 fullSQL = bp.wf.Glo.DealExp(fullSQL, null);
 
-                if (DataType.IsNullOrEmpty(fullSQL) == true)
+                if (DataType.IsNullOrEmpty(fullSQL))
                     throw new Exception("err@没有给AutoFullDLL配置SQL：MapExt：=" + me.getMyPK() + ",原始的配置SQL为:" + me.getDoc());
 
                 DataTable dt = DBAccess.RunSQLReturnTable(fullSQL);

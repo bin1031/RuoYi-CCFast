@@ -629,7 +629,7 @@ public class MapFrmFool extends EntityNoName
 
 		//处理失去分组的字段.
 		String sqlOfOID = " CAST(OID as VARCHAR(50)) ";
-		if (bp.difference.SystemConfig.getAppCenterDBType() == DBType.MySQL)
+		if (bp.difference.SystemConfig.isMySQLFamily(bp.difference.SystemConfig.getAppCenterDBType()))
 		{
 			sqlOfOID = " CAST(OID as CHAR) ";
 		}

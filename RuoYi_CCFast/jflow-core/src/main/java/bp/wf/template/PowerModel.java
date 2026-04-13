@@ -54,7 +54,7 @@ public class PowerModel extends EntityMyPK
 		map.AddMyPK(true);
 
 		//比如： FlowData , FrmData
-		map.AddTBString(PowerModelAttr.Model, null, "模块", true, false, 0, 100, 10);
+		map.AddTBString(PowerModelAttr.PowerModule, null, "权限所属模块", true, false, 0, 100, 10);
 
 		//权限标记: FlowDataDelete
 		map.AddTBString(PowerModelAttr.PowerFlag, null, "权限标识", true, false, 0, 100, 10);

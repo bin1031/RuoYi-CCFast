@@ -1,8 +1,11 @@
 package bp.wf;
 
+import bp.ccbill.BillState;
 import bp.ccbill.FrmActionType;
+import bp.ccbill.GenerBill;
 import bp.ccbill.template.MethodAttr;
 import bp.da.DBAccess;
+import bp.da.DataType;
 import bp.sys.*;
 import bp.en.*;
 /**
@@ -182,6 +185,37 @@ public class CCBill_FlowEvent
 		{
 			DealFlowOver(wn, paras);
 		}*/
+
+	}
+
+	public static void DealFlowStartNode(GenerWorkFlow gwf,Node nd) throws Exception {
+		//BillFrmID BillCheckFlow
+		if(!gwf.GetParaBoolen("BillCheckFlow", false))
+			return;
+		if(nd.getItIsStartNode() ==false)
+			return;
+		String frmID = gwf.GetParaString("BillFrmID");
+		if(DataType.IsNullOrEmpty(frmID))
+			return;
+		GenerBill bill = new GenerBill(gwf.getWorkID());
+		if(gwf.getWFState() == WFState.Blank || gwf.getWFState() == WFState.Draft){
+			//修改单据，GenerBill的状态为编辑
+			DBAccess.RunSQL("UPDATE Frm_GenerBill SET BillState=2 WHERE FrmID='"+frmID+"' AND WorkID="+gwf.getWorkID());
+			MapData md = new MapData();
+			md.setNo(frmID);
+			if(md.RetrieveFromDBSources()==1){
+				DBAccess.RunSQL("UPDATE "+md.getPTable()+" SET BillState=2 WHERE OID="+gwf.getWorkID());
+			}
+		}
+		if(gwf.getWFState()!=WFState.Blank && gwf.getWFState() != WFState.Draft && bill.getBillState()== BillState.Editing){
+			//修改单据，GenerBill的状态为编辑
+			DBAccess.RunSQL("UPDATE Frm_GenerBill SET BillState=3 WHERE FrmID='"+frmID+"' AND WorkID="+gwf.getWorkID());
+			MapData md = new MapData();
+			md.setNo(frmID);
+			if(md.RetrieveFromDBSources()==1){
+				DBAccess.RunSQL("UPDATE "+md.getPTable()+" SET BillState=3 WHERE OID="+gwf.getWorkID());
+			}
+		}
 
 	}
 

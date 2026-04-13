@@ -169,6 +169,54 @@ public class SMS extends EntityMyPK
 	public final void setItIsAlert(int value)  {
 		this.SetValByKey(SMSAttr.IsAlert, (int)value);
 	}
+	public final int getAlertState() {
+		return this.GetValIntByKey(SMSAttr.AlertState);
+	}
+	public final void setAlertState(int value) {
+		this.SetValByKey(SMSAttr.AlertState, value);
+	}
+	public final int getAlertTimes() {
+		return this.GetValIntByKey(SMSAttr.AlertTimes);
+	}
+	public final void setAlertTimes(int value) {
+		this.SetValByKey(SMSAttr.AlertTimes, value);
+	}
+	public final String getAlertLastTime() {
+		return this.GetValStringByKey(SMSAttr.AlertLastTime);
+	}
+	public final void setAlertLastTime(String value) {
+		this.SetValByKey(SMSAttr.AlertLastTime, value);
+	}
+	public final String getAlertSDT() {
+		return this.GetValStringByKey(SMSAttr.AlertSDT);
+	}
+	public final void setAlertSDT(String value) {
+		this.SetValByKey(SMSAttr.AlertSDT, value);
+	}
+	public final int getAlertModel() {
+		return this.GetValIntByKey(SMSAttr.AlertModel);
+	}
+	public final void setAlertModel(int value) {
+		this.SetValByKey(SMSAttr.AlertModel, value);
+	}
+	public final int getAlertPlacement() {
+		return this.GetValIntByKey(SMSAttr.AlertPlacement);
+	}
+	public final void setAlertPlacement(int value) {
+		this.SetValByKey(SMSAttr.AlertPlacement, value);
+	}
+	public final int getAlertIsSound() {
+		return this.GetValIntByKey(SMSAttr.AlertIsSound);
+	}
+	public final void setAlertIsSound(int value) {
+		this.SetValByKey(SMSAttr.AlertIsSound, value);
+	}
+	public final int getAlertSpace() {
+		return this.GetValIntByKey(SMSAttr.AlertSpace);
+	}
+	public final void setAlertSpace(int value) {
+		this.SetValByKey(SMSAttr.AlertSpace, value);
+	}
 	/**
 	 消息标记(可以用它来避免发送重复)
 	*/
@@ -313,6 +361,14 @@ public class SMS extends EntityMyPK
 
 		map.AddTBInt(SMSAttr.IsRead, 0, "是否读取?", true, true);
 		map.AddTBInt(SMSAttr.IsAlert, 0, "是否提示?", true, true);
+		map.AddTBInt(SMSAttr.AlertState, 0, "提醒状态(0=未提醒,1=已提醒)", true, true);
+		map.AddTBInt(SMSAttr.AlertTimes, 0, "提醒次数", true, true);
+		map.AddTBDateTime(SMSAttr.AlertLastTime, null, "最后提醒时间", false, false);
+		map.AddTBDateTime(SMSAttr.AlertSDT, null, "下次提醒时间", false, false);
+		map.AddTBInt(SMSAttr.AlertModel, 0, "提醒模式", true, true);
+		map.AddTBInt(SMSAttr.AlertPlacement, 0, "弹出位置", true, true);
+		map.AddTBInt(SMSAttr.AlertIsSound, 0, "是否语音播报", true, true);
+		map.AddTBInt(SMSAttr.AlertSpace, 30, "间隔分钟", true, true);
 
 		//用于获得数据.
 		map.AddTBInt(SMSAttr.WorkID, 0, "WorkID", true, true);
@@ -603,6 +659,8 @@ public class SMS extends EntityMyPK
 	public final void DoRead() throws Exception {
 
 		this.setItIsRead(1);
+		this.setAlertState(1);
+		this.setAlertLastTime(DataType.getCurrentDateTime());
 		this.Update();
 	}
 

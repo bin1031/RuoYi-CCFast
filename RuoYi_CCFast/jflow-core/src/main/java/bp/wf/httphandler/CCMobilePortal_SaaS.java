@@ -151,6 +151,7 @@ public class CCMobilePortal_SaaS extends bp.difference.handler.DirectoryPageBase
 				sql = " SELECT TOP " + top + " FK_Flow,FlowName,F.Icon FROM WF_GenerWorkFlow G ,WF_Flow F WHERE  F.No=G.FK_Flow AND Starter='" + WebUser.getNo() + "' GROUP BY FK_Flow,FlowName,ICON ORDER By Max(SendDT) DESC";
 				break;
 			case MySQL:
+			case KingBaseR6ForMySQL:
 			case PostgreSQL:
 			case UX:
 			case HGDB:
@@ -224,6 +225,7 @@ public class CCMobilePortal_SaaS extends bp.difference.handler.DirectoryPageBase
 				sql = " SELECT TOP " + top + " FK_Flow,FlowName,F.Icon FROM WF_GenerWorkFlow G ,WF_Flow F WHERE  F.No=G.FK_Flow AND Starter='" + WebUser.getNo() + "' GROUP BY FK_Flow,FlowName,ICON ORDER By Max(SendDT) DESC";
 				break;
 			case MySQL:
+			case KingBaseR6ForMySQL:
 			case PostgreSQL:
 			case UX:
 			case HGDB:
@@ -297,7 +299,7 @@ public class CCMobilePortal_SaaS extends bp.difference.handler.DirectoryPageBase
 			qo.addLeftBracket();
 			if (Objects.equals(SystemConfig.getAppCenterDBVarStr(), "@") || Objects.equals(SystemConfig.getAppCenterDBVarStr(), "?"))
 			{
-				qo.AddWhere(GenerWorkFlowAttr.Title, " LIKE ", SystemConfig.getAppCenterDBType() == DBType.MySQL ? (" CONCAT('%'," + SystemConfig.getAppCenterDBVarStr() + "SKey, '%')") : (" '%'+" + SystemConfig.getAppCenterDBVarStr() + "SKey+'%'"));
+				qo.AddWhere(GenerWorkFlowAttr.Title, " LIKE ", SystemConfig.isMySQLFamily(SystemConfig.getAppCenterDBType()) ? (" CONCAT('%'," + SystemConfig.getAppCenterDBVarStr() + "SKey, '%')") : (" '%'+" + SystemConfig.getAppCenterDBVarStr() + "SKey+'%'"));
 			}
 			else
 			{
@@ -307,7 +309,7 @@ public class CCMobilePortal_SaaS extends bp.difference.handler.DirectoryPageBase
 			qo.addOr();
 			if (Objects.equals(SystemConfig.getAppCenterDBVarStr(), "@") || Objects.equals(SystemConfig.getAppCenterDBVarStr(), "?"))
 			{
-				qo.AddWhere(GenerWorkFlowAttr.FlowName, " LIKE ", SystemConfig.getAppCenterDBType() == DBType.MySQL ? (" CONCAT('%'," + SystemConfig.getAppCenterDBVarStr() + "SKey, '%')") : (" '%'+" + SystemConfig.getAppCenterDBVarStr() + "SKey+'%'"));
+				qo.AddWhere(GenerWorkFlowAttr.FlowName, " LIKE ", SystemConfig.isMySQLFamily(SystemConfig.getAppCenterDBType()) ? (" CONCAT('%'," + SystemConfig.getAppCenterDBVarStr() + "SKey, '%')") : (" '%'+" + SystemConfig.getAppCenterDBVarStr() + "SKey+'%'"));
 			}
 			else
 			{
@@ -315,7 +317,7 @@ public class CCMobilePortal_SaaS extends bp.difference.handler.DirectoryPageBase
 			}
 			//qo.addOr();
 			//if (bp.difference.SystemConfig.getAppCenterDBVarStr() == "@" || bp.difference.SystemConfig.getAppCenterDBVarStr() == "?")
-			//    qo.AddWhere(GenerWorkFlowAttr.Emps, " LIKE ", bp.difference.SystemConfig.getAppCenterDBType() == DBType.MySQL ? (" CONCAT('%'," + bp.difference.SystemConfig.getAppCenterDBVarStr() + "SKey, '%')") : (" '%'+" + bp.difference.SystemConfig.getAppCenterDBVarStr() + "SKey+'%'"));
+			//    qo.AddWhere(GenerWorkFlowAttr.Emps, " LIKE ", bp.difference.SystemConfig.isMySQLFamily(bp.difference.SystemConfig.getAppCenterDBType()) ? (" CONCAT('%'," + bp.difference.SystemConfig.getAppCenterDBVarStr() + "SKey, '%')") : (" '%'+" + bp.difference.SystemConfig.getAppCenterDBVarStr() + "SKey+'%'"));
 			//else
 			//    qo.AddWhere(GenerWorkFlowAttr.Emps, " LIKE ", " '%'||" + bp.difference.SystemConfig.getAppCenterDBVarStr() + "SKey|| '%'");
 

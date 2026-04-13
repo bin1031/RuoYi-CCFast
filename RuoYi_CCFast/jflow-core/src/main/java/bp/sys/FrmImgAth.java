@@ -109,6 +109,9 @@ public class FrmImgAth extends EntityMyPK
 		map.AddTBString(FrmImgAthAttr.CtrlID, null, "控件ID", true, false, 0, 200, 20);
 		map.AddTBString(FrmImgAthAttr.Name, null, "中文名称", true, false, 0, 200, 20);
 
+        map.AddTBFloat(FrmImgAthAttr.H, 200, "H", true, false);
+        map.AddTBFloat(FrmImgAthAttr.W, 160, "W", false, false);
+
 		map.AddTBInt(FrmImgAthAttr.IsEdit, 1, "是否可编辑", true, true);
 		map.AddTBInt(FrmImgAthAttr.IsRequired, 0, "是否必填项", true, true);
 		map.AddTBString(MapAttrAttr.GUID, null, "GUID", true, false, 0, 128, 20);

@@ -1185,6 +1185,8 @@ public class WorkNode
 
 				ItIsSkip = true;
 				mywork = skipWork;
+			}else{
+				skipWork=this.getHisWork();
 			}
 
 
@@ -1423,6 +1425,7 @@ public class WorkNode
 
 					Work wk = nd.getHisWork();
 					wk.Copy(mywork);
+					wk.setOID(this.getWorkID());
 					//存储在相同的表中，不需要拷贝
 					if (!Objects.equals(wk.NodeFrmID, nd.getNodeFrmID()))
 					{
@@ -8301,13 +8304,13 @@ public class WorkNode
 			///#region 2019-09-25 计算未来处理人.
 			if (this.getHisNode().getItIsStartNode() == true && this.getHisFlow().getItIsFullSA() == true)
 			{
-				if(DataType.IsNullOrEmpty(this.JumpToEmp)) {
+//				if(DataType.IsNullOrEmpty(this.JumpToEmp)) {
 					FullSA fa = new FullSA();
 					fa.DoIt2023(this); //自动计算接受人.
 
 					//设置版本号.
 					this.getHisGenerWorkFlow().SetPara("SADataVer", this.getHisFlow().GetParaString("SADataVer"));
-				}
+//				}
 			}
 			///#region 不是开始节点，流程创建数据版本后重新计算未来处理人
 			if (this.getHisFlow().getItIsFullSA() == true && this.getHisNode().getItIsStartNode() == false) {
@@ -10096,7 +10099,7 @@ public class WorkNode
 		{
 			this.getHisGenerWorkFlow().setParasLastSendTruckID(t.getMyPK());
 		}
-		this.getHisGenerWorkFlow().setSendDT(DataType.getCurrentDateTime());
+		this.getHisGenerWorkFlow().setSendDT(DataType.getCurrentDateTimess());
 		this.getHisGenerWorkFlow().Update();
 		Paras ps = new Paras();
 		ps.SQL = "UPDATE WF_GenerWorkerList SET CDT=" + dbStr + "CDT WHERE WorkID=" + dbStr + "WorkID AND FK_Node=" + dbStr + "FK_Node AND FK_Emp=" + dbStr + "FK_Emp";
@@ -10200,7 +10203,7 @@ public class WorkNode
 
 		// 如果结束流程，就增加如下信息 翻译.
 		this.getHisGenerWorkFlow().setSender(getWebUser().getNo() + "," + getWebUser().getName() +";");
-		this.getHisGenerWorkFlow().setSendDT(DataType.getCurrentDateTime());
+		this.getHisGenerWorkFlow().setSendDT(DataType.getCurrentDateTimess());
 
 		this.rptGe.setFlowEnder(bp.web.WebUser.getNo());
 		this.rptGe.setFlowEnderRDT(DataType.getCurrentDateTime());
