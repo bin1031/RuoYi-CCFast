@@ -1,1 +1,0 @@
-import{t as e}from"./drawCanvas-C_-dcPlT.js";import{t}from"./drawLogo-Bee6fw7Y.js";const n=n=>e(n).then(()=>n).then(t);export{n as t};

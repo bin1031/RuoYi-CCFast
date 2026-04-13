@@ -36,6 +36,12 @@
     "filePath": "src/App/Demo/GL_TSClassDemo.ts"
   },
   {
+    "classId": "GL_StartNBPort",
+    "pageTitle": "发起流程",
+    "className": "GL_StartNBPort",
+    "filePath": "src/App/NBPort/GL_StartNBPort.ts"
+  },
+  {
     "classId": "GL_AskBill",
     "pageTitle": "信息采集",
     "className": "GL_AskBill",

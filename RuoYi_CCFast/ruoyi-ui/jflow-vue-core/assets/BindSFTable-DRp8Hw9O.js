@@ -1,1 +1,0 @@
-import"./mobile-app-B7PGQM-Z.js";import{t as e}from"./BindSFTable-C2zzte4l.js";export{e as default};

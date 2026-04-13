@@ -1,1 +1,0 @@
-import{ng as e,tg as t}from"./mobile-app-B7PGQM-Z.js";export{t as EntitiesWorkID,e as EntityWorkID};

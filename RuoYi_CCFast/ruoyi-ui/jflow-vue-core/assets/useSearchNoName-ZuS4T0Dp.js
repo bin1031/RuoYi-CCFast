@@ -1,0 +1,1 @@
+import{t as e}from"./useSearchNoName-DYHbnMvw.js";export{e as useSearchNoName};

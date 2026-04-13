@@ -1,1 +1,0 @@
-let e=function(e){return e.Anyone=`Anyone`,e.Adminer=`Adminer`,e.AdminerAndAdmin2=`AdminerAndAdmin2`,e.Emps=`Emps`,e.Stations=`Stations`,e.Depts=`Depts`,e.SQL=`SQL`,e.AnyOrgs=`AnyOrgs`,e.SpecOrgs=`SpecOrgs`,e.SpecOrgStations=`SpecOrgStations`,e.SpecOrgDepts=`SpecOrgDepts`,e}({});export{e as AuthType};

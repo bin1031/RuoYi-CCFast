@@ -25,7 +25,13 @@ import {
   FixedUrl_Search,
   DataVUrl_Search,
   LcUrl_Search,
-  LcUrl_SelfUrl, GLDBViewUrl_SelfUrl, TreeEnsDBViewUrl_SelfUrl, SearchBillViewUrl_SelfUrl, RptBlueView, SFTableView
+  LcUrl_SelfUrl,
+  GLDBViewUrl_SelfUrl,
+  TreeEnsDBViewUrl_SelfUrl,
+  SearchBillViewUrl_SelfUrl,
+  RptBlueView,
+  SFTableView,
+  RptBlueTemplateView
 } from '@/Toolkit/Dev2UrlInterface';
 import {getRequestParams} from "@/utils/index";
 export default {
@@ -135,6 +141,9 @@ export default {
           break;
         case 'treeensdbview':  //左树右表视图
           this.url = TreeEnsDBViewUrl_SelfUrl(frmid)
+          break;
+        case 'rptbluetemplate':  //蓝色大屏模版设置
+          this.url = RptBlueTemplateView()
           break;
         case 'rptblue':  //蓝色大屏
           this.url = RptBlueView(frmid)

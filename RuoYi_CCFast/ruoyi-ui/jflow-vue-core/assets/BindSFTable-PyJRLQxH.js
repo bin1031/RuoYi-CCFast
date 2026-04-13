@@ -1,0 +1,1 @@
+import{ej as e}from"./mobile-app-CtoiDAbU.js";var t={name:`BindSFTable`};function n(e,t,n,r,i,a){return null}var r=e(t,[[`render`,n]]);export{r as default};

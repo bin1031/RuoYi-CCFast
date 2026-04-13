@@ -1,0 +1,1 @@
+import{r as e}from"./rolldown-runtime-Bhmf7a9N.js";var t=e({DOC_URL:()=>r,GITHUB_URL:()=>n,SITE_URL:()=>i}),n=`http://doc.ccbpm.cn/`,r=`http://doc.ccbpm.cn/`,i=`http://ccflow.org`;export{t as i,n,i as r,r as t};

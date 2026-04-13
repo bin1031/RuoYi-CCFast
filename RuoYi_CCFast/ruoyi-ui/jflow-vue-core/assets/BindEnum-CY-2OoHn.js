@@ -1,1 +1,0 @@
-import{vk as e}from"./mobile-app-B7PGQM-Z.js";var t={name:`BindEnum`};function n(e,t,n,r,i,a){return null}var r=e(t,[[`render`,n]]);export{r as default};

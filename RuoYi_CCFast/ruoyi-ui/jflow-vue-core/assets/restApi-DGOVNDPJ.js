@@ -1,1 +1,0 @@
-import{Lk as e}from"./mobile-app-B7PGQM-Z.js";function t(t){return e.get(`/WF/API/Flow_StartAsWorkID`,{params:{workIDHistory:t}})}function n(t,n,r=`未填写移交原因`,i){return e.post(`/WF/API/Node_Shift?workID=${t}&toEmpNo=${n}&msg=${r}&token=${i}`)}export{t as Flow_StartAsWorkID,n as TransferWork};

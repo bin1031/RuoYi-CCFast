@@ -1,0 +1,1 @@
+import{t as e}from"./MenuTabs-B73AMwkr.js";export{e as default};

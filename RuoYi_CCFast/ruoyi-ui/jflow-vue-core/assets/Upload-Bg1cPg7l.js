@@ -1,0 +1,1 @@
+import{$L as e}from"./mobile-app-CtoiDAbU.js";import t from"./BasicUpload-STRz-7Lg.js";var n=e(t);export{n as BasicUpload};

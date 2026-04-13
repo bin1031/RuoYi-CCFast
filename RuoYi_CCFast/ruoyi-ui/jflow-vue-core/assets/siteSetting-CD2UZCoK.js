@@ -1,1 +1,0 @@
-const e=`http://doc.ccbpm.cn/`,t=`http://doc.ccbpm.cn/`,n=`http://ccflow.org`;export{e as n,n as r,t};

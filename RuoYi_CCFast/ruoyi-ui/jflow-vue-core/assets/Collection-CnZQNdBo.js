@@ -1,1 +1,0 @@
-import{$s as e,ec as t,tc as n}from"./mobile-app-B7PGQM-Z.js";export{e as Collection,t as CollectionAttr,n as Collections};

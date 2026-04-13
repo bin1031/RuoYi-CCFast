@@ -1,1 +1,0 @@
-import{NB as e,pB as t,uB as n,vk as r}from"./mobile-app-B7PGQM-Z.js";var i={},a=[n(`h2`,null,`BBS.vue`,-1)];function o(n,r){return e(),t(`div`,null,a)}var s=r(i,[[`render`,o]]);export{s as default};

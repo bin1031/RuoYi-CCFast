@@ -1,1 +1,0 @@
-import{F as e,I as t,L as n}from"./mobile-app-B7PGQM-Z.js";export{e as buildBEM,t as createBEM,n as createNamespace};

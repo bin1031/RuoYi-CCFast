@@ -1,0 +1,1 @@
+import{GF as e,tU as t}from"./mobile-app-CtoiDAbU.js";var{t:n}=e(),r=t([{No:`Msg`,Name:`消息列表`,Path:`GenerList`,Paras:`?EnName=GL_Msg`,Icon:`icon-bubbles`}]);export{r as default};

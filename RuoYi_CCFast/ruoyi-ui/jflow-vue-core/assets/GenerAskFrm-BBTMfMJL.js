@@ -1,0 +1,1 @@
+import{n as e,r as t}from"./GPE_Welcome-CJBuu4ig.js";export{e as GenerAskFrm,t as GenerAskFrms};

@@ -1,1 +1,0 @@
-import{al as e,el as t,il as n,nl as r,ol as i,rl as a,sl as o,tl as s}from"./mobile-app-B7PGQM-Z.js";export{s as YiLabelService,r as btnPreview,a as btnPrint,t as default,n as generatePrintData,e as getLabelService,i as getTemplate,o as getTemplateData};

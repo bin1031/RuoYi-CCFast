@@ -1,1 +1,0 @@
-import{Dc as e,Ec as t}from"./mobile-app-B7PGQM-Z.js";export{t as FrmPrintTemplate,e as FrmPrintTemplates};

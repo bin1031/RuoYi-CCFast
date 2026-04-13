@@ -1,0 +1,1 @@
+import{r as e}from"./rolldown-runtime-Bhmf7a9N.js";var t=e({default:()=>n}),n={login:`Login`,errorLogList:`Error Log`,DataVisualization:`Dashboard`};export{n as default,t};

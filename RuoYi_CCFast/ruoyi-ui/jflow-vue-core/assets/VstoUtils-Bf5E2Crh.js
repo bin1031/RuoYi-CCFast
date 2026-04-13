@@ -1,0 +1,1 @@
+import{cb as e}from"./mobile-app-CtoiDAbU.js";function t(){let{VITE_GLOB_API_URL:t}=e(),n=t;return/^\/.*\/$/.test(n)&&(n=window.location.origin+n),n}export{t as getVstoHost};

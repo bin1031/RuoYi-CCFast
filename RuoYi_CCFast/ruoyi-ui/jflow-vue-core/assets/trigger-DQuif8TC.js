@@ -1,1 +1,0 @@
-import"./mobile-app-B7PGQM-Z.js";import"./HeaderTrigger-BWMjYQFX.js";import{t as e}from"./trigger-B9fIK7YU.js";export{e as default};

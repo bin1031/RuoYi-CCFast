@@ -1,0 +1,1 @@
+import{t as e}from"./WGEntity_Resume-BHLbIV_B.js";export{e as WGEntity_Resume};

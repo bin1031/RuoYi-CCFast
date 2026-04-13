@@ -1,0 +1,1 @@
+import{$L as e}from"./mobile-app-CtoiDAbU.js";import t from"./CardList-D8qXdWrQ.js";var n=e(t);export{n as CardList};

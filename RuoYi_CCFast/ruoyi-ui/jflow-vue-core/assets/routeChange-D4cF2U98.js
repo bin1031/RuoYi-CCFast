@@ -1,0 +1,1 @@
+import{wd as e}from"./wf-app-CAdl_I1Q.js";import{XL as t}from"./mobile-app-CtoiDAbU.js";var n=e(),r=Symbol(),i;function a(e){let a=t(e);n.emit(r,a),i=a}function o(e,t=!0){n.on(r,e),t&&i&&e(i)}function s(){n.clear()}export{s as n,a as r,o as t};

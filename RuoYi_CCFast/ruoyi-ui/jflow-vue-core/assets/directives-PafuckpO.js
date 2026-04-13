@@ -1,0 +1,1 @@
+import{n as e}from"./permission-CbId4DPl.js";import{n as t}from"./loading-C-teFp4j.js";function n(n){e(n),t(n)}export{n as t};

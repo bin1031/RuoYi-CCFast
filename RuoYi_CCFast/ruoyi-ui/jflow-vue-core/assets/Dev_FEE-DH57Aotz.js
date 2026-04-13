@@ -1,0 +1,1 @@
+import{CH as e,LH as t,_H as n,ej as r,fU as i,lH as a,mH as o}from"./mobile-app-CtoiDAbU.js";var s=e({props:{params:{type:Object,default:()=>{}}},setup(e,t){console.log(e,t)}}),c=o(`div`,null,i(`Dev_FEE文件`),-1);function l(e,r,s,l,u,d){return t(),n(a,null,[c,o(`div`,null,`参数： `+i(e.params),1)],64)}var u=r(s,[[`render`,l]]);export{u as default};

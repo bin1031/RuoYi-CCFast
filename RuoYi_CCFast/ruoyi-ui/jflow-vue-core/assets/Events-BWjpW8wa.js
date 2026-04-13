@@ -1,1 +1,0 @@
-var e=new Map,t={on(t,n){let r=e.get(t)||[];r.push(n),e.set(t,r)},off(t,n){if(!n){e.delete(t);return}let r=e.get(t)||[];e.set(t,r.filter(e=>e!==n))},emit(t,...n){(e.get(t)||[]).forEach(e=>e(...n))}};export{t};

@@ -1,0 +1,1 @@
+import{cU as e}from"./mobile-app-CtoiDAbU.js";import{t}from"./createLoading-DRgG120V.js";function n(n){let r,i=document.body;if(Reflect.has(n,`target`)||Reflect.has(n,`props`)){let e=n;r=e.props||{},i=e.target||document.body}else r=n;let a=t(r,void 0,!0);return[()=>{let t=e(i);t&&a.open(t)},()=>{a.close()},e=>{a.setTip(e)}]}export{n as t};

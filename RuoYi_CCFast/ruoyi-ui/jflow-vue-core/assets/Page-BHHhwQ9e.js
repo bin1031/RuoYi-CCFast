@@ -1,1 +1,0 @@
-import{Tj as e,wj as t}from"./mobile-app-B7PGQM-Z.js";export{t as Page,e as Pages};

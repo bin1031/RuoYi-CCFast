@@ -1,0 +1,1 @@
+import{DL as e,GF as t,YH as n,ZF as r,cU as i,nL as a,zI as o}from"./mobile-app-CtoiDAbU.js";function s(){let{title:s}=e(),{t:c}=t(),{currentRoute:l}=a(),u=r(),d=o();n([()=>l.value.path,()=>u.getLocale],()=>{let e=i(l);if(e.name===`Redirect`)return;let t=c(e?.meta?.title),n=`${s?` - `+s:``}`;d.value=t?`${t}${n}`:`${s}`},{immediate:!0})}export{s as t};

@@ -1,1 +1,0 @@
-import{zF as e}from"./mobile-app-B7PGQM-Z.js";import{t}from"./Description-CAg71adp.js";const n=e(t);export{n as t};

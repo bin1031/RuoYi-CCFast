@@ -1,1 +1,0 @@
-import{ZB as e,nP as t}from"./mobile-app-B7PGQM-Z.js";var{t:n}=t(),r=e([{No:`Msg`,Name:`消息列表`,Path:`GenerList`,Paras:`?EnName=GL_Msg`,Icon:`icon-bubbles`}]);export{r as default};

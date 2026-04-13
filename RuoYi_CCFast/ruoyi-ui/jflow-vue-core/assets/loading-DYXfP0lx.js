@@ -1,1 +1,0 @@
-import"./mobile-app-B7PGQM-Z.js";import{a as e,o as t}from"./entry/index-hK-e46gv-1773625716543.js";export{e as default,t as setupLoadingDirective};

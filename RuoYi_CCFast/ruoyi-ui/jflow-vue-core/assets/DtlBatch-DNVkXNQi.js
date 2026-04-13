@@ -1,0 +1,1 @@
+import{Rt as e,ej as t}from"./mobile-app-CtoiDAbU.js";var n=t(e,[[`__scopeId`,`data-v-bd865418`]]);export{n as default};

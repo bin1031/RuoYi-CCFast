@@ -1,0 +1,1 @@
+import{n as e,t}from"./props-Bcxv6CXv.js";export{t as basicProps,e as rotateProps};

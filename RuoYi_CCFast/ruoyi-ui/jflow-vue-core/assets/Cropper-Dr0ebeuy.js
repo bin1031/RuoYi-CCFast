@@ -1,1 +1,0 @@
-import{cp as e,sp as t}from"./mobile-app-B7PGQM-Z.js";export{t as CropperAvatar,e as CropperImage};

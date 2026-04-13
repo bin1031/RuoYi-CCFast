@@ -1,1 +1,0 @@
-import{t as e}from"./typing-pccjFf6G.js";export{e as MODE};

@@ -1,0 +1,1 @@
+import{il as e,rl as t}from"./wf-app-CAdl_I1Q.js";export{t as FuncTypeModel,e as PageBaseFunc};

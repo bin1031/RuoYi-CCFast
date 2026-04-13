@@ -1,1 +1,0 @@
-const e={IsShowWorkCheckUsefulExpres:!1,UserICon:`DataUser/Siganture`,UserIConExt:`.jpg`,UserAvatar:`DataUser/UserAvatar`,UserAvaterExt:`.png`};export{e as t};

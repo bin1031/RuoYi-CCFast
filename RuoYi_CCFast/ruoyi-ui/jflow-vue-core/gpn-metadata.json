@@ -311,6 +311,13 @@
     "filePath": "src/WF/Admin/AttrFlow/ImpExp/GPN_FlowExpImp.ts"
   },
   {
+    "classId": "GPN_RollbackPower",
+    "pageTitle": "回滚权限",
+    "relateEntity": "TS.AttrFlow.RollbackPower",
+    "className": "GPN_RollbackPower",
+    "filePath": "src/WF/Admin/AttrFlow/RollbackPower/GPN_RollbackPower.ts"
+  },
+  {
     "classId": "GPN_DBFlowRole",
     "pageTitle": "数据权限规则",
     "relateEntity": "TS.CCBill.DBRole",

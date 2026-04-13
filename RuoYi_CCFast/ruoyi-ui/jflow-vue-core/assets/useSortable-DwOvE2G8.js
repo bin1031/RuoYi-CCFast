@@ -1,0 +1,2 @@
+const __vite__mapDeps=(i,m=__vite__mapDeps,d=(m.f||(m.f=["assets/mobile-app-CtoiDAbU.js","assets/rolldown-runtime-Bhmf7a9N.js","assets/mobile-app-C_ErsEO4.css"])))=>i.map(i=>d[i]);
+import{$I as e,AH as t,cU as n}from"./mobile-app-CtoiDAbU.js";function r(r,i){function a(){t(async()=>{r&&(await e(async()=>{let{default:e}=await import(`./mobile-app-CtoiDAbU.js`).then(e=>e.DD);return{default:e}},__vite__mapDeps([0,1,2]))).default.create(n(r),{animation:500,delay:400,delayOnTouchOnly:!0,...i})})}return{initSortable:a}}export{r as t};

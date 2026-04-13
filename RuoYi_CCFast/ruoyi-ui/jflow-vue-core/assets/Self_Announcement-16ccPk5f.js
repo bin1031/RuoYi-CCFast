@@ -1,0 +1,1 @@
+import{t as e}from"./Self_Announcement-CMdXPgPr.js";export{e as default};

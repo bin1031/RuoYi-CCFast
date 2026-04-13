@@ -1,0 +1,1 @@
+import{t as e}from"./DesignBody-CUMGVpPQ.js";export{e as default};

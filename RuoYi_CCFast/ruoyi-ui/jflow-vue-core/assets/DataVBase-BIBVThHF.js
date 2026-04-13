@@ -1,1 +1,0 @@
-import"./mobile-app-B7PGQM-Z.js";import"./WindowTemplate-BEY8Au-_.js";import"./HtmlVarDtl-CgWm09BT.js";import{t as e}from"./DataVBase-Y-9hIaym.js";export{e as DataVBase};

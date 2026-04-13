@@ -1,0 +1,1 @@
+import{t as e}from"./PageFooter-DnSJUovR.js";export{e as default};

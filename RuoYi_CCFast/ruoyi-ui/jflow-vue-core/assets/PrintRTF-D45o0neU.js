@@ -1,1 +1,0 @@
-import{Ik as e,NB as t,pB as n,yB as r}from"./mobile-app-B7PGQM-Z.js";var i=r({__name:`PrintRTF`,setup(r){let i=new e(`BP.CCBill.WF_CCBill`);i.AddPara(`MethondID`,``),i.AddPara(`WorkID`,``),i.AddPara(`FrmID`,``);var a=i.DoMethodReturnJson(`MyDict_PrintRTF`);return a.FileName,a.FileUrl,(e,r)=>(t(),n(`div`,null,` 打印rtf文件. `))}});export{i as default};

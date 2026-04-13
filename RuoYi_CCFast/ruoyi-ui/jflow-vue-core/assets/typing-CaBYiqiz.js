@@ -1,0 +1,1 @@
+import{r as e}from"./rolldown-runtime-Bhmf7a9N.js";var t=e({MODE:()=>n}),n=function(e){return e.JSON=`application/json`,e.HTML=`htmlmixed`,e.JS=`javascript`,e}({});export{t as n,n as t};

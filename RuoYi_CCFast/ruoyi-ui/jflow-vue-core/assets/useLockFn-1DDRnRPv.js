@@ -1,0 +1,1 @@
+import{cU as e,rU as t}from"./mobile-app-CtoiDAbU.js";function n(n){let r=t(!1);return async function(...t){if(!e(r)){r.value=!0;try{let e=await n(...t);return r.value=!1,e}catch(e){throw r.value=!1,e}}}}export{n as useLockFn};

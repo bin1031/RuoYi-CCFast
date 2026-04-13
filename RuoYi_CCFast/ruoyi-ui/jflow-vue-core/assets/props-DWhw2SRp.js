@@ -1,1 +1,0 @@
-import"./mobile-app-B7PGQM-Z.js";import{n as e,r as t,t as n}from"./props-CTKPNibn.js";export{n as basicProps,e as contentProps,t as itemProps};

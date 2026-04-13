@@ -1,1 +1,0 @@
-function e(e,t){let n=t.join(`|`);return RegExp(`\\.(`+n+`)$`,`i`).test(e.name)}function t(e){return n(e.name)}function n(e){return/\.(jpg|jpeg|png|gif)$/i.test(e)}function r(e){return new Promise((t,n)=>{let r=new FileReader;r.readAsDataURL(e),r.onload=()=>t({result:r.result,file:e}),r.onerror=e=>n(e)})}export{n as i,t as n,r,e as t};

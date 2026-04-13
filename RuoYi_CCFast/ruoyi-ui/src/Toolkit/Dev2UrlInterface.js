@@ -65,8 +65,8 @@ import {Port_GetWebUser} from "@/Toolkit/Dev2ApiInterface";
    * @returns 设计的url.
    */
   export function Menu_Admin_RptBlue(rptID) {
-    let goviewhost = AppConfig.AppGoviewHost
-    const url = `${goviewhost}#/chart/home/${rptID}?token=${getJFlowToken()}`;
+    let host = AppConfig.AppCenterHost
+    const url = `${host}#/DataVisual/Designer?id=${rptID}`;
     return url;
   }
 
@@ -166,10 +166,16 @@ export function MySettingMenu(){
     const url =  `${host}/#/WF/Port?DoWhat=RptWhite&Edit=0&PageID=${No}&token=${getJFlowToken()}`
     return url;
   }
-//蓝色大屏
+//蓝色大屏模版设置
+export function RptBlueTemplateView(){
+  let host = AppConfig.AppCenterHost
+  const url = `${host}#/WF/Port?DoWhat=TemplateManager&Token=${getJFlowToken()}`
+  return url;
+}
+//蓝色大屏具体菜单
 export function RptBlueView(No){
-  let goviewhost = AppConfig.AppGoviewHost
-  const url = `${goviewhost}#/chart/preview/${No}`;
+  let host = AppConfig.AppCenterHost
+  const url = `${host}#/WF/Port?DoWhat=NewDesigner&ID=${No}&Token=${getJFlowToken()}`;
   return url;
 }
 //内置字典
@@ -339,4 +345,6 @@ export function SearchBillViewUrl_SelfUrl(frmid) {
     const url = `${AppConfig.AppCenterHost}/#/WF/Port?DoWhat=Vue3Track&FK_Flow=${frmID}${param}&token=${getJFlowToken()}`;
     return url;
   }
+
+
 

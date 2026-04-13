@@ -1,0 +1,1 @@
+import{t as e}from"./SimpleSubMenu-BuWMs9zN.js";export{e as default};

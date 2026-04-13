@@ -1,1 +1,0 @@
-import{$B as e,bB as t,iV as n,sF as r}from"./mobile-app-B7PGQM-Z.js";function i(i){if(!t())throw Error(`useDescription() can only be used inside setup() or functional components!`);let a=e(null),o=e(!1);function s(e){n(o)&&r()||(a.value=e,i&&e.setDescProps(i),o.value=!0)}return[s,{setDescProps:e=>{n(a)?.setDescProps(e)}}]}export{i as t};

@@ -1,2 +1,0 @@
-const __vite__mapDeps=(i,m=__vite__mapDeps,d=(m.f||(m.f=["assets/QingJia-DiC_oGCg.js","assets/mobile-app-B7PGQM-Z.js","assets/rolldown-runtime-DOOv7k7w.js","assets/mobile-app-CWH55c4y.css","assets/wf-app-BffwM3uj.js","assets/wf-app-Hd3DX-7q.css"])))=>i.map(i=>d[i]);
-import{oP as e}from"./mobile-app-B7PGQM-Z.js";var t={path:`/QingJia`,name:`QingJia`,component:()=>e(()=>import(`./QingJia-DiC_oGCg.js`),__vite__mapDeps([0,1,2,3,4,5])),meta:{title:`嵌入式表单QingJia`,hideMenu:!0}};export{t as default};

@@ -1,0 +1,1 @@
+import{r as e}from"./rolldown-runtime-Bhmf7a9N.js";var t=e({CommonConfig:()=>n}),n={IsShowWorkCheckUsefulExpres:!1,UserICon:`DataUser/Siganture`,UserIConExt:`.jpg`,UserAvatar:`DataUser/UserAvatar`,UserAvaterExt:`.png`};export{t as n,n as t};

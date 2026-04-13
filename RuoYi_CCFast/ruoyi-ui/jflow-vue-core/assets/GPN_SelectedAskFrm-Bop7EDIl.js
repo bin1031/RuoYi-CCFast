@@ -1,0 +1,4 @@
+import{ZP as e,aO as t,dP as n,fP as r,gj as i,rF as a}from"./mobile-app-CtoiDAbU.js";var o=class extends r{Init(){this.PageTitle=`选择活动`,this.AddGroup(`A`,`选择活动`),this.SelectItemsByList(`ByGroupList`,`选择活动`,this.Desc100,!0,e.srcFrmListAskFrm)}constructor(){super(`GPN_SelectedAskFrm`)}Desc100=`
+  #### 帮助
+  - 请按您的需要勾选表单，点击下一步按钮就可以绑定到该节点
+  `;async Save_TextBox_X(e,r,o,s,c){let l=await t(`请输入活动标题:`,s,{multiline:!1,placeholder:`请输入活动标题`});if(l==null||l==null)return new n(a.DoNothing,``);let u=new i(`BP.CCBill.AskFrm.HttpHandlerFrmAsk`);return u.AddPara(`FrmID`,o),u.AddPara(`Title`,l),await u.DoMethodReturnString(`CreateAskFrm`),new n(a.CloseAndReload,`创建成功`)}GenerSorts(){return Promise.resolve([])}};export{o as GPN_SelectedAskFrm};

@@ -1,1 +1,0 @@
-import{Fs as e,Is as t,Ls as n}from"./mobile-app-B7PGQM-Z.js";export{e as FrmDict,t as FrmDictAttr,n as FrmDicts};

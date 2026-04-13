@@ -1,1 +1,0 @@
-import{r as e}from"./rolldown-runtime-DOOv7k7w.js";var t=e({default:()=>n},1),n={login:`Login`,errorLogList:`Error Log`,DataVisualization:`Dashboard`};export{n as default,t};

@@ -1,0 +1,1 @@
+var e={MyPK:`MyPK`,PrjID:`PrjID`,TaskNo:`TaskNo`,TaskName:`TaskName`,GroupNo:`GroupNo`,GroupName:`GroupName`,RecNo:`RecNo`,RecName:`RecName`,Info:`Info`,RDT:`RDT`};export{e as PrjLogAttr};

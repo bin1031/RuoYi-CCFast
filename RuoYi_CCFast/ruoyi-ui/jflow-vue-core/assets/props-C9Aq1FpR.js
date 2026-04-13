@@ -1,1 +1,0 @@
-import"./mobile-app-B7PGQM-Z.js";import{n as e,t}from"./props-CPMJ3O7m.js";export{t as basicProps,e as rotateProps};

@@ -1,0 +1,1 @@
+import{Ql as e,Zl as t}from"./wf-app-CAdl_I1Q.js";export{t as MapAttrLang,e as MapAttrLangs};

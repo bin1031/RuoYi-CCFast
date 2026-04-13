@@ -1,1 +1,0 @@
-import{n as e,t}from"./EnvProperties-zio1_XCQ.js";export{t as REQUEST_UPLOAD_URL,e as REQUEST_URL};

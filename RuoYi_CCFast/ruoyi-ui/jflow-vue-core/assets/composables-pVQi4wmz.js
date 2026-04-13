@@ -1,1 +1,0 @@
-import{Fu as e}from"./wf-app-BffwM3uj.js";import{CB as t,U_ as n}from"./mobile-app-B7PGQM-Z.js";function r(){let r=t(e,null);return r===null&&n(`use-dialog`,`No outer <n-dialog-provider /> founded.`),r}export{r as t};

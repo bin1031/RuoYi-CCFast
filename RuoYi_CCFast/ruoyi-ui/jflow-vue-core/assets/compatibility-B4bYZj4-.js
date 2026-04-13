@@ -1,0 +1,1 @@
+import{t as e}from"./compatibility-DaF53AnD.js";export{e as addLegacyCompatibility};

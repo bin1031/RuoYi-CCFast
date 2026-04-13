@@ -1,1 +1,0 @@
-import{zF as e}from"./mobile-app-B7PGQM-Z.js";import t from"./VirtualScroll-iqijsqAj.js";const n=e(t);export{n as VScroll};

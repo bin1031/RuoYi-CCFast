@@ -1,0 +1,4 @@
+import{ZP as e,_i as t,ai as n,dP as r,fP as i,oB as a,rF as o}from"./mobile-app-CtoiDAbU.js";var s=class extends i{Init(){this.PageTitle=`选择表单`,this.AddGroup(`A`,`选择表单`),this.SelectItemsByGroupList(`ByGroupList`,`选择表单`,this.Desc100,!0,e.srcFrmTree,e.srcFrmListByEntityType)}constructor(){super(`GPN_SelectedFrms`),this.ForEntityClassID=`TS.AttrNode.FrmNodeExt`}Desc100=`
+  #### 帮助
+  - 请按您的需要勾选表单，点击下一步按钮就可以绑定到该节点
+  `;async Save_TextBox_X(e,i,s,c,l){let u=this.RequestVal(`RefPKVal`),d=new n;d.NodeID=u,await d.Retrieve();let f=s.split(`,`),p=c.split(`,`);for(let e=0;e<f.length;e++){let n=f[e],r=new t;r.FK_Frm=n,r.FrmNameShow=p[e],r.FK_Node=u,r.FK_Flow=d.FK_Flow,r.MyPK=r.FK_Frm+`_`+r.FK_Node+`_`+d.FK_Flow,r.FrmEnableRole=0,r.SetPara(`EnName`,`TS.AttrNode.FrmNodeExt`),await r.IsExits()==0&&await r.Insert()}return a.info(`表单已经增加表单树.`),new r(o.CloseAndReload)}GenerSorts(){return Promise.resolve([])}};export{s as GPN_SelectedFrms};

@@ -1,0 +1,1 @@
+import{GF as e,tU as t}from"./mobile-app-CtoiDAbU.js";var{t:n}=e(),r=t([{No:`GL_Msg`,Name:`消息`,Url:`/WF/GL/Msg`,FileUrl:`/src/WF/views/GenerList.vue`,Path:`En`,Paras:`?EnName=GL_Msg`,Icon:`icon-bubbles`,Enable:1,ShowBadge:!0}]);export{r as default};

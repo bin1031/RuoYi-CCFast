@@ -566,6 +566,7 @@ export default {
       }
       const data = response.data;
       const myurl = await Menu_Runing_Url(data);
+      debugger;
       this.iframeUrl = myurl;
       this.ccopen = true;
       this.isAddCCMenu = false;
@@ -584,12 +585,11 @@ export default {
       }
       const data = response.data;
       const myurl = await Menu_Designer_Url(data);
-      console.info(myurl)
-      //流程,蓝色大屏单独打开
-      if (data.MenuModel == 'RefFlow' || data.MenuModel == 'RptBlue') {
-        window.open(myurl)
+      if (data.MenuModel=='RptBlue'){
+        window.open(myurl);
         return;
       }
+      console.info(myurl)
       if(myurl==''){
         return
       }

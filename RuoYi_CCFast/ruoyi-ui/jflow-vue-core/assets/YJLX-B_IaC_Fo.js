@@ -1,1 +1,0 @@
-import"./mobile-app-B7PGQM-Z.js";import{n as e,t}from"./YJLX-8LwQBnAU.js";export{t as YJLX,e as YJLXs};

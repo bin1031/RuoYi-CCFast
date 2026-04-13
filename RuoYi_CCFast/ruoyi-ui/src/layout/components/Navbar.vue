@@ -12,6 +12,7 @@
         <img  :src="hbImg" class="bughb" />
         <span class="right-menu-item " style="cursor: pointer" @click="onlineBug()"><span class="flows">找Bug领红包</span></span>
         <span class="right-menu-item " style="cursor: pointer" @click="onlineKe()"><span class="flows"> <svg-icon icon-class='phone'></svg-icon>视频教程</span></span>
+        <span class="right-menu-item " style="cursor: pointer" @click="$router.push('/wf/rptbluetemplate?action=rptbluetemplate')"><span class="flows"> <svg-icon icon-class='example'></svg-icon>大屏</span></span>
         <span class="right-menu-item " style="cursor: pointer" @click="$router.push('/wf/start?action=start')"><span class="flows"> <svg-icon icon-class='guide'></svg-icon> 发起</span></span>
 <!--        <span class="right-menu-item " style="cursor: pointer" @click="$router.push('/wf/todo?action=todo')"><span class="flows"> <svg-icon icon-class='time'></svg-icon> 待办</span></span>-->
           <span class="right-menu-item " style="cursor: pointer" @click="$router.push('/wf/todo?action=todo')"><span class="flows"> <svg-icon icon-class='time'></svg-icon> <el-badge :value="todoCount"  >待办 </el-badge></span></span>

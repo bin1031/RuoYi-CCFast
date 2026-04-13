@@ -1,0 +1,1 @@
+import{c as e}from"./app-core-BSm7nhsV.js";export{e as GPN_Demo};

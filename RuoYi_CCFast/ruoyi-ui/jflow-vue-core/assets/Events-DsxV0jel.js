@@ -1,0 +1,1 @@
+import{r as e}from"./rolldown-runtime-Bhmf7a9N.js";var t=e({default:()=>r}),n=new Map,r={on(e,t){let r=n.get(e)||[];r.push(t),n.set(e,r)},off(e,t){if(!t){n.delete(e);return}let r=n.get(e)||[];n.set(e,r.filter(e=>e!==t))},emit(e,...t){(n.get(e)||[]).forEach(e=>e(...t))}};export{t as n,r as t};

@@ -1,1 +1,0 @@
-import{Bs as e,Hs as t,Vs as n}from"./wf-app-BffwM3uj.js";import"./mobile-app-B7PGQM-Z.js";export{e as FrmAPI,n as GenerMyDataType,t as fieldEndLabs};

@@ -1,1 +1,0 @@
-import"./mobile-app-B7PGQM-Z.js";import{t as e}from"./useUpload-CoToPRmg.js";export{e as useUploadType};

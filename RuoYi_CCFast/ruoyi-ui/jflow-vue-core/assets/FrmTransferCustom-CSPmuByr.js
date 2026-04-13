@@ -1,1 +1,0 @@
-import{ai as e,ii as t}from"./mobile-app-B7PGQM-Z.js";export{t as FTCAttr,e as FrmTransferCustom};

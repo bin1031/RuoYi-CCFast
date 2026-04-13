@@ -1,0 +1,1 @@
+import{n as e,t}from"./useMultipleTabs-DfTzMrvG.js";export{t as initAffixTabs,e as useTabsDrag};

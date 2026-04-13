@@ -1,0 +1,1 @@
+import{r as e}from"./rolldown-runtime-Bhmf7a9N.js";var t=e({downloadByUrl:()=>n});function n(e){typeof window<`u`&&e?.url&&window.open(e.url,`_blank`)}export{t as n,n as t};

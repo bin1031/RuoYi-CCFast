@@ -1,1 +1,0 @@
-import{Jv as e,Yv as t,qv as n}from"./mobile-app-B7PGQM-Z.js";export{n as FrmAttachmentDB,e as FrmAttachmentDBAttr,t as FrmAttachmentDBs};

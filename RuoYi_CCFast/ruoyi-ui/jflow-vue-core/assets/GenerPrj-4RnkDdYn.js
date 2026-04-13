@@ -1,0 +1,6 @@
+import{XM as e,bF as t,cP as n,eD as r,tD as i}from"./mobile-app-CtoiDAbU.js";var a=class extends i{constructor(e){super(`TS.CCPrj.GenerPrj`),e&&this.setPKVal(e)}get HisUAC(){let e=new t;return e.IsDelete=!0,e.IsUpdate=!0,e.IsInsert=!0,e}get EnMap(){let e=new n(`Prj_GenerPrj`,`工程注册表`);return e.AddTBIntPKOID(),e.AddTBString(`PrjNo`,null,`工程编号`,!0,!1,0,200,30),e.AddTBString(`PrjName`,null,`工程名称`,!0,!1,0,200,30),e.AddTBString(`Starter`,null,`发起人`,!1,!1,0,100,30),e.AddTBString(`StarterName`,null,`发起人名称`,!1,!1,0,100,30),e.AddTBString(`FrmID`,null,`表单ID`,!1,!1,0,100,30),e.AddTBString(`FrmName`,null,`表单名称`,!1,!1,0,100,30),e.AddTBDateTime(`DTFrom`,null,`开始日期`,!0,!1),e.AddTBDateTime(`DTTo`,null,`结束日期`,!0,!1),e.AddTBString(`TemplateNo`,null,`模板编号`,!0,!1,0,200,30),e.AddTBString(`TemplateName`,null,`模板名称`,!0,!1,0,200,30),this._enMap=e,this._enMap}static HelpWebHost=`
+  ### 帮助
+  - WebHost  该目录下的自定义表单前缀.
+  - http://192.168.1.12:9090
+  - 在使用sdk表单，或者嵌入模式的自定义表单的时候的前缀.
+  `;async beforeInsert(){return this.No||=e.GenerGUID(),Promise.resolve(!0)}},o=class extends r{get GetNewEntity(){return new a}constructor(){super()}};export{a as GenerPrj,o as GenerPrjs};

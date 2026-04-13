@@ -1,1 +1,0 @@
-import"./mobile-app-B7PGQM-Z.js";import{t as e}from"./useLayoutMenu-DWD_D8Fa.js";export{e as useSplitMenu};

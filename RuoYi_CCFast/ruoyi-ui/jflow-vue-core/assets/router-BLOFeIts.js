@@ -1,1 +1,0 @@
-import{bO as e,vO as t,yO as n}from"./mobile-app-B7PGQM-Z.js";export{t as resetRouter,n as router,e as setupRouter};

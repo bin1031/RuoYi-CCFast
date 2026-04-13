@@ -1,1 +1,0 @@
-import{cl as e,ll as t}from"./mobile-app-B7PGQM-Z.js";export{e as LabelTemplate,t as LabelTemplates};

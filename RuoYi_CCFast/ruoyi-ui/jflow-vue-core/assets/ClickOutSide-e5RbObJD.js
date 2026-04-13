@@ -1,1 +1,0 @@
-import{$B as e,DN as t,NB as n,RB as r,jB as i,pB as a,yB as o}from"./mobile-app-B7PGQM-Z.js";var s=o({__name:`ClickOutSide`,emits:[`mounted`,`clickOutside`],setup(o,{emit:s}){let c=s,l=e(null);return t(l,()=>{c(`clickOutside`)}),i(()=>{c(`mounted`)}),(e,t)=>(n(),a(`div`,{ref_key:`wrap`,ref:l},[r(e.$slots,`default`)],512))}});export{s as default};

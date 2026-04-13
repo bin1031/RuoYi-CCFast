@@ -1,1 +1,0 @@
-import{NB as e,cV as t,pB as n,vk as r}from"./mobile-app-B7PGQM-Z.js";var i={};function a(r,i){return e(),n(`div`,null,t(`开发中`))}var o=r(i,[[`render`,a]]);export{o as default};

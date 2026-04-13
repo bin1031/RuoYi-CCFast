@@ -1,1 +1,0 @@
-import{dj as e,fj as t,uj as n}from"./mobile-app-B7PGQM-Z.js";export{n as EntitiesNoName,e as EntityNoName,t as EntityNoNameAttr};

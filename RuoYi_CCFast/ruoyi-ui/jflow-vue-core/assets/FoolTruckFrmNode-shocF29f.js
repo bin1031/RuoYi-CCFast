@@ -1,1 +1,0 @@
-import{ma as e,pa as t}from"./mobile-app-B7PGQM-Z.js";export{t as FoolTruckFrmNode,e as FoolTruckFrmNodes};

@@ -1,1 +1,0 @@
-import{gn as e,hn as t}from"./mobile-app-B7PGQM-Z.js";export{t as WorkOpt,e as WorkOptAttr};

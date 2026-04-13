@@ -1,6 +1,0 @@
-import{SM as e,bA as t,cj as n,sj as r,yj as i}from"./mobile-app-B7PGQM-Z.js";var a=class extends n{constructor(e){super(`TS.CCPrj.Admin.PrjTemplateNode`),e&&this.setPKVal(e)}get HisUAC(){let t=new e;return t.IsDelete=!0,t.IsUpdate=!0,t.IsInsert=!0,t}get EnMap(){let e=new i(`Prj_Template`,`工程模板节点`);return e.CodeStruct=`2`,e.AddTBStringPK(`No`,null,`编号`,!1,!1,1,50,20),e.AddTBString(`Name`,null,`名称`,!0,!1,0,200,30),e.AddTBString(`ParentNo`,null,`父节点编号`,!1,!1,0,50,30),e.AddTBString(`LeaderNo`,null,`默认负责人编号`,!0,!1,0,50,30),e.AddTBString(`LeaderName`,null,`默认负责人名称`,!0,!1,0,200,30),e.AddTBInt(`Idx`,0,`排序`,!0,!1),e.AddTBFloat(`DurationDays`,0,`默认工期(天)`,!0,!1),e.AddTBString(`Note`,null,`备注`,!0,!1,0,500,30),e.AddTBString(`PrjNo`,null,`所属工程模板编号`,!1,!1,0,50,30),this._enMap=e,this._enMap}static HelpWebHost=`
-  ### 帮助
-  - WebHost  该目录下的自定义表单前缀.
-  - http://192.168.1.12:9090
-  - 在使用sdk表单，或者嵌入模式的自定义表单的时候的前缀.
-  `;async beforeInsert(){return this.No||=t.GenerGUID(),Promise.resolve(!0)}},o=class extends r{get GetNewEntity(){return new a}constructor(){super()}};export{a as PrjTemplateNode,o as PrjTemplateNodes};

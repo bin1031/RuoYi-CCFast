@@ -1,1 +1,0 @@
-import{Ml as e,jl as t}from"./wf-app-BffwM3uj.js";import"./mobile-app-B7PGQM-Z.js";export{t as MethodLang,e as MethodLangs};

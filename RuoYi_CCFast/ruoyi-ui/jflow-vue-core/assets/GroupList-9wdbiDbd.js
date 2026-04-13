@@ -1,1 +1,0 @@
-import"./mobile-app-B7PGQM-Z.js";import{t as e}from"./GroupList-hdm7tepd.js";export{e as default};

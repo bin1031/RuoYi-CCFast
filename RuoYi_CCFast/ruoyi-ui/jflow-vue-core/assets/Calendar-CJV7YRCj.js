@@ -1,0 +1,1 @@
+import{ej as e}from"./mobile-app-CtoiDAbU.js";import{_ as t}from"./app-core-BSm7nhsV.js";var n=e(t,[[`__scopeId`,`data-v-dcbdd32e`]]);export{n as default};

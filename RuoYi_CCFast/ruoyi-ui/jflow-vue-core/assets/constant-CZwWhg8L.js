@@ -1,1 +1,0 @@
-import{$N as e,JN as t,KN as n,QN as r,XN as i,YN as a,ZN as o,eP as s,qN as c}from"./mobile-app-B7PGQM-Z.js";export{n as EMPTY_MODULE_LAYOUT,c as EMPTY_SYSTEM_LAYOUT,t as EXCEPTION_COMPONENT,a as LAYOUT,i as NO_FRAME_LAYOUT,o as PAGE_NOT_FOUND_NAME,r as PARENT_LAYOUT_NAME,e as REDIRECT_NAME,s as getParentLayout};

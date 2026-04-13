@@ -1,0 +1,1 @@
+import{EF as e,KA as t,_A as n,bj as r,hI as i}from"./mobile-app-CtoiDAbU.js";import{n as a}from"./routeChange-D4cF2U98.js";function o(o){o.afterEach(o=>{if(o.path===i.BASE_LOGIN){let i=t(),o=r(),s=n(),c=e();s.resetAllState(),c.resetState(),i.resetState(),o.resetState(),a()}})}export{o as t};

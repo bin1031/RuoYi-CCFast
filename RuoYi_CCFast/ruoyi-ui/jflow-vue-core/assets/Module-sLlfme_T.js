@@ -1,1 +1,0 @@
-import{Qo as e,Zo as t}from"./mobile-app-B7PGQM-Z.js";export{t as Module,e as Modules};

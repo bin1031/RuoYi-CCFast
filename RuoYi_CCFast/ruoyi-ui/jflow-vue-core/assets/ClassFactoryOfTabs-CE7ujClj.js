@@ -1,0 +1,1 @@
+import{t as e}from"./ClassFactoryOfTabs-CrrjUdsl.js";export{e as ClassFactoryOfTabs};

@@ -1,1 +1,0 @@
-import"./mobile-app-B7PGQM-Z.js";import{t as e}from"./SimpleMenuTag-Dj6jSMNZ.js";export{e as default};

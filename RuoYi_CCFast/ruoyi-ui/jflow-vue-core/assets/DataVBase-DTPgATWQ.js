@@ -1,0 +1,1 @@
+import{t as e}from"./DataVBase-vs7d3kgU.js";export{e as DataVBase};

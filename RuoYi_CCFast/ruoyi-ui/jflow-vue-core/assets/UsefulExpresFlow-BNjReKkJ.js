@@ -1,1 +1,0 @@
-import{NB as e,pB as t,vk as n}from"./mobile-app-B7PGQM-Z.js";var r={},i={class:`useful-expres-stub`};function a(n,r){return e(),t(`div`,i,`常用短语（占位）`)}var o=n(r,[[`render`,a]]);export{o as default};

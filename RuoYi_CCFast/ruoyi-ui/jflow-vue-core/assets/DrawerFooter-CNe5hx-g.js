@@ -1,1 +1,0 @@
-import"./mobile-app-B7PGQM-Z.js";import"./props-DZwXbA9H.js";import{t as e}from"./DrawerFooter-BZh-6Re6.js";export{e as default};

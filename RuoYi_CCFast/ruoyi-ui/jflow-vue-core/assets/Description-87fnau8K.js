@@ -1,0 +1,1 @@
+import{t as e}from"./useDescription-CipVeV09.js";import{t}from"./Description-jhStWvRm.js";export{t as Description,e as useDescription};

@@ -1,0 +1,1 @@
+import{t as e}from"./useSearchDict-wWqeRZla.js";export{e as useSearchDict};

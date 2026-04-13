@@ -1,1 +1,0 @@
-import"./mobile-app-B7PGQM-Z.js";import{f as e}from"./app-core-be2EEc7p.js";var t=e;export{t as default};

@@ -1,1 +1,0 @@
-import{im as e,rm as t}from"./mobile-app-B7PGQM-Z.js";export{t as MethodFuncPara,e as MethodFuncParas};

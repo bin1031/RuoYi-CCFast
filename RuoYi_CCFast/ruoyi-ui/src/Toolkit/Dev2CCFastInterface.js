@@ -157,13 +157,11 @@ import {
     if (url.endsWith('=')){
       return '';
     }
-    if(row.MenuModel=='RptBlue'){
-        return url;
-    }
     return url + '&token=' + getJFlowToken();
   }
 
   export function Menu_GenerPortURL(row) {
+    debugger
     const host = AppConfig.AppCenterHost
     let url = `${host}/#/WF/Port?DoWhat=`;
     const frmID = row.FrmID;
@@ -208,8 +206,7 @@ import {
         url += 'SelfUrl&No=' +  No+'&token='+getJFlowToken();
         break;
       case 'RptBlue':
-        let goviewhost = AppConfig.AppGoviewHost
-        url = `${goviewhost}#/chart/preview/${row.Tag1}`;
+        url += 'NewDesigner&ID=' +  row.Tag1;
         break;
       default:
         console.log('没有解析的类型:' + row.MenuModel);

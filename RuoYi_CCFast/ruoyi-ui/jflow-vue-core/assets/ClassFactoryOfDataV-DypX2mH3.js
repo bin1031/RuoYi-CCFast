@@ -1,0 +1,1 @@
+import{t as e}from"./ClassFactoryOfDataV-CkiYrqDk.js";export{e as ClassFactoryOfDataV};

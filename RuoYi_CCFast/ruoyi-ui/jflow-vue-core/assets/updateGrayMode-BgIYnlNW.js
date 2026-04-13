@@ -1,0 +1,1 @@
+import{LO as e}from"./mobile-app-CtoiDAbU.js";function t(t){e(t,`gray-mode`,document.documentElement)}export{t};

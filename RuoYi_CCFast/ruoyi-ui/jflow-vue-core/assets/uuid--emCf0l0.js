@@ -1,1 +1,0 @@
-var e=[];for(let t=0;t<=15;t++)e[t]=t.toString(16);function t(){let t=``;for(let n=1;n<=36;n++)n===9||n===14||n===19||n===24?t+=`-`:n===15?t+=`4`:n===20?t+=e[Math.random()*4|8]:t+=e[Math.random()*16|0];return t.replace(/-/g,``)}export{t};

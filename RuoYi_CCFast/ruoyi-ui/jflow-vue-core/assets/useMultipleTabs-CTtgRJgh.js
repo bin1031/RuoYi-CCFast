@@ -1,1 +1,0 @@
-import"./mobile-app-B7PGQM-Z.js";import"./useSortable-LGYPdhym.js";import{n as e,t}from"./useMultipleTabs--3a6k6gl.js";export{t as initAffixTabs,e as useTabsDrag};

@@ -1,0 +1,4 @@
+import{GM as e,bF as t,cP as n,hD as r,iP as i,rF as a,rP as o}from"./mobile-app-CtoiDAbU.js";var s=class extends i{constructor(e){super(`TS.MapExt.FullDtl2025`),e&&(this.MyPK=e)}get HisUAC(){let e=new t;return e.IsDelete=!0,e.IsUpdate=!0,e.IsInsert=!0,e}get EnMap(){let t=new n(`Sys_MapExt`,`填充从表`);t.AddMyPK(),t.AddTBString(r.Tag1,null,`从表ID`,!0,!0,0,150,150,!1),t.AddTBString(r.Tag2,null,`从表名称`,!0,!0,0,150,150,!1);let i=e.UrlGPEExt(`GPE_GenerDBSrcSearch`,`@MyPK`,`&MarkID=FullDataDtl`);return t.AddLink(`Doc`,`设置-填充数据源`,i,!1,a.OpenUrlByDrawer50,this.help,`icon-settings`),this._enMap=t,this._enMap}help=`
+  #### 帮助
+  - 返回一个数据集合，列名与从表的列名对应就可以自动填充.
+  `;async beforeInsert(){return!0}},c=class extends o{get GetNewEntity(){return new FullDtlSelf}constructor(){super()}};export{s as FullDtl2025,c as FullDtlSelfs};

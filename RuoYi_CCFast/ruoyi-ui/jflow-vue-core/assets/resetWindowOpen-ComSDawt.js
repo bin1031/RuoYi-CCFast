@@ -1,0 +1,1 @@
+import{o as e}from"./rolldown-runtime-Bhmf7a9N.js";import{pj as t}from"./mobile-app-CtoiDAbU.js";var n=e(t(),1);function r(){let e=window.open;window.open=function(t,r,i){return/DingTalk/.test(navigator.userAgent)?n.default.biz.util.openLink({url:t+``}):e(t,r,i)||window.confirm(`请检查浏览器是否阻止了弹出窗口`),null}}export{r as t};

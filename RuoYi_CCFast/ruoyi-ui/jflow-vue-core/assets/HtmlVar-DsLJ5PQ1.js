@@ -1,0 +1,7 @@
+import{XM as e,XN as t,YN as n,bF as r,cP as i}from"./mobile-app-CtoiDAbU.js";import{r as a}from"./WindowTemplate-CVOvz2S-.js";import{n as o,r as s}from"./HtmlVarDtl-UEv3Yull.js";var c=class extends t{constructor(e){super(`TS.CCFast.Windows.HtmlVar`),e&&(this.No=e)}get HisUAC(){let e=new r;return e.IsDelete=!1,e.IsUpdate=!0,e.IsInsert=!1,e}get EnMap(){let e=new i(`GPM_WindowTemplate`,`HtmlVar信息块`);return e.AddTBStringPK(a.No,null,`编号`,!0,!0,1,40,200),e.AddTBInt(a.ColSpan,1,`占的列数`,!0,!1),e.SetHelperAlert(a.ColSpan,`画布按照4列划分布局，输入的输在在1=4之间.`),e.AddTBInt(a.RowSpan,1,`占的行数`,!0,!1),e.SetHelperAlert(a.RowSpan,`换算高度为360px * rowspan`),e.AddTBString(a.Name,null,`标题`,!0,!1,0,300,20,!0),e.AddTBString(a.Icon,null,`Icon`,!0,!1,0,100,20,!0),e.AddTBString(a.MoreUrl,null,`更多链接`,!0,!1,0,300,20,!0),e.SetHelperAlert(a.MoreUrl,`
+    #### 帮助
+    - url链接可以配置外链，以http:// 或者 https:// 开头
+      外链可以为任意互联网地址 - 例如ccflow官网: http://ccflow.org
+    - url链接也可以配置系统内部的链接， 以self://开头
+      系统内部链接可以配置系统工作地址 - 例如打开编号001的流程: self://WF/MyFlow?FK_Flow=001 
+    `),e.AddDDLSysEnum(a.MoreLinkModel,0,`打开方式`,!0,!0,a.MoreLinkModel,`@0=新窗口@1=本窗口@2=覆盖新窗口`),e.AddTBString(a.MoreLab,null,`更多标签`,!0,!1,0,300,20),e.AddGroupAttr(`刷新频率`),e.AddTBInt(`RefreshM`,0,`分钟`,!0,!1),e.AddTBInt(`RefreshS`,0,`秒`,!0,!1),e.AddRM_DtlSearch(`详情`,new s,o.RefPK,``,``,`Name,FontColor,DBSrc`,`icon-drop`,!0,``),this._enMap=e,this._enMap}async beforeInsert(){return this.MyPK=e.GenerGUID(),Promise.resolve(!0)}},l=class extends n{get GetNewEntity(){return new c}constructor(){super()}};export{c as HtmlVar,l as HtmlVars};

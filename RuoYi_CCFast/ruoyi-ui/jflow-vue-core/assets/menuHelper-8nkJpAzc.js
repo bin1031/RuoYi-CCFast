@@ -1,1 +1,0 @@
-import{FM as e,IM as t,LM as n,RM as r}from"./mobile-app-B7PGQM-Z.js";export{e as configureDynamicParamsMenu,t as getAllParentPath,n as transformMenuModule,r as transformRouteToMenu};

@@ -1,1 +1,0 @@
-function e(e){let t=e;t.startsWith(`/#/`)&&(t=(typeof location<`u`?location.pathname:``)+e.substring(1)),typeof window<`u`&&window.open(t,`_blank`)}export{e as t};

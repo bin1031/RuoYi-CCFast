@@ -1,0 +1,1 @@
+import{zu as e}from"./wf-app-CAdl_I1Q.js";import{DH as t,sy as n}from"./mobile-app-CtoiDAbU.js";function r(){let r=t(e,null);return r===null&&n(`use-dialog`,`No outer <n-dialog-provider /> founded.`),r}export{r as t};

@@ -1,0 +1,1 @@
+import{r as e}from"./rolldown-runtime-Bhmf7a9N.js";var t=e({CHANGE_FORM_TYPE:()=>n}),n=`__CHANGE_FORM_TYPE`;export{t as n,n as t};

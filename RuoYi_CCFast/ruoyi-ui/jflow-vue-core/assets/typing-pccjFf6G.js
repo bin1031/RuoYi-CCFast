@@ -1,1 +1,0 @@
-let e=function(e){return e.JSON=`application/json`,e.HTML=`htmlmixed`,e.JS=`javascript`,e}({});export{e as t};

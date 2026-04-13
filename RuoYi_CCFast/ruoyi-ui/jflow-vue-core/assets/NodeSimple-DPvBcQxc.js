@@ -1,1 +1,0 @@
-import{$t as e,en as t}from"./mobile-app-B7PGQM-Z.js";export{e as NodeSimple,t as NodeSimples};

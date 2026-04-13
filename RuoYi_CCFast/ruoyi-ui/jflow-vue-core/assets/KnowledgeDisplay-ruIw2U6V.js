@@ -1,0 +1,1 @@
+import{t as e}from"./KnowledgeDisplay-fg-DocxO.js";export{e as default};

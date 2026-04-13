@@ -1,1 +1,0 @@
-import"./wf-app-BffwM3uj.js";import"./mobile-app-B7PGQM-Z.js";import{n as e,t}from"./data-DW4msg-j.js";export{t as getColumns,e as getDescSchema};

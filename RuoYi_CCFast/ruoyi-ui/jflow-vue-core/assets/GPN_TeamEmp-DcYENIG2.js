@@ -1,0 +1,5 @@
+import{OM as e,PM as t,ZP as n,dP as r,fP as i,mj as a,oB as o,rF as s}from"./mobile-app-CtoiDAbU.js";var c=class extends i{constructor(){super(`GPN_TeamEmp`),this.PageTitle=`新建人员组关联关系`}async Init(){if(a.IsAdmin==0){o.error(`err@您好:`+a.Name+`,非管理员用户不能查看.`);return}this.AddGroup(`A`,`选择人员`),this.SelectItemsByTreeEns(`Emps`,`选择人员`,this.TeamEmp,!0,n.srcDeptLazily,n.srcDeptRoot,n.srcEmpLazily,``,!0)}async GenerSorts(){return Promise.resolve([])}async Save_TextBox_X(n,i,a,o,c){let l=this.RequestVal(`TeamNo`);if(l==``)return new r(s.Error,`未获取到组的编号，请选择组后重试.`);if(await new t(l).RetrieveFromDBSources()==0)return new r(s.Error,`组编号[`+l+`]错误或不存在.`);if(n===`Emps`){let t=a.split(`,`);for(let n of t){let t=new e(l+`_`+n);await t.RetrieveFromDBSources()==0&&(t.TeamNo=l,t.EmpNo=n,await t.Insert())}return new r(s.Reload)}}TeamEmp=`
+  #### 帮助
+   - 从部门中选择人员添加到组中.
+   - 一个人拥有多个组.
+  `};export{c as GPN_TeamEmp};

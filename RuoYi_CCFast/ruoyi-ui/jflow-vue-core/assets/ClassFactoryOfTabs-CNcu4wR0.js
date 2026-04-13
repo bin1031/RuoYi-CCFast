@@ -1,1 +1,0 @@
-import"./mobile-app-B7PGQM-Z.js";import{t as e}from"./ClassFactoryOfTabs-Dq129PoP.js";export{e as ClassFactoryOfTabs};

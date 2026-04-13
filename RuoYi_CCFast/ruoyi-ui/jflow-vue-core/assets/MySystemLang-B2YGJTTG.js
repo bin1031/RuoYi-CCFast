@@ -1,1 +1,0 @@
-import"./mobile-app-B7PGQM-Z.js";import{n as e,t}from"./MySystemLang-BnKOmp8q.js";export{t as MySystemLang,e as MySystemLangs};

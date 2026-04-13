@@ -1,0 +1,1 @@
+import{t as e}from"./Self_NewsCarousel-SBdKS9EF.js";export{e as default};

@@ -1,0 +1,1 @@
+import{r as e}from"./rolldown-runtime-Bhmf7a9N.js";var t=e({default:()=>n}),n={dashboard:`Dashboard`,about:`关于`,workbench:`工作台`,analysis:`分析页`};export{n as default,t};

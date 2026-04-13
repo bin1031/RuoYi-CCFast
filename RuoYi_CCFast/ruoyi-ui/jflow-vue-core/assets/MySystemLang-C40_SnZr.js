@@ -1,0 +1,1 @@
+import{n as e,t}from"./MySystemLang-DUmp9MgJ.js";export{t as MySystemLang,e as MySystemLangs};

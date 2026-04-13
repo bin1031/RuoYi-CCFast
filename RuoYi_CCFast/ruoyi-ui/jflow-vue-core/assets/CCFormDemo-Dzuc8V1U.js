@@ -1,1 +1,0 @@
-import"./mobile-app-B7PGQM-Z.js";import e from"./CCFormAPI-DY13ZlbX.js";var t=class{CCFormDemo(){}CodeDemo(){let t=`Frm_ABC`,n=e.CreateBlankOID(t);e.SaveAsDraftByOID(t,n),e.SaveData(t,n,{Tel:`18660153393`,Addr:`山东济南`}),e.Delete(t,n)}UIDemo(){}};export{t as default};

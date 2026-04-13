@@ -1,0 +1,1 @@
+var e={No:`No`,Name:`Name`,PrjID:`PrjID`,TaskGroupSta:`TaskGroupSta`,JobSchedule:`JobSchedule`,LeaderNo:`LeaderNo`,LeaderNoT:`LeaderNoT`,EmpsNo:`EmpsNo`,EmpsNoT:`EmpsNoT`,RDT:`RDT`,DTFrom:`DTFrom`,DTTo:`DTTo`,BarColor:`BarColor`,Note:`Note`,Idx:`Idx`};export{e as GenerTaskGroupAttr};

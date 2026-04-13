@@ -1,1 +1,0 @@
-import{hj as e,mj as t,pj as n}from"./mobile-app-B7PGQM-Z.js";export{n as OrgAdminer,t as OrgAdminerAttr,e as OrgAdminers};

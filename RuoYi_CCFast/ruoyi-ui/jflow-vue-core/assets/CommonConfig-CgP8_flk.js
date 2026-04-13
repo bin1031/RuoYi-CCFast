@@ -1,1 +1,0 @@
-import{AM as e,OM as t,kM as n}from"./mobile-app-B7PGQM-Z.js";export{t as CommonConfig,n as EnvVariable,e as getEvnUrl};

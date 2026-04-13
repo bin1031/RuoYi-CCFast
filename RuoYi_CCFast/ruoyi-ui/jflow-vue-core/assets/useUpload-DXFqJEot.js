@@ -1,0 +1,1 @@
+import{t as e}from"./useUpload-CrHPYD6K.js";export{e as useUploadType};

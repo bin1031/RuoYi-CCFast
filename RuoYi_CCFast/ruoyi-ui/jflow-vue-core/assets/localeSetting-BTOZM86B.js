@@ -1,1 +1,0 @@
-import{dP as e,lP as t,uP as n}from"./mobile-app-B7PGQM-Z.js";export{t as LOCALE,n as localeList,e as localeSetting};

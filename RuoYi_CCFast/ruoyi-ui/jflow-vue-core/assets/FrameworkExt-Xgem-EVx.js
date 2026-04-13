@@ -1,1 +1,0 @@
-import{t as e}from"./BaseEntityExt-hR5wo62J.js";var t=class extends e{constructor(e){super(e),this.EnOption={isFramework:!0}}};export{t};

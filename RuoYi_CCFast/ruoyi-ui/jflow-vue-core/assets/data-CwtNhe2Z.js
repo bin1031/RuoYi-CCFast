@@ -1,0 +1,1 @@
+import{rU as e}from"./mobile-app-CtoiDAbU.js";var t=e(12),n=(e=6,t=12)=>({min:e,max:t,marks:(()=>{let n={};for(let r=e;r<t+1;r++)n[r]={style:{color:`#fff`},label:r};return n})(),step:1});export{n,t};

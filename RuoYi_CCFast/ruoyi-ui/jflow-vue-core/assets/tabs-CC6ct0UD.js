@@ -1,0 +1,1 @@
+import{t as e}from"./tabs-H61sNiWm.js";export{e as default};

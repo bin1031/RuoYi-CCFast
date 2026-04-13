@@ -1,1 +1,0 @@
-import{XD as e,YD as t}from"./mobile-app-B7PGQM-Z.js";var n={beforeMount(n,r){let i=null,a=0,o=()=>r?.value(),s=()=>{Date.now()-a<100&&o(),i&&clearInterval(i),i=null};t(n,`mousedown`,t=>{t.button===0&&(a=Date.now(),e(document,`mouseup`,s),i&&clearInterval(i),i=setInterval(o,100))})}};export{n as default};

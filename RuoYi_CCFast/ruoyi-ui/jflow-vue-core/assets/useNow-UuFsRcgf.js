@@ -1,1 +1,0 @@
-import"./mobile-app-B7PGQM-Z.js";import{t as e}from"./useNow-NQTkNGne.js";export{e as useNow};

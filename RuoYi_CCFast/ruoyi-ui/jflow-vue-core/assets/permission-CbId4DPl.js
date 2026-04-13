@@ -1,0 +1,1 @@
+import{RD as e}from"./mobile-app-CtoiDAbU.js";function t(t,n){let{hasPermission:r}=e(),i=n.value;i&&(r(i)||t.parentNode?.removeChild(t))}var n={mounted:(e,n)=>{t(e,n)}};function r(e){e.directive(`auth`,n)}export{r as n,n as t};

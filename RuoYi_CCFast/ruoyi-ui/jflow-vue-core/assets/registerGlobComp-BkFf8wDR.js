@@ -1,0 +1,1 @@
+import{t as e}from"./registerGlobComp-ImqBwdy5.js";export{e as registerGlobComp};

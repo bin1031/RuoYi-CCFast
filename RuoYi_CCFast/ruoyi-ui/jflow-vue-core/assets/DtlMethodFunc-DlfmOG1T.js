@@ -1,1 +1,0 @@
-import{$p as e,Qp as t}from"./mobile-app-B7PGQM-Z.js";export{t as DtlMethodFunc,e as DtlMethodFuncs};

@@ -1,1 +1,0 @@
-import{Ap as e,jp as t}from"./mobile-app-B7PGQM-Z.js";export{e as buildShortUUID,t as buildUUID};

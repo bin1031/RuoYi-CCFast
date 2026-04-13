@@ -1,4 +1,0 @@
-import{EA as e,SM as t,VT as n,_j as r,gj as i,nM as a,yj as o}from"./mobile-app-B7PGQM-Z.js";var s=class extends r{constructor(e){super(`TS.MapExt.FullDDLSFTable`),e&&(this.MyPK=e)}get HisUAC(){let e=new t;return e.IsDelete=!0,e.IsUpdate=!0,e.IsInsert=!0,e}get EnMap(){let e=new o(`Sys_MapExt`,`填充从表`);return e.AddMyPK(),e.AddTBString(n.FK_MapData,null,`从表ID`,!1,!1,0,150,150,!1),e.AddTBString(n.Tag1,null,`外键ID`,!0,!0,0,150,150,!1),e.AddTBString(n.Tag2,null,`外键名称`,!0,!0,0,150,150,!1),e.AddDDLSQL(`Doc`,null,`查询(1个参数)`,a.SQLOfFullDDL,!0,null,!0),this._enMap=e,this._enMap}async beforeUpdateInsertAction(){let t=new e;return t.No=this.Doc,await t.RetrieveFromDBSources()==0||await t.AddSln(this.MyPK,this.Tag1),Promise.resolve(!0)}help=`
-  #### 帮助
-  - 输入一个数据源，返回一个数据集合，列名与从表的列名对应就可以自动填充.
-  `;async beforeInsert(){return Promise.resolve(!0)}},c=class extends i{get GetNewEntity(){return new FullDtlSFTable}constructor(){super()}};export{s as FullDDLSFTable,c as FullDtlSFTables};

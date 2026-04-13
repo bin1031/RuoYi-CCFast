@@ -1,0 +1,1 @@
+var e=function(e){return e[e.AppCenterDSN=0]=`AppCenterDSN`,e}({}),t=class{DBUrlType=e.AppCenterDSN;constructor(e){this.DBUrlType=e}};export{t as DBUrl,e as DBUrlType};

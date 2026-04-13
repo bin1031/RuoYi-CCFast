@@ -1,1 +1,0 @@
-import{nu as e,ru as t}from"./wf-app-BffwM3uj.js";import"./mobile-app-B7PGQM-Z.js";export{e as AttrDT,t as AttrDTs};

@@ -1,2 +1,0 @@
-const __vite__mapDeps=(i,m=__vite__mapDeps,d=(m.f||(m.f=["assets/sortable.esm-BE3fBFJN.js","assets/mobile-app-B7PGQM-Z.js","assets/rolldown-runtime-DOOv7k7w.js","assets/mobile-app-CWH55c4y.css"])))=>i.map(i=>d[i]);
-import{EB as e,iV as t,oP as n}from"./mobile-app-B7PGQM-Z.js";function r(r,i){function a(){e(async()=>{r&&(await n(async()=>{let{default:e}=await import(`./sortable.esm-BE3fBFJN.js`);return{default:e}},__vite__mapDeps([0,1,2,3]))).default.create(t(r),{animation:500,delay:400,delayOnTouchOnly:!0,...i})})}return{initSortable:a}}export{r as t};

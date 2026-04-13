@@ -1,0 +1,1 @@
+import{n as e,t}from"./props-0T4bxU7u.js";export{t as basicProps,e as footerProps};

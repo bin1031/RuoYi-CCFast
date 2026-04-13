@@ -1,1 +1,0 @@
-import{iA as e,rA as t}from"./mobile-app-B7PGQM-Z.js";export{t as TeamEmp,e as TeamEmps};

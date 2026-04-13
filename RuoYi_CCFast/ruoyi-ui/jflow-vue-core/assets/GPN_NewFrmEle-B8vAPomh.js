@@ -1,0 +1,4 @@
+import{fP as e}from"./mobile-app-CtoiDAbU.js";var t=class{static CondByFrm=`0`;static StandAloneFrm=`1`;static CondStation=`2`;static CondDept=`3`;static CondBySQL=`4`;static CondBySQLTemplate=`5`;static CondByPara=`6`;static CondByUrl=`7`;static CondByWebApi=`8`;static CondByWorkCheck=`9`;static Operator=`100`},n=class extends e{constructor(){super(`GPN_NewFrmEle`),this.PageTitle=`新建表单元素`}async Init(){this.AddGroup(`A`,`新建元素`),this.AddBlank(`AA`,`字段`,``),this.AddBlank(`BB`,`从表`,``),this.AddBlank(`CC`,`附件`,``),this.AddBlank(`DD`,`自定义页面`,``),this.AddBlank(`EE`,`嵌入表单`,``)}async Save_TextBox_X(e,t,n,r,i){}CondByWorkCheck=`
+  #### 帮助
+  - 审核组件立场.
+  `;GenerSorts(){return Promise.resolve([])}};export{t as DataFrom,n as GPN_NewFrmEle};

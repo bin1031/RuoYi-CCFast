@@ -1,1 +1,0 @@
-import{lc as e}from"./wf-app-BffwM3uj.js";export{e as allowWholeLine};
