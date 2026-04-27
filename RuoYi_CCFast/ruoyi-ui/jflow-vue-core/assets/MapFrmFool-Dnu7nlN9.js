@@ -1,1 +1,0 @@
-import{Nl as e,Pl as t}from"./wf-app-CAdl_I1Q.js";export{e as MapFrmFool,t as MapFrmFools};

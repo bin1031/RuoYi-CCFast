@@ -1,1 +1,0 @@
-import{r as e}from"./rolldown-runtime-Bhmf7a9N.js";import{CH as t,EH as n}from"./mobile-app-CtoiDAbU.js";import{t as r}from"./Comm---qiWyHn.js";var i=t({name:`UniversalOptions`,setup(){return()=>n(r)}}),a=e({default:()=>o}),o=i;export{a as n,o as t};

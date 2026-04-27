@@ -1,1 +1,0 @@
-import{n as e,t}from"./data-C3Xtn5VX.js";export{t as getColumns,e as getDescSchema};

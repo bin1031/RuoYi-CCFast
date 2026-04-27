@@ -1,1 +1,0 @@
-var e={FlowOpenModel:0};export{e as WebConfig};

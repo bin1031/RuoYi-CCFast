@@ -33,7 +33,7 @@ public class EventDemo extends EventBase {
             String eventSource = this.getEventSource();
             String no = WebUser.getNo();
             Object obj = this.getSysPara();
-//            GenerWorkFlow gwf = new GenerWorkFlow(this.getWorkID());
+            GenerWorkFlow gwf = new GenerWorkFlow(this.getWorkID());
             System.out.println("sssssssssssssssssssssssssssssssssssss:" + eventSource);
             switch (eventSource) {
                 case EventListNode.SendSuccess://节点发送成功后
@@ -41,7 +41,7 @@ public class EventDemo extends EventBase {
                 case EventListNode.UndoneAfter://节点撤销发送之后
                     break;
                 case EventListNode.SendWhen://节点发送前
-//                    DoEventBaseSendWhen(gwf);
+                    DoEventBaseSendWhen(gwf);
                     break;
                 case EventListNode.ReturnAfter://节点退回后
                     break;
@@ -61,7 +61,8 @@ public class EventDemo extends EventBase {
                 case EventListFrm.DeleteAfter://当表单删除后
                     doDeleteAfter(obj);
                     break;
-
+                case EventListNode.NodeOverDue:
+                    break;
                 default:
                     break;
             }
@@ -93,6 +94,10 @@ public class EventDemo extends EventBase {
     }
 
     private void DoEventBaseSendWhen(GenerWorkFlow gwf) throws Exception {
+        //流程结束
+        if(gwf.getIsOver()){
+            return;
+        };
         //获取当前节点
         long nodeid = gwf.getNodeID();
         //根据节点进行业务处理

@@ -1,1 +1,0 @@
-import{r as e}from"./rolldown-runtime-Bhmf7a9N.js";var t=e({useFirefoxDrop:()=>n});function n(){navigator.userAgent.toLowerCase().indexOf(`firefox`)!==-1&&(document.body.ondrop=function(e){e.stopPropagation(),e.preventDefault()})}export{t as n,n as t};

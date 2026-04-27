@@ -1,1 +1,0 @@
-import{t as e}from"./useTransitionSetting-CzfKqr8W.js";export{e as useTransitionSetting};

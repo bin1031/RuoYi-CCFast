@@ -1,1 +1,0 @@
-import{PL as e,cU as t,rU as n,wH as r}from"./mobile-app-CtoiDAbU.js";function i(i){if(!r())throw Error(`useDescription() can only be used inside setup() or functional components!`);let a=n(null),o=n(!1);function s(n){t(o)&&e()||(a.value=n,i&&n.setDescProps(i),o.value=!0)}return[s,{setDescProps:e=>{t(a)?.setDescProps(e)}}]}export{i as t};

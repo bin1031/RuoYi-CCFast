@@ -1,7 +1,0 @@
-import{YP as e,ZP as t,bF as n,cN as r,cP as i,hD as a,iP as o}from"./mobile-app-CtoiDAbU.js";var s=class extends o{constructor(e){super(`TS.MapExt.GPEReqDays`),e&&(this.MyPK=e)}get HisUAC(){let e=new n;return e.IsDelete=!1,e.IsUpdate=!0,e.IsInsert=!1,e}get EnMap(){let e=new i(`Sys_MapExt`,`两个日期之差`);return e.AddGroupAttr(`基本设置`),e.AddMyPK(),e.AddTBString(a.FK_MapData,null,`表单ID`,!1,!1,0,50,200,!0),e.AddTBString(a.AttrOfOper,null,`表单ID`,!1,!1,0,50,200,!0),e.AddDDLSQL(a.Doc,null,`日期从`,t.SQLOfGPEReqDays,!0,null,!0),e.AddDDLSQL(a.Tag1,null,`到`,t.SQLOfGPEReqDays,!0,null,!0),e.AddDDLStringEnum(`Tag`,``,`节假日`,`@0=不计算节假日@1=计算节假日`,!0),e.AddDDLStringEnum(`Tag2`,``,`计算方式`,`@ReqDays=按整天计算@ReqTimes=按天小时计算`,!0),e.AddTBString(`Tag3`,``,`计算时间从`,!0,!1,0,100,100),e.SetHelperAlert(`Tag3`,`对按照小时计算有效.`),e.AddTBString(`Tag4`,``,`计算时间到`,!0,!1,0,100,100),e.SetHelperAlert(`Tag4`,`对按照小时计算有效.`),this._enMap=e,this._enMap}async beforeInsert(){return this.FK_MapData=`ND1Rpt`,!0}async beforeUpdateInsertAction(){this.Tag2||=`ReqDays`,this.Tag3||=`08:30`,this.Tag4||=`17:30`;let t=this.FK_MapData+`_`+this.AttrOfOper,n=new r;return n.MyPK=t,await n.RetrieveFromDBSources(),this.Tag2==`ReqTimes`&&n.MyDataType==e.AppInt?(alert(`当前字段是整数类型，[计算方式] 需要选择按照整天计算.`),!1):(this.Tag2,!0)}DescTag1=` 
-   #### 说明
-   - 在表单中选择日期计算的终止值字段，比如：请假日期到 
-    `;DescDoc=` 
-  #### 说明
-  - 在表单中选择日期计算的起始值字段，比如：请假日期从 
-   `};export{s as t};

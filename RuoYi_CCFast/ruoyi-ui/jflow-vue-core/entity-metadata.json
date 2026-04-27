@@ -375,7 +375,7 @@
     "filePath": "src/App/Demo/SingleRecord/StudentDtl.ts",
     "className": "StudentDtl",
     "baseClass": "EntityNoName",
-    "fieldCount": 11
+    "fieldCount": 10
   },
   {
     "classId": "TS.Demo.StudentDtlExt",
@@ -529,15 +529,6 @@
     "className": "StudentScore",
     "baseClass": "EntityNoName",
     "fieldCount": 10
-  },
-  {
-    "classId": "TS.CRM.Visitor",
-    "tableName": "CRM_Visitor",
-    "desc": "来宾",
-    "filePath": "src/App/Questionnaire/Visitor.ts",
-    "className": "Visitor",
-    "baseClass": "EntityNoName",
-    "fieldCount": 15
   },
   {
     "classId": "TS.Demo.YJLX",
@@ -1401,7 +1392,7 @@
     "filePath": "src/CCFast/CCBill/Method/MethodDBList.ts",
     "className": "MethodDBList",
     "baseClass": "EntityNoName",
-    "fieldCount": 15
+    "fieldCount": 14
   },
   {
     "classId": "TS.CCBill.MethodDataVer",
@@ -1482,7 +1473,7 @@
     "filePath": "src/CCFast/CCBill/Method/MethodFrmBBS.ts",
     "className": "MethodFrmBBS",
     "baseClass": "EntityNoName",
-    "fieldCount": 16
+    "fieldCount": 14
   },
   {
     "classId": "TS.CCBill.MethodFunc",
@@ -1671,7 +1662,7 @@
     "filePath": "src/CCFast/CCPrj/Admin/Template/TemplatePrj.ts",
     "className": "TemplatePrj",
     "baseClass": "EntityNoName",
-    "fieldCount": 9
+    "fieldCount": 12
   },
   {
     "classId": "TS.CCPrj.Admin.TemplateSort",
@@ -1688,6 +1679,33 @@
     "desc": "任务模板",
     "filePath": "src/CCFast/CCPrj/Admin/Template/TemplateTask.ts",
     "className": "TemplateTask",
+    "baseClass": "EntityNoName",
+    "fieldCount": 15
+  },
+  {
+    "classId": "TS.CCPrj.Admin.TemplateTaskBillSingle",
+    "tableName": "Prj_TemplateTask",
+    "desc": "任务模板",
+    "filePath": "src/CCFast/CCPrj/Admin/Template/TemplateTaskBillSingle.ts",
+    "className": "TemplateTaskBillSingle",
+    "baseClass": "EntityNoName",
+    "fieldCount": 13
+  },
+  {
+    "classId": "TS.CCPrj.Admin.TemplateTaskFlowSingle",
+    "tableName": "Prj_TemplateTask",
+    "desc": "任务模板",
+    "filePath": "src/CCFast/CCPrj/Admin/Template/TemplateTaskFlowSingle.ts",
+    "className": "TemplateTaskFlowSingle",
+    "baseClass": "EntityNoName",
+    "fieldCount": 13
+  },
+  {
+    "classId": "TS.CCPrj.Admin.TemplateTaskGener",
+    "tableName": "Prj_TemplateTask",
+    "desc": "通用任务模板",
+    "filePath": "src/CCFast/CCPrj/Admin/Template/TemplateTaskGener.ts",
+    "className": "TemplateTaskGener",
     "baseClass": "EntityNoName",
     "fieldCount": 12
   },
@@ -1726,6 +1744,24 @@
     "className": "GenerTask",
     "baseClass": "EntityTree",
     "fieldCount": 18
+  },
+  {
+    "classId": "TS.CCPrj.PrjTrack",
+    "tableName": "Prj_Track",
+    "desc": "工程轨迹",
+    "filePath": "src/CCFast/CCPrj/GanttPrj/PrjTrack.ts",
+    "className": "PrjTrack",
+    "baseClass": "EntityMyPK",
+    "fieldCount": 10
+  },
+  {
+    "classId": "TS.CCPrj.PrjWorkerLog",
+    "tableName": "Prj_WorkerLog",
+    "desc": "工程日志",
+    "filePath": "src/CCFast/CCPrj/GanttPrj/PrjWorkerLog.ts",
+    "className": "PrjWorkerLog",
+    "baseClass": "EntityMyPK",
+    "fieldCount": 13
   },
   {
     "classId": "TS.GPM.Group",
@@ -2364,7 +2400,7 @@
     "filePath": "src/WF/Admin/AttrFlow/FlowExt.ts",
     "className": "FlowExt",
     "baseClass": "EntityNoName",
-    "fieldCount": 47
+    "fieldCount": 50
   },
   {
     "classId": "TS.WF.Template.FlowTestParaSetting",
@@ -3903,7 +3939,7 @@
     "filePath": "src/WF/Admin/FrmLogic/MapAttrs/MapAttrString.ts",
     "className": "MapAttrString",
     "baseClass": "EntityMyPK",
-    "fieldCount": 22
+    "fieldCount": 23
   },
   {
     "classId": "TS.User.MapData",
@@ -4227,7 +4263,7 @@
     "filePath": "src/WF/Admin/FrmLogic/MapExt/FieldPopShowDtl/FieldPopShowDtl.ts",
     "className": "FieldPopShowDtl",
     "baseClass": "EntityMyPK",
-    "fieldCount": 5
+    "fieldCount": 4
   },
   {
     "classId": "TS.MapExt.FrmBillFlowSingleRole",
@@ -5343,7 +5379,7 @@
     "filePath": "src/WF/TSClass/FlowData/CCList.ts",
     "className": "CCList",
     "baseClass": "EntityMyPK",
-    "fieldCount": 23
+    "fieldCount": 24
   },
   {
     "classId": "TS.FlowData.GenerWorkFlowExt",

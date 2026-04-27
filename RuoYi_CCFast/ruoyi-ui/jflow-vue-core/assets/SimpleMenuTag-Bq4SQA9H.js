@@ -1,1 +1,0 @@
-import{t as e}from"./SimpleMenuTag-DQmnnWGr.js";export{e as default};

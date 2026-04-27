@@ -1,1 +1,0 @@
-import{CH as e,LH as t,hH as n,kH as r}from"./mobile-app-CtoiDAbU.js";import{t as i}from"./RptWhite-CuMNeWm6.js";var a=e({__name:`RptWhiteMain`,props:{params:{type:Object,default:()=>({})}},setup(e){return(e,a)=>(t(),n(i,r({edit:!1},e.$props),null,16))}});export{a as default};

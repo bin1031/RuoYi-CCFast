@@ -1,1 +1,0 @@
-import{CH as e,LH as t,_H as n,gj as r}from"./mobile-app-CtoiDAbU.js";var i=e({__name:`PrintRTF`,setup(e){let i=new r(`BP.CCBill.WF_CCBill`);i.AddPara(`MethondID`,``),i.AddPara(`WorkID`,``),i.AddPara(`FrmID`,``);var a=i.DoMethodReturnJson(`MyDict_PrintRTF`);return a.FileName,a.FileUrl,(e,r)=>(t(),n(`div`,null,` 打印rtf文件. `))}});export{i as default};

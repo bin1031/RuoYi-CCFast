@@ -1,1 +1,0 @@
-import{r as e}from"./rolldown-runtime-Bhmf7a9N.js";import{CH as t,EH as n,pN as r}from"./mobile-app-CtoiDAbU.js";import{t as i}from"./Field-65JPd5Ux.js";var a=r(),o=new Map([[`field`,i],[`ext`,i]]),s=t({name:`CustomizeOptions`,setup(){return()=>n(o.get(a.selectedWidget?.key+``))}}),c=e({default:()=>l}),l=s;export{c as n,l as t};

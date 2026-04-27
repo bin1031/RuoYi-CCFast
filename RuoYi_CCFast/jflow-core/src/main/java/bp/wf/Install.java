@@ -876,7 +876,11 @@ public class Install {
                     sqlscript += "Age integer,";
                     sqlscript += "XB integer,";
                     sqlscript += "ZZMM integer";
-                } else if(SystemConfig.getAppCenterDBType() == DBType.DM) {
+                } else if(SystemConfig.getAppCenterDBType() == DBType.DM
+                        || SystemConfig.getAppCenterDBType() == DBType.Oracle
+                        || SystemConfig.getAppCenterDBType() == DBType.KingBaseR6
+                        || SystemConfig.getAppCenterDBType() == DBType.KingBaseR3
+                        || SystemConfig.getAppCenterDBType() == DBType.GBASE8CByOracle) {
                     sqlscript += "Age int,";
                     sqlscript += "XB int,";
                     sqlscript += "ZZMM int";
@@ -927,7 +931,12 @@ public class Install {
                 sqlscript += "Names varchar(100),";
                 if(SystemConfig.getAppCenterDBType() == DBType.PostgreSQL || SystemConfig.getAppCenterDBType() == DBType.HGDB) {
                     sqlscript += "Grade integer,";
-                } else if(SystemConfig.getAppCenterDBType() == DBType.DM) {
+                } else if(SystemConfig.getAppCenterDBType() == DBType.DM
+                        || SystemConfig.getAppCenterDBType() == DBType.Oracle
+                        || SystemConfig.getAppCenterDBType() == DBType.KingBaseR6
+                        || SystemConfig.getAppCenterDBType() == DBType.KingBaseR3
+                        || SystemConfig.getAppCenterDBType() == DBType.GBASE8CByOracle
+                        || SystemConfig.getAppCenterDBType() == DBType.MSSQL) {
                     sqlscript += "Grade int,";
                 } else {
                     sqlscript += "Grade int(11),";

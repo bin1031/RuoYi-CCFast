@@ -1,1 +1,0 @@
-import{Bt as e,zt as t}from"./wf-app-CAdl_I1Q.js";export{t as VDCategory,e as VDCategorys};

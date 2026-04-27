@@ -1,1 +1,0 @@
-import{LH as e,_H as t,ej as n,fU as r}from"./mobile-app-CtoiDAbU.js";var i={};function a(n,i){return e(),t(`p`,null,r(`开发中`))}var o=n(i,[[`render`,a]]);export{o as default};

@@ -1,1 +1,0 @@
-var e={OID:`OID`,Title:`Title`,PrjNo:`PrjNo`,BillNo:`BillNo`,PrjSta:`PrjSta`,StarterNo:`StarterNo`,StarterName:`StarterName`,DeptNo:`DeptNo`,DeptName:`DeptName`,RDT:`RDT`,DTFrom:`DTFrom`,DTTo:`DTTo`,OrgNo:`OrgNo`,AtPara:`AtPara`,Emps:`Emps`,TemplateNo:`TemplateNo`};export{e as GenerPrjAttr};

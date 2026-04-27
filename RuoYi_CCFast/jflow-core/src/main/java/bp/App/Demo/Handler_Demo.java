@@ -2,9 +2,45 @@ package bp.App.Demo;
 import bp.da.*;
 import bp.difference.SystemConfig;
 import bp.difference.handler.DirectoryPageBase;
+import bp.web.WebUser;
+import bp.wf.Dev2Interface;
 import bp.wf.OverrideEvent;
+import bp.wf.SMSMsgType;
 
 public class Handler_Demo extends DirectoryPageBase {
+
+    /**
+     * 执行发送站内信
+     * @return
+     */
+    public String Frm_SendMessage() throws Exception {
+        String pkVal = this.GetRequestVal("PKVal"); // 主键值
+        String frmID = this.GetRequestVal("FrmID"); // 表单ID
+        String openUrl = this.GetRequestVal("OpenUrl"); // 点击消息打开的页面
+        String toUserNo = this.GetRequestVal("ToUserNo"); // 消息接收人编号
+        String msgDoc = this.GetRequestVal("MsgDoc"); // 消息内容
+        String msgTitle = this.GetRequestVal("MsgTitle"); // 消息标题
+        if (DataType.IsNullOrEmpty(toUserNo))
+            return "err@参数toUserNo不能为空";
+        if (DataType.IsNullOrEmpty(msgDoc))
+            return "err@参数msgDoc不能为空";
+
+        if (DataType.IsNullOrEmpty(msgTitle))
+            msgTitle = "站内消息提醒";
+
+        String atParas = "@PushType=SMS0,EMAIL0,DD0,WeChat0,Msg1,WebServices0"
+                + "@PKVal=" + pkVal
+                + "@FrmID=" + frmID;
+
+        String msgFlag = "InnerMsg_" + WebUser.getNo() + "_" + DataType.getCurrentDataTime();
+
+        try {
+            Dev2Interface.Port_SendMessage(toUserNo, msgDoc, msgTitle, SMSMsgType.Self, msgFlag, WebUser.getNo(), openUrl, "Msg", 0, null, atParas);
+            return "info@消息发送成功.";
+        } catch (Exception e) {
+            return "err@" + e.getMessage();
+        }
+    }
 
     /// <summary>
     /// Pop填充
@@ -113,6 +149,31 @@ public class Handler_Demo extends DirectoryPageBase {
         //发送标题
         String title = this.GetRequestVal("title");
         OverrideEvent.SendToWeiXin(userNo, title, content);
+        return "success";
+    }
+
+    /**
+     *  车辆信息判断是否车牌重复
+     *
+     * @return
+     * @throws Exception
+     */
+    public String exeCustomerInfoChange()
+    {
+        try
+        {
+            //必用字段
+            String No=this.GetRequestVal("No");
+            //判断是否有车牌一样的情况
+            DataTable checkTable = new DBAccess().RunSQLReturnTable("SELECT license_plate  FROM En_CheLiangTaiZhang WHERE license_plate = '" + this.GetRequestVal("license_plate") + "' AND No <> '" + No + "'");
+            if (checkTable.Rows.size() > 0 ) {
+                return "sameCode"+checkTable.Rows.get(0).getValue("CR_Name").toString();
+            }
+        }
+        catch (Exception ex)
+        {
+            return "err@信息出错" + ex.getMessage();
+        }
         return "success";
     }
 }

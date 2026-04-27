@@ -1197,13 +1197,13 @@ public class Dev2Interface {
         Paras ps = new Paras();
         if (DataType.IsNullOrEmpty(domainExt)) {
             if (DataType.IsNullOrEmpty(fk_flow)) {
-                ps.SQL = new StringBuilder("SELECT A.MyPK,A.Title,A.FlowNo as FK_Flow,A.FlowName,A.WorkID,'' as Doc,A.RecEmpNo as Rec,A.RecEmpName as RecName,A.RDT,A.FID,A.NodeIDCC AS FK_Node,A.NodeIDCCName AS NodeName,B.WFSta,A.Sta,A.NodeIDCC,A.NodeIDCCName FROM WF_CCList A, WF_GenerWorkFlow B WHERE A.CCTo=")
+                ps.SQL = new StringBuilder("SELECT A.MyPK,A.Title,A.FlowNo as FK_Flow,A.FlowName,A.WorkID,A.Doc,A.RecEmpNo as Rec,A.RecEmpName as RecName,A.RDT,A.FID,A.NodeIDCC AS FK_Node,A.NodeIDCCName AS NodeName,B.WFSta,A.Sta,A.NodeIDCC,A.NodeIDCCName FROM WF_CCList A, WF_GenerWorkFlow B WHERE A.CCTo=")
 					.append(SystemConfig.getAppCenterDBVarStr())
 					.append("CCTo AND B.WorkID=A.WorkID AND A.Sta >=0  ORDER BY RDT DESC ")
 					.toString();
                 ps.Add("CCTo", WebUser.getNo(), false);
             } else {
-                ps.SQL = new StringBuilder("SELECT A.MyPK,A.Title,A.FlowNo as FK_Flow,A.FlowName,A.WorkID,'' as Doc,A.RecEmpNo as Rec,A.RecEmpName as RecName,A.RDT,A.FID,A.NodeIDCC AS FK_Node,A.NodeIDCCName AS NodeName,B.WFSta,A.Sta,A.NodeIDCC,A.NodeIDCCName FROM WF_CCList A, WF_GenerWorkFlow B WHERE A.CCTo=")
+                ps.SQL = new StringBuilder("SELECT A.MyPK,A.Title,A.FlowNo as FK_Flow,A.FlowName,A.WorkID,A.Doc,A.RecEmpNo as Rec,A.RecEmpName as RecName,A.RDT,A.FID,A.NodeIDCC AS FK_Node,A.NodeIDCCName AS NodeName,B.WFSta,A.Sta,A.NodeIDCC,A.NodeIDCCName FROM WF_CCList A, WF_GenerWorkFlow B WHERE A.CCTo=")
 					.append(SystemConfig.getAppCenterDBVarStr())
 					.append("CCTo  AND B.FK_Flow=")
 					.append(SystemConfig.getAppCenterDBVarStr())
@@ -1214,7 +1214,7 @@ public class Dev2Interface {
             }
         } else {
             if (DataType.IsNullOrEmpty(fk_flow)) {
-                ps.SQL = new StringBuilder("SELECT A.MyPK,A.Title,A.FlowNo as FK_Flow,A.FlowName,A.WorkID,'' as Doc,A.RecEmpNo as Rec,A.RecEmpName as RecName,A.RDT,A.FID,A.NodeIDCC AS FK_Node,A.NodeIDCCName AS NodeName,B.WFSta,A.Sta,A.NodeIDCC,A.NodeIDCCName FROM WF_CCList A, WF_GenerWorkFlow B WHERE A.CCTo=")
+                ps.SQL = new StringBuilder("SELECT A.MyPK,A.Title,A.FlowNo as FK_Flow,A.FlowName,A.WorkID,A.Doc,A.RecEmpNo as Rec,A.RecEmpName as RecName,A.RDT,A.FID,A.NodeIDCC AS FK_Node,A.NodeIDCCName AS NodeName,B.WFSta,A.Sta,A.NodeIDCC,A.NodeIDCCName FROM WF_CCList A, WF_GenerWorkFlow B WHERE A.CCTo=")
 					.append(SystemConfig.getAppCenterDBVarStr())
 					.append("CCTo AND B.WorkID=A.WorkID AND B.DomainExt=")
 					.append(SystemConfig.getAppCenterDBVarStr())
@@ -1223,7 +1223,7 @@ public class Dev2Interface {
                 ps.Add("CCTo", WebUser.getNo(), false);
                 ps.Add("DomainExt", domainExt, false);
             } else {
-                ps.SQL = new StringBuilder("SELECT A.MyPK,A.Title,A.FlowNo as FK_Flow,A.FlowName,A.WorkID,'' as Doc,A.RecEmpNo as Rec,A.RecEmpName as RecName,A.RDT,A.FID,A.NodeIDCC AS FK_Node,A.NodeIDCCName AS NodeName,B.WFSta,A.Sta,A.NodeIDCC,A.NodeIDCCName FROM WF_CCList A, WF_GenerWorkFlow B WHERE A.CCTo=")
+                ps.SQL = new StringBuilder("SELECT A.MyPK,A.Title,A.FlowNo as FK_Flow,A.FlowName,A.WorkID,A.Doc,A.RecEmpNo as Rec,A.RecEmpName as RecName,A.RDT,A.FID,A.NodeIDCC AS FK_Node,A.NodeIDCCName AS NodeName,B.WFSta,A.Sta,A.NodeIDCC,A.NodeIDCCName FROM WF_CCList A, WF_GenerWorkFlow B WHERE A.CCTo=")
 					.append(SystemConfig.getAppCenterDBVarStr())
 					.append("CCTo AND B.WorkID=A.WorkID AND B.FK_Flow=")
 					.append(SystemConfig.getAppCenterDBVarStr())
@@ -2424,8 +2424,8 @@ public class Dev2Interface {
         }
 
         //获得授权信息.
-//        Auths aths = new Auths();
-//        aths.Retrieve(AuthAttr.AutherToEmpNo, userNo, null);
+        Auths aths = new Auths();
+        aths.Retrieve(AuthAttr.AutherToEmpNo, userNo, null);
 
         // 已读/未读：必须并入每个 UNION 分支的 WHERE，不能拼在整个 UNION 之后（否则只有最后一个 SELECT 会生效）
         String readSQL = "";
@@ -2434,50 +2434,41 @@ public class Dev2Interface {
         }
 
         String sql;
-        /*不是授权状态*/
-        if (Objects.equals(SystemConfig.getCustomerNo(), "TianYe")) {
-            if (bp.wf.Glo.isEnableTaskPool() == true) {
-                sql = "SELECT A.* FROM BPM.WF_EmpWorks A, BPM.WF_Flow B, BPM.WF_FlowSort C WHERE A.FK_Flow=B.No AND B.FK_FlowSort=C.No AND A.FK_Emp='" + userNo + "' AND A.TaskSta=0 " + whereSQL + readSQL + " ORDER BY C.Idx, B.Idx, ADT DESC ";
-            } else {
-                sql = "SELECT A.* FROM BPM.WF_EmpWorks A, BPM.WF_Flow B, BPM.WF_FlowSort C WHERE A.FK_Flow=B.No AND B.FK_FlowSort=C.No AND A.FK_Emp='" + userNo + "'  " + whereSQL + readSQL + " ORDER BY C.Idx,B.Idx, A.ADT DESC ";
-            }
+
+        if (bp.wf.Glo.isEnableTaskPool() == true) {
+            sql = "SELECT  A.*, null as Auther,null as AutherName FROM WF_EmpWorks A WHERE A.WFState >1 AND  TaskSta=0 AND A.FK_Emp='" + userNo + "' " + whereSQL + readSQL;
         } else {
-            if (bp.wf.Glo.isEnableTaskPool() == true) {
-                sql = "SELECT  A.*, null as Auther FROM WF_EmpWorks A WHERE A.WFState >1 AND  TaskSta=0 AND A.FK_Emp='" + userNo + "' " + whereSQL + readSQL;
-            } else {
-                sql = "SELECT  A.*, null as Auther FROM WF_EmpWorks A WHERE A.WFState >1 AND  A.FK_Emp='" + userNo + "' " + whereSQL + readSQL;
-            }
-
-//            for (Auth ath : aths.ToJavaList()) {
-//
-//                String todata = ath.getTakeBackDT().replace("-", "");
-//                if (DataType.IsNullOrEmpty(ath.getTakeBackDT()) == false) {
-//                    int mydt = Integer.parseInt(todata);
-//                    int nodt = Integer.parseInt(LocalDateTime.now().format(DateTimeFormatter.ofPattern("yyyyMMdd")));
-//                    if (mydt < nodt) {
-//                        continue;
-//                    }
-//                    sql += " UNION ";
-//
-//                    if (ath.getAuthType() == AuthorWay.SpecFlows) {
-//                        sql += "SELECT A.*,'" + ath.getAuther() + "' as Auther FROM WF_EmpWorks A WHERE A.WFState >1 AND  FK_Emp='" + ath.getAuther() + "' AND FK_Flow='" + ath.getFlowNo() + "' AND WFState>1 " + whereSQL + readSQL;
-//                    } else {
-//                        sql += "SELECT A.*,'" + ath.getAuther() + "' as Auther FROM WF_EmpWorks A WHERE A.WFState >1 AND  FK_Emp='" + ath.getAuther() + "' AND WFState>1 " + whereSQL + readSQL;
-//                    }
-//
-//
-//                }
-//            }
-            // 去掉授权的待办，因为会影响到已读未读的状态 2026-04-02
-
-            //如果按照流程顺序排序
-            if (orderBy.equals("FlowIdx")) {
-                sql = "Select * from ("+ sql +") D ORDER BY D.FlowSortIdx, D.FlowIdx ASC, D.ADT DESC";
-            } else {
-                sql = "Select * from ("+ sql +") D ORDER BY D." + orderBy + " DESC";
-            }
-
+            sql = "SELECT  A.*, null as Auther,null as AutherName FROM WF_EmpWorks A WHERE A.WFState >1 AND  A.FK_Emp='" + userNo + "' " + whereSQL + readSQL;
         }
+
+        for (Auth ath : aths.ToJavaList()) {
+
+            String todata = ath.getTakeBackDT().replace("-", "");
+            if (DataType.IsNullOrEmpty(ath.getTakeBackDT()) == false) {
+                int mydt = Integer.parseInt(todata);
+                int nodt = Integer.parseInt(LocalDateTime.now().format(DateTimeFormatter.ofPattern("yyyyMMdd")));
+                if (mydt < nodt) {
+                    continue;
+                }
+                sql += " UNION ";
+
+                if (ath.getAuthType() == AuthorWay.SpecFlows) {
+                    sql += "SELECT A.*,'" + ath.getAuther() + "' as Auther,'" + ath.getAutherName() + "' as AutherName FROM WF_EmpWorks A WHERE A.WFState >1 AND  FK_Emp='" + ath.getAuther() + "' AND FK_Flow='" + ath.getFlowNo() + "' AND WFState>1 " + whereSQL + readSQL;
+                } else {
+                    sql += "SELECT A.*,'" + ath.getAuther() + "' as Auther,'" + ath.getAutherName() + "' as AutherName FROM WF_EmpWorks A WHERE A.WFState >1 AND  FK_Emp='" + ath.getAuther() + "' AND WFState>1 " + whereSQL + readSQL;
+                }
+
+
+            }
+        }
+
+        //如果按照流程顺序排序
+        if (orderBy.equals("FlowIdx")) {
+            sql = "Select * from ("+ sql +") D ORDER BY D.FlowSortIdx, D.FlowIdx ASC, D.ADT DESC";
+        } else {
+            sql = "Select * from ("+ sql +") D ORDER BY D." + orderBy + " DESC";
+        }
+
 
         //获得待办.
         DataTable dt = DBAccess.RunSQLReturnTableByPageOwn(sql);
@@ -6221,34 +6212,36 @@ public class Dev2Interface {
      */
 
     public static void WriteTrack(String flowNo, int nodeFromID, String nodeFromName, long workid, long fid, String msg, ActionType at, String tag, String cFlowInfo, String writeImg, String optionMsg, String empNoTo, String empNameTo, String empNoFrom, String empNameFrom, String rdt, String nodeData) throws Exception {
-        WriteTrack(flowNo, nodeFromID, nodeFromName, workid, fid, msg, at, tag, cFlowInfo, writeImg, optionMsg, empNoTo, empNameTo, empNoFrom, empNameFrom, rdt, null, nodeData,"");
+        WriteTrack(flowNo, nodeFromID, nodeFromName, workid, fid, msg, at, tag, cFlowInfo, writeImg, optionMsg, empNoTo, empNameTo, empNoFrom, empNameFrom, rdt, null, nodeData,"",0,null);
     }
 
     public static void WriteTrack(String flowNo, int nodeFromID, String nodeFromName, long workid, long fid, String msg, ActionType at, String tag, String cFlowInfo, String writeImg, String optionMsg, String empNoTo, String empNameTo, String empNoFrom, String empNameFrom) throws Exception {
-        WriteTrack(flowNo, nodeFromID, nodeFromName, workid, fid, msg, at, tag, cFlowInfo, writeImg, optionMsg, empNoTo, empNameTo, empNoFrom, empNameFrom, null, null, null,"");
+        WriteTrack(flowNo, nodeFromID, nodeFromName, workid, fid, msg, at, tag, cFlowInfo, writeImg, optionMsg, empNoTo, empNameTo, empNoFrom, empNameFrom, null, null, null,"",0,null);
     }
 
     public static void WriteTrack(String flowNo, int nodeFromID, String nodeFromName, long workid, long fid, String msg, ActionType at, String tag, String cFlowInfo, String writeImg, String optionMsg, String empNoTo, String empNameTo, String empNoFrom) throws Exception {
-        WriteTrack(flowNo, nodeFromID, nodeFromName, workid, fid, msg, at, tag, cFlowInfo, writeImg, optionMsg, empNoTo, empNameTo, empNoFrom, null, null, null, null,"");
+        WriteTrack(flowNo, nodeFromID, nodeFromName, workid, fid, msg, at, tag, cFlowInfo, writeImg, optionMsg, empNoTo, empNameTo, empNoFrom, null, null, null, null,"",0,null);
     }
 
     public static void WriteTrack(String flowNo, int nodeFromID, String nodeFromName, long workid, long fid, String msg, ActionType at, String tag, String cFlowInfo, String writeImg, String optionMsg, String empNoTo, String empNameTo) throws Exception {
-        WriteTrack(flowNo, nodeFromID, nodeFromName, workid, fid, msg, at, tag, cFlowInfo, writeImg, optionMsg, empNoTo, empNameTo, null, null, null, null, null,"");
+        WriteTrack(flowNo, nodeFromID, nodeFromName, workid, fid, msg, at, tag, cFlowInfo, writeImg, optionMsg, empNoTo, empNameTo, null, null, null, null, null, null, 0, null);
     }
 
     public static void WriteTrack(String flowNo, int nodeFromID, String nodeFromName, long workid, long fid, String msg, ActionType at, String tag, String cFlowInfo, String writeImg, String optionMsg, String empNoTo) throws Exception {
-        WriteTrack(flowNo, nodeFromID, nodeFromName, workid, fid, msg, at, tag, cFlowInfo, writeImg, optionMsg, empNoTo, null, null, null, null, null, null,"");
+        WriteTrack(flowNo, nodeFromID, nodeFromName, workid, fid, msg, at, tag, cFlowInfo, writeImg, optionMsg, empNoTo, null, null, null, null, null, null, null, 0, null);
     }
 
     public static void WriteTrack(String flowNo, int nodeFromID, String nodeFromName, long workid, long fid, String msg, ActionType at, String tag, String cFlowInfo, String writeImg, String optionMsg) throws Exception {
-        WriteTrack(flowNo, nodeFromID, nodeFromName, workid, fid, msg, at, tag, cFlowInfo, writeImg, optionMsg, null, null, null, null, null, null, null,"");
+        WriteTrack(flowNo, nodeFromID, nodeFromName, workid, fid, msg, at, tag, cFlowInfo, writeImg, optionMsg, null, null, null, null, null, null, null, null, 0, null);
     }
 
     public static String WriteTrack(String flowNo, int nodeFromID, String nodeFromName, long workid, long fid, String msg, ActionType at, String tag, String cFlowInfo, String writeImg) throws Exception {
-        return WriteTrack(flowNo, nodeFromID, nodeFromName, workid, fid, msg, at, tag, cFlowInfo, writeImg, null, null, null, null, null, null, null, null,"");
+        return WriteTrack(flowNo, nodeFromID, nodeFromName, workid, fid, msg, at, tag, cFlowInfo, writeImg, null, null, null, null, null, null, null, null,"",0,null);
     }
 
-    public static String WriteTrack(String flowNo, int nodeFromID, String nodeFromName, long workid, long fid, String msg, ActionType at, String tag, String cFlowInfo, String writeImg, String optionMsg, String empNoTo, String empNameTo, String empNoFrom, String empNameFrom, String rdt, String fwcView, String nodeData,String frmDB) throws Exception {
+    public static String WriteTrack(String flowNo, int nodeFromID, String nodeFromName, long workid, long fid
+            , String msg, ActionType at, String tag, String cFlowInfo, String writeImg, String optionMsg, String empNoTo
+            , String empNameTo, String empNoFrom, String empNameFrom, String rdt, String fwcView, String nodeData,String frmDB, int nodeToID, String nodeToName) throws Exception {
         if (at == ActionType.CallChildenFlow) {
             if (DataType.IsNullOrEmpty(cFlowInfo) == true) {
                 throw new RuntimeException("@必须输入信息cFlowInfo信息,在 CallChildenFlow 模式下.");
@@ -6458,7 +6451,7 @@ public class Dev2Interface {
             DBAccess.RunSQL(ps);
 
             //写入日志.
-            WriteTrack(flowNo, currNodeID, nodeName, workid, fid, msg, ActionType.WorkCheck, tag, null, writeImg, optionName, null, null, null, null, checkTime, fwcView, null,"");
+            WriteTrack(flowNo, currNodeID, nodeName, workid, fid, msg, ActionType.WorkCheck, tag, null, writeImg, optionName, null, null, null, null, checkTime, fwcView, null,"",0,null);
             return;
         }
 
@@ -6534,7 +6527,7 @@ public class Dev2Interface {
         DBAccess.RunSQL(ps);
 
         //如果没有更新到，就写入.
-        WriteTrack(flowNo, currNodeID, nodeName, workid, fid, msg, ActionType.WorkCheck, tag, null, writeImg, optionName, null, null, null, null, null, fwcView, null,"");
+        WriteTrack(flowNo, currNodeID, nodeName, workid, fid, msg, ActionType.WorkCheck, tag, null, writeImg, optionName, null, null, null, null, null, fwcView, null,"",0,null);
 
     }
 
@@ -7856,7 +7849,6 @@ public class Dev2Interface {
         if (nd.getCondModel() == DirCondModel.ByLineCond) {
             throw new RuntimeException("err@当前节点转向规则是自动计算，不能获取到达的节点集合.");
         }
-
         Directions dirs = new Directions();
         dirs.Retrieve(DirectionAttr.Node, nodeID, "Idx");
         return dirs;
@@ -10246,6 +10238,8 @@ public class Dev2Interface {
             empStarter.SetValByKey("FK_DeptText", WebUser.getDeptName());
         }
         Work wk = fl.NewWork(empStarter, ht);
+
+
         long workID = wk.getOID();
 
 
@@ -10416,7 +10410,338 @@ public class Dev2Interface {
         }
         return wk.getOID();
     }
+    public static GenerWorkFlow NewWork(Emp emp, Hashtable paras,Flow flow) throws Exception {
+        // 检查是否可以发起该流程？
+        if (CCFlowAPI.CheckIsCanStartFlow_InitStartFlow(flow) == false)
+            throw new RuntimeException("err@您违反了该流程的【" + flow.getStartLimitRole() + "】限制规则。" + flow.getStartLimitAlert());
+        GenerWorkFlow gwf = new GenerWorkFlow();
 
+        if (paras == null)
+            paras = new Hashtable();
+
+        if (SystemConfig.isBSsystem() == true)
+        {
+            for (String k : ContextHolderUtils.getRequest().getParameterMap().keySet())
+            {
+                if (k == null || k.equals("OID") || k.equals("WorkID") || paras.containsKey("PWorkID") == true)
+                    continue;
+                if (paras.containsKey(k))
+                    paras.put(k, ContextHolderUtils.getRequest().getParameter(k));
+                else
+                    paras.put(k, ContextHolderUtils.getRequest().getParameter(k));
+            }
+        }
+        //开始节点.
+        bp.wf.Node nd = new bp.wf.Node(flow.getStartNodeID());
+
+
+        String dbstr = SystemConfig.getAppCenterDBVarStr();
+
+        Paras ps = new Paras();
+        GERpt rpt = flow.getHisGERpt();
+
+        //是否新创建的WorkID
+        boolean IsNewWorkID = false;
+        /*如果要启用草稿,就创建一个新的WorkID .*/
+        if (flow.getDraftRole() != DraftRole.None)
+            IsNewWorkID = true;
+        String errInfo = "";
+        try
+        {
+            //从报表里查询该数据是否存在？
+            if (flow.getGuestFlowRole() != GuestFlowRole.None && DataType.IsNullOrEmpty(GuestUser.getNo()) == false)
+            {
+                /*是客户参与的流程，并且具有客户登录的信息。*/
+                ps.SQL = "SELECT OID,FlowEndNode FROM " + flow.getPTable() + " WHERE GuestNo=" + dbstr + "GuestNo AND WFState=" + dbstr + "WFState AND FK_Flow='" + flow.getNo() + "' ";
+                ps.Add(GERptAttr.GuestNo, GuestUser.getNo(), false);
+                ps.Add(GERptAttr.WFState, WFState.Blank.getValue());
+                DataTable dt = DBAccess.RunSQLReturnTable(ps);
+                if (dt.Rows.size() > 0 && IsNewWorkID == false)
+                {
+                    //查询出来当前gwf.
+                    gwf.setWorkID(Long.parseLong(dt.Rows.get(0).getValue(0).toString()));
+                    gwf.Retrieve();
+
+                }
+            }
+            else
+            {
+                ps.SQL = "SELECT WorkID,FK_Node FROM WF_GenerWorkFlow WHERE WFState=0 AND Starter=" + dbstr + "FlowStarter AND FK_Flow=" + dbstr + "FK_Flow  ";
+                ps.Add(GERptAttr.FlowStarter, emp.getUserID(), false);
+                ps.Add(GenerWorkFlowAttr.FK_Flow, flow.getNo(), false);
+                DataTable dt = DBAccess.RunSQLReturnTable(ps);
+
+                //如果没有启用草稿，并且存在草稿就取第一条
+                if (dt.Rows.size() > 0)
+                {
+                    //查询出来当前gwf.
+                    gwf.setWorkID(Long.parseLong(dt.Rows.get(0).getValue(0).toString()));
+                    if (gwf.getWorkID() == 0)
+                    {
+                        gwf.Delete();
+                        return NewWork(emp, paras,flow);
+                    }
+                    gwf.Retrieve();
+                }
+            }
+
+            //启用草稿或空白就创建WorkID
+            if (gwf.getWorkID() == 0)
+            {
+                IsNewWorkID = true;
+                gwf.SetValByKey(GERptAttr.WFState, WFState.Blank.getValue());
+
+                /*这里产生WorkID ,这是唯一产生WorkID的地方.*/
+                if (SystemConfig.GetValByKeyInt("GenerWorkIDModel", 0) == 0)
+                    gwf.setWorkID(DBAccess.GenerOID("WorkID"));
+                else
+                    gwf.setWorkID(DBAccess.GenerOIDByGUIDWithCollisionCheck("WF_GenerWorkFlow","WorkID"));
+
+                //设置参数.
+                for (Object k : paras.keySet())
+                {
+                    if(k == null) continue;
+                    if (paras.get(k)==null) continue;
+                    rpt.SetValByKey(k.toString(),paras.get(k) );
+                }
+                rpt.SetValByKey("Rec",WebUser.getNo());
+                rpt.setOID(gwf.getWorkID());
+                rpt.setFID(0);
+                rpt.setFlowStartRDT(DataType.getCurrentDateTime());
+                rpt.setFlowEnderRDT(DataType.getCurrentDateTime());
+
+                rpt.setWFState(WFState.Blank);
+                rpt.setFlowStarter(emp.getUserID());
+
+                rpt.setFlowEndNode(nd.getNodeID());
+                rpt.setFlowEndNodeName(nd.getName());
+                if (Glo.getUserInfoShowModel() == UserInfoShowModel.UserNameOnly)
+                {
+                    rpt.setFlowEmps("@" + emp.getName() + "@");
+                }
+
+                if (Glo.getUserInfoShowModel() == UserInfoShowModel.UserIDUserName)
+                {
+                    rpt.setFlowEmps("@" + emp.getUserID() + "@");
+                }
+
+                if (Glo.getUserInfoShowModel() == UserInfoShowModel.UserIDUserName)
+                {
+                    rpt.setFlowEmps("@" + emp.getUserID() + "," + emp.getName() + "@");
+                }
+
+                rpt.setNY(DataType.getCurrentYearMonth());
+                rpt.setDeptNo(emp.getDeptNo());
+                rpt.setDeptName(emp.getDeptText());
+                rpt.setFlowEnder(emp.getUserID());
+                rpt.setFlowStarter(emp.getUserID());
+                rpt.SaveAsOID((int)gwf.getWorkID()); //执行保存.
+
+            }
+
+            if (gwf.getWorkID() != 0)
+            {
+                rpt.setOID(gwf.getWorkID());
+                int i = rpt.RetrieveFromDBSources();
+                if (i == 0)
+                {
+                    rpt.setFID(0);
+                    rpt.setFlowStartRDT(DataType.getCurrentDateTime());
+                    rpt.setFlowEnderRDT(DataType.getCurrentDateTime());
+                    rpt.setFlowEnder(WebUser.getNo());
+                    rpt.setWFState(bp.wf.WFState.forValue(0));
+                    rpt.setFlowEndNode(nd.getNodeID());
+                    rpt.setFlowEndNodeName(nd.getName());
+                    rpt.setFlowStarter(WebUser.getNo());
+                    rpt.InsertAsOID(gwf.getWorkID());
+                }
+                for (Object k : paras.keySet())
+                {
+                    if(k == null) continue;
+                    if (paras.get(k)==null) continue;
+                    rpt.SetValByKey(k.toString(),paras.get(k) );
+                }
+                rpt.setFID(0);
+                rpt.setFlowStartRDT(DataType.getCurrentDateTime());
+                rpt.setFlowEnderRDT(DataType.getCurrentDateTime());
+                rpt.Update();
+            }
+        }
+        catch (RuntimeException ex)
+        {
+            rpt.Delete();
+            //检查报表.
+            flow.CheckRpt();
+            throw new RuntimeException("@创建工作失败：请您刷新一次，如果问题仍然存在请反馈给管理员，技术信息：" + ex.getStackTrace() + " @ 技术信息:" + ex.getMessage());
+        }
+
+        //在创建WorkID的时候调用的事件.
+        ///ExecEvent.DoFlow(EventListFlow.FlowOnCreateWorkID, wk, nd, null);
+        ///#region 处理开始节点, 如果传递过来 FromTableName 就是要从这个表里copy数据。
+        if (paras.containsKey("FromTableName"))
+        {
+            String tableName = paras.get("FromTableName").toString();
+            String tablePK = paras.get("FromTablePK").toString();
+            String tablePKVal = paras.get("FromTablePKVal").toString();
+
+            DataTable dt = DBAccess.RunSQLReturnTable("SELECT * FROM " + tableName + " WHERE " + tablePK + "='" + tablePKVal + "'");
+            if (dt.Rows.size() == 0)
+            {
+                throw new RuntimeException("@利用table传递数据错误，没有找到指定的行数据，无法为用户填充数据。");
+            }
+
+            String innerKeys = ",OID,RDT,CDT,FID,WFState,WorkID,WORKID,WFSTATE";
+            for (DataColumn dc : dt.Columns)
+            {
+                if (innerKeys.contains("," + dc.ColumnName.toUpperCase() + ","))
+                {
+                    continue;
+                }
+                rpt.SetValByKey(dc.ColumnName, dt.Rows.get(0).getValue(dc.ColumnName).toString());
+            }
+            rpt.Update();
+        }
+        //生成单据编号.
+        if (flow.getBillNoFormat().length() > 3)
+        {
+            Object tempVar = flow.getBillNoFormat();
+            String billNoFormat = tempVar instanceof String ? (String)tempVar : null;
+            String billNo = rpt.getBillNo();
+            if (DataType.IsNullOrEmpty(billNo) == true)
+            {
+                //生成单据编号.
+                rpt.setBillNo(bp.wf.WorkFlowBuessRole.GenerBillNo(billNoFormat, rpt.getOID(), rpt, flow.getPTable()));
+
+                rpt.Update();
+            }
+        }
+
+
+        gwf.setFlowNo(flow.getNo());
+        gwf.setFlowSortNo(flow.getFlowSortNo());
+        gwf.setSysType(flow.getSysType());
+        gwf.setNodeID(nd.getNodeID());
+        gwf.setWFState(WFState.Blank);
+        gwf.setFlowName(flow.getName());
+
+        gwf.setNodeName(nd.getName());
+        gwf.setStarter(WebUser.getNo());
+        gwf.setStarterName(WebUser.getName());
+        gwf.setDeptNo(WebUser.getDeptNo());
+        gwf.setDeptName(WebUser.getDeptName());
+        gwf.setRDT(DataType.getCurrentDateTimess());
+        gwf.setSendDT("");
+        gwf.setSDTOfFlow("");
+        gwf.setSDTOfNode("");
+        gwf.setSDTOfFlowWarning("");
+        gwf.setSendDT("");
+        gwf.setTitle(rpt.getTitle());
+        gwf.setBillNo(rpt.getBillNo());
+        if (gwf.getTitle().contains("@") == true)
+        {
+            gwf.setTitle(bp.wf.WorkFlowBuessRole.GenerTitle(flow, rpt));
+        }
+
+        gwf.setOrgNo(WebUser.getOrgNo());
+
+        if (gwf.IsExits()==false)
+            gwf.DirectInsert();
+        else
+            gwf.DirectUpdate();
+        return gwf;
+    }
+    public static long Node_CreateBlankWorkNotWkInfo(String flowNo) throws Exception {
+        flowNo = Flow_TurnFlowMark2FlowNo(flowNo);
+        Flow fl = new Flow(flowNo);
+        Node nd = new Node(fl.getStartNodeID());
+        Hashtable paras = new Hashtable();
+        Emp empStarter = new Emp(WebUser.getUserID());
+        GenerWorkFlow gwf = NewWork(empStarter, paras,fl);
+        String dbstr = SystemConfig.getAppCenterDBVarStr();
+
+
+        WFState wfState = WFState.Blank;
+        WFSta wfSta = WFSta.Etc;
+        if (fl.getDraftRole() == DraftRole.SaveToDraftList)
+        {
+            //保存到草稿
+            wfState = WFState.Draft;
+            wfSta = WFSta.Etc;
+        }
+        else if (fl.getDraftRole() == DraftRole.SaveToTodolist)
+        {
+            //保存到待办
+            wfState = WFState.Runing;
+            wfSta = WFSta.Runing;
+        }
+
+        //执行对报表的数据表WFState状态的更新,让它为runing的状态.
+        Paras ps = new Paras();
+        ps.SQL = new StringBuilder("UPDATE ")
+                .append(fl.getPTable())
+                .append(" SET WFState=")
+                .append(dbstr)
+                .append("WFState,WFSta=")
+                .append(dbstr)
+                .append("WFSta,Title=")
+                .append(dbstr)
+                .append("Title WHERE OID=")
+                .append(dbstr)
+                .append("OID")
+                .toString();
+        ps.Add(GERptAttr.Title, gwf.getTitle(), false);
+        ps.Add(GERptAttr.OID, gwf.getWorkID());
+        ps.Add("WFState", wfState.getValue());
+        ps.Add("WFSta", wfSta.getValue());
+        DBAccess.RunSQL(ps);
+
+
+        //将流程信息提前写入wf_GenerWorkFlow,避免查询不到
+        gwf.setFlowName(fl.getName());
+        gwf.setFlowNo(flowNo);
+        gwf.setFlowSortNo(fl.getFlowSortNo());
+        gwf.setSysType(fl.getSysType());
+
+        gwf.setDeptNo(empStarter.getDeptNo());
+        gwf.setDeptName(empStarter.getDeptText());
+        gwf.setNodeID(fl.getStartNodeID());
+        gwf.setNodeName(nd.getName());
+        gwf.setWFState(wfState);
+
+        gwf.setStarter(empStarter.getUserID());
+        gwf.setStarterName(empStarter.getName());
+        gwf.setRDT(DataType.getCurrentDateTimess());
+        if (fl.getItIsDBTemplate() == true) {
+            gwf.setParasDBTemplate(true);
+        }
+        gwf.SetPara("CreateRDT", DataType.getCurrentDateTimess());//创建时间
+        gwf.Update();
+        GenerWorkerList gwl = new GenerWorkerList();
+        int i = gwl.Retrieve(GenerWorkerListAttr.WorkID, gwf.getWorkID(), GenerWorkerListAttr.FK_Node, gwf.getNodeID(), GenerWorkerListAttr.FK_Emp, WebUser.getNo());
+        if (i == 0) {
+            gwl.setWorkID(gwf.getWorkID());
+            gwl.setEmpNo(gwf.getStarter());
+            gwl.setNodeID(gwf.getNodeID());
+            gwl.setNodeName(gwf.getNodeName());
+            gwl.setDeptNo(WebUser.getDeptNo());
+            gwl.setDeptName(WebUser.getDeptName());
+            gwl.setEmpName(WebUser.getName());
+            gwl.setItIsEnable(true);
+            gwl.setItIsRead(true);
+            gwl.setItIsPass(false);
+            gwl.setFlowNo(flowNo);
+            gwl.Insert();
+
+        }
+        //更新 domian.
+        Paras psUpdate = new Paras();
+        String dbStr = SystemConfig.getAppCenterDBVarStr();
+        psUpdate.SQL = "UPDATE WF_GenerWorkFlow  SET DomainExt=(SELECT DomainExt FROM WF_FlowSort WHERE WF_FlowSort.No=WF_GenerWorkFlow.FK_FlowSort) WHERE WorkID=" + dbStr + "WorkID";
+        psUpdate.Add("WorkID", gwf.getWorkID());
+        DBAccess.RunSQL(psUpdate);
+
+        return gwf.getWorkID();
+    }
     /**
      * 增加待办人员
      *
@@ -11135,6 +11460,10 @@ public class Dev2Interface {
             DBAccess.RunSQL(sql);
             return "url@MyView";
         }
+        Dev2Interface.WriteTrack(gwf.getFlowNo(), nodeID,null, workid, gwf.getFID(), "发送子线程", ActionType.Forward
+                , null, null, null, null, null, null,  WebUser.getNo()
+                ,  WebUser.getName(), null, null, null,null,toNodeID,gwf.getNodeName());
+
         return "发送成功";
     }
 
@@ -13315,43 +13644,43 @@ public class Dev2Interface {
 
 
             ///#region 增加到达延续子流程节点。 @lizhen.
-            if (nd.getSubFlowYanXuNum() >= 1) {
-                SubFlowYanXus ygflows = new SubFlowYanXus(nd.getNodeID());
-                for (SubFlowYanXu item : ygflows.ToJavaList()) {
-                    String[] yanxuToNDs = item.getYanXuToNode().split("[,]", -1);
-                    for (String str : yanxuToNDs) {
-                        if (DataType.IsNullOrEmpty(str) == true) {
-                            continue;
-                        }
 
-                        int toNodeID = Integer.parseInt(str);
+            SubFlowYanXus ygflows = new SubFlowYanXus(nd.getNodeID());
+            for (SubFlowYanXu item : ygflows.ToJavaList()) {
+                String[] yanxuToNDs = item.getYanXuToNode().split("[,]", -1);
+                for (String str : yanxuToNDs) {
+                    if (DataType.IsNullOrEmpty(str) == true) {
+                        continue;
+                    }
 
-                        Node subNode = new Node(toNodeID);
+                    int toNodeID = Integer.parseInt(str);
 
-                        dr = dtToNDs.NewRow(); //创建行。 @lizhen.
+                    Node subNode = new Node(toNodeID);
 
-                        //延续子流程跳转过了开始节点
-                        if (toNodeID == Integer.parseInt(Integer.parseInt(item.getSubFlowNo()) + "01")) {
-                            dr.setValue("No", String.valueOf(toNodeID));
-                            dr.setValue("Name", "启动:" + item.getSubFlowName() + " - " + subNode.getName());
+                    dr = dtToNDs.NewRow(); //创建行。 @lizhen.
+
+                    //延续子流程跳转过了开始节点
+                    if (toNodeID == Integer.parseInt(Integer.parseInt(item.getSubFlowNo()) + "01")) {
+                        dr.setValue("No", String.valueOf(toNodeID));
+                        dr.setValue("Name", "启动:" + item.getSubFlowName() + " - " + subNode.getName());
+                        dr.setValue("IsSelectEmps", "1");
+                        dr.setValue("IsSelected", "0");
+                        dtToNDs.Rows.add(dr);
+                    } else {
+
+                        dr.setValue("No", String.valueOf(toNodeID));
+                        dr.setValue("Name", "启动:" + item.getSubFlowName() + " - " + subNode.getName());
+                        if (subNode.getHisDeliveryWay() == DeliveryWay.BySelected) {
                             dr.setValue("IsSelectEmps", "1");
-                            dr.setValue("IsSelected", "0");
-                            dtToNDs.Rows.add(dr);
                         } else {
-
-                            dr.setValue("No", String.valueOf(toNodeID));
-                            dr.setValue("Name", "启动:" + item.getSubFlowName() + " - " + subNode.getName());
-                            if (subNode.getHisDeliveryWay() == DeliveryWay.BySelected) {
-                                dr.setValue("IsSelectEmps", "1");
-                            } else {
-                                dr.setValue("IsSelectEmps", "0");
-                            }
-                            dr.setValue("IsSelected", "0");
-                            dtToNDs.Rows.add(dr);
+                            dr.setValue("IsSelectEmps", "0");
                         }
+                        dr.setValue("IsSelected", "0");
+                        dtToNDs.Rows.add(dr);
                     }
                 }
             }
+
 
             ///#endregion 增加到达延续子流程节点。
 
@@ -13423,6 +13752,12 @@ public class Dev2Interface {
                 if (item.getNodeID() == returnNode) {
                     continue;
                 }
+                //抄送节点
+                if(item.GetValIntByKey("NodeType") == 2)
+                    continue;
+                //子流程
+                if(item.GetValIntByKey("NodeType") == 3)
+                    continue;
 
                 dr = dtToNDs.NewRow();
                 dr.setValue("No", item.getNodeID());
@@ -14869,8 +15204,6 @@ public class Dev2Interface {
             for (GenerWorkerList item : ens.ToJavaList()) {
 
                 if ((gwf.getHuiQianZhuChiRen().contains(item.getEmpNo() + ",") == true || (DataType.IsNullOrEmpty(gwf.getHuiQianZhuChiRen()) == true && gwf.GetParaString("AddLeader").contains(item.getEmpNo() + ",") == false && gwf.getTodoEmps().contains(item.getEmpNo() + ",") == true)) && !Objects.equals(item.getEmpNo(), WebUser.getNo()) && item.getItIsHuiQian() == false) {
-                    item.setEmpName("<img src='../Img/zhuichiren.png' border=0 />" + item.getEmpName());
-                    item.setEmpName(item.getEmpName());
                     if (item.getItIsPass() == true) {
                         item.setPassInt(1001);
                     } else {

@@ -4715,7 +4715,7 @@ public abstract class Entity extends EnObj implements Serializable
 			}
 			//字符类型转数字
 			if(attr.getMyDataType() == DataType.AppInt || attr.getMyDataType() == DataType.AppBoolean){
-				if(dc.DataType != Integer.class && dc.DataType != BigInteger.class){
+				if(dc.DataType != Integer.class && dc.DataType != BigInteger.class && dc.DataType !=Long.class){
 					if(attr.getDefaultVal() == null || attr.getDefaultVal().toString().trim().isEmpty())
 						sfdbSrc.RunSQL("ALTER TABLE " + this.getEnMap().getPhysicsTable() + " MODIFY " + attr.getField() + " INT DEFAULT NULL COMMENT '" + attr.getDesc() + "'");
 					else {

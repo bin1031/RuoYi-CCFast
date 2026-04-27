@@ -907,6 +907,7 @@ public class WorkReturn
 						return ExeReturn1_1();
 					case FL: //4.2 分流点
 					case HL: //4.3 合流点
+						return ExeReturn3_2();
 					case FHL:
 						throw new RuntimeException("@尚未完成.");
 					case SubThreadSameWorkID: //4.5 子线程

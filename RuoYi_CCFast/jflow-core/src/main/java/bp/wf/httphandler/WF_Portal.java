@@ -256,6 +256,13 @@ public class WF_Portal extends bp.difference.handler.DirectoryPageBase
 		return Json.ToJson(ht);
 	}
 	/**
+	 后台类型
+	 @return
+	 */
+	public final String Login_PlatForm() throws Exception {
+		return "JFLOW";
+	}
+	/**
 	 初始化登录界面.
 
 	 @return

@@ -1,1 +1,0 @@
-import{Gz as e,nV as t,rU as n,rV as r}from"./mobile-app-CtoiDAbU.js";var i={props:{dataModel:{type:Object,default:()=>({})}},components:{AntInput:e,AntSelect:t,AntSelectOption:r},setup(e){return{modelVal:n(e.dataModel)}},template:`#form-html-content`};export{i as default};

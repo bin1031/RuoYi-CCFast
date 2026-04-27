@@ -1,1 +1,0 @@
-var e=new Set,t=new Map;export{t as gloMap,e as gloSet};

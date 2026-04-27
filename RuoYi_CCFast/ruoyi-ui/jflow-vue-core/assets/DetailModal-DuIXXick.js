@@ -1,1 +1,0 @@
-import{t as e}from"./DetailModal-C6bMXIvd.js";export{e as default};

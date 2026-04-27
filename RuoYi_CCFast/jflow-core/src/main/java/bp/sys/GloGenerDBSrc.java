@@ -160,6 +160,7 @@ public class GloGenerDBSrc {
             if(DataType.IsNullOrEmpty(doc))
                 return dt;
             data = Glo.DealSQLExpHT(doc, paras);
+            data = data.replace("\n","");
             dt =  bp.tools.Json.ToDataTable(data);
             if(dt.Rows.isEmpty())
                 return dt;
@@ -187,8 +188,8 @@ public class GloGenerDBSrc {
                 }
                 return dtt;
             }else{
-                dt.Columns.Add(doc);
-                dt.Rows.get(0).setValue(doc, data);
+                //dt.Columns.Add(doc);
+                //dt.Rows.get(0).setValue(doc, data);
                 return dt;
             }
 //            return bp.tools.Json.ToDataTable(data);
@@ -431,7 +432,7 @@ public class GloGenerDBSrc {
         MapExt me = new MapExt();
         me.setMyPK(pkVal);
         if (me.RetrieveFromDBSources() == 1) {
-            if (me.getExtModel().equals("Pop") == true || me.getExtModel().equals("Cascader") == true) {
+            if (me.getExtModel().equals("Pop") == true || me.getExtModel().equals("Cascader") == true || me.getExtModel().equals("FieldPopShowDtl")==true) {
                 // AttrOfOper 是字段的 KeyOfEn.
                 en.setMyPK("Frm." + me.getFrmID() + "_" + me.getAttrOfOper() + "." + markID);
                 if (en.RetrieveFromDBSources() == 0) {

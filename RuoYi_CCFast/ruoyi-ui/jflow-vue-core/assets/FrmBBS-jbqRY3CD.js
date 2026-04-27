@@ -1,1 +1,0 @@
-import{LH as e,_H as t,ej as n,mH as r}from"./mobile-app-CtoiDAbU.js";var i={},a=[r(`h2`,null,`BBS.vue`,-1)];function o(n,r){return e(),t(`div`,null,a)}var s=n(i,[[`render`,o]]);export{s as default};

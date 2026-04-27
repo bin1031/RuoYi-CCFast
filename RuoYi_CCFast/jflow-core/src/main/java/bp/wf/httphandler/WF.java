@@ -3280,8 +3280,38 @@ public class WF extends bp.difference.handler.DirectoryPageBase
 		}
 
 
+		String noPwdCheck = this.GetRequestVal("NoPwdCheck");
+		if ("1".equals(noPwdCheck) == true && DataType.IsNullOrEmpty(this.getUserNo()) == false)
+		{
+			// 无密码校验：先校验外部约定Token，再校验用户存在性，最后生成平台Token.
+			if (DataType.IsNullOrEmpty(token) == true)
+				return "err@无效的Token";
 
-		if (DataType.IsNullOrEmpty(token) == false)
+			String secret = SystemConfig.getIsEncryptionKey();
+			String userNo = this.getUserNo();
+			String expectToken = userNo + DBAccess.GenerMD5(userNo.toLowerCase() + secret, true);
+			if (token.equalsIgnoreCase(expectToken) == false)
+				return "err@无效的Token";
+
+			String checkUserNo = userNo;
+			if (SystemConfig.getCCBPMRunModel() == CCBPMRunModel.SAAS
+					&& checkUserNo.contains("_") == false
+					&& DataType.IsNullOrEmpty(this.getOrgNo()) == false)
+			{
+				checkUserNo = this.getOrgNo() + "_" + checkUserNo;
+			}
+
+			Paras ps = new Paras();
+			ps.SQL = "SELECT No FROM Port_Emp WHERE LOWER(No)=" + SystemConfig.getAppCenterDBVarStr() + "No";
+			ps.Add("No", checkUserNo.toLowerCase());
+			String dbUserNo = DBAccess.RunSQLReturnStringIsNull(ps, null);
+			if (DataType.IsNullOrEmpty(dbUserNo) == true)
+				return "err@此用户【" + userNo + "】不存在";
+
+			Dev2Interface.Port_Login(userNo);
+			token = Dev2Interface.Port_GenerToken("PC");
+		}
+		else if (DataType.IsNullOrEmpty(token) == false)
 		{
 			Dev2Interface.Port_LoginByToken(token);
 		}
@@ -3337,6 +3367,7 @@ public class WF extends bp.difference.handler.DirectoryPageBase
 				case "MyView":
 				case "DoWhat":
 				case "EntityPK":
+				case "NoPwdCheck":
 					break;
 				default:
 					paras += "&" + str + "=" + val;
@@ -3350,6 +3381,41 @@ public class WF extends bp.difference.handler.DirectoryPageBase
 			nodeID = String.valueOf(Integer.parseInt(this.getFlowNo() + "01"));
 
 			///#endregion 生成参数串.
+
+		//通过一个串来打开一个工作.
+		if (this.getDoWhat().equals("OF") == true)
+		{
+			String sid = this.getSID();
+			//sid 格式为: guid+"_"+workid+"_"+empNo+"_"+nodeID;
+			String[] strs = sid.split("[_]", -1);
+
+			String workID = strs[1];
+			String empNo = strs[2];
+
+			GenerWorkerList wl = new GenerWorkerList();
+			int i = wl.Retrieve(GenerWorkerListAttr.FK_Emp, empNo, GenerWorkerListAttr.WorkID, workID, GenerWorkerListAttr.IsPass, 0);
+
+			if (i == 0)
+			{
+				return "info@此工作已经被别人处理或者此流程已删除";
+			}
+			bp.port.Emp empOF = new bp.port.Emp(wl.getEmpNo());
+			WebUser.SignInOfGener(empOF, "CH", false, false, null, null);
+
+			//先登录再获取Token.
+			Dev2Interface.Port_Login(wl.getEmpNo());
+			token = Dev2Interface.Port_GenerToken();
+
+			GenerWorkFlow gwf = new GenerWorkFlow(wl.getWorkID());
+
+			//设置他的组织.
+			WebUser.setOrgNo(gwf.getOrgNo());
+
+
+			String u = "MyView.htm?FK_Flow=" + wl.getFlowNo() + "&WorkID=" + wl.getWorkID() + "&FK_Node=" + wl.getNodeID() + "&FID=" + wl.getFID() + "&PWorkID=" + gwf.getPWorkID()+ "&Token=" + token;
+			return "url@" + u;
+		}
+
 
 		//发起流程.
 		if (this.getDoWhat().equals("StartClassic") == true)

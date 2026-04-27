@@ -1,1 +1,0 @@
-import{_D as e}from"./mobile-app-CtoiDAbU.js";import{t}from"./WaiGuaBaseEntity-DTrvavZH.js";var n=class extends t{constructor(){super(`WGEntity_DBRole`,`TS.CCBill.DBRoleShowAttrsStation`)}Init(){this.SearchToolbarBtns=`控制的字段`,this.EntityToolbarBtns=`控制的字段`,this.HisMapExts=new e}async BtnClick(e,t,n=``,r){}};export{n as WGEntity_DBRole};

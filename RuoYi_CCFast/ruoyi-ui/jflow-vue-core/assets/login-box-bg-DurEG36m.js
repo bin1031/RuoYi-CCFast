@@ -1,1 +1,0 @@
-var e=`/assets/login-box-bg-BwcHql23.svg`;export{e as t};

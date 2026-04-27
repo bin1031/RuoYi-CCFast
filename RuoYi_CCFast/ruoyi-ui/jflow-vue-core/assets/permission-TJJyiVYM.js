@@ -1,1 +1,0 @@
-import{n as e,t}from"./permission-CbId4DPl.js";export{t as default,e as setupPermissionDirective};

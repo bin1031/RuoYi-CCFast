@@ -1,1 +1,0 @@
-import{Hc as e,Uc as t}from"./wf-app-CAdl_I1Q.js";export{e as REQUEST_URL,t as RICH_TEXT_URL};

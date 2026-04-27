@@ -282,7 +282,7 @@ public class CCList extends EntityMyPK
 
 		map.AddTBInt(CCListAttr.NodeIDCC, 0, "抄送到节点ID", true, true); //工作节点.
 		map.AddTBString(CCListAttr.NodeIDCCName, null, "抄送到节点名称", true, true, 0, 50, 10, true);
-
+		map.AddTBStringDoc(CCListAttr.Doc, null, "抄送内容", true, false, true); //大块文本.
 		this.set_enMap(map);
 		return this.get_enMap();
 	}

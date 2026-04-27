@@ -1,1 +1,0 @@
-import{rt as e}from"./wf-app-CAdl_I1Q.js";import{ej as t}from"./mobile-app-CtoiDAbU.js";var n=t(e,[[`__scopeId`,`data-v-aa193446`]]);export{n as t};

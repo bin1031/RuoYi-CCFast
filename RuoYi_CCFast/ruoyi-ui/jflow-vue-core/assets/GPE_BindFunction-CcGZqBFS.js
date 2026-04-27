@@ -1,1 +1,0 @@
-import{vc as e}from"./wf-app-CAdl_I1Q.js";import{db as t}from"./mobile-app-CtoiDAbU.js";var n=class extends t{constructor(){super(`GPE_BindFunction`),this.PageTitle=`方法内容`}Init(){this.entity=new e,this.KeyOfEn=`ExtType`,this.AddGroup(`A`,`执行方法`),this.SingleCodeBlock(`JSBody`,`执行函数体`,`Doc`,`输入JS脚本`,``)}async AfterSave(e,t){}BtnClick(e,t,n){}};export{n as GPE_BindFunction};

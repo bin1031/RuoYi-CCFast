@@ -1057,24 +1057,12 @@ public class CCFlowAPI {
                 /* 如果工作节点退回了*/
 
                 String trackTable = "ND" + Integer.parseInt(nd.getFlowNo()) + "Track";
-                sql = "SELECT NDFrom,NDFromT,EmpFrom,EmpFromT,EmpTo,Msg,RDT FROM " + trackTable + " WHERE ActionType IN(2,201) ";
+                sql = "SELECT NDFrom,NDFromT,EmpFrom,EmpFromT,EmpTo,Msg,RDT FROM " + trackTable + " WHERE ActionType IN(2,201,13) ";
 
-                //ReturnWorks ens = new ReturnWorks();
                 if (nd.getHisRunModel() == RunModel.FL || nd.getHisRunModel() == RunModel.FHL) {
                     sql += " AND (WorkID=" + workID + " OR FID=" + workID + ") AND NDTo=" + nd.getNodeID() + "  ORDER BY RDT ";
-					/*QueryObject qo = new QueryObject(ens);
-					qo.addLeftBracket();
-					qo.AddWhere(ReturnWorkAttr.WorkID, realWorkID);
-					qo.addOr();
-					qo.AddWhere(ReturnWorkAttr.FID, realWorkID);
-					qo.addRightBracket();
-					qo.addAnd();
-					qo.AddWhere(ReturnWorkAttr.ReturnToNode,nd.getNodeID());
-					qo.addOrderBy("RDT");
-					qo.DoQuery();*/
                 } else {
                     sql += " AND WorkID=" + workID + "  AND NDTo=" + nd.getNodeID() + "  ORDER BY RDT ";
-                    //ens.Retrieve(ReturnWorkAttr.WorkID, realWorkID, ReturnWorkAttr.ReturnToNode, nd.getNodeID(), "RDT");
                 }
                 DataTable dtt = DBAccess.RunSQLReturnTable(sql);
 

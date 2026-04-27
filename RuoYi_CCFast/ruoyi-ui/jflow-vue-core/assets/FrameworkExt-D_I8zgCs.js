@@ -1,1 +1,0 @@
-import{r as e}from"./rolldown-runtime-Bhmf7a9N.js";import{t}from"./BaseEntityExt-CwqRzSXI.js";var n=e({FrameworkExt:()=>r}),r=class extends t{constructor(e){super(e),this.EnOption={isFramework:!0}}};export{n,r as t};

@@ -1,1 +1,0 @@
-var e=class{constructor(){}static async BtnClick(e,t,n,r){return null}};export{e as SearchExt};

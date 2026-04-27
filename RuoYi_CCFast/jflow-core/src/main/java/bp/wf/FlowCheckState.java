@@ -5,6 +5,7 @@ import bp.en.Entity;
 
 import java.util.Objects;
 import java.util.concurrent.ConcurrentHashMap;
+import java.util.concurrent.CopyOnWriteArrayList;
 
 /**
  * 流程检查状态.
@@ -12,7 +13,13 @@ import java.util.concurrent.ConcurrentHashMap;
  */
 public class FlowCheckState
 {
+	public interface Listener
+	{
+		void onStateChanged(String flowNo, boolean checking);
+	}
+
 	private static final ConcurrentHashMap<String, Long> checkingFlows = new ConcurrentHashMap<>();
+	private static final CopyOnWriteArrayList<Listener> listeners = new CopyOnWriteArrayList<>();
 	private static final long staleMillis = 30 * 60 * 1000L;
 
 	private static long now()
@@ -20,16 +27,61 @@ public class FlowCheckState
 		return System.currentTimeMillis();
 	}
 
-	private static void clearIfExpired(String flowNo, Long startedAt)
+	private static void notifyStateChanged(String flowNo, boolean checking)
 	{
-		if (startedAt == null)
+		if (DataType.IsNullOrEmpty(flowNo))
 		{
 			return;
 		}
+		for (Listener listener : listeners)
+		{
+			if (listener == null)
+			{
+				continue;
+			}
+			try
+			{
+				listener.onStateChanged(flowNo, checking);
+			}
+			catch (RuntimeException ignored)
+			{
+			}
+		}
+	}
+
+	private static boolean clearIfExpired(String flowNo, Long startedAt)
+	{
+		if (startedAt == null)
+		{
+			return false;
+		}
 		if (now() - startedAt > staleMillis)
 		{
-			checkingFlows.remove(flowNo, startedAt);
+			if (checkingFlows.remove(flowNo, startedAt))
+			{
+				notifyStateChanged(flowNo, false);
+				return true;
+			}
 		}
+		return false;
+	}
+
+	public static void registerListener(Listener listener)
+	{
+		if (listener == null)
+		{
+			return;
+		}
+		listeners.addIfAbsent(listener);
+	}
+
+	public static void unregisterListener(Listener listener)
+	{
+		if (listener == null)
+		{
+			return;
+		}
+		listeners.remove(listener);
 	}
 
 	public static boolean tryBeginCheck(String flowNo)
@@ -42,14 +94,15 @@ public class FlowCheckState
 		while (true)
 		{
 			Long startedAt = checkingFlows.get(flowNo);
-			clearIfExpired(flowNo, startedAt);
-			if (startedAt != null && checkingFlows.containsKey(flowNo))
+			boolean expiredCleared = clearIfExpired(flowNo, startedAt);
+			if (expiredCleared == false && startedAt != null && checkingFlows.containsKey(flowNo))
 			{
 				return false;
 			}
 
 			if (checkingFlows.putIfAbsent(flowNo, now()) == null)
 			{
+				notifyStateChanged(flowNo, true);
 				return true;
 			}
 		}
@@ -61,7 +114,10 @@ public class FlowCheckState
 		{
 			return;
 		}
-		checkingFlows.remove(flowNo);
+		if (checkingFlows.remove(flowNo) != null)
+		{
+			notifyStateChanged(flowNo, false);
+		}
 	}
 
 	public static boolean isChecking(String flowNo)

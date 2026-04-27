@@ -1,1 +1,0 @@
-import{n as e,t}from"./MenuLang-GnQV5qn8.js";export{t as MenuLang,e as MenuLangs};

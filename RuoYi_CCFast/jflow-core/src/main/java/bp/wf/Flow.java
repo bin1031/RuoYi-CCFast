@@ -562,7 +562,7 @@ public class Flow extends bp.en.EntityNoName
 					} catch (Exception e) {
 						// 如果无法获取表名，则使用不带碰撞检测的方法（向后兼容）
 					}
-					wk.setOID(DBAccess.GenerOIDByGUIDWithCollisionCheck(tableName));
+					wk.setOID(DBAccess.GenerOIDByGUIDWithCollisionCheck(tableName,"OID"));
 				}
 
 				//把尽量可能的流程字段放入，否则会出现冲掉流程字段属性.

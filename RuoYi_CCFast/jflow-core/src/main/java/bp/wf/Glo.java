@@ -1405,6 +1405,28 @@ public class Glo
 		}
 		return baseUrl;
 	}
+	/**
+	 前段url
+	 */
+	public static String getHostVue3URL()
+	{
+		if (SystemConfig.isBSsystem())
+		{
+			/* 如果是BS 就要求 路径.*/
+		}
+
+		String baseUrl = SystemConfig.getAppSettings().get("HostVue3URL").toString();
+		if (DataType.IsNullOrEmpty(baseUrl) == true)
+		{
+			baseUrl = "http://127.0.0.1:3000/";
+		}
+
+		if (!Objects.equals(baseUrl.substring(baseUrl.length() - 1), "/"))
+		{
+			baseUrl = baseUrl + "/";
+		}
+		return baseUrl;
+	}
 
 	///#endregion
 

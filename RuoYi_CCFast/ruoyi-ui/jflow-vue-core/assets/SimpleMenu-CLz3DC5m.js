@@ -1,1 +1,0 @@
-import{t as e}from"./SimpleMenu-Ci6g0m_d.js";import{t}from"./SimpleMenuTag-DQmnnWGr.js";import"./SimpleMenu-12eDgyqR.js";export{e as SimpleMenu,t as SimpleMenuTag};

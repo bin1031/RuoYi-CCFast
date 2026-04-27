@@ -1,1 +1,0 @@
-var e=class{FileNo=null;FileName=null;constructor(e=``,t=``){this.FileNo=e,this.FileName=t}},t=class extends Array{constructor(){super()}Add(t,n){this.push(new e(t,n))}};export{e as AttrFile,t as AttrFiles};

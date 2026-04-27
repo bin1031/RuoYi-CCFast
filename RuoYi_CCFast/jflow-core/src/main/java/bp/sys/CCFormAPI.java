@@ -1,5 +1,8 @@
 package bp.sys;
 
+import bp.ccbill.template.DBRole;
+import bp.ccbill.template.DBRoleAttr;
+import bp.ccbill.template.DBRoles;
 import bp.difference.StringHelper;
 import bp.difference.SystemConfig;
 import bp.en.*;
@@ -1002,7 +1005,20 @@ public class CCFormAPI
 		}
 		List<Callable<DataTable>> tasks = new ArrayList<>();
 		tasks.add(AsyncTaskHelper.createTrackedTask(() -> mapData.ToDataTableField("Sys_MapData"), "Sys_MapData"));
-		tasks.add(AsyncTaskHelper.createTrackedTask(() -> mapData.getGroupFields().ToDataTableField("Sys_GroupField"), "Sys_GroupField"));
+		tasks.add(AsyncTaskHelper.createTrackedTask(() -> {
+			DBRoles dbRoles = new DBRoles();
+			dbRoles.Retrieve(DBRoleAttr.FrmID,mapData.getNo(),DBRoleAttr.DBRole,"ShowGroup",DBRoleAttr.IsEnable,1);
+			String groupFileds = CheckDB(dbRoles);
+			if(DataType.IsNullOrEmpty(groupFileds))
+			  return mapData.getGroupFields().ToDataTableField("Sys_GroupField");
+			//获取需要显示的分组
+			return mapData.getGroupFields().ToDataTableField("Sys_GroupField");
+		}, "Sys_GroupField"));
+		tasks.add(AsyncTaskHelper.createTrackedTask(() -> {
+			GenerDBSrcs generDBSrcs = new GenerDBSrcs();
+			generDBSrcs.Retrieve("FrmID",mapData.getNo());
+			return generDBSrcs.ToDataTableField("Sys_GenerDBSrc");
+		}, "Sys_GenerDBSrc"));
 		tasks.add(AsyncTaskHelper.createTrackedTask(() -> Objects.requireNonNull(mapData.getOrigMapDtls()).ToDataTableField("Sys_MapDtl"), "Sys_MapDtl"));
 		tasks.add(AsyncTaskHelper.createTrackedTask(() -> mapData.getSysEnums().ToDataTableField("Sys_Enum"), "Sys_Enum"));
 		tasks.add(AsyncTaskHelper.createTrackedTask(() -> mapData.getMapAttrs().ToDataTableField("Sys_MapAttr"), "Sys_MapAttr"));
@@ -1658,7 +1674,78 @@ public class CCFormAPI
 
 		return mapAttrs.ToJson();
 	}
+	private static String CheckDB(DBRoles dbRoles) throws Exception {
+		if (dbRoles.size() == 0)
+			return "";
+		Entity en  = dbRoles.GetEntityByKey(DBRoleAttr.MarkID,"None") ;
+		if(en!=null)
+			return "";
+		//获取是否存在管理员，二级管理员
+		en  = dbRoles.GetEntityByKey(DBRoleAttr.MarkID,"Adminer") ;
+		if(en !=null && WebUser.getNo().equals("admin"))
+			return "";
+		String OIDs = ",";
+		for (DBRole dbRole : dbRoles.ToJavaList())
+		{
+			String strs = ","+dbRole.getDocs()+",";
+			String sql = "";
+			//二级管理员
+			if (dbRole.getMarkID().equals("Admin2") == true)
+			{
+				if (WebUser.getIsAdmin() == true)
+				{
+					OIDs += dbRole.GetValStringByKey("Objs") + ",";
+					break;
+				}
+			}
+			//如果是部门.
+			if (dbRole.getMarkID().equals("ByDepts") == true)
+			{
+				sql = "SELECT FK_Dept FROM Port_DeptEmp WHERE FK_Emp='" + WebUser.getNo() + "'";
+				sql += " UNION ";
+				sql += "SELECT FK_Dept FROM Port_DeptEmpStation WHERE FK_Emp='" + WebUser.getNo() + "'";
 
+				DataTable mydt = DBAccess.RunSQLReturnTable(sql);
+				for (DataRow mydr : mydt.Rows)
+				{
+					String myNo = mydr.getValue(0).toString();
+					if (strs.contains("," + myNo + ",") == true)
+					{
+						OIDs+=dbRole.GetValStringByKey("Objs")+",";
+						break;
+					}
+				}
+			}
+
+			//如果标记是岗位.
+			if (dbRole.getMarkID().equals("ByStations") == true)
+			{
+				sql = "SELECT FK_Station FROM Port_DeptEmpStation WHERE FK_Emp='" + WebUser.getNo() + "'";
+				DataTable mydt = DBAccess.RunSQLReturnTable(sql);
+				for (DataRow mydr : mydt.Rows)
+				{
+					String myNo = mydr.getValue(0).toString();
+					if (strs.contains("," + myNo + ",") == true)
+					{
+						OIDs+=dbRole.GetValStringByKey("Objs")+",";
+						break;
+					}
+				}
+			}
+
+			//指定的人是否可以查看全部数据?.
+			if (dbRole.getMarkID().equals("ByEmps") == true)
+			{
+				if (strs.contains("," + WebUser.getNo() + ",") == true)
+				{
+					OIDs+=dbRole.GetValStringByKey("Objs")+",";
+					break;
+				}
+			}
+
+		}
+		return OIDs;
+	}
 		///#endregion 其他功能.
 
 }

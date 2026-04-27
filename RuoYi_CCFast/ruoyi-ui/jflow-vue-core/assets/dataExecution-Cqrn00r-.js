@@ -1,1 +1,0 @@
-import{Cr as e,Sr as t,wr as n,xr as r}from"./wf-app-CAdl_I1Q.js";export{r as applyMapping,t as executeWidgetDataByConfig,e as getOrInitWidgetSrcConfig,n as initProjectWidgetsData};

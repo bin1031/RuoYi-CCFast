@@ -1,1 +1,0 @@
-import{CH as e,FH as t,LH as n,_H as r,ej as i,tL as a}from"./mobile-app-CtoiDAbU.js";var o={class:`wrapper`},s=i(e({__name:`Welcome`,setup(e){return a().query.FrmID,t(()=>{}),(e,t)=>(n(),r(`div`,o))}}),[[`__scopeId`,`data-v-01ea642e`]]);export{s as default};

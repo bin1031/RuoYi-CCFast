@@ -1,1 +1,0 @@
-import{t as e}from"./NoticeList-BOqfwke1.js";export{e as default};

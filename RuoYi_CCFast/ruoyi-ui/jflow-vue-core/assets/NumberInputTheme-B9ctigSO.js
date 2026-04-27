@@ -1,1 +1,0 @@
-import{mN as e}from"./mobile-app-CtoiDAbU.js";var t=e(),n={peers:{Input:{borderFocus:t.primaryColor,caretColor:t.primaryColor,borderHover:t.primaryColor,boxShadowFocus:`inset 0 0 0 1px ${t.primaryColor}, 0 0 0 2px ${t.primaryColorRgba}`}}};export{n as default};

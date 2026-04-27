@@ -1,1 +1,0 @@
-import{CH as e,LH as t,_H as n}from"./mobile-app-CtoiDAbU.js";var r={class:`gener-list-stub`},i=e({__name:`GenerList`,props:{params:{}},setup(e){return(e,i)=>(t(),n(`div`,r,`审批常用短语列表（占位）`))}});export{i as default};

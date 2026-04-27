@@ -1,1 +1,0 @@
-var e=class{constructor(){}static ForamtFunc(e,t,n){if(e===`Bill_CeShi`)return t==`BillNo`?`Text@测试文本`:t==`CeShi`?`Href@http://localhost:3000/#/WF/MyFlow?FK_Flow=022`:n[t]}};export{e as SearchBillExt};

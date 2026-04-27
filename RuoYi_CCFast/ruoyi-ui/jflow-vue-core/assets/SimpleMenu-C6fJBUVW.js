@@ -1,1 +1,0 @@
-import{t as e}from"./SimpleMenu-Ci6g0m_d.js";export{e as default};

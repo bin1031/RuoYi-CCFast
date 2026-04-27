@@ -1,7 +1,7 @@
 [
   {
     "classId": "GPN_Topic",
-    "pageTitle": "新建专题",
+    "pageTitle": "",
     "relateEntity": "TS.CCOA.CCInfo.Topic",
     "className": "GPN_Topic",
     "filePath": "src/App/CCOA/CCInfo/GPN_Topic.ts"
@@ -173,6 +173,12 @@
     "pageTitle": "导出",
     "className": "GPN_GenerNo",
     "filePath": "src/CCFast/CCBill/hooks/GPN_GenerNo.ts"
+  },
+  {
+    "classId": "GPN_Task",
+    "pageTitle": "新建任务",
+    "className": "GPN_PrjTask",
+    "filePath": "src/CCFast/CCPrj/Admin/Template/GPN_PrjTask.ts"
   },
   {
     "classId": "GPN_Menu",

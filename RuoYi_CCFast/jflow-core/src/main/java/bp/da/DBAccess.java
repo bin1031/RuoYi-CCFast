@@ -945,7 +945,9 @@ public class DBAccess {
 		}
 		return i;
 	}
-
+	public static int GenerOIDByGUIDWithCollisionCheck(String tableName){
+		return GenerOIDByGUIDWithCollisionCheck(tableName,"");
+	}
 	/**
 	 * 生成 GenerOIDByGUID，带碰撞检测和重试机制。
 	 * 通过检查指定表中是否已存在该 OID 来避免碰撞。
@@ -953,7 +955,7 @@ public class DBAccess {
 	 * @param tableName 要检查的表名（如 "ND123"），如果为 null 或空字符串则不进行碰撞检测
 	 * @return 生成的唯一 OID
 	 */
-	public static int GenerOIDByGUIDWithCollisionCheck(String tableName) {
+	public static int GenerOIDByGUIDWithCollisionCheck(String tableName,String pk) {
 		final int MAX_RETRIES = 10; // 最大重试次数
 		int retries = 0;
 		
@@ -967,7 +969,7 @@ public class DBAccess {
 			
 			// 检查该 OID 是否在指定表中已存在
 			try {
-				String sql = "SELECT OID FROM " + tableName.trim() + " WHERE OID=" + oid;
+				String sql = "SELECT "+pk+" FROM " + tableName.trim() + " WHERE "+pk+"=" + oid;
 				if (!IsExits(sql)) {
 					// OID 不存在，返回
 					return oid;
@@ -1262,6 +1264,51 @@ public class DBAccess {
 
 		Connection conn = _HashtableConn.get(buessID);
 		return conn;
+	}
+
+	/**
+	 * 手动事务（{@link #DoTransactionBegin}）在 Hashtable 中绑定的连接。
+	 * 历史命名含 MySQL，实际各库类型共用同一套绑定逻辑。
+	 */
+	private static final class RunSqlConn {
+		final Connection connection;
+		/** 为 true 表示来自手动事务，勿在单次 SQL 的 finally 中 close */
+		final boolean manualTransaction;
+		RunSqlConn(Connection connection, boolean manualTransaction) {
+			this.connection = connection;
+			this.manualTransaction = manualTransaction;
+		}
+	}
+
+	/**
+	 * RunSQL/RunSQLReturnTable 取连接：若已 DoTransactionBegin，则复用绑定连接，否则从连接池按库类型取新连接（由调用方在 finally 中关闭）。
+	 */
+	private static RunSqlConn obtainRunSqlConnection() throws Exception {
+		Connection tx = GetConnOfTransactionForMySQL(WebUser.getNo());
+		if (tx != null) {
+			return new RunSqlConn(tx, true);
+		}
+		switch (getAppCenterDBType()) {
+		case MSSQL:
+			return new RunSqlConn(getGetAppCenterDBConn_MSSQL(), false);
+		case Oracle:
+		case GBASE8CByOracle:
+		case KingBaseR3:
+		case KingBaseR6:
+			return new RunSqlConn(getGetAppCenterDBConn_Oracle(), false);
+		case MySQL:
+		case KingBaseR6ForMySQL:
+		case GBASE8A:
+		case GBASE8CByMySQL:
+			return new RunSqlConn(getGetAppCenterDBConn_MySQL(), false);
+		case PostgreSQL:
+		case HGDB:
+			return new RunSqlConn(getGetAppCenterDBConn_PSQL(), false);
+		case DM:
+			return new RunSqlConn(getGetAppCenterDBConn_Oracle(), false);
+		default:
+			throw new RuntimeException("发现未知的数据库连接类型！");
+		}
 	}
 
 	public static Connection getGetAppCenterDBConn_MySQL() throws Exception {
@@ -1730,8 +1777,11 @@ public class DBAccess {
 		Connection conn = null;
 		Statement stmt = null;
 		NamedParameterStatement pstmt = null;
+		boolean isManualTransaction = false;
 		try {
-			conn = DBAccess.getGetAppCenterDBConn_MSSQL();
+			RunSqlConn rsc = obtainRunSqlConnection();
+			conn = rsc.connection;
+			isManualTransaction = rsc.manualTransaction;
 			int i = 0;
 			if (null != paras && paras.size() > 0) {
 				pstmt = new NamedParameterStatement(conn, sql);
@@ -1759,7 +1809,7 @@ public class DBAccess {
 					stmt.close();
 				if (pstmt != null)
 					pstmt.close();
-				if (conn != null)
+				if (isManualTransaction == false && conn != null)
 					conn.close();
 			} catch (SQLException ex) {
 				Log.DebugWriteError(ex.getMessage());
@@ -1774,8 +1824,11 @@ public class DBAccess {
 		Connection conn = null;
 		Statement stmt = null;
 		NamedParameterStatement pstmt = null;
+		boolean isManualTransaction = false;
 		try {
-			conn = DBAccess.getGetAppCenterDBConn_Oracle();
+			RunSqlConn rsc = obtainRunSqlConnection();
+			conn = rsc.connection;
+			isManualTransaction = rsc.manualTransaction;
 			int i = 0;
 			if (null != paras && paras.size() > 0) {
 				pstmt = new NamedParameterStatement(conn, sql);
@@ -1801,7 +1854,7 @@ public class DBAccess {
 					stmt.close();
 				if (pstmt != null)
 					pstmt.close();
-				if (conn != null)
+				if (isManualTransaction == false && conn != null)
 					conn.close();
 			} catch (SQLException ex) {
 				ex.printStackTrace();
@@ -1824,15 +1877,9 @@ public class DBAccess {
 		NamedParameterStatement pstmt = null;
 		boolean isTtrack = false;
 		try {
-			// 首先取具有事务的conn. @xushuhao
-			conn = GetConnOfTransactionForMySQL(WebUser.getNo());
-
-			if (conn == null)
-				conn = DBAccess.getGetAppCenterDBConn_MySQL();
-			else
-				isTtrack = true;
-
-
+			RunSqlConn rsc = obtainRunSqlConnection();
+			conn = rsc.connection;
+			isTtrack = rsc.manualTransaction;
 			int i = 0;
 			if (null != paras && paras.size() > 0) {
 				pstmt = new NamedParameterStatement(conn, sql);
@@ -1875,8 +1922,11 @@ public class DBAccess {
 		Connection conn = null;
 		Statement stmt = null;
 		NamedParameterStatement pstmt = null;
+		boolean isManualTransaction = false;
 		try {
-			conn = DBAccess.getGetAppCenterDBConn_PSQL();
+			RunSqlConn rsc = obtainRunSqlConnection();
+			conn = rsc.connection;
+			isManualTransaction = rsc.manualTransaction;
 			int i = 0;
 			if (null != paras && paras.size() > 0) {
 				pstmt = new NamedParameterStatement(conn, sql);
@@ -1902,7 +1952,7 @@ public class DBAccess {
 					stmt.close();
 				if (pstmt != null)
 					pstmt.close();
-				if (conn != null)
+				if (isManualTransaction == false && conn != null)
 					conn.close();
 			} catch (SQLException ex) {
 				ex.printStackTrace();
@@ -1918,19 +1968,22 @@ public class DBAccess {
 	 */
 	private static int RunSQL_20191230_DM(String sql, Paras paras)
 	{
+		Connection conn = null;
+		boolean isManualTransaction = false;
 		try {
 			sql = bp.wf.Glo.processSqlAlias(sql);
 			int result;
-			try (Connection conn = DBAccess.getGetAppCenterDBConn_Oracle()) {
-				if (paras != null && paras.size() > 0) {
-					try (NamedParameterStatement pstmt = new NamedParameterStatement(conn, sql)) {
-						PrepareCommand(pstmt, paras);
-						result = pstmt.executeUpdate();
-					}
-				} else {
-					try (Statement stmt = conn.createStatement()) {
-						result = stmt.executeUpdate(sql);
-					}
+			RunSqlConn rsc = obtainRunSqlConnection();
+			conn = rsc.connection;
+			isManualTransaction = rsc.manualTransaction;
+			if (paras != null && paras.size() > 0) {
+				try (NamedParameterStatement pstmt = new NamedParameterStatement(conn, sql)) {
+					PrepareCommand(pstmt, paras);
+					result = pstmt.executeUpdate();
+				}
+			} else {
+				try (Statement stmt = conn.createStatement()) {
+					result = stmt.executeUpdate(sql);
 				}
 			}
 			DealRunSQLLog(sql,paras);
@@ -1941,6 +1994,14 @@ public class DBAccess {
 			return result;
 		} catch (Exception ex) {
 			throw DealRunSQLException(ex,sql,paras,"RunSQL_20191230_DM");
+		} finally {
+			try {
+				if (isManualTransaction == false && conn != null) {
+					conn.close();
+				}
+			} catch (SQLException ex) {
+				ex.printStackTrace();
+			}
 		}
 	}
 	public static DataTable RunSQLReturnTable(String sql, Paras paras) {
@@ -2143,11 +2204,14 @@ public class DBAccess {
 		Connection conn = null;
 		Statement stmt = null;
 		NamedParameterStatement pstmt = null;
+		boolean isManualTransaction = false;
 		if (sql.trim().endsWith("WHERE")) {
 			sql = sql.replace("WHERE", "");
 		}
 		try {
-			conn = DBAccess.getGetAppCenterDBConn_MSSQL();
+			RunSqlConn rsc = obtainRunSqlConnection();
+			conn = rsc.connection;
+			isManualTransaction = rsc.manualTransaction;
 			DataTable oratb = new DataTable("otb");
 			if (null != paras && paras.size() > 0) {
 				pstmt = new NamedParameterStatement(conn, sql);
@@ -2242,7 +2306,7 @@ public class DBAccess {
 					stmt.close();
 				if (pstmt != null)
 					pstmt.close();
-				if (conn != null)
+				if (isManualTransaction == false && conn != null)
 					conn.close();
 			} catch (SQLException ex) {
 				ex.printStackTrace();
@@ -2256,12 +2320,14 @@ public class DBAccess {
 		Connection conn = null;
 		Statement stmt = null;
 		NamedParameterStatement pstmt = null;
+		boolean isManualTransaction = false;
 		if (sql.trim().endsWith("WHERE")) {
 			sql = sql.replace("WHERE", "");
 		}
 		try {
-			conn = DBAccess.getGetAppCenterDBConn_Oracle();
-
+			RunSqlConn rsc = obtainRunSqlConnection();
+			conn = rsc.connection;
+			isManualTransaction = rsc.manualTransaction;
 			DataTable oratb = new DataTable("otb");
 			if (null != paras && paras.size() > 0) {
 				pstmt = new NamedParameterStatement(conn, sql);
@@ -2338,7 +2404,7 @@ public class DBAccess {
 					stmt.close();
 				if (pstmt != null)
 					pstmt.close();
-				if (conn != null)
+				if (isManualTransaction == false && conn != null)
 					conn.close();
 			} catch (SQLException ex) {
 				ex.printStackTrace();
@@ -2351,11 +2417,14 @@ public class DBAccess {
 		Connection conn = null;
 		Statement stmt = null;
 		NamedParameterStatement pstmt = null;
+		boolean isManualTransaction = false;
 		if (sql.trim().endsWith("WHERE")) {
 			sql = sql.replace("WHERE", "");
 		}
 		try {
-			conn = DBAccess.getGetAppCenterDBConn_Oracle();
+			RunSqlConn rsc = obtainRunSqlConnection();
+			conn = rsc.connection;
+			isManualTransaction = rsc.manualTransaction;
 			if (null != paras && paras.size() > 0) {
 				pstmt = new NamedParameterStatement(conn, sql);
 				PrepareCommand(pstmt, paras);
@@ -2402,7 +2471,7 @@ public class DBAccess {
 					stmt.close();
 				if (pstmt != null)
 					pstmt.close();
-				if (conn != null)
+				if (isManualTransaction == false && conn != null)
 					conn.close();
 			} catch (SQLException ex) {
 				ex.printStackTrace();
@@ -2415,11 +2484,14 @@ public class DBAccess {
 		Connection conn = null;
 		Statement stmt = null;
 		NamedParameterStatement pstmt = null;
+		boolean isManualTransaction = false;
 		if (sql.trim().endsWith("WHERE")) {
 			sql = sql.replace("WHERE", "");
 		}
 		try {
-			conn = DBAccess.getGetAppCenterDBConn_Oracle();
+			RunSqlConn rsc = obtainRunSqlConnection();
+			conn = rsc.connection;
+			isManualTransaction = rsc.manualTransaction;
 			if (null != paras && paras.size() > 0) {
 				pstmt = new NamedParameterStatement(conn, sql);
 				PrepareCommand(pstmt, paras);
@@ -2466,7 +2538,7 @@ public class DBAccess {
 					stmt.close();
 				if (pstmt != null)
 					pstmt.close();
-				if (conn != null)
+				if (isManualTransaction == false && conn != null)
 					conn.close();
 			} catch (SQLException ex) {
 				ex.printStackTrace();
@@ -2478,11 +2550,14 @@ public class DBAccess {
 		Connection conn = null;
 		Statement stmt = null;
 		NamedParameterStatement pstmt = null;
+		boolean isManualTransaction = false;
 		if (sql.trim().endsWith("WHERE")) {
 			sql = sql.replace("WHERE", "");
 		}
 		try {
-			conn = DBAccess.getGetAppCenterDBConn_Oracle();
+			RunSqlConn rsc = obtainRunSqlConnection();
+			conn = rsc.connection;
+			isManualTransaction = rsc.manualTransaction;
 			if (null != paras && paras.size() > 0) {
 				pstmt = new NamedParameterStatement(conn, sql);
 				PrepareCommand(pstmt, paras);
@@ -2539,7 +2614,7 @@ public class DBAccess {
 					stmt.close();
 				if (pstmt != null)
 					pstmt.close();
-				if (conn != null)
+				if (isManualTransaction == false && conn != null)
 					conn.close();
 			} catch (SQLException ex) {
 				ex.printStackTrace();
@@ -2552,11 +2627,14 @@ public class DBAccess {
 		Connection conn = null;
 		Statement stmt = null;
 		NamedParameterStatement pstmt = null;
+		boolean isManualTransaction = false;
 		if (sql.trim().endsWith("WHERE")) {
 			sql = sql.replace("WHERE", "");
 		}
 		try {
-			conn = DBAccess.getGetAppCenterDBConn_Oracle();
+			RunSqlConn rsc = obtainRunSqlConnection();
+			conn = rsc.connection;
+			isManualTransaction = rsc.manualTransaction;
 			if (null != paras && paras.size() > 0) {
 				pstmt = new NamedParameterStatement(conn, sql);
 				PrepareCommand(pstmt, paras);
@@ -2611,7 +2689,7 @@ public class DBAccess {
 					stmt.close();
 				if (pstmt != null)
 					pstmt.close();
-				if (conn != null)
+				if (isManualTransaction == false && conn != null)
 					conn.close();
 			} catch (SQLException ex) {
 				ex.printStackTrace();
@@ -2632,9 +2710,11 @@ public class DBAccess {
 		Connection conn = null;
 		Statement stmt = null;
 		NamedParameterStatement pstmt = null;
-
+		boolean isManualTransaction = false;
 		try {
-			conn = DBAccess.getGetAppCenterDBConn_MySQL();
+			RunSqlConn rsc = obtainRunSqlConnection();
+			conn = rsc.connection;
+			isManualTransaction = rsc.manualTransaction;
 			DataTable oratb = new DataTable("otb");
 			String nameLabel = "";
 			if (null != paras && paras.size() > 0) {
@@ -2737,7 +2817,7 @@ public class DBAccess {
 					stmt.close();
 				if (pstmt != null)
 					pstmt.close();
-				if (conn != null)
+				if (isManualTransaction == false && conn != null)
 					conn.close();
 			} catch (SQLException ex) {
 				ex.printStackTrace();
@@ -2756,22 +2836,25 @@ public class DBAccess {
 		if (sql.trim().endsWith("WHERE")) {
 			sql = sql.replace("WHERE", "");
 		}
+		Connection conn = null;
+		boolean isManualTransaction = false;
 		try {
 			sql = bp.wf.Glo.processSqlAlias(sql);
 			DataTable oratb = new DataTable("otb");
-			try (Connection conn = DBAccess.getGetAppCenterDBConn_Oracle()) {
-				if (null != paras && paras.size() > 0) {
-					try (NamedParameterStatement pstmt = new NamedParameterStatement(conn, sql)) {
-						PrepareCommand(pstmt, paras);
-						try (ResultSet rs = pstmt.executeQuery()) {
-							fillDMDataTable(oratb, rs);
-						}
-					}
-				} else {
-					try (Statement stmt = conn.createStatement(ResultSet.TYPE_SCROLL_SENSITIVE, ResultSet.CONCUR_UPDATABLE);
-						 ResultSet rs = stmt.executeQuery(sql)) {
+			RunSqlConn rsc = obtainRunSqlConnection();
+			conn = rsc.connection;
+			isManualTransaction = rsc.manualTransaction;
+			if (null != paras && paras.size() > 0) {
+				try (NamedParameterStatement pstmt = new NamedParameterStatement(conn, sql)) {
+					PrepareCommand(pstmt, paras);
+					try (ResultSet rs = pstmt.executeQuery()) {
 						fillDMDataTable(oratb, rs);
 					}
+				}
+			} else {
+				try (Statement stmt = conn.createStatement(ResultSet.TYPE_SCROLL_SENSITIVE, ResultSet.CONCUR_UPDATABLE);
+					 ResultSet rs = stmt.executeQuery(sql)) {
+					fillDMDataTable(oratb, rs);
 				}
 			}
 			if (Log.isLoggerDebugEnabled()) {
@@ -2781,6 +2864,14 @@ public class DBAccess {
 			return oratb;
 		} catch (Exception ex) {
 			throw DealRunSQLException(ex,sql,paras,"RunSQLReturnTable_200705_DM");
+		} finally {
+			try {
+				if (isManualTransaction == false && conn != null) {
+					conn.close();
+				}
+			} catch (SQLException ex) {
+				ex.printStackTrace();
+			}
 		}
 	}
 
@@ -2821,11 +2912,14 @@ public class DBAccess {
 		Connection conn = null;
 		Statement stmt = null;
 		NamedParameterStatement pstmt = null;
+		boolean isManualTransaction = false;
 		if (sql.trim().endsWith("WHERE")) {
 			sql = sql.replace("WHERE", "");
 		}
 		try {
-			conn = DBAccess.getGetAppCenterDBConn_PSQL();
+			RunSqlConn rsc = obtainRunSqlConnection();
+			conn = rsc.connection;
+			isManualTransaction = rsc.manualTransaction;
 			DataTable oratb = new DataTable("otb");
 			if (null != paras && paras.size() > 0) {
 				pstmt = new NamedParameterStatement(conn, sql);
@@ -2932,7 +3026,7 @@ public class DBAccess {
 					stmt.close();
 				if (pstmt != null)
 					pstmt.close();
-				if (conn != null)
+				if (isManualTransaction == false && conn != null)
 					conn.close();
 			} catch (SQLException ex) {
 				ex.printStackTrace();

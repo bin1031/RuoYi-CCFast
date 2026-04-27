@@ -537,7 +537,7 @@ public class PushMsg extends EntityMyPK
 		}
 
 		//生成URL.
-		String hostUrl = Glo.getHostURL();
+		String HostVue3URL = Glo.getHostVue3URL();
 
 		String sid = DBAccess.GenerGUID(0, null, null) + "_" + workid + "_{EmpStr}_" + currNode.getNodeID();
 
@@ -550,7 +550,7 @@ public class PushMsg extends EntityMyPK
 		}
 		else
 		{
-			openWorkURl = hostUrl + "WF/Do.htm?DoType=OF&Token=" + sid;
+			openWorkURl = HostVue3URL + "#/WF/Port?DoWhat=OF&Token=" + sid;
 		}
 
 		openWorkURl = openWorkURl.replace("//", "/");

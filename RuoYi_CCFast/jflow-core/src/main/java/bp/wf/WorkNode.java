@@ -1648,7 +1648,7 @@ public class WorkNode
 				String ccTitle = this.getHisGenerWorkFlow().getTitle();
 				if (DataType.IsNullOrEmpty(workOpt.getCCTitle()) == false)
 					ccTitle = bp.wf.Glo.DealExp(workOpt.getCCTitle(), this.getHisWork());
-				String ccMsg = Dev2Interface.Node_CCToEmps(workOpt.getNodeID(), workOpt.getWorkID(), emps, "来自" + WebUser.getName() + "的抄送", workOpt.getCCNote());
+				String ccMsg = Dev2Interface.Node_CCToEmps(workOpt.getNodeID(), workOpt.getWorkID(), emps, ccTitle, workOpt.getCCNote());
 				if(DataType.IsNullOrEmpty(ccMsg) == false)
 					this.addMsg("HandlerCC",ccMsg);
 			}
@@ -2057,6 +2057,7 @@ public class WorkNode
 			this.rptGe.SetValByKey(GERptAttr.FlowDaySpan, DataType.GeTimeLimits(rptGe.getFlowStartRDT(), DataType.getCurrentDateTime()));
 		}
 
+		this.getHisWork().Retrieve(); // 重新获取Work数据，有可能被事件修改了某些值。
 		//如果两个物理表不想等.
 		if (this.getHisWork().getEnMap().getPhysicsTable().equals(this.rptGe.getEnMap().getPhysicsTable()) == false)
 		{
@@ -5749,8 +5750,10 @@ public class WorkNode
 	private String GetTeamOrOrderEmpNo(GenerWorkerLists gwls) throws Exception {
 		//判断是否存在当前人
 		String empNo = "";
+		if(DataType.IsNullOrEmpty(WebUser.getAuth())==false)
+			return WebUser.getAuth();
 		for(GenerWorkerList gwl :gwls.ToJavaList()){
-			if(gwl.getEmpNo().equals(WebUser.getNo())){
+			if(gwl.getEmpNo().equals(WebUser.getNo()) && gwl.getItIsPass()==false){
 				empNo=WebUser.getNo();
 				break;
 			}
@@ -5778,7 +5781,7 @@ public class WorkNode
 						if (mydt >= nodt)
 						{
 							for(GenerWorkerList gwl :gwls.ToJavaList()){
-								if(gwl.getEmpNo().equals(ath.getAuther())){
+								if(gwl.getEmpNo().equals(ath.getAuther()) && gwl.getItIsPass()==false){
 									empNo=ath.getAuther();
 									break;
 								}
@@ -8297,6 +8300,8 @@ public class WorkNode
 			if (jumpToNode != null && this.getHisNode().getFlowNo().equals(jumpToNode.getFlowNo())==false)
 			{
 				/*判断是否是延续子流程. */
+				if(DataType.IsNullOrEmpty(jumpToEmp)==false && jumpToEmp.endsWith(","))
+					jumpToEmp = jumpToEmp.substring(0,jumpToEmp.length()-1);
 				return NodeSendToYGFlow(jumpToNode, jumpToEmp);
 			}
 
@@ -10117,6 +10122,9 @@ public class WorkNode
 	public final void SendMsgToThem(GenerWorkerLists gwls) throws Exception {
 		//if (BP.WF.Glo.IsEnableSysMessage == false)
 		//    return;
+		if (this.town != null && this.town.getHisNode().getWhoExeIt() == 1)
+			return;
+
 		//求到达人员的IDs
 		String toEmps = "";
 		for (GenerWorkerList gwl : gwls.ToJavaList())

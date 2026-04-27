@@ -1,1 +1,0 @@
-import{GM as e,dP as t,rF as n}from"./mobile-app-CtoiDAbU.js";var r=class{constructor(){}static async BtnClick(e,t,n,r,i){}static async LinkUrlClick(r,i,a,o,s){if(i.No===`Bill_JiaYouJiLuCongBiao`){if(r===`方法1`)return new t(n.Message,`执行成功`);if(r===`方法2`)return new t(n.OpenUrlByDrawer60,e.UrlGenerList(`GL_Todolist`))}return null}};export{r as FrmDtlBtnRowClick};

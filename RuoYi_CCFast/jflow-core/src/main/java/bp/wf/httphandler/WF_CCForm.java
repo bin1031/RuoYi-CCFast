@@ -80,18 +80,14 @@ public class WF_CCForm extends bp.difference.handler.DirectoryPageBase {
         if (bp.da.DataType.IsNullOrEmpty(this.getFrmID()) || bp.da.DataType.IsNullOrEmpty(this.getRefNo())) {
             return "err@参数不能为空";
         }
-        String pk = this.getFrmID() + "_" + this.getRefNo() + "_FieldPopShowDtl";
-        MapExt me = new MapExt(pk);
-        String sql = me.getDoc();
-        if (bp.da.DataType.IsNullOrEmpty(sql)) {
-            return "err@请先配置数据源sql";
 
-        }
+        GenerDBSrc generDBSrc = new GenerDBSrc();
+        String mypk="Frm."+this.getFrmID()+"_"+this.getRefNo()+".FieldPopShowDtl";
+        generDBSrc.setMyPK(mypk);
+        if(generDBSrc.RetrieveFromDBSources()==0)
+            return "err@请先配置数据源";
         GEEntity en = new GEEntity(this.getFrmID(), this.getPKVal());
-
-        sql= Glo.DealSQLExp(sql,en,null);
-
-        DataTable dt = DBAccess.RunSQLReturnTable(sql);
+        DataTable dt = GloGenerDBSrc.ExecGenerDBSrc_SFTableSearch(generDBSrc,en.getRow());
         dt.TableName = "Data";
         DataTable dtAttrs = new DataTable("Attrs");
         dtAttrs.Columns.Add("Key", String.class);
@@ -167,10 +163,13 @@ public class WF_CCForm extends bp.difference.handler.DirectoryPageBase {
             if (DataType.IsNullOrEmpty(pkVal) == true) {
                 pkVal = this.getWorkIDStr();
             }
+
             DataTable athDt = null;
             //是否轨迹表单查看
             boolean ishistoryData = this.GetRequestValBoolen("IshistoryData");
             if (ishistoryData == false) {
+                if(this.GetRequestValBoolen("IsDtl"))
+                    athDesc.SetPara("IsDtlAth",1);
                 FrmAttachmentDBs dbs = bp.wf.CCFormAPI.GenerFrmAttachmentDBs(athDesc, pkVal, this.getFKFrmAttachment(), this.getWorkID(), this.getFID(), this.getPWorkID(), true, this.getNodeID(), this.getFrmID());
                 athDt = dbs.ToDataTableField("DBAths");
             } else {
@@ -4847,6 +4846,7 @@ public class WF_CCForm extends bp.difference.handler.DirectoryPageBase {
         String latitude = this.GetRequestVal("Latitude");
         String longitude = this.GetRequestVal("Longitude");
         String direction = this.GetRequestVal("Direction");
+        boolean isDtl = this.GetRequestValBoolen("IsDtl");
         //获取sort
         if (DataType.IsNullOrEmpty(sort)) {
             if (paras != null && paras.length() > 0) {
@@ -4878,7 +4878,7 @@ public class WF_CCForm extends bp.difference.handler.DirectoryPageBase {
             }
 
             //求主键. 如果该表单挂接到流程上.
-            if (this.getNodeID() != 0 && !(athDesc.getNoOfObj().contains("AthReturn") == true || athDesc.getNoOfObj().contains("AthMDtl") == true || athDesc.GetParaBoolen("IsDtlAth") == true)) {
+            if (this.getNodeID() != 0 && !(athDesc.getNoOfObj().contains("AthReturn") == true || athDesc.getNoOfObj().contains("AthMDtl") == true || athDesc.GetParaBoolen("IsDtlAth") == true || isDtl)) {
                 //判断表单方案。
                 FrmNode fn = new FrmNode(this.getNodeID(), this.getFrmID());
                 if (fn.getFrmSln() == FrmSln.Self) {
@@ -4889,7 +4889,7 @@ public class WF_CCForm extends bp.difference.handler.DirectoryPageBase {
                     }
                 }
 
-                if (!(attachPk.contains("AthReturn") == true || attachPk.contains("AthMDtl") == true || athDesc.GetParaBoolen("IsDtlAth") == true || attachPk.contains("CongBiao")) )
+                if (!(attachPk.contains("AthReturn") == true || attachPk.contains("AthMDtl") == true || athDesc.GetParaBoolen("IsDtlAth") == true || attachPk.contains("CongBiao") || isDtl) )
                 {
                     pkVal = Dev2Interface.GetAthRefPKVal(this.getWorkID(), this.getPWorkID(), this.getFID(), this.getNodeID(), this.getFrmID(), athDesc);
                 }

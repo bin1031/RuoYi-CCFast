@@ -1,1 +1,0 @@
-import{Il as e,Ll as t}from"./wf-app-CAdl_I1Q.js";export{e as MethodLang,t as MethodLangs};

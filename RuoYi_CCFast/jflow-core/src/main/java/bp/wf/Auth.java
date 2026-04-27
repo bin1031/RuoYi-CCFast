@@ -33,6 +33,12 @@ public class Auth extends EntityMyPK
 	public final void setAuther(String value){
 		this.SetValByKey(AuthAttr.Auther, value);
 	}
+	public final String getAutherName()  {
+		return this.GetValStringByKey(AuthAttr.AutherName);
+	}
+	public final void setAutherName(String value){
+		this.SetValByKey(AuthAttr.AutherName, value);
+	}
 	public final String getAutherToEmpNo()  {
 		return this.GetValStringByKey(AuthAttr.AutherToEmpNo);
 	}

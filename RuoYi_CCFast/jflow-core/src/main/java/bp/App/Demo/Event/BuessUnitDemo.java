@@ -33,6 +33,8 @@ public class BuessUnitDemo extends BuessUnitBase {
             GenerWorkFlow gwf = new GenerWorkFlow();
             gwf.setWorkID(workID);
             int rt= gwf.RetrieveFromDBSources();
+//            如果是单据和实体事件，这样获取表单数据
+//            String bodyDoc = this.BodyDoc;
             if(rt>0){
 
             }else{

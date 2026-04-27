@@ -1772,8 +1772,9 @@ public class DataType {
     }
 
     public static void main(String[] args) {
-        String r = ParseStringToPinyinWordFirst("jnnyAdmin");
-        System.out.println( r);
+        long ts =new Date().getTime() -new Date("2023-08-02 14:00:00").getTime();
+        java.time.Duration.ofSeconds(ts).toHours();
+        System.out.println( java.time.Duration.ofSeconds(ts).toHours());
     }
 
     /**
@@ -2482,6 +2483,4 @@ public class DataType {
         String formattedDateTime = LocalDateTime.now().format(formatter);
         return formattedDateTime;
     }
-
-
 }

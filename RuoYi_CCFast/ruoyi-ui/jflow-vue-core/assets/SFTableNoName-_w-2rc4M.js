@@ -1,1 +1,0 @@
-import{Jr as e,qr as t}from"./wf-app-CAdl_I1Q.js";export{t as SFTableNoName,e as SFTableNoNames};

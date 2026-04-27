@@ -1,1 +1,0 @@
-var e=`/resource/img/logo.png`;export{e as t};

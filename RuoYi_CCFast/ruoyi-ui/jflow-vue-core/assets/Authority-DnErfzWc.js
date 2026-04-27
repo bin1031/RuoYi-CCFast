@@ -1,1 +1,0 @@
-import{$L as e}from"./mobile-app-CtoiDAbU.js";import t from"./Authority-C7W-Z5E8.js";var n=e(t);export{n as Authority};

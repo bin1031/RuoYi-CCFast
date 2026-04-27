@@ -744,7 +744,7 @@ public class SQLFrm {
         //表格弹窗 GPEAutoFullDtlField 对从表列求值 从表 
         if (mark.equals("Frm_AutoFullDtlField") == true)
         {
-            paras.SQL = "SELECT No,Name From Sys_MapDtl WHERE FK_MapData=" + dbStr + "FK_MapData";
+            paras.SQL = "SELECT No,Name From Sys_MapDtl WHERE FK_MapData=" + dbStr + "FK_MapData AND FK_Node=0";
             paras.Add("FK_MapData", ht.get("FK_MapData"));
             return paras;
         }

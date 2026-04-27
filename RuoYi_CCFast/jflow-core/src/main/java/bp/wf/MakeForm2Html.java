@@ -57,6 +57,7 @@ public class MakeForm2Html
 		MapAttrs mapAttrs = new MapAttrs(frmID);
 		//获取当前表单的联动项
 		FrmRBs frmRBs = new FrmRBs(frmID);
+		FrmImgAths imgAths = new FrmImgAths(frmID);
 		Attrs attrs = null;
 		GroupFields gfs = null;
 		if (formType == NodeFormType.FoolTruck && DataType.IsNullOrEmpty(FK_Node) == false)
@@ -106,6 +107,9 @@ public class MakeForm2Html
 			mapAttrs.RetrieveIn(MapAttrAttr.FK_MapData, "(" + frmIDs + ")", "GroupID, Idx");
 			frmRBs = new FrmRBs();
 			frmRBs.RetrieveIn(FrmRBAttr.FrmID, "(" + frmIDs + ")");
+
+			imgAths = new FrmImgAths();
+			imgAths.RetrieveIn(FrmRBAttr.FrmID, "(" + frmIDs + ")");
 		}
 		else
 		{
@@ -296,7 +300,24 @@ public class MakeForm2Html
 									String SigantureNO = en.GetValStrByKey(attr.getKeyOfEn());
 									String src = SystemConfig.getHostURL() + "/DataUser/Siganture/";
 									text = "<img src='" + src + SigantureNO + ".jpg' title='" + SigantureNO + "' onerror='this.src=\"" + src + "Siganture.jpg\"' style='height:50px;'  alt='图片丢失' /> ";
-								} else if (attr.getUIContralType() == UIContralType.SignCheck)//是不是签批字段
+								}else if(attr.getUIContralType() == UIContralType.HandWriting){
+									text = en.GetValStrByKey(attr.getKeyOfEn());
+									if(DataType.IsNullOrEmpty(text)==false){
+										String src = SystemConfig.getHostURL() + text.substring(text.indexOf("/DataUser"));
+										text = "<img src='" + src + "' title='" + attr.getName() + "' onerror='this.src=\"" + SystemConfig.getHostURL() + "/DataUser/Siganture/UnName.jpg\"' style='height:50px;'  alt='图片丢失' /> ";
+									}
+									//图片附件
+								}else if(attr.getUIContralType() == UIContralType.FrmImgAth){
+									text = en.GetValStrByKey(attr.getKeyOfEn());
+									if(DataType.IsNullOrEmpty(text)==false){
+										String src = SystemConfig.getHostURL() + text.substring(text.indexOf("/DataUser"));
+										Entity frmImgAth = imgAths.GetEntityByKey("MyPK",attr.getMyPK());
+										float h = 50;
+										if(frmImgAth!=null) h = frmImgAth.GetValFloatByKey("H",50);
+										text = "<img src='" + src + "' title='" + attr.getName() + "' onerror='this.src=\"" + SystemConfig.getHostURL() + "/DataUser/Siganture/UnName.jpg\"' style='height:"+h+"px;'  alt='图片丢失' /> ";
+									}
+								}
+								else if (attr.getUIContralType() == UIContralType.SignCheck)//是不是签批字段
 								{
 									//获取当前节点的审核意见
 									DataTable mydt = GetWorkcheckInfoByNodeIDs(dt, en.GetValStrByKey(attr.getKeyOfEn()));
@@ -555,6 +576,7 @@ public class MakeForm2Html
 				catch (RuntimeException ex)
 				{
 				}
+				FrmImgAths frmImgAths = new FrmImgAths(gf.getCtrlID());
 				int columNum = 0;
 				for (MapAttr item : attrsOfDtls.ToJavaList())
 				{
@@ -729,6 +751,23 @@ public class MakeForm2Html
 										{
 											text = dtl.GetValStrByKey(item.getKeyOfEn() + "T");
 										}
+									}
+									if (DataType.IsNullOrEmpty(text))
+										text = dtl.GetValStrByKey(item.getKeyOfEn());
+								}else if(item.getUIContralType() == UIContralType.HandWriting){
+									text = dtl.GetValStrByKey(item.getKeyOfEn());
+									if(DataType.IsNullOrEmpty(text)==false){
+										String src = SystemConfig.getHostURL() + text.substring(text.indexOf("/DataUser"));
+										text = "<img src='" + src + "' title='" + item.getName() + "' onerror='this.src=\"" + SystemConfig.getHostURL() + "/DataUser/Siganture/UnName.jpg\"' style='height:50px;'  alt='图片丢失' /> ";
+									}
+								}else if(item.getUIContralType() == UIContralType.FrmImgAth){
+									text = dtl.GetValStrByKey(item.getKeyOfEn());
+									if(DataType.IsNullOrEmpty(text)==false){
+										String src = SystemConfig.getHostURL() + text.substring(text.indexOf("/DataUser"));
+										Entity frmImgAth = frmImgAths.GetEntityByKey("MyPK",item.getMyPK());
+										float h = 50;
+										if(frmImgAth!=null) h = frmImgAth.GetValFloatByKey("H",50);
+										text = "<img src='" + src + "' title='" + item.getName() + "' onerror='this.src=\"" + SystemConfig.getHostURL() + "/DataUser/Siganture/UnName.jpg\"' style='height:"+h+"px;'  alt='图片丢失' /> ";
 									}
 								}
 								else

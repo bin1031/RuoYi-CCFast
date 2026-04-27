@@ -1,4 +1,0 @@
-import{GM as e,bF as t,cP as n,hD as r,iP as i,rF as a}from"./mobile-app-CtoiDAbU.js";var o=class extends i{constructor(e){super(`TS.MapExt.FullAth2025`),e&&(this.MyPK=e)}get HisUAC(){let e=new t;return e.IsDelete=!0,e.IsUpdate=!0,e.IsInsert=!0,e}get EnMap(){let t=new n(`Sys_MapExt`,`填充从表`);t.AddMyPK(),t.AddTBString(r.Tag1,null,`附件NoOfObj`,!0,!0,0,150,150,!1),t.AddTBString(r.Tag2,null,`附件名称`,!0,!0,0,150,150,!1);let i=e.UrlGPEExt(`GPE_GenerDBSrcSearch`,`@MyPK`,`&MarkID=FullDataAth`);return t.AddLink(`Doc`,`设置-填充数据源`,i,!1,a.OpenUrlByDrawer50,this.help,`icon-settings`),this._enMap=t,this._enMap}help=`
-  #### 帮助
-  - 返回一个数据集合，列包含两个FileName,FileUrl,附件名称，附件存储路径，就可以自动填充.
-  `;async beforeInsert(){return!0}};export{o as FullAth2025};

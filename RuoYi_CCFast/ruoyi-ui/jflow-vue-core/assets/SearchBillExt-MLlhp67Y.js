@@ -1,1 +1,0 @@
-import{r as e}from"./rolldown-runtime-Bhmf7a9N.js";var t=e({SearchBillExt:()=>n}),n=class{constructor(){}static ForamtFunc(e,t,n){return e===`Bill_CeShi`?t==`BillNo`?`Text@测试文本`:t==`CeShi`?`Href@http://localhost:3000/#/WF/MyFlow?FK_Flow=022`:n[t]:n[t]}};export{t as n,n as t};

@@ -1456,14 +1456,7 @@ public class Node extends Entity
 		return this.GetValIntByKey(NodeAttr.X);
 	}
 	public final void setX(int value) throws Exception {
-		if (value <= 0)
-		{
-			this.SetValByKey(NodeAttr.X, 5);
-		}
-		else
-		{
-			this.SetValByKey(NodeAttr.X, value);
-		}
+		this.SetValByKey(NodeAttr.X, value);
 	}
 	/**
 	 y
@@ -1472,14 +1465,7 @@ public class Node extends Entity
 		return this.GetValIntByKey(NodeAttr.Y);
 	}
 	public final void setY(int value) throws Exception {
-		if (value <= 0)
-		{
-			this.SetValByKey(NodeAttr.Y, 5);
-		}
-		else
-		{
-			this.SetValByKey(NodeAttr.Y, value);
-		}
+		this.SetValByKey(NodeAttr.Y, value);
 	}
 	/**
 	 水执行它？

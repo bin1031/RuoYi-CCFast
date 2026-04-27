@@ -1072,7 +1072,7 @@ public class OfficerHelper {
 
 
 
-    public final void MakeExcelFile(String frmID, String templateFile, FrmPrintTemplate template, long workID) throws Exception {
+        public final void MakeExcelFile(String frmID, String templateFile, FrmPrintTemplate template, String workID) throws Exception {
         this.FrmID = frmID;
         this.HisFrmPrintTemplate = template;
         Workbook workbook = null;

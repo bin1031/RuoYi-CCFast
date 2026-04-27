@@ -1,1 +1,0 @@
-import{t as e}from"./GenerTaskAttr-CxQm27eC.js";import{GenerTaskGroupAttr as t}from"./GenerTaskGroupAttr-DzCO4ZNh.js";function n(e){let t={};for(let[n,r]of Object.entries(e))r!=null&&(t[n]=String(r));return t}export{e as GenerTaskAttr,t as GenerTaskGroupAttr,n as buildMyPrjFrmSaveFields};

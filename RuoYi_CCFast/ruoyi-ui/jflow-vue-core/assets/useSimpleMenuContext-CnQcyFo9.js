@@ -1,1 +1,0 @@
-import{n as e,t}from"./useSimpleMenuContext-DL4-8d4t.js";export{t as createSimpleRootMenuContext,e as useSimpleRootMenuContext};

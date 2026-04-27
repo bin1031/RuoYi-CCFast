@@ -1,1 +1,0 @@
-function e(e){return{beforeSave:async(e,t,n,r,i)=>!0,beforeSend:async(e,t,n,r,i,a=``)=>{},afterSend:async(e,t,n,r,i)=>!0,beforeReturn:()=>!0,beforeDelete:()=>!0,afterReturn:async(e,t,n,r,i)=>!0}}export{e as userMyFlowSelfLoader};

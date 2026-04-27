@@ -2119,7 +2119,7 @@ public class WF_MyView extends bp.difference.handler.DirectoryPageBase
 			String str = Dev2Interface.Node_SaveWork(this.getWorkID(), PubClass.GetMainTableHT(), null);
 			//增加保存日志
 			Node nd = this.getCurrND();
-			Dev2Interface.WriteTrack(nd.getFlowNo(),nd.getNodeID(),nd.getName(),this.getWorkID(),this.getFID(),"审批后数据编辑", ActionType.RecMainUpdate,"","","","",WebUser.getNo(),WebUser.getName(),WebUser.getNo(),WebUser.getName(),"","",null,"数据修改");
+			Dev2Interface.WriteTrack(nd.getFlowNo(),nd.getNodeID(),nd.getName(),this.getWorkID(),this.getFID(),"审批后数据编辑", ActionType.RecMainUpdate,"","","","",WebUser.getNo(),WebUser.getName(),WebUser.getNo(),WebUser.getName(),"","",null,"数据修改",0,null);
 			return str;
 		} catch (Exception ex) {
 			return "err@保存失败:" + ex.getMessage();

@@ -1,1 +1,0 @@
-import{BB as e,Bz as t,Gz as n,jD as r}from"./mobile-app-CtoiDAbU.js";var i=[e.Group];function a(e){i.forEach(t=>{e.component(t.name||t.displayName,t)}),e.use(n).use(r).use(t)}export{a as t};

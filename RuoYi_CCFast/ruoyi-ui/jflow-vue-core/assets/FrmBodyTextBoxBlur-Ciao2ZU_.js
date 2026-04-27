@@ -1,1 +1,0 @@
-var e=class e{constructor(){}static async Blur(t,n,r,i,a,o){if(n==`ND101Dtl1`&&(i==`SLXX`||i==`SLSX`)){let t=e.GetTextBoxVal(a,`BatchID`),n=e.GetTextBoxVal(a,i);return o.forEach(r=>{r.BatchID===t&&e.SetTextBoxVal(r,i,n)}),o}return null}static SetTextBoxVal(e,t,n){e[t]=n}static GetTextBoxVal(e,t){return e[t]}};export{e as FrmDtlTextBoxBlur};

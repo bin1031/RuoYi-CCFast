@@ -1,1 +1,0 @@
-var e=class{static mapCache={};static GetMap(e){return this.mapCache[e]}static SetMap(e,t){this.mapCache[e]=t}};export{e as Cache};

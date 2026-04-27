@@ -1,1 +1,0 @@
-import{l as e,u as t}from"./app-core-BSm7nhsV.js";export{e as Student,t as Students};

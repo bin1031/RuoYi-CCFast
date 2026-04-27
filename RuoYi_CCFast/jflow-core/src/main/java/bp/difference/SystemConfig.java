@@ -1293,7 +1293,7 @@ public class SystemConfig {
     }
 
     public static String getHostURL() {
-        return SystemConfig.GetValByKey("HostURL", "");
+        return SystemConfig.GetValByKey("HostURL", "http://127.0.0.1:8009");
     }
 
     public static String getHostURLVue3() {

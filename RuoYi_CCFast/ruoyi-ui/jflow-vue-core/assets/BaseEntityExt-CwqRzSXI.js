@@ -1,1 +1,0 @@
-import{r as e}from"./rolldown-runtime-Bhmf7a9N.js";var t=e({BaseEntityExt:()=>n}),n=class{constructor(e){if(!e)throw Error(`扩展类必须传入相关实体的引用`);this.refEntity=e}refEntity;SearchOption={};DtlSearchOption={allowBatchEdit:!0};DtlBatchOption={allowBatchEdit:!0};EnOption={isFramework:!1};EnOnlyOption={};GPNClassName=``};export{t as n,n as t};

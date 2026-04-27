@@ -116,15 +116,16 @@ public class WF_CCBill extends bp.difference.handler.DirectoryPageBase {
         String fromFrmID = GetRequestVal("FromFrmID");
         ///#region 把实体表单的数据集合拷贝到流程从表数据中
         MapData mapData = new MapData(fromFrmID);
+        GEDtl gedtl = null;
+        String mapdtlNo = "ND" + Integer.parseInt(this.getFlowNo()) + "01" + "Dtl1";
+        GEDtls gedtls = new GEDtls(mapdtlNo);
+        gedtls.Retrieve(GEDtlAttr.RefPK, workid, null);
         if (mapData.getEntityType() == EntityType.FrmEntityNoName) {
             GEEntityNoNames enNoNames = new GEEntityNoNames(fromFrmID);
             QueryObject qo = new QueryObject(enNoNames);
             qo.AddWhereIn("No", "(" + workids + ")");
             qo.DoQuery();
-            GEDtl gedtl = null;
-            String mapdtlNo = "ND" + Integer.parseInt(this.getFlowNo()) + "01" + "Dtl1";
-            GEDtls gedtls = new GEDtls(mapdtlNo);
-            gedtls.Retrieve(GEDtlAttr.RefPK, workid, null);
+
             for (GEEntityNoName en : enNoNames.ToJavaList()) {
                 //先判断从表中是不是存在该实体数据，存在continue;
                 if (gedtls.getIsExits("DictOID", en.getNo()) == true) {
@@ -140,12 +141,8 @@ public class WF_CCBill extends bp.difference.handler.DirectoryPageBase {
         } else {
             GEEntityOIDs ens = new GEEntityOIDs(fromFrmID);
             QueryObject qo = new QueryObject(ens);
-            qo.AddWhereIn("No", "(" + workids + ")");
+            qo.AddWhereIn("OID", "(" + workids + ")");
             qo.DoQuery();
-            GEDtl gedtl = null;
-            String mapdtlNo = "ND" + Integer.parseInt(this.getFlowNo()) + "01" + "Dtl1";
-            GEDtls gedtls = new GEDtls(mapdtlNo);
-            gedtls.Retrieve(GEDtlAttr.RefPK, workid, null);
             for (GEEntityOID en : ens.ToJavaList()) {
                 //先判断从表中是不是存在该实体数据，存在continue;
                 if (gedtls.getIsExits("DictOID", en.getOID()) == true) {
@@ -609,6 +606,17 @@ public class WF_CCBill extends bp.difference.handler.DirectoryPageBase {
 
     public String DoMethodPara_ExeSQL_V3() throws Exception {
         MethodFunc func = new MethodFunc(this.getMethodNo());
+        GenerDBSrc generDBSrc = new GenerDBSrc();;
+        generDBSrc.setMyPK("Method."+this.getMethodNo()+".Main");
+        int i  = generDBSrc.RetrieveFromDBSources();
+        if(i == 0  || generDBSrc.getDoWay().equals("0") || generDBSrc.getDoWay().equals("None") == true)
+            return "err@没有配置方法执行的内容,请联系管理员在单据/实体->单记录->实体功能,找到["+func.getName()+"]进行设置";
+        if (generDBSrc.getDoWay().equals("SelfWebApiGet") == false && generDBSrc.getDoWay().equals("SelfWebApiPost") == true
+                && DataType.IsNullOrEmpty(generDBSrc.getDoc())) {
+            return "err@没有配置方法执行的内容,请联系管理员在单据/实体->单记录->实体功能,找到["+func.getName()+"]进行设置";
+        }
+
+
         String doc = func.getMethodDocSQL();
         String workID = this.getWorkIDStr();
         String workids = this.GetRequestVal("WorkIDs");
@@ -633,24 +641,46 @@ public class WF_CCBill extends bp.difference.handler.DirectoryPageBase {
         /// #region 替换参数变量.
         MapAttrs mattrs = new MapAttrs();
         mattrs.Retrieve(MapAttrAttr.FK_MapData, this.getMethodNo());
+        boolean isHaveParas = mattrs.size() > 0;
+        GEEntity methodEn = new GEEntity();
+        if (isHaveParas)
+        {
+            methodEn.FrmID = this.getMethodNo();
+            methodEn.SetValByKey("RecNo", WebUser.getNo());
+            methodEn.SetValByKey("RecName", WebUser.getName());
+            methodEn.SetValByKey("CreateTime", DataType.getCurrentDateTime());
+            methodEn.SetValByKey("RefPKVal", workID);
+        }
         String parasDesc = "";
         for (MapAttr item : mattrs.ToJavaList()) {
             parasDesc += "@" + item.getKeyOfEn() + "=" + this.GetRequestVal(item.getKeyOfEn());
             ht.put(item.getKeyOfEn(), this.GetRequestVal(item.getKeyOfEn()));
+            methodEn.SetValByKey(item.getKeyOfEn(), this.GetRequestVal(item.getKeyOfEn()));
         }
-        GenerDBSrc generDBSrc = new GenerDBSrc();;
-        generDBSrc.setMyPK("Method."+this.getMethodNo()+".Main");
-        generDBSrc.RetrieveFromDBSources();
+
         try{
             GloGenerDBSrc.ExecGenerDBSrc_SFProc(generDBSrc,ht);
-            bp.ccbill.Dev2Interface.WriteTrack(this.getFrmID(), "", workID, "Func", "执行成功", parasDesc, func.getMethodID(), func.getName());
+            if (isHaveParas)
+            {
+                methodEn.SetValByKey("Note", func.getMsgSuccess());
+                methodEn.SetValByKey("MyPK", DBAccess.GenerGUID());
+                methodEn.Insert();
+            }
+            else
+                bp.ccbill.Dev2Interface.WriteTrack(this.getFrmID(), "", workID, "Func", "执行成功", parasDesc, func.getMethodID(), func.getName());
             return func.getMsgSuccess();
         }catch(Exception ex){
 
             if ("".equals(func.getMsgErr()))
                 func.setMsgErr("执行失败.");
-
-            bp.ccbill.Dev2Interface.WriteTrack(this.getFrmID(), "", workID, "执行方法失败", func.getName() + func.getMsgErr());
+            if (isHaveParas)
+            {
+                methodEn.SetValByKey("Note", func.getMsgErr() + ex.getMessage());
+                methodEn.SetValByKey("MyPK", DBAccess.GenerGUID());
+                methodEn.Insert();
+            }
+            else
+                bp.ccbill.Dev2Interface.WriteTrack(this.getFrmID(), "", workID, "执行方法失败", func.getName() + func.getMsgErr());
 
             return "err@" + func.getMsgErr() + " @ " + ex.getMessage();
         }
@@ -2810,10 +2840,20 @@ public class WF_CCBill extends bp.difference.handler.DirectoryPageBase {
         qo = new QueryObject(mapExts);
         qo.AddWhere(MapExtAttr.FK_MapData, this.getFrmID());
         qo.addAnd();
-        qo.AddWhereIn(MapExtAttr.ExtType, "('SearchCol','FieldPopShowDtl')");
+        qo.AddWhereIn(MapExtAttr.ExtType, "('SearchCol','KeepSecret','FieldPopShowDtl','ReadOnlyLink')");
         qo.addOrderBy(MapExtAttr.Idx);
         qo.DoQuery();
-        if (mapExts.size() == 0 && showColModel == 1) {
+        MapExts colExts = new MapExts();
+        MapExts otherExts = new MapExts();
+        for(MapExt mapExt : mapExts.ToJavaList()){
+            if (mapExt.getExtType().equals("SearchCol") == true){
+                colExts.AddEntity(mapExt);
+                continue;
+            }
+            if(mapExt.getDoWay().equals("0")==false && mapExt.getDoWay().equals("None")==false)
+                otherExts.AddEntity(mapExt);
+        }
+        if (colExts.isEmpty() && showColModel == 1) {
             mattrs.AddEntities(mapttrs);
             showColModel = 0;
             frmDict.SetValByKey("ShowColModel", 0);
@@ -2822,44 +2862,7 @@ public class WF_CCBill extends bp.difference.handler.DirectoryPageBase {
         boolean isHaveTitle = false;
         //获取需要显示的列
         if (showColModel == 1) {
-            String showCols = frmDict.GetValStringByKey("ShowCols");
-           /* if(frmDict.getEntityType() == EntityType.FrmEntityNoName){
-                if(showCols.contains("No")== false){
-                    Object tempVar = mapttrs.GetEntityByKey(this.getFrmID() + "_No");
-                    MapAttr mapAttr = tempVar instanceof MapAttr ? (MapAttr) tempVar : null;
-                    if(mapAttr!=null)
-                        mattrs.AddEntity(mapAttr);
-                }
-                if(showCols.contains("Name")== false){
-                    Object tempVar = mapttrs.GetEntityByKey(this.getFrmID() + "_Name");
-                    MapAttr mapAttr = tempVar instanceof MapAttr ? (MapAttr) tempVar : null;
-                    if(mapAttr!=null)
-                        mattrs.AddEntity(mapAttr);
-                }
-            }else{
-                if(showCols.contains("BillNo")== false){
-                    Object tempVar = mapttrs.GetEntityByKey(this.getFrmID() + "_BillNo");
-                    MapAttr mapAttr = tempVar instanceof MapAttr ? (MapAttr) tempVar : null;
-                    if(mapAttr!=null)
-                        mattrs.AddEntity(mapAttr);
-                }
-                if(showCols.contains("Title")== false){
-                    isHaveTitle = true;
-                    Object tempVar = mapttrs.GetEntityByKey(this.getFrmID() + "_Title");
-                    MapAttr mapAttr = tempVar instanceof MapAttr ? (MapAttr) tempVar : null;
-                    if(mapAttr!=null)
-                        mattrs.AddEntity(mapAttr);
-                }
-            }*/
-            /*if(showCols.contains("Title")== false){
-                Object tempVar = mapttrs.GetEntityByKey(this.getFrmID() + "_Title");
-                MapAttr mapAttr = tempVar instanceof MapAttr ? (MapAttr) tempVar : null;
-                if(mapAttr!=null)
-                    mattrs.AddEntity(mapAttr);
-            }*/
-            for (MapExt mapExt : mapExts.ToJavaList()) {
-                if (mapExt.getExtType().equals("FieldPopShowDtl"))
-                    continue;
+            for (MapExt mapExt : colExts.ToJavaList()) {
                 if (isHaveTitle && mapExt.getAttrOfOper().equals("Title"))
                     continue;
                 Object tempVar = mapttrs.GetEntityByKey(this.getFrmID() + "_" + mapExt.getAttrOfOper());
@@ -2871,7 +2874,7 @@ public class WF_CCBill extends bp.difference.handler.DirectoryPageBase {
             }
         }
 
-        List<MapExt> mapextList = mapExts.Tolist();
+        List<MapExt> mapextList = otherExts.Tolist();
         DataRow row = null;
         DataTable dt = new DataTable("Attrs");
         dt.Columns.Add("KeyOfEn", String.class);
@@ -2912,7 +2915,6 @@ public class WF_CCBill extends bp.difference.handler.DirectoryPageBase {
             row.setValue("Tag2", attr.GetValStringByKey("Tag2"));
             row.setValue("Tag1",attr.GetValStringByKey("Tag1"));
             MapExt mapext = mapextList.stream().filter(m -> m.GetValByKey(MapExtAttr.AttrOfOper).equals(attr.getKeyOfEn()) && !m.getDoWay().equals("0") && m.GetValByKey(MapExtAttr.ExtType).equals("FieldPopShowDtl")).findFirst().orElse(null);
-
             if (mapext != null) {
                 row.setValue("Tag1Width", mapext.getTag1());
                 row.setValue("Tag2Height", mapext.getTag2());
@@ -2921,7 +2923,6 @@ public class WF_CCBill extends bp.difference.handler.DirectoryPageBase {
             } else {
                 row.setValue("IsFieldPopShowDtl", 0);
             }
-
             dt.Rows.add(row);
         }
 
@@ -2929,14 +2930,7 @@ public class WF_CCBill extends bp.difference.handler.DirectoryPageBase {
         ///#endregion 查询显示的列
         DataSet ds = new DataSet();
         ds.Tables.add(dt);
-        //增加保密格式
-        mapExts = new MapExts();
-        qo = new QueryObject(mapExts);
-        qo.AddWhere(MapExtAttr.ExtModel, "KeepSecret");
-        qo.addAnd();
-        qo.AddWhere(MapExtAttr.DoWay, "!=", "None");
-        qo.DoQuery();
-        ds.Tables.add(mapExts.ToDataTableField("Sys_MapExt"));
+        ds.Tables.add(otherExts.ToDataTableField("Sys_MapExt"));
         //增加枚举
         MapData mapData = new MapData(this.getFrmID());
         ds.Tables.add(mapData.getSysEnums().ToDataTableField("Sys_Enum"));
@@ -3907,7 +3901,7 @@ public class WF_CCBill extends bp.difference.handler.DirectoryPageBase {
             String fieldValue = ""; //字段值
 
             //获取查询的字段
-            String[] searchFields = md.GetParaString("StringSearchKeys").split("\\*");
+            String[] searchFields = md.GetParaString("StringSearchKeys").split(",");
             for (String str : searchFields) {
                 if (DataType.IsNullOrEmpty(str)) {
                     continue;
@@ -5887,7 +5881,123 @@ public class WF_CCBill extends bp.difference.handler.DirectoryPageBase {
             throw new RuntimeException(e.getMessage());
         }
     }
+    public final String MethodParasFunc_List() throws Exception {
 
+        MapAttrs attrs = new MapAttrs(this.getMethodNo());
+        MapAttr attr = null;
+        if (attrs.GetEntityByKey("KeyOfEn", "MyPK") == null)
+        {
+            //增加字段
+            attr = (MapAttr)attrs.get(0);
+            attr.setMyDataType(DataType.AppString);
+            attr.setUIContralType(UIContralType.TB);
+            attr.setLGType(FieldTypeS.Normal);
+            attr.setKeyOfEn("MyPK");
+            attr.setName("MyPK");
+            attr.setUIVisible(false);
+            attr.setDefVal("");
+            attr.setUIBindKey("");
+            attr.setMaxLen(100);
+            attr.setMyPK(this.getMethodNo() + "_MyPK");
+            attr.Insert();
+        }
+        if (attrs.GetEntityByKey("KeyOfEn", "RefPKVal") == null)
+        {
+            //增加字段
+            attr = (MapAttr)attrs.get(0);
+            attr.setMyDataType(DataType.AppString);
+            attr.setUIContralType(UIContralType.TB);
+            attr.setLGType(FieldTypeS.Normal);
+            attr.setKeyOfEn("RefPKVal");
+            attr.setName("RefPKVal");
+            attr.setUIVisible(false);
+            attr.setDefVal("");
+            attr.setUIBindKey("");
+            attr.setMaxLen(100);
+            attr.setMyPK(this.getMethodNo() + "_RefPKVal");
+            attr.Insert();
+        }
+        if (attrs.GetEntityByKey("KeyOfEn", "RecNo") == null)
+        {
+            //增加字段
+            attr = (MapAttr)attrs.get(0);
+            attr.setMyDataType(DataType.AppString);
+            attr.setUIContralType(UIContralType.TB);
+            attr.setLGType(FieldTypeS.Normal);
+            attr.setKeyOfEn("RecNo");
+            attr.setName("执行人编号");
+            attr.setUIVisible(false);
+            attr.setDefVal("");
+            attr.setUIBindKey("");
+            attr.setMaxLen(30);
+            attr.setMyPK(this.getMethodNo() + "_RecNo");
+            attr.Insert();
+        }
+        if (attrs.GetEntityByKey("KeyOfEn", "RecName") == null)
+        {
+            //增加字段
+            attr = (MapAttr)attrs.get(0);
+            attr.setMyDataType(DataType.AppString);
+            attr.setUIContralType(UIContralType.TB);
+            attr.setLGType(FieldTypeS.Normal);
+            attr.setKeyOfEn("RecName");
+            attr.setName("执行人名称");
+            attr.setUIVisible(false);
+            attr.setDefVal("");
+            attr.setUIBindKey("");
+            attr.setMaxLen(30);
+            attr.setMyPK(this.getMethodNo() + "_RecName");
+            attr.Insert();
+        }
+        if (attrs.GetEntityByKey("KeyOfEn", "CreateTime") == null)
+        {
+            //增加字段
+            attr = (MapAttr)attrs.get(0);
+            attr.setMyDataType(DataType.AppDateTime);
+            attr.setItIsSupperText(2);
+            attr.setUIContralType(UIContralType.TB);
+            attr.setLGType(FieldTypeS.Normal);
+            attr.setKeyOfEn("CreateTime");
+            attr.setName("创建时间");
+            attr.setUIVisible(false);
+            attr.setDefVal("");
+            attr.setUIBindKey("");
+            attr.setMyPK(this.getMethodNo() + "_CreateTime");
+            attr.Insert();
+        }
+        if (attrs.GetEntityByKey("KeyOfEn", "Note") == null)
+        {
+            //增加字段
+            attr = (MapAttr)attrs.get(0);
+            attr.setMyDataType(DataType.AppString);
+            attr.setUIContralType(UIContralType.TB);
+            attr.setLGType(FieldTypeS.Normal);
+            attr.setKeyOfEn("Note");
+            attr.setName("执行结果");
+            attr.setUIVisible(false);
+            attr.setDefVal("");
+            attr.setUIBindKey("");
+            attr.setMaxLen(2000);
+            attr.setMyPK(this.getMethodNo() + "_Note");
+            attr.Insert();
+        }
+        MapData md = new MapData();
+        md.setNo(this.getMethodNo());
+        if (md.RetrieveFromDBSources() == 0)
+        {
+            md.setPTable(this.getMethodNo());
+            md.Insert();
+        }
+        if (DataType.IsNullOrEmpty(this.getPKVal()))
+            return "";
+        GEEntitys ens = new GEEntitys(md.getNo());
+        if (this.getPKVal().contains(",") == false)
+            ens.Retrieve("RefPKVal", this.getPKVal());
+        else
+            ens.RetrieveIn("RefPKVal", "," + this.getPKVal().replace(",", "','") + ",");
+        return bp.tools.Json.ToJson(ens.ToDataTableField());
+
+    }
     public String MyDict_MethodFunc_Init() throws Exception {
         DataSet ds = new DataSet();
         //根据MethodNo获取MapAttrs

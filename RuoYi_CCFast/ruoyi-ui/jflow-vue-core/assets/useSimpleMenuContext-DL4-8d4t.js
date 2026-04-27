@@ -1,1 +1,0 @@
-import{DI as e,OI as t}from"./mobile-app-CtoiDAbU.js";var n=Symbol();function r(t){return e(t,n,{readonly:!1,native:!0})}function i(){return t(n)}export{i as n,r as t};

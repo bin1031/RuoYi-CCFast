@@ -282,13 +282,12 @@ public class SFSearch extends EntityNoName
 		///#endregion
 	public final String TS_SFSearch_Test() throws Exception {
 		SFDBSrc src = new SFDBSrc(this.getFKSFDBSrc());
+
 		String testParas = this.GetValStringByKey("TestParas");
 		if (src.getDBSrcType().equals("WebApi") == true) {
 			AtPara para = new AtPara(testParas);
-			GenerHisDataTable(para.getHisHT());
 			ResultObj objDB = OverrideFile.Data_WebApi(para.getHisHT(), this.getRequestMethod(), this.getFKSFDBSrc(),
 					this.getSelectStatement(), this.getParamAlia(), this.getPostDoc(), this.getHeaderDoc(),null);
-
 			if (objDB.code != 200)
 				return objDB.message;
 			return objDB.data;

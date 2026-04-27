@@ -1,1 +1,0 @@
-var e=`/assets/60-BdIiEHKF.png`;export{e as default};

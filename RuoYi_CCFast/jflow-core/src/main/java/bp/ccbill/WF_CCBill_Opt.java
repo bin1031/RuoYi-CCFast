@@ -475,7 +475,7 @@ public class WF_CCBill_Opt extends bp.difference.handler.DirectoryPageBase
 			if(istrue){
 				help.MakeExcelFileForEntity(this.getFrmID(), fileFullName, template, this.getNo());
 			}else{
-				help.MakeExcelFile(this.getFrmID(), fileFullName, template, this.getWorkID());
+				help.MakeExcelFile(this.getFrmID(), fileFullName, template, this.GetRequestVal("WorkID"));
 			}
 
 			//保存文件到数据库.

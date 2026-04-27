@@ -1,1 +1,0 @@
-import{r as e}from"./rolldown-runtime-Bhmf7a9N.js";var t=e({FrmAttachment:()=>n}),n=class{MyPK=``;FK_MapData=``;constructor(e){e&&(this.MyPK=e)}async RetrieveFromDBSources(){return 0}};export{t as n,n as t};

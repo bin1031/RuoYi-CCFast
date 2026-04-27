@@ -1,1 +1,0 @@
-var e=class{constructor(){}static async btnClick(e,t,n,r,i){}};export{e as MyFlowNodeToolBar};

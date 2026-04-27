@@ -335,10 +335,11 @@ public class FlowSheet extends EntityNoName
 		{
 			throw new RuntimeException("@错误，流程数据丢失。");
 		}
-
+		int endNodeID = rpt.getFlowEndNode();
+		Node endNode = new Node(endNodeID);
 		if (backToNodeID == 0)
 		{
-			backToNodeID = rpt.getFlowEndNode();
+			backToNodeID = endNodeID;
 		}
 
 		Emp empStarter = new Emp(rpt.getFlowStarter());
@@ -346,31 +347,6 @@ public class FlowSheet extends EntityNoName
 		// 最后一个节点.
 		Node endN = new Node(backToNodeID);
 		GenerWorkFlow gwf = null;
-
-		Date dtOfShould = new Date(); // LocalDateTime.MIN;
-		//增加天数. 考虑到了节假日.
-		if (endN.getHisCHWay() == CHWay.ByTime) {
-			//按天、小时考核
-			if (endN.GetParaInt("CHWayOfTimeRole", 0) == 0) {
-				//增加天数. 考虑到了节假日.
-				//判断是修改了节点期限的天数
-				int timeLimit = endN.getTimeLimit();
-				dtOfShould = Glo.AddDayHoursSpan(new Date(), timeLimit, endN.getTimeLimitHH(), endN.getTimeLimitMM(), endN.getTWay());
-			}
-			//按照节点字段设置
-			if (endN.GetParaInt("CHWayOfTimeRole", 0) == 1) {
-				//获取设置的字段、
-				String keyOfEn = endN.GetParaString("CHWayOfTimeRoleField");
-				if (DataType.IsNullOrEmpty(keyOfEn) == true) {
-					endN.setHisCHWay(CHWay.None);
-				} else {
-					dtOfShould = DataType.ParseSysDateTime2DateTime(rpt.GetValByKey(keyOfEn).toString());
-				}
-			}
-		}
-
-		// 应完成日期.
-		String sdt = endN.getHisCHWay() == CHWay.None ? "无" : DataType.SysDateTimeFormat(dtOfShould);
 
 		try
 		{
@@ -392,6 +368,30 @@ public class FlowSheet extends EntityNoName
 			{
 				return "err@仅仅能对已经完成的流程才能回滚,当前流程走到了[" + gwf.getNodeName() + "]工作人员[" + gwf.getTodoEmps() + "].";
 			}
+			Date dtOfShould = new Date(); // LocalDateTime.MIN;
+			//增加天数. 考虑到了节假日.
+			if (endN.getHisCHWay() == CHWay.ByTime) {
+				//按天、小时考核
+				if (endN.GetParaInt("CHWayOfTimeRole", 0) == 0) {
+					//增加天数. 考虑到了节假日.
+					//判断是修改了节点期限的天数
+					int timeLimit = endN.getTimeLimit();
+					dtOfShould = Glo.AddDayHoursSpan(new Date(), timeLimit, endN.getTimeLimitHH(), endN.getTimeLimitMM(), endN.getTWay());
+				}
+				//按照节点字段设置
+				if (endN.GetParaInt("CHWayOfTimeRole", 0) == 1) {
+					//获取设置的字段、
+					String keyOfEn = endN.GetParaString("CHWayOfTimeRoleField");
+					if (DataType.IsNullOrEmpty(keyOfEn) == true) {
+						endN.setHisCHWay(CHWay.None);
+					} else {
+						dtOfShould = DataType.ParseSysDateTime2DateTime(rpt.GetValByKey(keyOfEn).toString());
+					}
+				}
+			}
+
+			// 应完成日期.
+			String sdt = endN.getHisCHWay() == CHWay.None ? "无" : DataType.SysDateTimeFormat(dtOfShould);
 
 			gwf.setFlowNo(this.getNo());
 			gwf.setFlowName(this.getName());
@@ -527,8 +527,8 @@ public class FlowSheet extends EntityNoName
 
 			//写入该日志.
 			wn = new WorkNode(workid, currWl.getNodeID());
-			wn.AddToTrack(ActionType.RebackOverFlow, currWl.getEmpNo(), currWl.getEmpName(), currWl.getNodeID(), currWl.getNodeName(), note);
-			msg = bp.wf.ExecEvent.DoFlow(EventListFlow.FlowRollBackAfter, wn, null);
+			wn.AddToTrack(ActionType.RebackOverFlow, currWl.getEmpNo(), currWl.getEmpName(), currWl.getNodeID(), currWl.getNodeName(), note,endNode);
+			msg = bp.wf.ExecEvent.DoFlow(EventListFlow.FlowRollBackAfter, wn, "@ToNode="+currWl.getNodeID());
 			if (DataType.IsNullOrEmpty(msg) == false && msg.contains("err@") == true)
 				throw new Exception(msg);
 			return "@已经还原成功,现在的流程已经复原到(" + currWl.getNodeName() + "). @当前工作处理人为(" + currWl.getEmpNo() + " , " + currWl.getEmpName() + ")  @请通知他处理工作.";

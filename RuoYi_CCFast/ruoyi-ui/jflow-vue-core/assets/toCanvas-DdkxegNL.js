@@ -1,1 +1,0 @@
-import{t as e}from"./drawCanvas-Dwg9r58A.js";import{t}from"./drawLogo-DIcP7QqR.js";var n=n=>e(n).then(()=>n).then(t);export{n as t};

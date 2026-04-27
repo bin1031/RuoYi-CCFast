@@ -619,6 +619,9 @@ public class OverrideEvent {
         if (eventMark.equals(EventListFlow.FlowRollBackBefore) == true) {
             return FlowRollBackBefore(wn);
         }
+        if (eventMark.equals(EventListFlow.FlowRollBackAfter) == true) {
+            return FlowRollBackAfter(wn);
+        }
 
         //移交事件
         if (eventMark.equals(EventListNode.ShitAfter) == true){
@@ -682,6 +685,10 @@ public class OverrideEvent {
     public static String FlowRollBackBefore(WorkNode wn)
     {
       return null;
+    }
+    public static String FlowRollBackAfter(WorkNode wn)
+    {
+        return null;
     }
 
     public static String Rowback(WorkNode wn)

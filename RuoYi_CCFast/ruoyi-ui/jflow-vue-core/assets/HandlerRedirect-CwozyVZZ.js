@@ -1,1 +1,0 @@
-var e=new Map([[`Start`,`/WF/GenerList`],[`MyFlow`,`/WF/MyFlow`],[`Search`,`/WF/Comm/Search`],[`GenerList`,`/WF/GenerList`]]);function t(t){let{PageName:n,...r}=t,i=e.get(n);return i?(i+=`?`+Object.keys(r).map(e=>`${e}=${r[e]}`).join(`&`),i):``}export{t as handlerRedirect};

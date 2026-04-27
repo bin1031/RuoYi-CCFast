@@ -1,1 +1,0 @@
-var e=class{constructor(){}static async OnChange(e,t,n,r){if(!(t==`Dict_Student`&&n==`SLSX`))return null}static SetTextBoxVal(e,t,n){e[t]=n}static GetTextBoxVal(e,t){return e[t]}};export{e as FrmBodyTextBoxChange};

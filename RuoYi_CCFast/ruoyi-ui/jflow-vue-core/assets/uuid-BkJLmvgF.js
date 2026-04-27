@@ -1,1 +1,0 @@
-import{r as e}from"./rolldown-runtime-Bhmf7a9N.js";var t=e({buildUUID:()=>r}),n=[];for(let e=0;e<=15;e++)n[e]=e.toString(16);function r(){let e=``;for(let t=1;t<=36;t++)t===9||t===14||t===19||t===24?e+=`-`:t===15?e+=`4`:t===20?e+=n[Math.random()*4|8]:e+=n[Math.random()*16|0];return e.replace(/-/g,``)}export{t as n,r as t};

@@ -86,9 +86,28 @@ public class FrmEvents extends EntitiesMyPK
 
 		GenerDBSrc enDBSrc = new GenerDBSrc();
 		String mypk = null;
+		Hashtable ht =new Hashtable();
+		if(en!= null){
+			ht = en.getRow();
+			GenerWorkFlow  gwf = new GenerWorkFlow();
+			Object pkVal = en.getPKVal();
+			if (pkVal instanceof String) {
+
+			} else if (pkVal instanceof Integer) {
+				gwf.setWorkID(((Integer) pkVal).longValue());
+			} else if (pkVal instanceof Long) {
+				gwf.setWorkID((Long) pkVal);
+			} else if (pkVal != null) {
+				gwf.setWorkID(Long.parseLong(pkVal.toString()));
+			}
+			if (gwf.RetrieveFromDBSources() == 1)
+			{
+				if(atPara!= null)
+					atPara+=gwf.GetValStrByKey("AtPara");
+			}
+		}
 		// #region 处理参数.
 		AtPara ap = new AtPara(atPara);
-		Hashtable ht = en.getRow();
 		if (ht.containsKey("WorkID") == false)
 			ht.put("WorkID", ap.GetValIntByKey("WorkID"));
 

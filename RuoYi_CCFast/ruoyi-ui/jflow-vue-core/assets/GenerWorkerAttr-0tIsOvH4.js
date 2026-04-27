@@ -1,1 +1,0 @@
-var e={MyPK:`MyPK`,TaskNo:`TaskNo`,EmpNo:`EmpNo`,EmpName:`EmpName`,PrjID:`PrjID`,WorkerSta:`WorkerSta`,DTFrom:`DTFrom`,DTTo:`DTTo`,RDT:`RDT`,DeptNo:`DeptNo`,DeptName:`DeptName`,Note:`Note`,OrgNo:`OrgNo`};export{e as GenerWorkerAttr};

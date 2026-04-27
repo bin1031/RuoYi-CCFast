@@ -1,1 +1,0 @@
-import{gN as e}from"./mobile-app-CtoiDAbU.js";function t(){return{reloadGroup:t=>{e.emit(`en:reload-group`,{key:t})}}}export{t as default};

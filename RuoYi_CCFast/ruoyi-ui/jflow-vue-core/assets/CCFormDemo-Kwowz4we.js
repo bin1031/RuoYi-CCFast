@@ -1,1 +1,0 @@
-import e from"./CCFormAPI-DB3jJGcx.js";var t=class{CCFormDemo(){}CodeDemo(){let t=`Frm_ABC`,n=e.CreateBlankOID(t);e.SaveAsDraftByOID(t,n),e.SaveData(t,n,{Tel:`18660153393`,Addr:`山东济南`}),e.Delete(t,n)}UIDemo(){}};export{t as default};

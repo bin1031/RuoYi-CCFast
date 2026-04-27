@@ -1,1 +1,0 @@
-var e=class{static Location=`Location`;static DocWord=`DocWord`;static FlowBBS=`FlowBBS`;static Map=`Map`};export{e as ComponentsFieldList};

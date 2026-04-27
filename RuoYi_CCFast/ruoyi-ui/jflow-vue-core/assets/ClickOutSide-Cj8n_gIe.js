@@ -1,1 +1,0 @@
-import{CH as e,FH as t,HH as n,LH as r,LI as i,_H as a,rU as o}from"./mobile-app-CtoiDAbU.js";var s=e({__name:`ClickOutSide`,emits:[`mounted`,`clickOutside`],setup(e,{emit:s}){let c=s,l=o(null);return i(l,()=>{c(`clickOutside`)}),t(()=>{c(`mounted`)}),(e,t)=>(r(),a(`div`,{ref_key:`wrap`,ref:l},[n(e.$slots,`default`)],512))}});export{s as default};

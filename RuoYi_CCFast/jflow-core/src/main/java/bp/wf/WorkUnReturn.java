@@ -352,7 +352,10 @@ public class WorkUnReturn
 			mygwl.setFlowNo(this.HisNode.getFlowNo());
 			mygwl.setPassInt(0);
 			mygwl.setItIsRead(true);
-			mygwl.setSDT(DataType.getCurrentDateTimess());
+			if(this.UnReturnToNode.getHisCHWay() == CHWay.None)
+				mygwl.setSDT("无");
+			else
+				mygwl.setSDT(gwf.getSDTOfNode());
 			mygwl.setRDT(DataType.getCurrentDateTimess());
 			mygwl.setSender(infos);
 			mygwl.Insert();
@@ -690,48 +693,41 @@ public class WorkUnReturn
 			String msg = dr.getValue(8).toString();
 			ActionType at = ActionType.forValue(Integer.parseInt(dr.getValue(9).toString()));
 			String rdt = dr.getValue(10).toString();
-			if(gwl!=null){
-				gwl.setSender(EmpFrom+","+EmpFromT);
-				gwl.setRDT(rdt);
-				Date dtOfShould = new Date(); // LocalDateTime.MIN;
-				//增加天数. 考虑到了节假日.
-				if (nd.getHisCHWay() == CHWay.ByTime) {
-					//按天、小时考核
-					if (nd.GetParaInt("CHWayOfTimeRole", 0) == 0) {
-						//增加天数. 考虑到了节假日.
-						//判断是修改了节点期限的天数
-						int timeLimit = nd.getTimeLimit();
-						dtOfShould = Glo.AddDayHoursSpan(DataType.stringToDate(rdt), timeLimit, nd.getTimeLimitHH(), nd.getTimeLimitMM(), nd.getTWay());
-					}
-					//按照节点字段设置
-					if (nd.GetParaInt("CHWayOfTimeRole", 0) == 1) {
-						//获取设置的字段、
-						String keyOfEn = nd.GetParaString("CHWayOfTimeRoleField");
-						if (DataType.IsNullOrEmpty(keyOfEn) == true) {
-							nd.setHisCHWay(CHWay.None);
-						} else {
-							dtOfShould = DataType.ParseSysDateTime2DateTime(this.HisWork.GetValByKey(keyOfEn).toString());
-						}
-					}
-				}
-				// 应完成日期.
-				String sdt = DataType.SysDateTimeFormat(dtOfShould);
-				gwl.setSDT(sdt);
-				gwl.setDTOfWarning(sdt);
-				gwl.Update();
-			}
+//			if(gwl!=null){
+//				gwl.setSender(EmpFrom+","+EmpFromT);
+//				gwl.setRDT(rdt);
+//				Date dtOfShould = new Date(); // LocalDateTime.MIN;
+//				//增加天数. 考虑到了节假日.
+//				if (nd.getHisCHWay() == CHWay.ByTime) {
+//					//按天、小时考核
+//					if (nd.GetParaInt("CHWayOfTimeRole", 0) == 0) {
+//						//增加天数. 考虑到了节假日.
+//						//判断是修改了节点期限的天数
+//						int timeLimit = nd.getTimeLimit();
+//						dtOfShould = Glo.AddDayHoursSpan(DataType.stringToDate(rdt), timeLimit, nd.getTimeLimitHH(), nd.getTimeLimitMM(), nd.getTWay());
+//					}
+//					//按照节点字段设置
+//					if (nd.GetParaInt("CHWayOfTimeRole", 0) == 1) {
+//						//获取设置的字段、
+//						String keyOfEn = nd.GetParaString("CHWayOfTimeRoleField");
+//						if (DataType.IsNullOrEmpty(keyOfEn) == true) {
+//							nd.setHisCHWay(CHWay.None);
+//						} else {
+//							dtOfShould = DataType.ParseSysDateTime2DateTime(this.HisWork.GetValByKey(keyOfEn).toString());
+//						}
+//					}
+//				}
+//				// 应完成日期.
+//				String sdt = DataType.SysDateTimeFormat(dtOfShould);
+//				gwl.setSDT(sdt);
+//				gwl.setDTOfWarning(sdt);
+//				gwl.Update();
+//			}
 			en = nodes.GetEntityByKey("NodeID",ndFrom);
 			if(en!=null)
 				nd = (Node)en;
 			else
 				nd = new Node(ndFrom);
-//			if(msg.contains("WorkCheck@") && ndFrom != this.UnReturnToNodeID){
-//				//需要增加Track信息
-//				String[] strs = msg.split("WorkCheck@");
-//				if(DataType.IsNullOrEmpty(strs[1])==false){
-//					AddToTrack(at==ActionType.Skip?ActionType.AutoWorkCheck:ActionType.WorkCheck,EmpFrom,EmpFromT,ndFrom,ndFromT,strs[1]);
-//				}
-//			}
 			//增加WF_WorkOpt的信息
 			if(ndFrom != this.UnReturnToNodeID){
 				Entity entity = nodes.GetEntityByKey("NodeID",ndTo);
@@ -769,7 +765,9 @@ public class WorkUnReturn
 			gwl.setNodeName(ndFromT);
 			if (gwl.getNodeID() == this.UnReturnToNodeID){
 				gwl.setItIsPass(false);
-				gwl.setSDT(rdt);
+				if (nd.getHisCHWay() == CHWay.None)
+					gwl.setSDT("无");
+				else gwl.setSDT(rdt);
 				gwl.setRDT(DataType.getCurrentDateTimess());
 			}
 			else {
@@ -787,8 +785,11 @@ public class WorkUnReturn
 
 			gwl.setEmpNo(EmpFrom);
 			gwl.setEmpName(EmpFromT);
-			if (gwl.getIsExits())
+			if (gwl.getIsExits()){
+
 				continue; //有可能是反复退回的情况.
+			}
+
 			Emp emp = new Emp(gwl.getEmpNo());
 			String deptNo = emp.getDeptNo();
 			String deptName = emp.getDeptText();

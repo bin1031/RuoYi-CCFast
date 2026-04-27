@@ -244,7 +244,7 @@ public class FullSA
 						continue;
 					}
 					//计算接受任务时间与应该完成任务时间.
-					InitDT(sa, toNode);
+					//InitDT(sa, toNode);
 					sa.SetPara("IsFullSA", 0);//IsFullSA是否是计算出的处理人，0表示是，1表示否
 					sa.Insert();
 				}

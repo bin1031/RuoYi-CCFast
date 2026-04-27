@@ -4265,7 +4265,7 @@ public class WF_WorkOpt extends bp.difference.handler.DirectoryPageBase
 		{
 			tks = wc.getHisWorkChecks();
 		}
-		if(wcDesc.getHisFrmWorkCheckSta() == FrmWorkCheckSta.Enable && isCanDo && isReadonly == false){
+		if(wcDesc.getHisFrmWorkCheckSta() == FrmWorkCheckSta.Enable && isCanDo && isReadonly == false && wcDesc.getFWCIsShowTruck() == true){
 			WF_WorkOpt_OneWork oneWork = new WF_WorkOpt_OneWork();
 			String nodeIDs = oneWork.GetFutureNodeNotContainsEmps();
 			for (NodeWorkCheck item : fwcs.ToJavaList())
@@ -4338,6 +4338,76 @@ public class WF_WorkOpt extends bp.difference.handler.DirectoryPageBase
 		//用于jflow数据输出格式对比.
 		//  DataType.WriteFile("c:/WorkCheck_Init_ccflow.txt", str);
 		return str;
+	}
+	/**
+	 * 仅对 RDT 相同的轨迹做重排：
+	 * 按 NDFrom -> NDTo 的链路关系排序，避免同一时间点下显示顺序错位。
+	 * 不同 RDT 的前后顺序保持原样。
+	 */
+	private Tracks ReorderSameRDTTracksByNodeRelation(Tracks sourceTracks,int fWCTimeModel) throws Exception {
+		if (sourceTracks == null || sourceTracks.size() <= 1)
+			return sourceTracks;
+		Tracks resultTracks = new Tracks();
+		Map<String, List<Track>> grouped = new LinkedHashMap<>();
+		for (Track tk : sourceTracks.ToJavaList()) {
+			if(tk.getHisActionType() == ActionType.Route)
+				continue;
+			String rdt = DataType.IsNullOrEmpty(tk.getRDT()) ? "" : tk.getRDT();
+			grouped.computeIfAbsent(rdt, k -> new ArrayList<>()).add(tk);
+		}
+		for (List<Track> sameTimeTracks : grouped.values()) {
+			if (sameTimeTracks.size() == 1) {
+				resultTracks.add(sameTimeTracks.get(0));
+				continue;
+			}
+			for (Track tk : OrderTracksByNodeChain(sameTimeTracks, fWCTimeModel)) {
+				resultTracks.add(tk);
+			}
+		}
+		return resultTracks;
+	}
+	private List<Track> OrderTracksByNodeChain(List<Track> sameTimeTracks, int fWCTimeModel) {
+		if (sameTimeTracks == null || sameTimeTracks.size() <= 1)
+			return sameTimeTracks;
+		List<Track> ordered = new ArrayList<>();
+		List<Track> remaining = new ArrayList<>(sameTimeTracks);
+		Map<Integer, Integer> toCounter = new HashMap<>();
+		for (Track tk : sameTimeTracks) {
+			toCounter.put(tk.getNDTo(), toCounter.getOrDefault(tk.getNDTo(), 0) + 1);
+		}
+		Track start = null;
+		for (Track tk : sameTimeTracks) {
+			if (toCounter.getOrDefault(tk.getNDFrom(), 0) == 0) {
+				start = tk;
+				break;
+			}
+		}
+		if (start == null)
+			start = sameTimeTracks.get(0);
+		ordered.add(start);
+		remaining.remove(start);
+		Track current = start;
+		while (!remaining.isEmpty()) {
+			Track next = null;
+			for (Track tk : remaining) {
+				if (current.getNDTo() == tk.getNDFrom()) {
+					next = tk;
+					break;
+				}
+			}
+			if (next == null) {
+				ordered.addAll(remaining);
+				break;
+			}
+			ordered.add(next);
+			remaining.remove(next);
+			current = next;
+		}
+		// FWCTimeModel=0 倒序展示：同一时间点内也反向显示链路。
+		if (fWCTimeModel == 0) {
+			Collections.reverse(ordered);
+		}
+		return ordered;
 	}
 	public final String WorkTrack_Init() throws Exception {
 		if (DataType.IsNullOrEmpty(WebUser.getNo()))
@@ -4471,7 +4541,8 @@ public class WF_WorkOpt extends bp.difference.handler.DirectoryPageBase
 
 		//获取运行过的所有历史审核信息
 		StringBuilder nodes = new StringBuilder();
-		Tracks tks = wc.getHisWorkChecks();
+		Tracks curtks = wc.getHisWorkChecks();
+		Tracks tks = ReorderSameRDTTracksByNodeRelation(curtks,wcDesc.GetValIntByKey("FWCTimeModel",0));
 		Tracks tracks = new Tracks();
 		StringBuilder ids = new StringBuilder();
 		for (Track tk : tks.ToJavaList()) {
@@ -4519,8 +4590,6 @@ public class WF_WorkOpt extends bp.difference.handler.DirectoryPageBase
 				nodeCfg.put(Integer.parseInt(r.getValue(0).toString()), Pair.of(String.valueOf(r.getValue(1)), String.valueOf(r.getValue(2))));
 			}
 		}
-
-
 		for (Track tk : tracks.ToJavaList())
 		{
 			ActionType actionType = tk.getHisActionType();
@@ -5022,7 +5091,7 @@ public class WF_WorkOpt extends bp.difference.handler.DirectoryPageBase
 		//增加退回信息
 		Node nd = new Node(this.getNodeID());
 		String trackTable = "ND" + Integer.parseInt(nd.getFlowNo()) + "Track";
-		String sql = "SELECT NDFrom,NDFromT,EmpFrom,EmpFromT,EmpTo,Msg,RDT,MyPK FROM " + trackTable + " WHERE ActionType IN(2,201) ";
+		String sql = "SELECT NDFrom,NDFromT,EmpFrom,EmpFromT,EmpTo,Msg,RDT,MyPK FROM " + trackTable + " WHERE ActionType IN(2,201,13) ";
 		if (nd.getHisRunModel() == RunModel.FL || nd.getHisRunModel() == RunModel.FHL) {
 			sql += " AND (WorkID=" + this.getWorkID() + " OR FID=" + this.getWorkID()  + ") AND NDTo=" + nd.getNodeID() + "  ORDER BY RDT ";
 		} else {
@@ -5945,10 +6014,15 @@ public class WF_WorkOpt extends bp.difference.handler.DirectoryPageBase
 				return "err@参数错误,必须传递来到达的节点ID ToNode .";
 			}
 		}
-
+		long workid = this.getWorkID();
 		Work wk = nd.getHisWork();
+		if(nd.getHisFormType() == NodeFormType.RefOneFrmTree){
+			FrmNode frmNode = new FrmNode(nd.getNodeID(),nd.getNodeFrmID());
+			if(frmNode.getWhoIsPK() == WhoIsPK.PWorkID)
+				workid = gwf.getPWorkID();
+		}
 		try{
-			wk.setOID(this.getWorkID());
+			wk.setOID(workid);
 			wk.Retrieve();
 		}catch(Exception e){
 			if (nd.getHisRunModel() == RunModel.SubThreadUnSameWorkID && nd.getUSSWorkIDRole() == 0)
@@ -8232,6 +8306,7 @@ public class WF_WorkOpt extends bp.difference.handler.DirectoryPageBase
 		return String.format("导入完成：成功发起流程 %d 条，失败 %d 条\n%s",
 				successCount, failCount, resultMsg.toString());
 	}
+
 
 	private static boolean isRowEmpty(DataRow row) {
 		for (int i = 0; i < row.columns.size(); i++) {

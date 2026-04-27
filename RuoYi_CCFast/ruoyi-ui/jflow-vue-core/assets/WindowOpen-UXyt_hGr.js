@@ -1,1 +1,0 @@
-import{r as e}from"./rolldown-runtime-Bhmf7a9N.js";var t=e({windowOpen:()=>n});function n(e){let t=e;t.startsWith(`/#/`)&&(t=(typeof location<`u`?location.pathname:``)+e.substring(1)),typeof window<`u`&&window.open(t,`_blank`)}export{n,t};

@@ -1,1 +1,0 @@
-import{n as e,t}from"./PrintTemplateLabel-BgkyYDhh.js";export{t as PrintTemplateLabel,e as PrintTemplateLabels};

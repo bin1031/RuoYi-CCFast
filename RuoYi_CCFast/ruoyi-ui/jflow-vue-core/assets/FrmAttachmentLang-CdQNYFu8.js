@@ -1,1 +1,0 @@
-import{Jl as e,ql as t}from"./wf-app-CAdl_I1Q.js";export{t as FrmAttachmentLang,e as FrmAttachmentLangs};

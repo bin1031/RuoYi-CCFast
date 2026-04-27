@@ -1,1 +1,0 @@
-import{CH as e,RD as t,eA as n}from"./mobile-app-CtoiDAbU.js";var r=e({name:`Authority`,props:{value:{type:[Number,Array,String],default:``}},setup(e,{slots:r}){let{hasPermission:i}=t();function a(){let{value:t}=e;return t?i(t)?n(r):null:n(r)}return()=>a()}});export{r as default};
